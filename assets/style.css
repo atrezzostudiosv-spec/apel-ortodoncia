@@ -202,3 +202,7 @@ main:focus {outline:none}
 .studio-controls select,.studio-controls button {min-height:44px;font:inherit}
 .studio-diagram {width:100%;max-width:42rem;height:auto}
 .studio-fieldset {padding:1.25rem;border:1px solid var(--line)}
+
+/* Original APEL explanatory images; no motion or new component. */
+.reader .source-illustration {margin:1rem 0 1.25rem}
+.reader .source-illustration img {width:100%;height:auto}

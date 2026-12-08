@@ -14,6 +14,9 @@ def compare(output, package, prefix, public_review=False):
     plan = read_json(package / "qa/v2-editorial/visual-plan.json")
     translations = read_json(package / "qa/v2-editorial/translations-draft.json")["entries"]
     pinned = read_json(package / "qa/v2-preflight/component-provenance.json")
+    code = Path(__file__).resolve().parent
+    overrides = read_json(code / "translation-overrides.json")
+    restored = read_json(code / "content-restoration.json")["assets"]
     routes = {prefix + row["route"][lang]: (page, lang) for page, row in master.items() for lang in LANGUAGES}
     expected_routes = 3 * len(master)
     assert len(routes) == expected_routes
@@ -45,13 +48,27 @@ def compare(output, package, prefix, public_review=False):
             for section in master[page]["sections"]:
                 for block in section["blocks"]:
                     es = block["es"]
-                    text = es if lang == "es" or es in {"APEL", "APEL Dental", "APEL Ortodoncia", "Apel Ortodoncia"} else translations[es][lang]
+                    key = " ".join(block["block_ids"])
+                    text = overrides.get(key, {}).get(lang)
+                    if text is None:
+                        text = es if lang == "es" or es in {"APEL", "APEL Dental", "APEL Ortodoncia", "Apel Ortodoncia"} else translations[es][lang]
                     if public_review:
                         text = public_review_text(text)
                     for block_id in block["block_ids"]:
                         node = observed.get(block_id)
                         record(node is not None and node.get_text(" ", strip=True) == text,
                                f"{route}: source text mismatch in {block_id}")
+        slug = {"o-aparatos": "tipos-de-aparatos", "o-sos": "sos", "o-galeria": "galeria"}.get(page)
+        if slug:
+            for item in restored:
+                if item["slug"] != slug:
+                    continue
+                name = f"recovered-{item['name']}.webp"
+                expected_uses = len(item["ids"]) or 1
+                found = doc.select(f'img[src="{prefix}/assets/media/{name}"]')
+                record(len(found) == expected_uses, f"{route}: restored illustration count for {name}")
+                media = output / "assets/media" / name
+                record(media.is_file() and digest(media) == item["sha256"], f"{route}: restored asset hash for {name}")
         links = set()
         for tag in doc.select("a[href],link[href],script[src],img[src]"):
             ref = tag.get("href", tag.get("src"))

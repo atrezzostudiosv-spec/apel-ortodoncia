@@ -60,6 +60,8 @@ class Site:
         self.plan = read_json(self.editorial / "visual-plan.json")
         self.translations = read_json(self.editorial / "translations-draft.json")["entries"]
         self.atz = {entry["id"]: entry for entry in read_json(self.evidence / "component-provenance.json")}
+        self.restored = read_json(CODE / "content-restoration.json")["assets"]
+        self.translation_overrides = read_json(CODE / "translation-overrides.json")
 
     def path(self, page_id, lang):
         return self.prefix + self.pages[page_id]["route"][lang]
@@ -81,6 +83,22 @@ class Site:
                 raise ValueError("Missing translation for a source block")
             text = self.translations[es][lang]
         return public_review_text(text) if self.public_review else text
+
+    def localized_part(self, part, lang):
+        key = " ".join(part["block_ids"])
+        text = self.translation_overrides.get(key, {}).get(lang)
+        if text is None:
+            return self.localized_block(part["es"], lang)
+        return public_review_text(text) if self.public_review else text
+
+    def restored_figure(self, entry, lang, gallery=False):
+        url = self.asset(f"media/recovered-{entry['name']}.webp")
+        alt = markup(entry["alt"][lang])
+        focus = ' style="--desktop-focus:50% 50%;--mobile-focus:50% 50%"' if gallery else ""
+        image = f'<img src="{url}" alt="{alt}" width="{entry["width"]}" height="{entry["height"]}"{focus} loading="lazy">'
+        if gallery:
+            return f'<figure><a data-gallery-photo href="{url}">{image}</a><figcaption>{alt}</figcaption></figure>'
+        return f'<figure class="source-illustration">{image}</figure>'
 
     def review_notice(self, lang):
         key = "review_public" if self.public_review else "review"
@@ -144,6 +162,16 @@ class Site:
                 with Image.open(src) as captured:
                     photo = ImageOps.exif_transpose(captured).convert("RGB")
                     photo.save(media / f"{name}.webp", quality=85, method=5)
+
+        # Reuse the exact reviewed derivatives already recorded in GitHub.
+        # Also validate the original captured source for each restored asset.
+        for item in self.restored:
+            original = self.package / "source-private/APEL-material-redisenio" / item["source_path"]
+            name = f"recovered-{item['name']}.webp"
+            derivative = CODE.parent / "assets/media" / name
+            if digest(original) != item["source_sha256"] or digest(derivative) != item["sha256"]:
+                raise ValueError(f"Invalid restored asset: {name}")
+            shutil.copy2(derivative, media / name)
 
     def portal(self, lang):
         items = []
@@ -267,7 +295,7 @@ class Site:
             blocks = []
             for part in section["blocks"]:
                 tag = part["tag"]
-                label = markup(self.localized_block(part["es"], lang))
+                label = markup(self.localized_part(part, lang))
                 if part["target_id"] and part["target_id"] != page_id:
                     label = self.link(part["target_id"], lang, label)
                 trace = markup(" ".join(part["block_ids"]))
@@ -280,10 +308,15 @@ class Site:
                     tag = "p"
                 kind = "source-block source-date" if date_label else "source-block"
                 blocks.append(f'<{tag} class="{kind}" data-apel-block="{trace}">{label}</{tag}>')
+                slug = {"o-aparatos": "tipos-de-aparatos", "o-sos": "sos"}.get(page_id)
+                if slug:
+                    for item in self.restored:
+                        if item["slug"] == slug and any(f"ortodoncia/{slug}#{number}" in part["block_ids"] for number in item["ids"]):
+                            blocks.append(self.restored_figure(item, lang))
             identity = f'id="{section["id"]}" data-apel-section="{section["id"]}"'
             if page_id == "o-faq" and len(blocks) > 1 and section["blocks"][0]["tag"].startswith("h"):
                 question = section["blocks"][0]
-                label = markup(self.localized_block(question["es"], lang))
+                label = markup(self.localized_part(question, lang))
                 trace = markup(" ".join(question["block_ids"]))
                 content.append(f'<details class="faq" {identity}><summary data-apel-block="{trace}">{label}</summary>{"".join(blocks[1:])}</details>')
             else:
@@ -343,13 +376,16 @@ class Site:
 
     def dental_home(self, lang):
         page = "d-home"
+        team_note = {"es": "Especialidades según los perfiles profesionales originales; vigencia pendiente de confirmación.",
+                     "en": "Specialties are shown according to the original professional profiles; current status is pending confirmation.",
+                     "de": "Die Fachgebiete entsprechen den ursprünglichen Berufsprofilen; ihre aktuelle Gültigkeit ist noch zu bestätigen."}[lang]
         sections = self.pages[page]["sections"]
         context = [sections[0], {**sections[1], "blocks": sections[1]["blocks"][2:]}, sections[2]]
         care, appointment, team_intro = sections[3:6], sections[6:7], sections[7:8]
         hero_content = sections[1]["blocks"][:2]
         hero_heading, hero_intro = hero_content
-        headline = markup(self.localized_block(hero_heading["es"], lang))
-        introduction = markup(self.localized_block(hero_intro["es"], lang))
+        headline = markup(self.localized_part(hero_heading, lang))
+        introduction = markup(self.localized_part(hero_intro, lang))
         title_trace = markup(" ".join(hero_heading["block_ids"]))
         intro_trace = markup(" ".join(hero_intro["block_ids"]))
         return (
@@ -366,7 +402,7 @@ class Site:
             f'<div class="reader">{self.source_notice(lang)}{self.blocks(page, lang, context)}</div></div>'
             f'<div class="care-columns">{self.care_links(lang, "d")}</div></section>'
             f'<section class="soft section" id="dental-team" data-scene="D4"><div class="wrap"><div class="team-intro reader">'
-            f'{self.blocks(page, lang, team_intro)}</div><div class="team-list">'
+            f'<p class="notice">{markup(team_note)}</p>{self.blocks(page, lang, team_intro)}</div><div class="team-list">'
             f'{self.portrait_directory(page, lang, sections[8:])}</div>'
             f'<div class="action-row team-links">{self.link("d-especialistas", lang)}'
             f'{self.link("d-clinica", lang)}{self.link("d-galeria", lang)}</div></div></section>'
@@ -384,12 +420,15 @@ class Site:
         return (f'<details class="guide"><summary>{self.text("guide", lang)}</summary>'
                 f'{self.link_list(guide_routes, lang)}</details>')
 
-    def gallery(self, photos, lang):
+    def gallery(self, photos, lang, page_id=None):
         shots = "".join(
             f'<figure><a data-gallery-photo href="{self.photo_url(photo)}">{self.img(photo, lang)}</a>'
             f'<figcaption>{markup(self.plan["assets"][photo]["alt"][lang])}</figcaption></figure>'
             for photo in photos
         )
+        if page_id == "o-galeria":
+            shots += "".join(self.restored_figure(item, lang, gallery=True)
+                             for item in self.restored if item["slug"] == "galeria")
         return (f'<div data-gallery class="picture-list">{shots}<dialog class="gallery-dialog">'
                 f'<form method="dialog"><button>{self.text("close", lang)}</button></form>'
                 '<img alt=""></dialog></div>')
@@ -419,7 +458,7 @@ class Site:
             first = section["blocks"][0]
             if not first["tag"].startswith("h"):
                 continue
-            title = markup(self.localized_block(first["es"], lang))
+            title = markup(self.localized_part(first, lang))
             items.append(f'<li><a href="#{section["id"]}">{title}</a></li>')
         if len(items) < 2:
             return ""
@@ -463,7 +502,7 @@ class Site:
                     f'{notice}{blocks}</article><aside>{related}{contact_link}</aside></div>'
                     f'<div class="wrap clinic-extra">{details}</div>')
         if family == "gallery":
-            return heading + f'<section class="wrap reading-section">{notice}{self.gallery(photos, lang)}<div class="reader">{blocks}</div></section>'
+            return heading + f'<section class="wrap reading-section">{notice}{self.gallery(photos, lang, page_id=page_id)}<div class="reader">{blocks}</div></section>'
         if family == "catalog":
             return (f'<div class="soft">{heading}</div><section class="wrap section">'
                     f'<div class="care-columns">{self.care_links(lang, unit)}</div>'

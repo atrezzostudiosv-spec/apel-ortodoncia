@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-08",
+  "base": "63e6cb63cd248d9c91f5a13ea7df0a6d40482744",
+  "status": "public review, original non-identifying images; clinical content still pending validation",
+  "assets": [
+    {
+      "name": "gallery-sign",
+      "slug": "galeria",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/apel-ortodoncia-el-salvaador-1.jpg",
+      "source_path": "recursos/ortodoncia/galeria/apel-ortodoncia-el-salvaador-1--efc57e8e.jpg",
+      "source_sha256": "efc57e8e5dbf109818805b0452beeb3b8e7fa27f869aeca196a3bf9c7b0b9ea9",
+      "sha256": "91687d86fbf60557201c05a8ef333ec3b4168bf78d23130338cce4708f7e3e53",
+      "git_sha": "ab35872940acd7b9243b1e633d1c8e85d9494342",
+      "ids": [],
+      "alt": {
+        "es": "Mostrador de recepción",
+        "en": "Reception desk",
+        "de": "Empfangstheke"
+      },
+      "width": 1200,
+      "height": 803
+    },
+    {
+      "name": "gallery-play",
+      "slug": "galeria",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/apel-ortodoncia-el-salvaador-5.jpg",
+      "source_path": "recursos/ortodoncia/galeria/apel-ortodoncia-el-salvaador-5--f334137d.jpg",
+      "source_sha256": "f334137d8dac13bdbb325cfa7ab8d4e6dfbe7c8ac4c17f61d7e5fb5e74611ec3",
+      "sha256": "426b00009cd26c23c108e9769356f0060407bb533f5b9c43f609f0c0e18f27a3",
+      "git_sha": "3b7aea6db089687500b2c30ed23ee9812b59fa0c",
+      "ids": [],
+      "alt": {
+        "es": "Área infantil",
+        "en": "Children’s area",
+        "de": "Kinderbereich"
+      },
+      "width": 1200,
+      "height": 803
+    },
+    {
+      "name": "gallery-room-other",
+      "slug": "galeria",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/apel-ortodoncia-el-salvaador-12.jpg",
+      "source_path": "recursos/ortodoncia/galeria/apel-ortodoncia-el-salvaador-12--a3e24cc1.jpg",
+      "source_sha256": "a3e24cc18e98609aba65e4306eaa47b10a42c907b3fa5c4eb31ca7d2cf32bec5",
+      "sha256": "89b97476d25db443af31404d8c146fcd12ff416da28f711b18abbc660036d24f",
+      "git_sha": "784063705784d187d97b547eb1b722aa32e50056",
+      "ids": [],
+      "alt": {
+        "es": "Sillón y equipamiento de Ortodoncia",
+        "en": "Orthodontic chair and equipment",
+        "de": "Kieferorthopädischer Behandlungsstuhl und Ausstattung"
+      },
+      "width": 1200,
+      "height": 803
+    },
+    {
+      "name": "gallery-wait",
+      "slug": "galeria",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/apel-ortodoncia-el-salvador-32.jpg",
+      "source_path": "recursos/ortodoncia/galeria/apel-ortodoncia-el-salvador-32--983ce93d.jpg",
+      "source_sha256": "983ce93d97e13f0224aa79ea2b270e63b84562f4db76f0682c7846dbd45d849a",
+      "sha256": "006bae0666b7a2694f103a4c072a86a970455216a2d50a73189f69ce8d0aaab6",
+      "git_sha": "7dd767f6bc5be70ab48a8cd8b2daf53649534feb",
+      "ids": [],
+      "alt": {
+        "es": "Área de espera",
+        "en": "Waiting area",
+        "de": "Wartebereich"
+      },
+      "width": 802,
+      "height": 1200
+    },
+    {
+      "name": "appliances-removable",
+      "slug": "tipos-de-aparatos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/tratamientos/aparatologia-removible.jpg",
+      "source_path": "recursos/ortodoncia/tratamientos/aparatologia-removible--380c9dd3.jpg",
+      "source_sha256": "380c9dd3a2e3e537042e0b9d935b34b4f1d9a7600d916d308b87b2eed113fa4b",
+      "sha256": "5a8464ea257efd53bdb633e1d52d0be6d6959cef4901a831941f3f0c5452fb30",
+      "git_sha": "2f6ddca890865c5ece231810ba8a6c1243de72e7",
+      "ids": [
+        "0026"
+      ],
+      "alt": {
+        "es": "Aparatología removible",
+        "en": "Removable appliances",
+        "de": "Herausnehmbare Apparaturen"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "appliances-functional",
+      "slug": "tipos-de-aparatos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/tratamientos/aparatologia-funcional.jpg",
+      "source_path": "recursos/ortodoncia/tratamientos/aparatologia-funcional--22f2ce1b.jpg",
+      "source_sha256": "22f2ce1b1fcd4ed4b244528c06e2c13730ed6b8e23ad1645cf2537cefcf63545",
+      "sha256": "1c989e4b7c5f5885f1d4cb2a53af59b296aaf9185a24dbde018840c85e4d4181",
+      "git_sha": "f59a29205382a8b6c8e19e22569065275e687fad",
+      "ids": [
+        "0028"
+      ],
+      "alt": {
+        "es": "Aparatología funcional",
+        "en": "Functional appliances",
+        "de": "Funktionskieferorthopädische Apparaturen"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "appliances-aesthetic-self",
+      "slug": "tipos-de-aparatos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/tratamientos/Brackets-esteticos.jpg",
+      "source_path": "recursos/ortodoncia/tratamientos/Brackets-esteticos--cabef119.jpg",
+      "source_sha256": "cabef1194f0b6a0a8f2b09360f08052148807760ed3b8b8c22eeab6b5c02e7f5",
+      "sha256": "72db5d1094bb2b4f53a5bcd69b956fd114c5d0dc1259750db40f3961d12260f6",
+      "git_sha": "a2435c51fc69920fa5078f75f0da728c71d417da",
+      "ids": [
+        "0036"
+      ],
+      "alt": {
+        "es": "Brackets estéticos y autoligables",
+        "en": "Aesthetic self-ligating brackets",
+        "de": "Ästhetische selbstligierende Brackets"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "appliances-aesthetic",
+      "slug": "tipos-de-aparatos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/tratamientos/Brackets-esteticos-2.jpg",
+      "source_path": "recursos/ortodoncia/tratamientos/Brackets-esteticos-2--0e2a1d36.jpg",
+      "source_sha256": "0e2a1d3654d62a0c91aeaedb3b865cdb8742778275aef48d56b0dcce696716a9",
+      "sha256": "7efbcd7b377b1f5487e90004e5ef7e3b09ecb03cbfd36ae33a31816deb93ecd9",
+      "git_sha": "c46aa0eab2aeed52f0562b2758e8e2aa5cf24627",
+      "ids": [
+        "0038"
+      ],
+      "alt": {
+        "es": "Brackets estéticos",
+        "en": "Aesthetic brackets",
+        "de": "Ästhetische Brackets"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "appliances-lingual",
+      "slug": "tipos-de-aparatos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/tratamientos/Brackets-linguales.jpg",
+      "source_path": "recursos/ortodoncia/tratamientos/Brackets-linguales--005006eb.jpg",
+      "source_sha256": "005006eb9598212e275c012e83c5bf1d6977bbf513ef8245ddc6fd3fc5a1e4aa",
+      "sha256": "94c9fbc14beb465fd790e58d54f3ab3b5f54451adaa68a69912ab998f4467d78",
+      "git_sha": "294952c0b0cce703662feb497abf14d735df0855",
+      "ids": [
+        "0040"
+      ],
+      "alt": {
+        "es": "Brackets linguales",
+        "en": "Lingual brackets",
+        "de": "Linguale Brackets"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "appliances-aligner",
+      "slug": "tipos-de-aparatos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/tratamientos/Invisalign.jpg",
+      "source_path": "recursos/ortodoncia/tratamientos/Invisalign--4b0b0e3a.jpg",
+      "source_sha256": "4b0b0e3ae602d21b70cc09e7364909a59fdfdb13cea3d47159aed0bfb152ee06",
+      "sha256": "486e3a1789bd859029c70787b1c57edf7e7de89e307422e9d519f36ac1f4211c",
+      "git_sha": "83308a09cc7c09d72676cf097e1b01fabb7510f7",
+      "ids": [
+        "0042"
+      ],
+      "alt": {
+        "es": "Tratamientos con férulas",
+        "en": "Aligner treatment",
+        "de": "Alignerbehandlung"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "sos-bracket",
+      "slug": "sos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/Auxilio-con-brackets-sueltos.jpg",
+      "source_path": "recursos/ortodoncia/tratamientos/Auxilio-con-brackets-sueltos--37658f9c.jpg",
+      "source_sha256": "37658f9c8433d497676808049a8d935779ef58808218f6db51fa93aa11c66a7f",
+      "sha256": "8400ed969c996ff254b877296d5d43ea4244b424720276cd82c7405febabead3",
+      "git_sha": "654a590938ae51342474b93eca6afe60406879ab",
+      "ids": [
+        "0026"
+      ],
+      "alt": {
+        "es": "Ilustración original: brackets sueltos",
+        "en": "Original illustration: loose brackets",
+        "de": "Originalabbildung: lockere Brackets"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "sos-wire",
+      "slug": "sos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/Alambre-suelto.jpg",
+      "source_path": "recursos/ortodoncia/por-clasificar/Alambre-suelto--ef3af7df.jpg",
+      "source_sha256": "ef3af7df2ce6db54f27bb8801e56cc2f78cc6e15f165fa6663c2a714212999bb",
+      "sha256": "a8bece095f358aacb233d2ba34c20c3b93abb8508a1d3d24a0ab0a839cb7bbd0",
+      "git_sha": "790193857b61f3c57ea495272ace38b8cf777208",
+      "ids": [
+        "0029",
+        "0032"
+      ],
+      "alt": {
+        "es": "Ilustración original: arco de ortodoncia",
+        "en": "Original illustration: orthodontic wire",
+        "de": "Originalabbildung: kieferorthopädischer Draht"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "sos-retainer",
+      "slug": "sos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/Retenedor-fijo.jpg",
+      "source_path": "recursos/ortodoncia/por-clasificar/Retenedor-fijo--c3caa00e.jpg",
+      "source_sha256": "c3caa00e00ddd90c54b8907ed26173fa71537cf34f1e554396dc138445c0156b",
+      "sha256": "3063cae11afd9d6e0b6847577a77fd41fc9dce55733c64498ef5a794d017b045",
+      "git_sha": "7d59d769caa5b08b1e605659cf02a478c0a63def",
+      "ids": [
+        "0035"
+      ],
+      "alt": {
+        "es": "Ilustración original: retenedor fijo",
+        "en": "Original illustration: fixed retainer",
+        "de": "Originalabbildung: festsitzender Retainer"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "sos-dental-arch",
+      "slug": "sos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/Auxilio-con-brackets-sueltos-2.jpg",
+      "source_path": "recursos/ortodoncia/tratamientos/Auxilio-con-brackets-sueltos-2--12f3163d.jpg",
+      "source_sha256": "12f3163d39270613e76ba4d40ba222039e6993259ff4aaad32ae9b9e2c18f3cd",
+      "sha256": "a099ae30280778576726d2a55ae4f78df91f3bd3b531eff912723be1156a87d1",
+      "git_sha": "61fd7b1603694889aaf9eac37e78e5c1bed0e180",
+      "ids": [
+        "0038",
+        "0040"
+      ],
+      "alt": {
+        "es": "Ilustración original: arcada dental",
+        "en": "Original illustration: dental arch",
+        "de": "Originalabbildung: Zahnbogen"
+      },
+      "width": 840,
+      "height": 370
+    },
+    {
+      "name": "sos-advice",
+      "slug": "sos",
+      "source": "https://apel-ortodoncia.apelortodoncia.net/images/consejo-dental.jpg",
+      "source_path": "recursos/ortodoncia/por-clasificar/consejo-dental--6e0bcae2.jpg",
+      "source_sha256": "6e0bcae2495ebcc5e4102e14873a15f6967508fd0e9de2de03eed98c78577a9d",
+      "sha256": "4a6cf36f8d17fd2ab7bc4b1a178360d0f16085f50701551fdab72e9c00a65234",
+      "git_sha": "f5507e11a4c911e7dd532cf5524ce44790ba04fe",
+      "ids": [
+        "0042"
+      ],
+      "alt": {
+        "es": "Ilustración original de higiene dental",
+        "en": "Original dental hygiene illustration",
+        "de": "Originalabbildung zur Zahnhygiene"
+      },
+      "width": 840,
+      "height": 370
+    }
+  ]
+}

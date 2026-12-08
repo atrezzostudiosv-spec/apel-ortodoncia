@@ -33,3 +33,6 @@ Biblioteca fijada en `9ee01f9e4de7208e0f1ec16882239b9124e68f78`. La procedencia 
 `composition.py` fija los textos de escena y las fotos de ambos recorridos. `navigation.py` fija los destinos de cabecera por unidad. Los títulos de escena se localizan por idioma conservando la jerarquía del fragmento ATREZZO.
 
 La Home Dental incorpora los seis perfiles dentro de su escena de equipo. Las páginas interiores distinguen trayectoria profesional, directorio, clínica, catálogo, tratamiento, ayuda al paciente y contacto. El texto de origen conserva su ID al cambiar de ubicación.
+
+## Recuperación de contenido (2026-12-08)
+`content-restoration.json` contiene 15 recursos originales cotejados con el archivo fuente y derivados WebP fijados; `translation-overrides.json` contiene correcciones ES/EN/DE por grupo de IDs fuente. La compilación utiliza los derivados publicados y verifica sus huellas y las de los originales. Las traducciones corregidas son borradores, no revisión clínica. En Dental Home se muestran las especialidades de Minerva y Mirna según sus perfiles originales, conservando el material fuente contradictorio en el archivo maestro y avisando de la vigencia pendiente. No eliminar estos dos archivos ni regenerar desde borradores antiguos sin reconciliar las correcciones.
