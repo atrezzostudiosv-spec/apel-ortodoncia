@@ -396,7 +396,7 @@ if (main && nav) {
     return card;
   }
   // ServiceDetail.jsx — actual service menu plus contextual appointment card.
-  const articleAside=main.querySelector('.treatment-reading > aside');
+  const articleAside=main.querySelector('.treatment-reading:not(.atz-treatment-detail) > aside');
   if(articleAside){
     const panel=el('div','cw-sidebar-card'),list=el('ul','cw-sidebar-links');
     panel.append(el('h3','',helpLabels.all));
@@ -532,6 +532,7 @@ if (main && nav) {
         clinicCover.parentElement.classList.add('atz-clinic-body');
         clinicCover.remove();
       }
+      if (wrapper.dataset.heroImage && /^recovered-appliances-[a-z-]+\.webp$/.test(wrapper.dataset.heroImage)) file=wrapper.dataset.heroImage;
       const visual = picture(file,original);
       const eyebrow=document.createElement('p');eyebrow.className='elabel';eyebrow.textContent=brand;
       copy.append(eyebrow);
@@ -707,4 +708,9 @@ if(contextualIndexes.length) {
   addEventListener('load',requestContext,{once:true});
   if(contextualHeader&&'ResizeObserver' in window)new ResizeObserver(requestContext).observe(contextualHeader);
   refreshContext();
+}
+
+if(document.querySelector('.atz-treatment-detail')){
+  const history=document.querySelector('.atz-historical-source > .notice');
+  if(history)history.textContent=({es:'Archivo de revisión: el texto histórico puede contener afirmaciones o referencias comerciales desactualizadas. No constituye una recomendación ni una garantía de resultados.',en:'Review archive: the historical text may contain outdated claims or product references. It is not a recommendation or a guarantee of results.',de:'Prüfarchiv: Der historische Text kann veraltete Aussagen oder Produktangaben enthalten. Er ist weder eine Empfehlung noch eine Ergebnisgarantie.'})[document.documentElement.lang];
 }

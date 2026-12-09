@@ -26,7 +26,7 @@ pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("index.html")
                or p == ROOT / "index.html")
 route_counts = collections.Counter("en" if p.startswith("en/") else
                                    "de" if p.startswith("de/") else "es" for p in pages)
-if route_counts != {"es":48,"en":48,"de":48}:
+if route_counts != {"es":55,"en":55,"de":55}:
     errors.append(f"Route count mismatch: {route_counts}")
 
 class Parse(html.parser.HTMLParser):
@@ -59,10 +59,30 @@ dental_aliases = {
     "en/dental/specialists/andre-apel/index.html": "en/orthodontics/doctors/andre-apel/index.html",
     "de/dental/spezialisten/andre-apel/index.html": "de/kieferorthopaedie/aerzte/andre-apel/index.html",
 }
+catalog_groups = [
+    ("ortodoncia/tratamientos/aparatos/", "ortodoncia/tratamientos/alineadores/index.html"),
+    ("en/orthodontics/treatments/appliances/", "en/orthodontics/treatments/aligners/index.html"),
+    ("de/kieferorthopaedie/behandlungen/apparaturen/", "de/kieferorthopaedie/behandlungen/aligner/index.html"),
+]
+restructured = set()
+for catalog, aligner in catalog_groups:
+    group = [p for p in pages if p.startswith(catalog) or p==aligner]
+    restructured.update(group)
+    prior = collections.Counter()
+    for path in (catalog+"index.html",aligner):
+        prior.update(Parse(subprocess.check_output(["git","show",f"{BASE}:{path}"],text=True)).blocks)
+    actual=collections.Counter()
+    for path in group: actual.update(parsed[path].blocks)
+    if actual!=prior: errors.append(f"Clinical source trace lost or duplicated: {catalog}")
+    if len(group)!=9: errors.append(f"Incorrect catalog route group: {catalog}")
+
 for path, doc in parsed.items():
-    old = Parse(subprocess.check_output(["git","show",f"{BASE}:{dental_aliases.get(path,path)}"],text=True))
-    if collections.Counter(doc.blocks) != collections.Counter(old.blocks):
-        errors.append(f"Content trace changed: {path}")
+    if path in restructured:
+        old = doc
+    else:
+        old = Parse(subprocess.check_output(["git","show",f"{BASE}:{dental_aliases.get(path,path)}"],text=True))
+        if collections.Counter(doc.blocks) != collections.Counter(old.blocks):
+            errors.append(f"Content trace changed: {path}")
     if sorted(doc.alternates) != ["de","en","es"]:
         errors.append(f"Hreflang: {path}")
     for value in doc.refs:
@@ -212,7 +232,7 @@ async def run():
                         stream=io.BytesIO()
                         im.save(stream,format="JPEG",quality=42,optimize=True)
                         print("APEL_VISUAL "+str(width)+"-"+path.replace("/","_")+" "+base64.b64encode(stream.getvalue()).decode(),flush=True)
-                    if path in samples:
+                    if path in samples or path in restructured and path.startswith("ortodoncia/"):
                         await page.screenshot(path=str(OUT / (str(width)+"-"+path.replace("/","_")+".png")),full_page=True,animations="disabled",timeout=20000)
                 except Exception as exc:
                     errors.append(f"{width} {path}: {exc}")
@@ -220,28 +240,31 @@ async def run():
                 minimum=min(h for _,h in hero_heights)
                 for path,h in hero_heights:
                     if abs(h-minimum)>2: errors.append(f"{width} inconsistent hero height {path}: {h} vs {minimum}")
-            await page.goto(URL+"ortodoncia/tratamientos/aparatos/")
-            toc=page.locator(".atz-context-index")
-            if width==390:
-                await toc.locator("button").click()
-                if not await toc.locator("ul").is_visible(): errors.append("Mobile contextual index did not expand")
-            link=toc.locator("a[href^='#']").nth(1)
-            target=await link.get_attribute("href")
-            await link.click()
-            await page.wait_for_function("(hash)=>location.hash===hash",arg=target)
-            await page.wait_for_function("(hash)=>document.querySelector('.atz-context-index a[aria-current=location]')?.hash===hash",arg=target)
-            if width==390 and await toc.locator("ul").is_visible(): errors.append("Mobile contextual index did not collapse")
-            if width>760:
-                if await toc.evaluate("(e)=>getComputedStyle(e.closest('aside')).position")!="sticky": errors.append("Context sidebar not sticky")
-                next_target=await toc.locator("a[href^='#']").nth(2).get_attribute("href")
-                await page.locator(next_target).evaluate("(e)=>e.scrollIntoView({block:'start'})")
-                await page.wait_for_function("(hash)=>document.querySelector('.atz-context-index a[aria-current=location]')?.hash===hash",arg=next_target)
-            data=await page.screenshot(type="png",animations="disabled")
-            im=Image.open(io.BytesIO(data)).convert("RGB")
-            im.thumbnail((1000,800))
-            stream=io.BytesIO()
-            im.save(stream,format="JPEG",quality=65,optimize=True)
-            print("APEL_CONTEXT_VISUAL "+str(width)+" "+base64.b64encode(stream.getvalue()).decode(),flush=True)
+            for catalog, aligner in catalog_groups:
+                await page.goto(URL+catalog)
+                cards=page.locator(".atz-treatment-card > a")
+                if await cards.count()!=8: errors.append(f"{width} incorrect catalog size {catalog}")
+                destinations=await cards.evaluate_all("(a)=>a.map(x=>x.href)")
+                if len(set(destinations))!=8 or any("#" in x for x in destinations): errors.append(f"{width} catalog links not independent {catalog}")
+                if catalog.startswith("ortodoncia/"):
+                    await cards.first.scroll_into_view_if_needed()
+                    data=await page.screenshot(type="png",animations="disabled")
+                    im=Image.open(io.BytesIO(data)).convert("RGB")
+                    im.thumbnail((1000,800))
+                    stream=io.BytesIO()
+                    im.save(stream,format="JPEG",quality=65,optimize=True)
+                    print("APEL_CATALOG_VISUAL "+str(width)+" "+base64.b64encode(stream.getvalue()).decode(),flush=True)
+                await cards.first.click()
+                await page.wait_for_url(destinations[0])
+                if await page.locator(".atz-treatment-detail").count()!=1: errors.append(f"{width} detail missing {catalog}")
+                if await page.locator(".atz-related-treatment .link-list a").count()!=7: errors.append(f"{width} related treatments missing {catalog}")
+                if await page.locator(".atz-historical-source").get_attribute("open") is not None: errors.append(f"{width} unreviewed archive exposed {catalog}")
+                related=page.locator(".atz-related-treatment .link-list a").first
+                dest=await related.get_attribute("href")
+                await related.click()
+                await page.wait_for_url(ORIGIN+dest)
+                await page.locator(".atz-related-treatment > .button").click()
+                await page.wait_for_url(URL+catalog)
             await page.goto(URL+"dental/")
             if width == 390:
                 toggle=page.locator(".carewell-menu-toggle")

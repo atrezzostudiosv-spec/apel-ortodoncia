@@ -743,3 +743,40 @@ strong,b{font-weight:var(--apel-weight-semibold)}
  .atz-context-index ul:not([hidden]){margin-top:.7rem}
 }
 @media(prefers-reduced-motion:reduce){.atz-context-index a,.atz-context-links a,.atz-context-chevron{transition:none}}
+
+/* ATREZZO — direct treatment catalog, not a document index. */
+.atz-treatment-catalog{padding-block:clamp(2rem,4vw,4rem)}
+.atz-catalog-intro{max-width:70ch;margin:1.75rem 0 2rem}
+.atz-catalog-intro h2{font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:500;line-height:1.2}
+.atz-catalog-intro p{margin:.65rem 0;color:var(--muted);line-height:1.65}
+.atz-treatment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.65rem)}
+.atz-treatment-card{position:relative;min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white;transition:box-shadow .2s ease,border-color .2s ease}
+.atz-treatment-card>a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink)}
+.atz-treatment-card-visual{aspect-ratio:16/8;background:var(--cw-pale);display:grid;place-items:center;overflow:hidden}
+.atz-treatment-card-visual img{width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .35s ease}
+.atz-treatment-card-mark{display:grid;place-items:center;width:60px;height:60px;border:1px solid var(--apel-green-secondary);border-radius:50%;font-size:2rem;color:var(--brown);font-weight:400}
+.atz-treatment-card-copy{display:flex;flex-direction:column;flex:1;padding:1.25rem}
+.atz-treatment-card h2{font-size:1.25rem;line-height:1.25;font-weight:500}
+.atz-treatment-card p{font-size:.9rem;line-height:1.55;margin:.8rem 0 1.15rem;color:var(--muted)}
+.atz-treatment-card-action{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.85rem;border-top:1px solid var(--line);color:var(--brown);font-size:.9rem;font-weight:500}
+.atz-treatment-card:hover,.atz-treatment-card:focus-within{border-color:var(--apel-green-secondary);box-shadow:0 12px 30px -20px rgb(100 54 8 / .3)}
+.atz-treatment-card:hover img{transform:scale(1.025)}
+.atz-treatment-card>a:focus-visible{outline:2px solid var(--brown);outline-offset:-3px}
+.atz-legacy-anchor{position:absolute;top:0;left:0;scroll-margin-top:9rem}
+.atz-treatment-detail{align-items:start}
+.atz-treatment-detail .reader>section{margin:1.8rem 0}
+.atz-treatment-detail .reader>section h2{font-size:clamp(1.45rem,2.2vw,2rem);margin-bottom:.75rem}
+.atz-treatment-figure{margin:1.5rem 0;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.atz-treatment-figure img{width:100%;height:auto;object-fit:contain;background:white}
+.atz-treatment-figure figcaption{font-size:.78rem;padding:.7rem 1rem;color:var(--muted)}
+.atz-clinical-reference{font-size:.84rem;margin-block:1.5rem;color:var(--muted)}
+.atz-historical-source{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+.atz-historical-source summary{font-size:.85rem;cursor:pointer;color:var(--brown);font-weight:500}
+.atz-historical-source .notice{font-size:.85rem}
+.atz-related-treatment h2{font-size:1.25rem;margin-bottom:.75rem}
+.atz-related-treatment .button{margin-top:1rem;width:100%}
+.atz-related-treatment .link-list{margin-top:.75rem!important}
+@media(min-width:761px){.atz-treatment-detail>.atz-related-treatment{position:sticky;top:calc(var(--atz-context-header) + 18px);max-height:calc(100dvh - var(--atz-context-header) - 36px);overflow-y:auto;align-self:start}}
+@media(max-width:1000px){.atz-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.atz-treatment-grid{grid-template-columns:1fr}.atz-treatment-card-copy{padding:1rem}.atz-treatment-card-visual{aspect-ratio:16/7}}
+@media(prefers-reduced-motion:reduce){.atz-treatment-card,.atz-treatment-card-visual img{transition:none}}
