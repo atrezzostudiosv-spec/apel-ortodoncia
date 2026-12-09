@@ -206,3 +206,302 @@ main:focus {outline:none}
 /* Original APEL explanatory images; no motion or new component. */
 .reader .source-illustration {margin:1rem 0 1.25rem}
 .reader .source-illustration img {width:100%;height:auto}
+
+/* ATZ-WEB-010 v1: static adaptation of CareWell Navbar, Hero and button composition. Original APEL logos/colours and photos. */
+@font-face{font-family:Raleway;src:url("fonts/raleway-variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{font-family:Raleway,Arial,sans-serif}
+.portal-title,.motto,.ortho-title h1,.profile-cover h1,.dental-entry-inner h1,.interior-title h1,.treatment-cover h1{font-family:Raleway,Arial,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em}
+.button{border-radius:6px;gap:.5rem;font-weight:700}
+.button.secondary{border-color:var(--line)}
+.button:hover{box-shadow:0 3px 12px rgb(34 34 34 / .12)}
+.unit-header{position:sticky;top:0;background:rgb(255 255 255 / .97);z-index:50}
+.unit-header.carewell-scrolled{box-shadow:0 2px 16px -6px rgb(34 34 34 / .18)}
+.header-row{max-width:1280px;min-height:72px;margin-inline:auto;padding-inline:clamp(16px,2.5vw,32px);gap:1rem}
+.header-logo img{width:clamp(140px,14vw,200px)}
+.primary-navigation > ul{gap:.15rem .25rem}
+.primary-navigation > ul > li > a,.primary-navigation summary{font-size:.84rem;font-weight:600;border-radius:6px}
+.primary-navigation > ul > li:last-child > a{background:var(--green);font-weight:700;padding-inline:1rem}
+.primary-navigation .header-submenu{border-radius:8px;box-shadow:0 12px 30px -14px rgb(34 34 34 / .25)}
+.header-submenu a:hover,.header-submenu a:focus-visible{background:var(--soft)}
+.carewell-menu-toggle{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:white;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+@media(max-width:1279px){
+  .unit-header[data-carewell-nav] .header-row{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .unit-header[data-carewell-nav] .carewell-menu-toggle{display:inline-flex;margin-left:auto}
+  .unit-header[data-carewell-nav] .primary-navigation{width:100%;flex-basis:100%;max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+  .unit-header[data-carewell-nav][data-menu-open="false"] .primary-navigation{display:none}
+  .unit-header[data-carewell-nav] .primary-navigation > ul{display:grid;grid-template-columns:1fr}
+  .unit-header[data-carewell-nav] .header-submenu{position:static;width:100%;min-width:0;max-width:none;columns:1;box-shadow:none}
+}
+@media(min-width:1280px){
+  .primary-navigation .header-submenu{max-height:calc(100dvh - 130px);overflow:auto}
+}
+/* Hero.jsx: text/actions first and real APEL image beside it on desktop;
+   image below text on small screens. Preserve image aspect and faces. */
+.carewell-hero{position:relative;overflow:hidden;background:var(--paper)}
+.carewell-hero-inner{max-width:1280px;margin-inline:auto;padding:clamp(2rem,4vw,4rem) clamp(16px,2.5vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,3rem);min-height:clamp(420px,45vw,580px)}
+.carewell-hero-copy{min-width:0}
+.carewell-hero-copy .elabel{font-size:.75rem;font-weight:700;letter-spacing:.08em;margin-bottom:1rem}
+.carewell-hero-copy h1{font-size:clamp(2.4rem,4.2vw,3.375rem);line-height:1.15;letter-spacing:-.025em}
+.carewell-hero-copy .dental-lead,.carewell-hero-copy .motto{font-size:1rem;line-height:1.65;max-width:46ch;margin-block:1.25rem 1.75rem;color:var(--muted)}
+.carewell-hero-copy .action-row{gap:.75rem}
+.carewell-hero .carewell-hero-media{margin:0;height:auto;min-width:0;background:var(--soft);border-radius:12px;overflow:hidden}
+.carewell-hero .carewell-hero-media img{width:100%;height:auto;max-height:540px;object-fit:contain;object-position:center}
+@media(max-width:900px){
+ .carewell-hero-inner{grid-template-columns:1fr;min-height:0}
+ .carewell-hero .carewell-hero-media img{max-height:420px}
+}
+@media(max-width:480px){
+ .carewell-hero-copy .action-row .button{width:100%}
+}
+
+/* CareWell family compositions, using existing semantic APEL markup. */
+body:has(.unit-header-o){--green:var(--green-o)}
+button,input,select,textarea{font-family:inherit}
+.unit-header:not([data-carewell-nav]){position:relative}
+body:has(.unit-header){--gutter:clamp(16px,3vw,32px);--measure:75ch}
+body:has(.unit-header) .wrap{max-width:1280px}
+body:has(.unit-header) .section{padding-block:clamp(2.5rem,5vw,5rem)}
+body:has(.unit-header) .reading-section{padding-block:clamp(2rem,4vw,4rem)}
+body:has(.unit-header) h2:not(.ats2-scene-title,.ss03__title){font-size:clamp(1.5rem,2.4vw,2.125rem)}
+body:has(.unit-header) h3:not(.ats2-scene-title,.ss03__title){font-size:clamp(1.05rem,1.5vw,1.25rem)}
+body:has(.unit-header) .reader h2{font-size:clamp(1.35rem,2vw,1.75rem)}
+body:has(.unit-header) .reader h3{font-size:clamp(1.08rem,1.7vw,1.25rem)}
+body:has(.unit-header) .reader{line-height:1.75}
+body:has(.unit-header) [id]{scroll-margin-top:9rem}
+.carewell-info-bar{position:relative;z-index:2;max-width:1216px;margin:-1rem auto 1.5rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:12px;background:var(--brown);color:white;box-shadow:0 12px 30px -14px rgb(34 34 34 / .3)}
+.carewell-info-bar a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.35rem;color:white;text-decoration:none;font-size:.95rem;font-weight:700;min-height:64px}
+.carewell-info-bar a+a{border-inline-start:1px solid rgb(255 255 255 / .25)}
+.carewell-info-bar a:hover,.carewell-info-bar a:focus-visible{background:rgb(255 255 255 / .1)}
+.carewell-info-bar a:focus-visible{outline-offset:-4px;outline-color:white}
+.carewell-info-bar a span{font-size:1.3rem}
+.carewell-breadcrumb{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;color:var(--muted);font-size:.8rem;font-weight:600;margin-bottom:.75rem}
+.carewell-breadcrumb a{text-decoration:none}
+.carewell-breadcrumb a:hover{text-decoration:underline}
+.carewell-breadcrumb [aria-current]{color:var(--ink)}
+/* PageHero: calm background, responsive headline and breadcrumb. */
+body:has(.unit-header) main > .soft:has(>.interior-title),
+body:has(.unit-header) main > .patient-hero,
+body:has(.unit-header) main > .treatment-cover,
+body:has(.unit-header) main > .interior-title{background:linear-gradient(125deg,var(--soft),white 65%,color-mix(in srgb,var(--green) 14%,white));position:relative}
+body:has(.unit-header) main > .interior-title{max-width:none;padding-inline:max(var(--gutter),calc((100% - 1216px)/2))}
+.interior-title,.treatment-cover-inner{padding-block:clamp(2.5rem,5.5vw,5rem)}
+.interior-title h1,.treatment-cover h1,.profile-cover h1{font-size:clamp(2rem,3.8vw,3rem);line-height:1.15}
+.treatment-cover-inner > div > a{font-size:.85rem}
+.treatment-cover-inner .button{flex-shrink:0}
+/* ServicesGrid: use original list items as cards rather than duplicating content. */
+.care-columns,.method-links{gap:1.5rem}
+.care-columns > div,.method-links > div{min-width:0}
+.care-columns .link-list,.method-links .link-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.care-columns .link-list li,.method-links .link-list li{border:1px solid var(--line);border-radius:8px;background:white;min-width:0}
+.care-columns .link-list a,.method-links .link-list a{min-height:76px;padding:1rem;font-weight:700;line-height:1.35;font-size:.93rem}
+.care-columns .link-list li:hover,.method-links .link-list li:hover{box-shadow:0 8px 22px -12px rgb(34 34 34 / .25);border-color:var(--brown)}
+.method-links{border:0;padding:0}
+/* ServiceDetail: two-column content and sidebar, native anchors. */
+.article-layout{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(1.5rem,4vw,3rem)}
+.article-layout > article{grid-column:1;grid-row:1;max-width:var(--measure)}
+.article-layout > aside,.article-layout > nav{grid-column:2;grid-row:1}
+.article-layout > aside,.article-layout > .toc{border:1px solid var(--line);border-radius:8px;background:white;padding:1.35rem}
+.article-layout > aside > .toc{border:0;padding:0}
+.toc a{font-size:.86rem}
+.toc a:hover{text-decoration:underline}
+.profile-cover-inner figure,.clinic-cover,.picture-list figure{border-radius:12px;overflow:hidden}
+.profile-cover-inner figure{background:var(--soft)}
+/* Doctors grid from DoctorCard: actual portraits and existing biographies. */
+.team-list,#dental-team .team-list{max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;align-items:start}
+.team-list > .team-context,.team-list > .link-list{grid-column:1/-1}
+.team-list .team-member,#dental-team .team-member,#dental-team .team-member:nth-child(-n+2),#dental-team .team-member:nth-child(n+3){display:block;grid-column:auto;border:1px solid var(--line);border-radius:10px;background:white;overflow:hidden;padding:0;min-width:0}
+.team-list .team-member figure{margin:0;background:var(--soft);width:100%}
+.team-list .team-member img,#dental-team .team-member img{aspect-ratio:4/3;width:100%;object-fit:contain;object-position:center}
+.team-list .team-member > div,#dental-team .team-member > div{padding:1.2rem;text-align:center}
+.team-list .team-member h3,#dental-team .team-member h3{font-size:1.1rem}
+.team-list .team-member p{font-size:.9rem}
+.team-list .team-member h3 a{text-decoration:none}
+.team-list .team-member h3 a:hover{text-decoration:underline}
+.team-list .team-member:hover{box-shadow:0 12px 30px -18px rgb(34 34 34 / .25)}
+/* Gallery, FAQ, contact and existing native tools. */
+.picture-list{grid-template-columns:repeat(3,minmax(0,1fr));margin-block:1.5rem}
+.picture-list figure{border:1px solid var(--line);background:white}
+.picture-list figure img{aspect-ratio:3/2;object-fit:contain;background:var(--soft)}
+.picture-list figcaption{padding:.75rem 1rem;margin:0;font-size:.86rem}
+.faq{border:1px solid var(--line);border-radius:8px;padding:1rem 1.15rem;margin:.75rem 0;background:white}
+.faq summary{font-weight:700}
+.faq[open]{border-color:var(--brown)}
+.patient-detail .reader{max-width:60rem;margin-inline:auto}
+.contact-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.5rem}
+.contact-layout > div,.contact-layout > article,.studio-fieldset{background:white;border:1px solid var(--line);border-radius:10px;padding:clamp(1rem,3vw,2rem)}
+.studio-controls select,.studio-controls button{border:1px solid var(--line);border-radius:6px;padding:.5rem .75rem;background:white;color:var(--ink)}
+.studio-controls button:hover{background:var(--soft)}
+.editorial-close{background:var(--soft);border-radius:12px}
+.foot{background:var(--brown);color:white}
+.foot a{color:white}
+.foot-grid img{background:white;border-radius:4px;padding:.35rem}
+.foot a:focus-visible{outline-color:white}
+.ats2-scope,.ats2-scene-title,.ss03__title,.ss03__text,.ss03__kicker,.ss03__subline,.ss03__link,.ss03__index,.ss03__indicator{font-family:Raleway,Arial,sans-serif}
+@media(max-width:1279px){.carewell-info-bar{margin-inline:var(--gutter)}}
+@media(max-width:1000px){
+  .carewell-info-bar{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+  .carewell-info-bar a:nth-child(3){border-inline-start:0}
+  .carewell-info-bar a:nth-child(n+3){border-top:1px solid rgb(255 255 255 / .25)}
+  .team-list,#dental-team .team-list,.picture-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .method-links .link-list{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .article-layout,.contact-layout,.care-columns{grid-template-columns:1fr}
+  .article-layout > article,.article-layout > aside,.article-layout > nav{grid-column:auto;grid-row:auto}
+  .care-columns .link-list,.method-links .link-list{grid-template-columns:1fr}
+  .team-list,#dental-team .team-list,.picture-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .team-list .team-member > div,#dental-team .team-member > div{padding:.75rem}
+}
+@media(max-width:480px){
+  .team-list,#dental-team .team-list,.picture-list{grid-template-columns:1fr}
+  .carewell-info-bar a{font-size:.85rem;padding:.85rem;min-height:58px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* CareWell contact form visual prototype — no collection or submission. */
+.carewell-form-preview{margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+.carewell-form-preview h2{font-size:1.35rem}
+.form-review-note{font-size:.84rem;color:var(--muted);margin:.75rem 0 1.15rem}
+.carewell-form-preview fieldset{margin:0;padding:0;min-width:0;border:0;display:grid;gap:1rem}
+.carewell-form-preview label{display:grid;gap:.45rem;font-weight:600;font-size:.9rem}
+.carewell-form-preview input,.carewell-form-preview textarea{width:100%;min-height:44px;background:white;border:1px solid var(--line);border-radius:6px;color:var(--ink);font:inherit;padding:.65rem .8rem;opacity:1}
+.carewell-form-preview button:disabled{opacity:.65;cursor:not-allowed;border:0}
+
+/* CareWell ATZ-WEB-010 original component recovery: Hero.jsx, InfoBar.jsx,
+ ServicesGrid.jsx, WhyChoose.jsx, Doctors.jsx, CtaBanner.jsx and Footer.jsx. */
+body:has(.unit-header-d){--green:#b6c93d;--cw-deep:#59670b;--cw-pale:#f3f5e7}
+body:has(.unit-header-o){--green:#c1d540;--cw-deep:#59670b;--cw-pale:#f3f5e7}
+body:has(.unit-header){--ink:#333;--muted:#555;--line:#e0e0d9}
+.cw-icon,.cw-highlight-icon,.cw-card-icon,.cw-info-arrow{display:inline-flex;flex:none;align-items:center;justify-content:center;width:20px;height:20px}
+.cw-icon svg,.cw-highlight-icon svg,.cw-card-icon svg,.cw-info-arrow svg{width:100%;height:100%}
+.unit-header .site-utility{background:var(--cw-pale);min-height:36px;font-weight:600;gap:clamp(.65rem,2vw,1.5rem)}
+.cw-clinic-switch{font-weight:750;color:var(--cw-deep);text-decoration:none}
+.header-row{gap:1rem}
+.primary-navigation > ul > li > a,.primary-navigation summary{font-weight:650;font-size:.81rem}
+.primary-navigation [aria-current="page"],.header-disclosure[open]>summary{background:var(--cw-pale);color:var(--cw-deep)}
+.primary-navigation > ul > li:last-child > a{background:var(--green);color:#292b1c}
+.carewell-hero.cw-home-hero{background:white}
+.cw-home-hero .carewell-hero-inner{min-height:600px;padding-top:56px;padding-bottom:102px;gap:40px}
+.cw-home-hero .carewell-hero-copy h1{font-size:clamp(2.4rem,4.2vw,3.375rem);font-weight:750;line-height:1.15}
+.cw-home-hero .elabel,.cw-section-heading .elabel,.cw-why-copy .elabel{color:var(--cw-deep);font-weight:750;letter-spacing:.1em}
+.cw-home-hero .carewell-hero-media{height:100%;min-height:380px;background:linear-gradient(180deg,#fff,var(--cw-pale));border-radius:0;align-self:stretch;display:flex;align-items:end;justify-content:center;overflow:hidden}
+.cw-home-hero .carewell-hero-media img{width:100%;height:100%;max-height:510px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 90%,transparent 100%)}
+.cw-hero-highlights{display:flex;flex-wrap:wrap;gap:1rem 1.35rem;margin-top:2.4rem}
+.cw-highlight{display:flex;gap:.65rem;align-items:center;color:var(--ink);font-size:.84rem;font-weight:700;text-decoration:none}
+.cw-highlight-icon{height:40px;width:40px;border-radius:100%;border:1px solid var(--line);background:white;box-shadow:0 2px 6px #0000000a;padding:10px}
+.cw-info{margin-top:-86px;margin-bottom:0;background:linear-gradient(105deg,#758517,#59670b);color:white;min-height:108px;box-shadow:0 12px 30px -12px #59670b80}
+.cw-info .cw-info-item{justify-content:flex-start;align-items:flex-start;padding:1.5rem 1.25rem;gap:.85rem}
+.cw-info .cw-info-text{display:grid;gap:.35rem;font-size:.9rem;flex:1}
+.cw-info .cw-info-text small{font-size:.74rem;line-height:1.45;font-weight:500;opacity:.95}
+.cw-info .cw-info-arrow{height:16px;width:16px;margin-top:3px}
+.cw-section-heading{text-align:center;margin:0 auto 2.5rem;max-width:760px}
+.cw-section-heading h2{margin-top:.7rem}
+.cw-services-home{display:block;border:0;text-align:center;padding-top:5rem!important}
+.cw-services-home .dental-care-intro{display:block}
+.cw-services-home .dental-care-intro .reader{margin:auto;text-align:left;max-width:66ch}
+.cw-services-home .care-columns,.cw-services-home .method-links{display:block;text-align:left}
+.cw-services-home .care-columns>div,.cw-services-home .method-links>div{margin-bottom:1.5rem}
+.cw-services-home .care-columns .link-list,.cw-services-home .method-links .link-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.cw-service-link{display:flex!important;justify-content:flex-start!important;align-items:flex-start!important;gap:.85rem!important;padding:1.25rem!important;min-height:126px!important}
+.cw-service-link .cw-card-icon{height:44px;width:44px;padding:12px;border-radius:50%;background:var(--cw-pale);color:var(--cw-deep)}
+.cw-service-link .cw-service-text{display:grid;gap:.65rem;min-width:0;color:var(--ink)}
+.cw-service-link strong{font-size:.95rem;line-height:1.4}
+.cw-service-link .cw-more{display:flex;gap:.35rem;align-items:center;font-size:.76rem;color:var(--cw-deep);font-weight:700}
+.cw-more .cw-icon{height:14px;width:14px}
+.care-columns .link-list li,.method-links .link-list li,.patient-grid>.link-list li{transition:transform .2s,box-shadow .2s,border-color .2s;border-radius:10px;border:1px solid var(--line);background:#fff}
+.care-columns .link-list li:hover,.method-links .link-list li:hover,.patient-grid>.link-list li:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 30px -14px #59670b66}
+.cw-all-services{margin:1rem auto 0}
+.cw-why{background:linear-gradient(180deg,white,#f7f7f7)}
+.cw-why-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.cw-why-image{border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -20px #0005}
+.cw-why-image img{aspect-ratio:3/2;object-fit:cover}
+.cw-why-copy .reader{max-width:none}
+.cw-why-copy .button{margin-top:1.25rem;border-color:var(--cw-deep);color:var(--cw-deep)}
+.cw-doctors-home{text-align:center}
+.cw-doctor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;margin:auto;gap:1.5rem}
+.cw-doctor-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white;transition:transform .2s,box-shadow .2s}
+.cw-doctor-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px #0005}
+.cw-doctor-card figure{background:var(--cw-pale);overflow:hidden}
+.cw-doctor-card img{width:100%;height:250px;object-fit:contain;transition:transform .5s}
+.cw-doctor-card:hover img,.team-member:hover img{transform:scale(1.025)}
+.cw-doctor-content{padding:1.35rem;text-align:center}
+.cw-doctor-content .button{margin-top:1rem}
+.team-member figure{overflow:hidden}
+.team-member img{transition:transform .5s}
+.team-member .cw-profile{min-height:38px;padding:.4rem 1rem;font-size:.83rem;color:var(--cw-deep);border-color:var(--cw-deep)}
+.patient-grid>.link-list{display:grid;gap:.75rem}
+.cw-cta-wrap{padding-top:2rem;padding-bottom:3rem}
+.cw-cta{isolation:isolate;position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;border-radius:12px;background:linear-gradient(110deg,#758517,#59670b);color:white;padding:2.25rem clamp(1.5rem,5vw,4rem)}
+.cw-cta:before,.cw-cta:after{content:"";position:absolute;z-index:-1;background:#ffffff12;border-radius:100%;width:180px;height:180px}
+.cw-cta:before{left:-40px;top:-60px}.cw-cta:after{right:25%;bottom:-100px}
+.cw-cta .elabel{color:white;opacity:.9}.cw-cta-title h2{margin-top:.6rem}
+.cw-cta-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.cw-cta-actions .button{background:white;color:#414b1c}
+.cw-cta-actions .secondary{background:transparent;color:white;border:1px solid white}
+body:has(.unit-header) .editorial-close{margin-inline:auto}
+.foot{background:#f7f7f7;color:#333;border-top:1px solid var(--line)}
+.foot a{color:#333;font-size:.9rem;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot-grid img{background:transparent;padding:0}
+.foot a:focus-visible{outline-color:var(--ink)}
+@media(max-width:1050px){.cw-services-home .care-columns .link-list,.cw-services-home .method-links .link-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cw-home-hero .carewell-hero-inner{min-height:0;padding-top:2.5rem;padding-bottom:2rem;gap:1.5rem}.cw-home-hero .carewell-hero-media{min-height:0;height:340px}.cw-info{margin-top:-16px}.cw-why-layout{grid-template-columns:1fr}.cw-hero-highlights{margin-top:1.75rem}}
+@media(max-width:520px){.cw-home-hero .carewell-hero-media{height:270px}.cw-hero-highlights{gap:.65rem}.cw-highlight{font-size:.75rem;gap:.4rem}.cw-highlight-icon{width:32px;height:32px;padding:7px}.cw-info .cw-info-item{padding:1rem .75rem;gap:.5rem}.cw-info .cw-info-arrow{display:none}.cw-info .cw-info-text{font-size:.8rem}.cw-info .cw-info-text small{font-size:.7rem}.cw-services-home .care-columns .link-list,.cw-services-home .method-links .link-list{grid-template-columns:1fr}.cw-doctor-grid{grid-template-columns:1fr}.cw-service-link{min-height:96px!important}.cw-cta-actions,.cw-cta-actions .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.cw-doctor-card,.cw-doctor-card img,.team-member img,.care-columns .link-list li,.method-links .link-list li,.patient-grid>.link-list li{transition:none!important;transform:none!important}}
+
+/* CareWell interior components: PageHero, About, ServiceDetail, Contact,
+ Faq, Gallery and Footer. No demo copy or false medical information. */
+.cw-page-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,var(--cw-pale),white 65%,var(--cw-pale))!important;isolation:isolate}
+.cw-page-hero:before,.cw-page-hero:after{content:"";position:absolute;z-index:-1;background:var(--green);opacity:.13;border-radius:100%;pointer-events:none}
+.cw-page-hero:before{width:280px;height:280px;right:-85px;top:-95px}
+.cw-page-hero:after{width:220px;height:220px;right:13%;bottom:-165px}
+.cw-section-heading:after{content:"";display:block;width:48px;height:3px;border-radius:2px;background:var(--green);margin:1rem auto 0}
+.carewell-breadcrumb [aria-current]{color:var(--cw-deep)}
+.cw-sidebar-card{padding:1.15rem;border:1px solid var(--line);border-radius:10px;background:white;margin-top:1.25rem}
+.cw-sidebar-card h3{margin-bottom:1rem}
+.cw-sidebar-links{display:grid;list-style:none;padding:0;gap:.2rem;margin:0}
+.cw-sidebar-links a{display:block;color:var(--ink);font-size:.88rem;text-decoration:none;padding:.55rem .65rem;border-radius:5px}
+.cw-sidebar-links a:hover,.cw-sidebar-links a[aria-current]{background:var(--cw-pale);color:var(--cw-deep);font-weight:700}
+.cw-help-card{border-radius:10px;margin-top:1.25rem;background:linear-gradient(120deg,#758517,#59670b);padding:1.4rem;color:white}
+.cw-help-card h3{margin:.65rem 0 1.1rem}
+.cw-help-card .button{display:flex;width:100%;margin-top:.65rem;background:white;color:#414b1c;font-size:.86rem}
+.cw-help-card .secondary{background:transparent;color:white;border:1px solid white}
+.cw-about-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.cw-about-layout .clinic-cover{height:auto;max-height:none;align-self:start;margin:0;border-radius:12px;box-shadow:0 18px 40px -20px #0005}
+.cw-about-layout .clinic-cover img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover}
+.cw-about-layout aside{grid-column:2}
+.cw-contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-top:2.5rem}
+.cw-contact-card{text-align:center;border:1px solid var(--line);border-radius:10px;padding:1.4rem;background:white}
+.cw-contact-card .cw-card-icon{height:48px;width:48px;background:var(--cw-pale);color:var(--cw-deep);border-radius:100%;padding:13px}
+.cw-contact-card h3{margin:1rem 0 .65rem}
+.cw-contact-card p,.cw-contact-card a{font-size:.9rem;color:var(--muted)}
+.cw-contact-card a:hover{color:var(--cw-deep)}
+.cw-faq-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:1.5rem;align-items:start}
+.cw-faq-layout > .action-row{grid-column:1/-1}
+.cw-faq-layout .reader{max-width:none;margin:0}
+.cw-faq-help{position:sticky;top:125px}
+.cw-faq-help .cw-help-card{margin-top:0}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:1.4rem;color:var(--cw-deep);flex:none}
+.faq[open] summary:after{content:"−"}
+[data-gallery].picture-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+[data-gallery] figure{position:relative;overflow:hidden;border-radius:10px;background:var(--cw-pale)}
+[data-gallery] figure a{display:block;overflow:hidden}
+[data-gallery] figure img{aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+[data-gallery] figure:hover img{transform:scale(1.035)}
+[data-gallery] figcaption{font-weight:650;font-size:.8rem;min-height:44px}
+.gallery-dialog{border:0;border-radius:12px;max-width:min(70rem,94vw);background:#fff;box-shadow:0 24px 70px #0005}
+.gallery-dialog img{max-height:70svh}
+.cw-gallery-controls{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.5rem}
+.cw-gallery-controls .button{min-height:38px;min-width:44px;color:var(--cw-deep)}
+.foot-grid{grid-template-columns:1.15fr 1.25fr 1fr 1fr;gap:2rem}
+.foot-grid h3{font-size:.9rem;margin-bottom:.5rem}
+.foot-grid a{font-size:.82rem;color:#555}
+.cw-footer-contact a{display:flex;align-items:center;gap:.45rem}
+.cw-footer-contact a .cw-icon{height:15px;width:15px;color:var(--cw-deep)}
+@media(max-width:1000px){[data-gallery].picture-list{grid-template-columns:repeat(3,minmax(0,1fr))}.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cw-about-layout,.cw-faq-layout{grid-template-columns:1fr}.cw-about-layout aside{grid-column:auto}.cw-faq-help{position:static}[data-gallery].picture-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.foot-grid{grid-template-columns:1fr;gap:1.5rem}.cw-contact-cards{grid-template-columns:1fr;margin-top:1.5rem}.cw-contact-card{padding:1.15rem}}
+@media(prefers-reduced-motion:reduce){[data-gallery] figure img{transition:none!important;transform:none!important}}
