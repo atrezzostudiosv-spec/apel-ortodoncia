@@ -332,7 +332,42 @@ function expand(inputs,data){
  return result;
 }
 
+
+function enrich(result,editorial){
+ const prefix="/apel-ortodoncia/",roots=["ortodoncia/tratamientos/","en/orthodontics/treatments/","de/kieferorthopaedie/behandlungen/"],cats=["aparatos","appliances","apparaturen"],align=["alineadores","aligners","aligner"];
+ const labels=[
+ ["¿En qué consiste?","¿Para quién está indicado?","¿Cómo funciona el tratamiento?","Ventajas y limitaciones","Cuidados durante el tratamiento","Preguntas frecuentes","Tu tratamiento comienza con una valoración","Cada sonrisa requiere un diagnóstico individual. En consulta podrás conocer las opciones adecuadas para tu caso y confirmar su disponibilidad.","Reserva tu cita","Información general: no sustituye una valoración profesional."],
+ ["What is it?","Who might benefit?","How does treatment work?","Benefits and limitations","Care during treatment","Frequently asked questions","Your treatment begins with an assessment","Every smile needs an individual diagnosis. At consultation you can discuss suitable options and confirm availability.","Book an appointment","General information: not a substitute for professional assessment."],
+ ["Was ist das?","Für wen kommt es infrage?","Wie funktioniert die Behandlung?","Vorteile und Grenzen","Pflege während der Behandlung","Häufige Fragen","Ihre Behandlung beginnt mit einer Untersuchung","Jedes Lächeln erfordert eine individuelle Diagnose. Im Beratungsgespräch lassen sich geeignete Optionen und deren Verfügbarkeit klären.","Termin vereinbaren","Allgemeine Information: Sie ersetzt keine fachliche Untersuchung."]
+ ];
+ const esc=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+ const traces={};
+ for(let i=0;i<3;i++){
+  const L=labels[i];
+  const cat=roots[i]+cats[i]+"/index.html";
+  result[cat]=result[cat].replace(/<p class="notice" id="review">[\s\S]*?<\/p>/,'<p class="atz-education-note" id="review">'+esc(L[9])+'</p>');
+  for(const item of editorial.items){
+   const file=roots[i]+(item.sections[0]===11?align[i]:cats[i]+"/"+item.slug[i])+"/index.html";
+   let s=result[file]; if(!s)throw Error(file);
+   const archive=s.match(/<details class="atz-historical-source">([\s\S]*?)<\/details>/);
+   if(!archive)throw Error("missing historical content "+file);
+   traces[file]=[...archive[1].matchAll(/data-apel-block="([^"]+)"/g)].map(m=>m[1]);
+   const anchors=[...archive[1].matchAll(/<div id="([^"]+)" data-apel-section=/g)].map(m=>'<span id="'+esc(m[1])+'" class="atz-legacy-detail-anchor" aria-hidden="true"></span>').join("");
+   const figure=s.match(/<figure class="atz-treatment-figure">[\s\S]*?<\/figure>/)?.[0].replace(/<figcaption>[\s\S]*?<\/figcaption>/,"")||"";
+   const c=item.copy[i];
+   const block=(n)=>'<section class="atz-editorial-section" data-editorial-section="'+n+'"><h2>'+esc(L[n])+'</h2><p>'+esc(c[n])+'</p></section>';
+   const faq='<section class="atz-editorial-section atz-treatment-faq" data-editorial-section="5"><h2>'+esc(L[5])+'</h2>'+[5,7].map(n=>'<details class="atz-treatment-question"><summary>'+esc(c[n])+'</summary><p>'+esc(c[n+1])+'</p></details>').join("")+'</section>';
+   const booking=s.match(/<a href="([^"]+)" class="button">[^<]+<\/a><\/div><details class="atz-historical-source">/)?.[1];if(!booking)throw Error("booking "+file);
+   const article='<article class="reader atz-editorial-treatment" data-editorial-status="pending-clinical-review">'+anchors+block(0)+figure+block(1)+block(2)+block(3)+block(4)+faq+'<section class="atz-editorial-cta"><h2>'+esc(L[6])+'</h2><p>'+esc(L[7])+'</p><a href="'+booking+'" class="button">'+esc(L[8])+'</a><p class="atz-education-note" id="review">'+esc(L[9])+'</p></section></article>';
+   s=s.replace(/<article class="reader">[\s\S]*?<\/article>/,article);
+   result[file]=s;
+  }
+ }
+ return {pages:result,traces};
+}
+
 const root=process.argv[2];if(!root)throw Error('Pass generated site root');
 const paths=["ortodoncia/tratamientos/aparatos/index.html","en/orthodontics/treatments/appliances/index.html","de/kieferorthopaedie/behandlungen/apparaturen/index.html","ortodoncia/tratamientos/alineadores/index.html","en/orthodontics/treatments/aligners/index.html","de/kieferorthopaedie/behandlungen/aligner/index.html"];
 const inputs=Object.fromEntries(paths.map(p=>[p,fs.readFileSync(path.join(root,p),'utf8')]));
-for(const [p,html] of Object.entries(expand(inputs,data))){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}
+const editorial=JSON.parse(fs.readFileSync(new URL('./clinical-editorial.json',import.meta.url),'utf8'));
+for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}

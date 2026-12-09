@@ -1,0 +1,582 @@
+{
+  "version": "2026-12-09",
+  "status": "draft_pending_clinical_and_translation_approval",
+  "historicalCommit": "b8499d5f99a395dbeb5141dde127e9d523483e1c",
+  "items": [
+    {
+      "slug": [
+        "aparatologia-removible",
+        "removable-appliances",
+        "herausnehmbare-apparaturen"
+      ],
+      "title": [
+        "Aparatología removible",
+        "Removable appliances",
+        "Herausnehmbare Apparaturen"
+      ],
+      "sections": [
+        3
+      ],
+      "sources": [
+        "https://bos.org.uk/patients/treatments/removable-appliances/",
+        "https://bos.org.uk/removable-appliances/",
+        "https://www.nhs.uk/tests-and-treatments/braces-and-orthodontics/"
+      ],
+      "copy": [
+        [
+          "La aparatología removible utiliza dispositivos que se ajustan a la boca y que pueden retirarse cuando las instrucciones del ortodoncista lo permiten. A diferencia de los brackets fijos, su eficacia depende en gran medida de la constancia de uso. Se diseña según los movimientos que necesita cada paciente.",
+          "Se considera especialmente en niños en desarrollo cuando se necesitan correcciones dentales limitadas. Puede ayudar a orientar la posición de determinados dientes, pero no sustituye a la ortodoncia fija en todos los casos.",
+          "Tras la valoración de la mordida y la dentición se selecciona el aparato apropiado. Los elementos activos ejercen fuerzas controladas; las revisiones permiten comprobar el progreso y ajustar el dispositivo cuando corresponde.",
+          "Su carácter removible facilita determinadas tareas de limpieza. Sin embargo, puede afectar temporalmente al habla y no permite todos los movimientos complejos. Llevarlo menos tiempo del indicado puede comprometer el resultado.",
+          "Sigue la pauta de uso, limpia dientes y aparato según las instrucciones recibidas y guárdalo en su caja cuando corresponda. Si se rompe, pierde ajuste o causa una lesión, consulta antes de modificarlo por tu cuenta.",
+          "¿Se puede quitar para comer?",
+          "Depende del diseño y de la finalidad del aparato. El ortodoncista indicará cuándo retirarlo.",
+          "¿Es necesario usar brackets después?",
+          "En algunos casos sí. Una segunda fase puede ser necesaria para completar los movimientos que el aparato removible no puede realizar."
+        ],
+        [
+          "Removable orthodontic appliances fit the mouth and can be taken out when the orthodontist's instructions allow. Unlike fixed braces, their effect depends heavily on consistent wear. Their design reflects the tooth movements required.",
+          "They are particularly relevant to growing children who need limited tooth corrections. They may help guide selected teeth into position, but cannot replace fixed braces in every case.",
+          "After examining the bite and dentition, the clinician selects an appropriate appliance. Active components apply controlled forces; follow-up visits assess progress and allow adjustments when necessary.",
+          "Removal can make certain cleaning tasks easier. Speech may initially change, and complex movements may require another approach. Wearing the appliance less than prescribed can compromise progress.",
+          "Follow the wear schedule, clean the teeth and appliance as instructed and use its protective case when appropriate. If it breaks, no longer fits or causes a sore, seek advice rather than altering it yourself.",
+          "Can I remove it for meals?",
+          "That depends on the design and purpose. Your orthodontist will explain when removal is appropriate.",
+          "Will fixed braces be needed later?",
+          "Sometimes a second phase is necessary to complete movements a removable appliance cannot achieve."
+        ],
+        [
+          "Herausnehmbare kieferorthopädische Apparaturen werden an den Mund angepasst und dürfen nach Anweisung der Kieferorthopädin oder des Kieferorthopäden entfernt werden. Anders als bei festen Zahnspangen hängt ihre Wirkung wesentlich vom regelmäßigen Tragen ab. Die Gestaltung richtet sich nach den notwendigen Zahnbewegungen.",
+          "Sie kommen besonders bei Kindern im Wachstum mit begrenztem Korrekturbedarf infrage. Einzelne Zähne können gezielt bewegt werden; eine feste Zahnspange lässt sich damit nicht in jedem Fall ersetzen.",
+          "Nach Untersuchung von Biss und Gebiss wird ein passendes Gerät ausgewählt. Aktive Elemente üben kontrollierte Kräfte aus. Bei Kontrollterminen wird der Verlauf beurteilt und das Gerät bei Bedarf angepasst.",
+          "Das Herausnehmen kann bestimmte Reinigungsschritte erleichtern. Anfangs kann sich die Aussprache verändern. Komplexere Zahnbewegungen können eine andere Methode erfordern; zu kurze Tragezeiten beeinträchtigen den Verlauf.",
+          "Tragezeit und Reinigungshinweise beachten und das Gerät bei Bedarf in seiner Schutzbox aufbewahren. Bei Bruch, schlechtem Sitz oder Druckstellen fachlichen Rat einholen und das Gerät nicht selbst verändern.",
+          "Darf ich das Gerät zum Essen herausnehmen?",
+          "Das hängt von Bauart und Zweck ab. Die kieferorthopädische Fachperson erläutert die passende Vorgehensweise.",
+          "Brauche ich später eine feste Zahnspange?",
+          "Manchmal ist eine zweite Phase nötig, um Bewegungen abzuschließen, die mit dem herausnehmbaren Gerät nicht erreichbar sind."
+        ]
+      ]
+    },
+    {
+      "slug": [
+        "aparatologia-funcional",
+        "functional-appliances",
+        "funktionsapparaturen"
+      ],
+      "title": [
+        "Aparatología funcional",
+        "Functional appliances",
+        "Funktionskieferorthopädische Apparaturen"
+      ],
+      "sections": [
+        4
+      ],
+      "sources": [
+        "https://bos.org.uk/functional-appliances/",
+        "https://archive.bos.org.uk/BOS-Homepage/Orthodontics-for-Children-Teens/Treatment-brace-types/Removable-appliances/Functional-appliances"
+      ],
+      "copy": [
+        [
+          "Los aparatos funcionales actúan sobre la relación entre las arcadas dentales. Algunos diseños guían la mandíbula hacia una posición adelantada mientras se usan y favorecen cambios dentarios que ayudan a mejorar determinadas relaciones de mordida.",
+          "Se valoran principalmente en pacientes en crecimiento con una relación de clase II, por ejemplo cuando los dientes superiores quedan notablemente por delante de los inferiores. No toda discrepancia entre los maxilares responde al mismo tratamiento.",
+          "La elección depende de la exploración, la fase de crecimiento y el diagnóstico. Durante el uso se busca modificar progresivamente la relación de mordida; los controles permiten decidir si hace falta una fase adicional de ortodoncia fija.",
+          "Pueden contribuir a mejorar la mordida durante el desarrollo. Su respuesta es variable y los cambios esqueléticos permanentes no están garantizados. No deben presentarse como una forma segura de aumentar el tamaño de la mandíbula.",
+          "La colaboración es fundamental. Respeta las horas de uso prescritas, mantén la higiene y acude a los controles. Informa al equipo tratante si el aparato no ajusta correctamente o provoca molestias persistentes.",
+          "¿Todos los niños pueden usar un aparato funcional?",
+          "No. El momento de crecimiento y el tipo de problema determinan si tiene sentido indicarlo.",
+          "¿Corrige por completo la mordida?",
+          "Puede mejorar una relación concreta, pero algunas personas necesitan otra fase para completar la alineación y el ajuste de los dientes."
+        ],
+        [
+          "Functional appliances address the relationship between the upper and lower dental arches. Some designs guide the lower jaw forward while worn, promoting dental changes that help improve selected bite relationships.",
+          "They are mainly considered for growing patients with Class II relationships, for example when upper teeth project noticeably ahead of lower teeth. Different jaw discrepancies require different approaches.",
+          "Selection depends on the examination, growth stage and diagnosis. Wear aims to improve the bite progressively; follow-up allows the clinician to decide whether an additional fixed-brace phase is needed.",
+          "They may help improve the bite during development. Responses vary, and lasting skeletal changes cannot be guaranteed. They should not be presented as a reliable way to enlarge the lower jaw.",
+          "Consistent cooperation matters. Follow the prescribed wearing schedule, keep the appliance clean and attend reviews. Report poor fit or persistent discomfort to the treating team.",
+          "Can every child use a functional appliance?",
+          "No. Growth stage and the specific bite problem determine whether it is appropriate.",
+          "Will it completely correct the bite?",
+          "It can improve a particular relationship, but some patients need another phase to finish alignment and refine the bite."
+        ],
+        [
+          "Funktionskieferorthopädische Geräte beeinflussen das Zusammenspiel der oberen und unteren Zahnreihe. Bestimmte Bauformen führen den Unterkiefer während des Tragens nach vorn und fördern dentale Veränderungen, die ausgewählte Bisslagen verbessern können.",
+          "Sie kommen insbesondere bei Heranwachsenden mit einer Klasse-II-Bisslage infrage, etwa bei deutlich vorstehenden oberen Frontzähnen. Nicht jede Kieferabweichung lässt sich auf dieselbe Weise behandeln.",
+          "Die Wahl richtet sich nach Untersuchung, Wachstumsphase und Diagnose. Beim Tragen soll sich die Bissbeziehung schrittweise verbessern. Kontrollen zeigen, ob eine anschließende feste Zahnspange erforderlich ist.",
+          "Die Bisslage kann sich während der Entwicklung verbessern. Die Reaktion ist individuell; dauerhafte knöcherne Veränderungen sind nicht garantiert. Eine zuverlässige Vergrößerung des Unterkiefers lässt sich nicht versprechen.",
+          "Regelmäßiges Tragen ist wichtig. Die vorgeschriebene Tragezeit, Reinigung und Kontrolltermine einhalten. Bei schlechtem Sitz oder anhaltenden Beschwerden das Behandlungsteam informieren.",
+          "Kann jedes Kind ein Funktionsgerät tragen?",
+          "Nein. Wachstumsphase und Art der Bissabweichung entscheiden über die Eignung.",
+          "Wird der Biss vollständig korrigiert?",
+          "Eine bestimmte Bissbeziehung kann sich verbessern. Manche Patienten benötigen anschließend eine weitere Phase zur Ausrichtung der Zähne."
+        ]
+      ]
+    },
+    {
+      "slug": [
+        "aparatos-rompehabitos",
+        "habit-breaking-appliances",
+        "gewohnheitsentwoehnung"
+      ],
+      "title": [
+        "Aparatos rompehábitos",
+        "Habit-breaking appliances",
+        "Apparaturen zur Gewohnheitsentwöhnung"
+      ],
+      "sections": [
+        5
+      ],
+      "sources": [
+        "https://www.aapd.org/resources/parent/faq/",
+        "https://pre-prod.aapd.org/research/oral-health-policies--recommendations/management-of-the-developing-dentition-occlusion-in-pediatric-dentistry/"
+      ],
+      "copy": [
+        [
+          "Los aparatos rompehábitos son ayudas ortodóncicas que pueden considerarse cuando una costumbre oral persistente interfiere con el desarrollo dental. Su finalidad es apoyar el abandono del hábito y proteger el desarrollo de la mordida, no castigar al niño.",
+          "Se valoran cuando hábitos como la succión del dedo se mantienen y existen signos de alteración dental. La edad, intensidad, frecuencia y duración del hábito, junto con la disposición del niño, ayudan a determinar si es necesaria una intervención.",
+          "Primero conviene identificar el hábito y sus consecuencias mediante una evaluación. La orientación familiar y el refuerzo positivo forman parte del abordaje; si no son suficientes, el profesional puede valorar una ayuda mecánica adecuada.",
+          "Reducir el hábito puede limitar su influencia sobre los dientes. Un aparato no resuelve por sí solo todos los factores que lo mantienen ni garantiza que una alteración ya establecida desaparezca. Puede requerirse seguimiento adicional.",
+          "Evita la presión o los castigos. Apoya los avances del niño, mantén la limpieza y sigue las indicaciones del profesional. Si aparecen dificultades para comer, hablar o tolerar el dispositivo, coméntalas durante el seguimiento.",
+          "¿Todo hábito de succión requiere un aparato?",
+          "No. Muchos hábitos cesan espontáneamente. La decisión depende de su persistencia y de los cambios observados.",
+          "¿El aparato corrige automáticamente una mordida abierta?",
+          "No necesariamente. La evolución debe controlarse y puede requerir otras medidas según el diagnóstico."
+        ],
+        [
+          "Habit-breaking appliances are orthodontic aids that may be considered when a persistent oral habit interferes with dental development. They support stopping the habit and protecting the developing bite rather than punishing the child.",
+          "They may be relevant when habits such as thumb sucking persist and signs of dental change are present. Age, intensity, frequency, duration and the child's readiness help determine whether intervention is appropriate.",
+          "Assessment first identifies the habit and its effects. Family guidance and positive reinforcement form part of the approach. If these measures are insufficient, the clinician may consider a suitable mechanical aid.",
+          "Reducing the habit can limit its effect on teeth. An appliance does not address every underlying factor or guarantee reversal of an established change. Further monitoring may be needed.",
+          "Avoid pressure and punishment. Support the child's progress, maintain cleaning and follow professional instructions. Discuss any eating, speech or tolerance difficulties during follow-up.",
+          "Does every sucking habit require an appliance?",
+          "No. Many stop spontaneously. The decision depends on persistence and observed changes.",
+          "Will it automatically correct an open bite?",
+          "Not necessarily. Progress needs monitoring, and additional measures may be appropriate depending on diagnosis."
+        ],
+        [
+          "Apparaturen zur Gewohnheitsentwöhnung können erwogen werden, wenn anhaltende Mundgewohnheiten die Zahnentwicklung beeinträchtigen. Sie sollen das Abgewöhnen unterstützen und die Bissentwicklung schützen, nicht das Kind bestrafen.",
+          "Sie kommen etwa bei fortbestehendem Daumenlutschen mit erkennbaren Zahnveränderungen infrage. Alter, Häufigkeit, Intensität und Dauer sowie die Bereitschaft des Kindes beeinflussen die Entscheidung.",
+          "Zunächst werden Gewohnheit und Auswirkungen untersucht. Familienberatung und positive Verstärkung gehören zum Vorgehen. Reichen diese Maßnahmen nicht aus, kann eine geeignete mechanische Hilfe erwogen werden.",
+          "Das Abgewöhnen kann den Einfluss auf die Zähne verringern. Ein Gerät beseitigt nicht sämtliche Ursachen und garantiert keine Rückbildung bereits bestehender Veränderungen. Weitere Kontrollen können nötig sein.",
+          "Druck und Bestrafung vermeiden, Fortschritte unterstützen und die Reinigungshinweise beachten. Schwierigkeiten beim Essen, Sprechen oder Tragen mit dem Behandlungsteam besprechen.",
+          "Benötigt jede Sauggewohnheit ein Gerät?",
+          "Nein. Viele Gewohnheiten enden von selbst. Entscheidend sind Dauer und beobachtete Veränderungen.",
+          "Wird ein offener Biss dadurch automatisch korrigiert?",
+          "Nicht unbedingt. Der Verlauf muss kontrolliert werden; je nach Diagnose sind weitere Maßnahmen sinnvoll."
+        ]
+      ]
+    },
+    {
+      "slug": [
+        "brackets-convencionales",
+        "conventional-braces",
+        "konventionelle-brackets"
+      ],
+      "title": [
+        "Brackets convencionales",
+        "Conventional braces",
+        "Konventionelle Brackets"
+      ],
+      "sections": [
+        6
+      ],
+      "sources": [
+        "https://bos.org.uk/conventional/",
+        "https://www.nhs.uk/tests-and-treatments/braces-and-orthodontics/",
+        "https://leaflets.ekhuft.nhs.uk/orthodontic-treatment-what-you-need-to-know/html/"
+      ],
+      "copy": [
+        [
+          "Los brackets convencionales son un sistema de ortodoncia fija formado por pequeñas piezas adheridas a los dientes y un arco que las conecta. Las ligaduras mantienen el arco en su posición y permiten transmitir fuerzas planificadas.",
+          "Pueden considerarse en pacientes con apiñamiento, espacios entre dientes, dientes girados o determinadas alteraciones de mordida. La indicación se establece tras valorar la salud de dientes y encías y los movimientos que se necesitan.",
+          "El arco y sus ajustes guían el desplazamiento dental de forma progresiva. En los controles se comprueba la respuesta y se modifica la mecánica cuando corresponde. Tras la fase activa suele ser necesaria retención para mantener la posición alcanzada.",
+          "La fijación permite controlar movimientos variados y no depende de que el paciente coloque el aparato cada día. A cambio, los brackets son visibles, dificultan la limpieza y pueden producir molestias o irritación iniciales.",
+          "Dedica atención al cepillado alrededor de brackets y encías y a la limpieza interdental. Evita alimentos que puedan dañar el aparato, mantén las revisiones dentales y avisa si un bracket se despega o un arco molesta.",
+          "¿Puedo elegir el color de las ligaduras?",
+          "Los sistemas con ligaduras elásticas pueden admitir distintos colores; las opciones concretas deben confirmarse en consulta.",
+          "¿Cuánto tiempo tendré que llevarlos?",
+          "No hay un plazo único. Depende de la complejidad, la respuesta biológica y el desarrollo del tratamiento."
+        ],
+        [
+          "Conventional braces are fixed appliances made of small attachments bonded to teeth and a connecting archwire. Ligatures hold the wire in the brackets so planned forces can be applied.",
+          "They may be considered for crowding, spacing, rotated teeth and selected bite problems. Suitability depends on dental and gum health and the movements required.",
+          "The archwire and its adjustments guide gradual tooth movement. Reviews assess the response and allow changes to the mechanics where appropriate. Retention is usually required after active treatment to maintain the achieved position.",
+          "Fixed appliances allow varied movements without the patient having to insert them daily. They are visible, make cleaning more demanding and may initially cause soreness or irritation.",
+          "Clean carefully around brackets and gums, including between teeth. Avoid foods that can damage the appliance, keep regular dental check-ups and report loose brackets or irritating wires.",
+          "Can I choose the colour of the ligatures?",
+          "Systems using elastic ligatures may offer different colours; confirm available choices at consultation.",
+          "How long will I wear braces?",
+          "There is no single duration. Complexity, biological response and treatment progress all matter."
+        ],
+        [
+          "Konventionelle Brackets sind feste Zahnspangen aus kleinen aufgeklebten Elementen und einem verbindenden Drahtbogen. Ligaturen halten den Bogen in den Brackets, sodass geplante Kräfte übertragen werden können.",
+          "Sie können bei Engstand, Zahnlücken, gedrehten Zähnen und bestimmten Bissabweichungen eingesetzt werden. Die Eignung hängt von Zahn- und Zahnfleischgesundheit sowie den erforderlichen Bewegungen ab.",
+          "Der Bogen und seine Anpassungen steuern die schrittweise Zahnbewegung. Bei Kontrollen werden Reaktion und Mechanik überprüft. Nach der aktiven Phase ist meist eine Retention erforderlich, um die erreichte Zahnstellung zu stabilisieren.",
+          "Feste Geräte ermöglichen vielfältige Bewegungen, ohne täglich eingesetzt werden zu müssen. Sie sind jedoch sichtbar, erschweren die Reinigung und können anfangs Druck oder Reizungen verursachen.",
+          "Brackets, Zahnfleischrand und Zahnzwischenräume sorgfältig reinigen. Beschädigende Lebensmittel vermeiden, zahnärztliche Kontrollen wahrnehmen und lockere Brackets oder störende Drähte melden.",
+          "Kann ich die Farbe der Ligaturen auswählen?",
+          "Bei Systemen mit elastischen Ligaturen sind verschiedene Farben möglich. Die konkreten Optionen sollten im Gespräch geklärt werden.",
+          "Wie lange muss ich die Zahnspange tragen?",
+          "Eine einheitliche Dauer gibt es nicht. Komplexität, biologische Reaktion und Verlauf sind entscheidend."
+        ]
+      ]
+    },
+    {
+      "slug": [
+        "brackets-autoligables",
+        "self-ligating-braces",
+        "selbstligierende-brackets"
+      ],
+      "title": [
+        "Brackets autoligables",
+        "Self-ligating braces",
+        "Selbstligierende Brackets"
+      ],
+      "sections": [
+        7,
+        8
+      ],
+      "sources": [
+        "https://bos.org.uk/conventional/",
+        "https://pubmed.ncbi.nlm.nih.gov/34629309/",
+        "https://pubmed.ncbi.nlm.nih.gov/28778722/"
+      ],
+      "copy": [
+        [
+          "Los brackets autoligables utilizan un cierre incorporado en cada bracket para mantener el arco en su lugar. Existen diseños metálicos y estéticos; la diferencia respecto al sistema convencional está principalmente en el mecanismo que sujeta el arco.",
+          "Se pueden valorar en casos que requieren ortodoncia fija, como determinadas alteraciones de alineación o de mordida. La selección depende de los movimientos previstos, la salud oral y las características individuales, no solo del tipo de cierre.",
+          "Los arcos transmiten fuerzas controladas a los dientes y se ajustan durante los controles. El cierre integrado facilita la apertura y el cierre del bracket para manipular el arco, pero el tratamiento sigue requiriendo planificación, seguimiento y retención.",
+          "El mecanismo puede reducir el tiempo dedicado a cambiar el arco. La investigación comparativa no demuestra una ventaja universal en duración total ni en calidad del resultado frente a los brackets convencionales. No debe elegirse sobre la base de una promesa de rapidez.",
+          "Mantén la limpieza alrededor de los cierres, arcos y encías. Evita manipular el mecanismo, respeta las indicaciones alimentarias y avisa si alguna pieza se abre o se daña.",
+          "¿Son siempre más rápidos que los convencionales?",
+          "No. La duración global depende del diagnóstico y la respuesta al tratamiento; el cierre no garantiza una reducción del plazo.",
+          "¿Existen variantes menos visibles?",
+          "Sí, hay diseños de apariencia estética. El material y la disponibilidad deben confirmarse en consulta."
+        ],
+        [
+          "Self-ligating brackets contain a built-in closure that holds the archwire in place. Metal and aesthetic designs exist; the main difference from conventional brackets is how the wire is secured.",
+          "They may be considered in cases requiring fixed orthodontics, including selected alignment and bite problems. Choice depends on planned movements, oral health and individual characteristics rather than the closure alone.",
+          "Archwires apply controlled forces to teeth and are adjusted at reviews. The built-in closure facilitates access to the wire, but planning, monitoring and retention remain necessary.",
+          "The mechanism can reduce the time required to change a wire. Comparative research does not establish a universal advantage in total treatment duration or outcome quality over conventional braces. It should not be chosen on a promise of speed.",
+          "Clean carefully around closures, wires and gums. Do not manipulate the mechanism, follow dietary guidance and report any opened or damaged components.",
+          "Are they always faster than conventional braces?",
+          "No. Overall duration depends on diagnosis and response; the closure does not guarantee a shorter course.",
+          "Are less visible versions available?",
+          "Aesthetic designs exist. Materials and availability should be confirmed during consultation."
+        ],
+        [
+          "Selbstligierende Brackets besitzen einen integrierten Verschluss, der den Bogen hält. Es gibt metallische und ästhetische Ausführungen. Der Hauptunterschied zu konventionellen Brackets besteht in der Befestigung des Bogens.",
+          "Sie können bei ausgewählten Fällen mit Bedarf an fester Kieferorthopädie erwogen werden. Geplante Bewegungen, Mundgesundheit und individuelle Voraussetzungen sind wichtiger als der Verschluss allein.",
+          "Bögen übertragen kontrollierte Kräfte auf die Zähne und werden bei Kontrollen angepasst. Der integrierte Verschluss erleichtert den Zugang zum Bogen; Planung, Verlaufskontrolle und Retention bleiben erforderlich.",
+          "Der Mechanismus kann den Bogenwechsel verkürzen. Vergleichende Forschung zeigt keinen allgemeinen Vorteil bei Gesamtbehandlungsdauer oder Ergebnisqualität gegenüber konventionellen Brackets. Eine kürzere Behandlung darf nicht versprochen werden.",
+          "Verschlüsse, Bögen und Zahnfleisch gründlich reinigen. Den Mechanismus nicht selbst betätigen, Ernährungshinweise beachten und beschädigte oder geöffnete Teile melden.",
+          "Sind sie immer schneller als konventionelle Brackets?",
+          "Nein. Die Gesamtdauer hängt von Diagnose und Reaktion ab; der Verschluss garantiert keine Verkürzung.",
+          "Gibt es unauffälligere Varianten?",
+          "Ästhetische Bauformen existieren. Material und Verfügbarkeit sind im Beratungsgespräch zu klären."
+        ]
+      ]
+    },
+    {
+      "slug": [
+        "brackets-esteticos",
+        "aesthetic-braces",
+        "aesthetische-brackets"
+      ],
+      "title": [
+        "Brackets estéticos",
+        "Aesthetic braces",
+        "Ästhetische Brackets"
+      ],
+      "sections": [
+        9
+      ],
+      "sources": [
+        "https://bos.org.uk/patients/treatments/fixed-appliances/",
+        "https://bos.org.uk/conventional/",
+        "https://www.nhs.uk/tests-and-treatments/braces-and-orthodontics/"
+      ],
+      "copy": [
+        [
+          "Los brackets estéticos forman parte de la ortodoncia fija. En lugar de utilizar exclusivamente piezas metálicas visibles, pueden emplear materiales de apariencia similar a la del diente, como la cerámica. Siguen utilizando arcos para dirigir el movimiento dental.",
+          "Se valoran cuando se necesita un aparato fijo y el paciente desea una apariencia más discreta. La mordida, los movimientos requeridos y las características de los dientes y encías determinan si son una alternativa adecuada.",
+          "Los brackets permanecen adheridos mientras el arco aplica fuerzas planificadas. El seguimiento permite ajustar la mecánica y controlar el progreso, del mismo modo que en otros sistemas fijos. Al finalizar se planifica la retención.",
+          "Su principal ventaja es visual: los elementos pueden contrastar menos con el esmalte. No son invisibles, y algunos componentes pueden cambiar de apariencia con el uso. El material y las exigencias mecánicas también influyen en la elección.",
+          "Cuida el cepillado y la limpieza entre dientes y alrededor de los brackets. Sigue las instrucciones para proteger las piezas y consulta si alguna se fractura, despega o genera irritación.",
+          "¿Son completamente invisibles?",
+          "No. El arco y los propios brackets pueden apreciarse, aunque suelen llamar menos la atención.",
+          "¿Funcionan más rápido por ser estéticos?",
+          "El color o aspecto no determina por sí solo la duración. El plan depende del diagnóstico y de la respuesta dental."
+        ],
+        [
+          "Aesthetic brackets are fixed braces that may use tooth-coloured materials such as ceramic instead of entirely visible metal attachments. They still use wires to guide tooth movement.",
+          "They may be considered when fixed treatment is appropriate and a patient prefers a less conspicuous appearance. The bite, required movements and dental and gum health determine suitability.",
+          "The bonded brackets remain in place while wires apply planned forces. Reviews allow changes to the mechanics and monitoring of progress, as with other fixed appliances. Retention is planned after active treatment.",
+          "Their main advantage is appearance: the attachments may contrast less with enamel. They are not invisible, and some components may change appearance with wear. Material and mechanical requirements also matter.",
+          "Clean between teeth and around brackets carefully. Follow instructions for protecting the attachments, and report a fractured or loose bracket or persistent irritation.",
+          "Are they completely invisible?",
+          "No. Both the wire and attachments can still be noticed, although they may be less conspicuous.",
+          "Are aesthetic brackets faster?",
+          "Appearance alone does not determine treatment duration. Diagnosis and dental response guide the plan."
+        ],
+        [
+          "Ästhetische Brackets sind feste Zahnspangen, bei denen zahnfarbene Materialien wie Keramik anstelle ausschließlich sichtbarer Metallelemente verwendet werden können. Auch sie nutzen Bögen zur Steuerung der Zahnbewegung.",
+          "Sie kommen infrage, wenn eine feste Zahnspange benötigt wird und eine unauffälligere Optik gewünscht ist. Biss, notwendige Bewegungen sowie Zahn- und Zahnfleischgesundheit entscheiden über die Eignung.",
+          "Die aufgeklebten Brackets bleiben während der aktiven Phase befestigt; Bögen üben geplante Kräfte aus. Kontrolltermine dienen der Anpassung und Verlaufsbeurteilung. Anschließend wird die Retention geplant.",
+          "Der wesentliche Vorteil liegt in der Optik: Die Elemente können sich weniger deutlich vom Zahnschmelz abheben. Unsichtbar sind sie nicht; einzelne Bestandteile können ihr Aussehen verändern. Material und mechanische Anforderungen bleiben wichtig.",
+          "Zahnzwischenräume und Brackets gründlich reinigen. Hinweise zum Schutz der Elemente beachten und Brüche, lockere Brackets oder anhaltende Reizungen melden.",
+          "Sind sie völlig unsichtbar?",
+          "Nein. Bogen und Brackets können erkennbar bleiben, fallen aber unter Umständen weniger auf.",
+          "Sind ästhetische Brackets schneller?",
+          "Das Aussehen bestimmt die Dauer nicht. Diagnose und Reaktion der Zähne sind maßgeblich."
+        ]
+      ]
+    },
+    {
+      "slug": [
+        "brackets-linguales",
+        "lingual-braces",
+        "linguale-brackets"
+      ],
+      "title": [
+        "Brackets linguales",
+        "Lingual braces",
+        "Linguale Brackets"
+      ],
+      "sections": [
+        10
+      ],
+      "sources": [
+        "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+        "https://bos.org.uk/conventional/",
+        "https://www.nhs.uk/tests-and-treatments/braces-and-orthodontics/"
+      ],
+      "copy": [
+        [
+          "En la ortodoncia lingual los brackets se adhieren a la cara interna de los dientes, del lado de la lengua. El arco conecta las piezas desde esa superficie y permite aplicar fuerzas controladas sin colocar los brackets en la cara frontal.",
+          "Es una alternativa que puede valorarse cuando se requiere ortodoncia fija y la discreción es una prioridad. La anatomía dental, la mordida y las necesidades mecánicas determinan si resulta adecuada.",
+          "Tras la valoración se planifica la posición de los elementos y la secuencia de movimientos. Los ajustes y controles permiten seguir la evolución. Como en otros sistemas, la fase activa se complementa con la retención indicada.",
+          "Su ubicación reduce notablemente la visibilidad desde el exterior. Sin embargo, puede requerir adaptación del habla, generar roce de la lengua y hacer más exigente la higiene. No todos los pacientes toleran o necesitan este sistema.",
+          "Presta especial atención a la limpieza de las superficies internas de los dientes y los espacios interdentales. Evita manipular los arcos y consulta si el roce, las lesiones o las dificultades de adaptación persisten.",
+          "¿Se ven al sonreír?",
+          "Al estar en la cara interna, suelen ser poco visibles desde delante, aunque la percepción depende de la posición y apertura de la boca.",
+          "¿Es normal que cambie el habla al principio?",
+          "Puede ocurrir durante la adaptación. Si la dificultad persiste o es importante, conviene comentarla con el profesional."
+        ],
+        [
+          "Lingual braces are bonded to the inner, tongue-facing surfaces of teeth. A connecting wire applies controlled forces from that side without placing brackets on the front surfaces.",
+          "They may be considered when fixed orthodontics is needed and discretion is important. Tooth anatomy, bite and mechanical requirements determine suitability.",
+          "After assessment, the position of the components and the movement sequence are planned. Adjustments and reviews track progress. Retention follows the active phase as indicated.",
+          "Their position substantially reduces visibility from the front. However, speech may need an adjustment period, tongue irritation can occur and cleaning may be more demanding. The system is not necessary or tolerable for everyone.",
+          "Pay special attention to inner tooth surfaces and interdental cleaning. Do not manipulate wires; seek advice if irritation, sores or adaptation difficulties persist.",
+          "Can they be seen when smiling?",
+          "Their inner position usually makes them less visible from the front, although visibility varies with mouth position and opening.",
+          "Is speech affected initially?",
+          "It can be during adaptation. Persistent or significant difficulty should be discussed with the clinician."
+        ],
+        [
+          "Bei der Lingualtechnik werden Brackets auf die Zahninnenseiten zur Zunge hin geklebt. Ein verbindender Bogen überträgt kontrollierte Kräfte, ohne Brackets auf den sichtbaren Vorderflächen anzubringen.",
+          "Die Technik kann erwogen werden, wenn eine feste Zahnspange erforderlich und eine unauffällige Optik wichtig ist. Zahnanatomie, Biss und mechanische Anforderungen bestimmen die Eignung.",
+          "Nach der Untersuchung werden die Position der Elemente und die Bewegungsfolge geplant. Anpassungen und Kontrollen begleiten den Verlauf. Anschließend erfolgt die erforderliche Retention.",
+          "Die innere Lage verringert die Sichtbarkeit von vorn deutlich. Aussprache und Zunge können jedoch eine Eingewöhnung benötigen, und die Reinigung kann anspruchsvoller sein. Nicht jeder Patient benötigt oder verträgt dieses System.",
+          "Zahninnenseiten und Zahnzwischenräume besonders sorgfältig reinigen. Bögen nicht selbst verändern und bei anhaltenden Reizungen, Verletzungen oder Eingewöhnungsproblemen fachlichen Rat einholen.",
+          "Sind die Brackets beim Lächeln sichtbar?",
+          "Von vorn fallen sie meist wenig auf. Die Sichtbarkeit hängt von Mundstellung und Öffnung ab.",
+          "Kann sich die Aussprache anfangs verändern?",
+          "Ja, während der Eingewöhnung ist das möglich. Anhaltende oder ausgeprägte Schwierigkeiten sollten besprochen werden."
+        ]
+      ]
+    },
+    {
+      "slug": [
+        "alineadores",
+        "aligners",
+        "aligner"
+      ],
+      "title": [
+        "Alineadores",
+        "Clear aligners",
+        "Aligner"
+      ],
+      "sections": [
+        11
+      ],
+      "sources": [
+        "https://bos.org.uk/clear-aligners/",
+        "https://www.nhs.uk/tests-and-treatments/braces-and-orthodontics/"
+      ],
+      "copy": [
+        [
+          "Los alineadores son férulas transparentes removibles que se ajustan a los dientes. En lugar de un arco fijo, una serie de férulas sucesivas aplica pequeños movimientos planificados para modificar gradualmente la posición dental.",
+          "Pueden considerarse para determinadas irregularidades, apiñamiento y espacios entre dientes. Los casos con movimientos complejos o discrepancias importantes entre los maxilares pueden requerir técnicas adicionales u otra modalidad de ortodoncia.",
+          "La valoración inicial permite definir los objetivos y preparar una secuencia individual. Cada férula corresponde a una etapa; durante el seguimiento se comprueba el ajuste y se decide cuándo avanzar. Al terminar la fase activa se indica la retención adecuada.",
+          "La transparencia reduce la visibilidad y la posibilidad de retirarlos facilita las comidas y la higiene. Su eficacia depende de un uso constante; no son apropiados para todos los casos ni garantizan un resultado o plazo concreto.",
+          "Respeta el tiempo de uso y la pauta de cambio prescritos. Retíralos para comer según las instrucciones y mantén limpios tanto los dientes como las férulas. Si una férula se pierde, se rompe o deja de ajustar, consulta antes de pasar a la siguiente.",
+          "¿Son una alternativa a los brackets en todos los casos?",
+          "No. La complejidad de los movimientos y la mordida pueden hacer preferible un aparato fijo o un tratamiento combinado.",
+          "¿Cada cuánto se cambia una férula?",
+          "El intervalo forma parte del plan individual. No debe adelantarse ni retrasarse sin la orientación del equipo tratante."
+        ],
+        [
+          "Clear aligners are removable transparent trays that fit over teeth. Instead of a fixed wire, a sequence of trays applies small planned movements to change tooth position gradually.",
+          "They may be considered for selected irregularities, crowding and spacing. Complex movements or substantial jaw discrepancies may need additional techniques or a different orthodontic approach.",
+          "Assessment defines objectives and an individual sequence. Each tray represents a stage; reviews check the fit and determine when to progress. Appropriate retention is prescribed after active treatment.",
+          "Transparency makes them less conspicuous and removal facilitates meals and cleaning. Their effect depends on consistent wear; they are not suitable for every case and cannot guarantee a particular outcome or duration.",
+          "Follow the prescribed wear and change schedule. Remove them for meals as instructed and keep both teeth and trays clean. If a tray is lost, damaged or no longer fits, seek advice before progressing.",
+          "Are aligners an alternative to braces for everyone?",
+          "No. Complex movements and bite problems may make fixed or combined treatment preferable.",
+          "How often is each tray changed?",
+          "The interval is part of the individual plan. Do not advance or delay it without guidance from the treating team."
+        ],
+        [
+          "Aligner sind transparente, herausnehmbare Schienen, die eng auf den Zähnen sitzen. Statt eines festen Drahtbogens führt eine Abfolge von Schienen kleine geplante Bewegungen aus und verändert die Zahnstellung schrittweise.",
+          "Sie können bei ausgewählten Zahnfehlstellungen, Engständen und Zahnlücken infrage kommen. Komplexe Bewegungen oder größere Kieferabweichungen können zusätzliche Techniken oder eine andere kieferorthopädische Methode erfordern.",
+          "Die Untersuchung legt Ziele und individuelle Schienenfolge fest. Jede Schiene entspricht einer Etappe. Kontrollen prüfen den Sitz und den geeigneten Wechselzeitpunkt. Nach der aktiven Phase wird die passende Retention verordnet.",
+          "Die Transparenz verringert die Sichtbarkeit, das Herausnehmen erleichtert Mahlzeiten und Reinigung. Die Wirkung hängt vom konsequenten Tragen ab. Aligner eignen sich nicht für jeden Fall und garantieren weder ein bestimmtes Ergebnis noch eine feste Dauer.",
+          "Vorgeschriebene Tragezeit und Wechselrhythmus einhalten. Zum Essen nach Anweisung herausnehmen und Zähne sowie Schienen reinigen. Bei Verlust, Bruch oder schlechtem Sitz vor dem Wechsel fachlichen Rat einholen.",
+          "Sind Aligner für jeden eine Alternative zu Brackets?",
+          "Nein. Komplexe Bewegungen und Bissprobleme können eine feste oder kombinierte Behandlung sinnvoller machen.",
+          "Wie oft wechselt man die Schiene?",
+          "Das Intervall ist Teil des individuellen Plans. Es sollte nicht ohne Rücksprache verändert werden."
+        ]
+      ]
+    }
+  ],
+  "archiveTrace": {
+    "ortodoncia/tratamientos/aparatos/aparatologia-removible/index.html": [
+      "ortodoncia/tipos-de-aparatos#0026",
+      "ortodoncia/tipos-de-aparatos#0027"
+    ],
+    "ortodoncia/tratamientos/aparatos/aparatologia-funcional/index.html": [
+      "ortodoncia/tipos-de-aparatos#0028",
+      "ortodoncia/tipos-de-aparatos#0029"
+    ],
+    "ortodoncia/tratamientos/aparatos/aparatos-rompehabitos/index.html": [
+      "ortodoncia/tipos-de-aparatos#0030",
+      "ortodoncia/tipos-de-aparatos#0031"
+    ],
+    "ortodoncia/tratamientos/aparatos/brackets-convencionales/index.html": [
+      "ortodoncia/tipos-de-aparatos#0032",
+      "ortodoncia/tipos-de-aparatos#0033"
+    ],
+    "ortodoncia/tratamientos/aparatos/brackets-autoligables/index.html": [
+      "ortodoncia/tipos-de-aparatos#0034",
+      "ortodoncia/tipos-de-aparatos#0035",
+      "ortodoncia/tipos-de-aparatos#0036",
+      "ortodoncia/tipos-de-aparatos#0037"
+    ],
+    "ortodoncia/tratamientos/aparatos/brackets-esteticos/index.html": [
+      "ortodoncia/tipos-de-aparatos#0038",
+      "ortodoncia/tipos-de-aparatos#0039"
+    ],
+    "ortodoncia/tratamientos/aparatos/brackets-linguales/index.html": [
+      "ortodoncia/tipos-de-aparatos#0040",
+      "ortodoncia/tipos-de-aparatos#0041"
+    ],
+    "ortodoncia/tratamientos/alineadores/index.html": [
+      "ortodoncia/tipos-de-aparatos#0042",
+      "ortodoncia/tipos-de-aparatos#0043",
+      "ortodoncia/tipos-de-aparatos#0044",
+      "ortodoncia/Invisaling#0021",
+      "ortodoncia/Invisaling#0024",
+      "ortodoncia/Invisaling#0025 ortodoncia/Invisaling#0026 ortodoncia/Invisaling#0027",
+      "ortodoncia/Invisaling#0028",
+      "ortodoncia/Invisaling#0029 ortodoncia/Invisaling#0030",
+      "ortodoncia/Invisaling#0031 ortodoncia/Invisaling#0032",
+      "ortodoncia/Invisaling#0033 ortodoncia/Invisaling#0034",
+      "ortodoncia/Invisaling#0035 ortodoncia/Invisaling#0036",
+      "ortodoncia/Invisaling#0037 ortodoncia/Invisaling#0038",
+      "ortodoncia/Invisaling#0039"
+    ],
+    "en/orthodontics/treatments/appliances/removable-appliances/index.html": [
+      "ortodoncia/tipos-de-aparatos#0026",
+      "ortodoncia/tipos-de-aparatos#0027"
+    ],
+    "en/orthodontics/treatments/appliances/functional-appliances/index.html": [
+      "ortodoncia/tipos-de-aparatos#0028",
+      "ortodoncia/tipos-de-aparatos#0029"
+    ],
+    "en/orthodontics/treatments/appliances/habit-breaking-appliances/index.html": [
+      "ortodoncia/tipos-de-aparatos#0030",
+      "ortodoncia/tipos-de-aparatos#0031"
+    ],
+    "en/orthodontics/treatments/appliances/conventional-braces/index.html": [
+      "ortodoncia/tipos-de-aparatos#0032",
+      "ortodoncia/tipos-de-aparatos#0033"
+    ],
+    "en/orthodontics/treatments/appliances/self-ligating-braces/index.html": [
+      "ortodoncia/tipos-de-aparatos#0034",
+      "ortodoncia/tipos-de-aparatos#0035",
+      "ortodoncia/tipos-de-aparatos#0036",
+      "ortodoncia/tipos-de-aparatos#0037"
+    ],
+    "en/orthodontics/treatments/appliances/aesthetic-braces/index.html": [
+      "ortodoncia/tipos-de-aparatos#0038",
+      "ortodoncia/tipos-de-aparatos#0039"
+    ],
+    "en/orthodontics/treatments/appliances/lingual-braces/index.html": [
+      "ortodoncia/tipos-de-aparatos#0040",
+      "ortodoncia/tipos-de-aparatos#0041"
+    ],
+    "en/orthodontics/treatments/aligners/index.html": [
+      "ortodoncia/tipos-de-aparatos#0042",
+      "ortodoncia/tipos-de-aparatos#0043",
+      "ortodoncia/tipos-de-aparatos#0044",
+      "ortodoncia/Invisaling#0021",
+      "ortodoncia/Invisaling#0024",
+      "ortodoncia/Invisaling#0025 ortodoncia/Invisaling#0026 ortodoncia/Invisaling#0027",
+      "ortodoncia/Invisaling#0028",
+      "ortodoncia/Invisaling#0029 ortodoncia/Invisaling#0030",
+      "ortodoncia/Invisaling#0031 ortodoncia/Invisaling#0032",
+      "ortodoncia/Invisaling#0033 ortodoncia/Invisaling#0034",
+      "ortodoncia/Invisaling#0035 ortodoncia/Invisaling#0036",
+      "ortodoncia/Invisaling#0037 ortodoncia/Invisaling#0038",
+      "ortodoncia/Invisaling#0039"
+    ],
+    "de/kieferorthopaedie/behandlungen/apparaturen/herausnehmbare-apparaturen/index.html": [
+      "ortodoncia/tipos-de-aparatos#0026",
+      "ortodoncia/tipos-de-aparatos#0027"
+    ],
+    "de/kieferorthopaedie/behandlungen/apparaturen/funktionsapparaturen/index.html": [
+      "ortodoncia/tipos-de-aparatos#0028",
+      "ortodoncia/tipos-de-aparatos#0029"
+    ],
+    "de/kieferorthopaedie/behandlungen/apparaturen/gewohnheitsentwoehnung/index.html": [
+      "ortodoncia/tipos-de-aparatos#0030",
+      "ortodoncia/tipos-de-aparatos#0031"
+    ],
+    "de/kieferorthopaedie/behandlungen/apparaturen/konventionelle-brackets/index.html": [
+      "ortodoncia/tipos-de-aparatos#0032",
+      "ortodoncia/tipos-de-aparatos#0033"
+    ],
+    "de/kieferorthopaedie/behandlungen/apparaturen/selbstligierende-brackets/index.html": [
+      "ortodoncia/tipos-de-aparatos#0034",
+      "ortodoncia/tipos-de-aparatos#0035",
+      "ortodoncia/tipos-de-aparatos#0036",
+      "ortodoncia/tipos-de-aparatos#0037"
+    ],
+    "de/kieferorthopaedie/behandlungen/apparaturen/aesthetische-brackets/index.html": [
+      "ortodoncia/tipos-de-aparatos#0038",
+      "ortodoncia/tipos-de-aparatos#0039"
+    ],
+    "de/kieferorthopaedie/behandlungen/apparaturen/linguale-brackets/index.html": [
+      "ortodoncia/tipos-de-aparatos#0040",
+      "ortodoncia/tipos-de-aparatos#0041"
+    ],
+    "de/kieferorthopaedie/behandlungen/aligner/index.html": [
+      "ortodoncia/tipos-de-aparatos#0042",
+      "ortodoncia/tipos-de-aparatos#0043",
+      "ortodoncia/tipos-de-aparatos#0044",
+      "ortodoncia/Invisaling#0021",
+      "ortodoncia/Invisaling#0024",
+      "ortodoncia/Invisaling#0025 ortodoncia/Invisaling#0026 ortodoncia/Invisaling#0027",
+      "ortodoncia/Invisaling#0028",
+      "ortodoncia/Invisaling#0029 ortodoncia/Invisaling#0030",
+      "ortodoncia/Invisaling#0031 ortodoncia/Invisaling#0032",
+      "ortodoncia/Invisaling#0033 ortodoncia/Invisaling#0034",
+      "ortodoncia/Invisaling#0035 ortodoncia/Invisaling#0036",
+      "ortodoncia/Invisaling#0037 ortodoncia/Invisaling#0038",
+      "ortodoncia/Invisaling#0039"
+    ]
+  }
+}

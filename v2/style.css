@@ -780,3 +780,25 @@ strong,b{font-weight:var(--apel-weight-semibold)}
 @media(max-width:1000px){.atz-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.atz-treatment-grid{grid-template-columns:1fr}.atz-treatment-card-copy{padding:1rem}.atz-treatment-card-visual{aspect-ratio:16/7}}
 @media(prefers-reduced-motion:reduce){.atz-treatment-card,.atz-treatment-card-visual img{transition:none}}
+
+/* APEL — patient-oriented editorial detail. No internal archive in the UI. */
+.atz-editorial-treatment{min-width:0}
+.atz-treatment-detail .atz-editorial-treatment>section{margin:0;padding:1.75rem 0;border-bottom:1px solid var(--line)}
+.atz-treatment-detail .atz-editorial-treatment>section:first-of-type{padding-top:0;border-bottom:0}
+.atz-treatment-detail .atz-editorial-treatment>section h2{font-size:clamp(1.35rem,2.1vw,1.9rem);font-weight:500;line-height:1.25;letter-spacing:-.025em;margin:0 0 .65rem}
+.atz-editorial-treatment>section p{font-size:1rem;line-height:1.8}
+.atz-editorial-treatment .atz-treatment-figure{margin:.5rem 0 1.5rem;border:0;border-radius:8px;overflow:hidden}
+.atz-legacy-detail-anchor{display:block;height:0;scroll-margin-top:9rem}
+.atz-treatment-question{border:1px solid var(--line);border-radius:8px;background:white;margin:.75rem 0;overflow:hidden}
+.atz-treatment-question summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.15rem;font-size:.95rem;line-height:1.5;font-weight:500;cursor:pointer;list-style:none}
+.atz-treatment-question summary::-webkit-details-marker{display:none}
+.atz-treatment-question summary:after{content:"+";font-size:1.35rem;color:var(--brown);flex:none}
+.atz-treatment-question[open] summary:after{content:"−"}
+.atz-treatment-question[open]{border-color:var(--apel-green-secondary)}
+.atz-treatment-question summary:hover{background:var(--cw-pale)}
+.atz-treatment-question summary:focus-visible{outline:2px solid var(--brown);outline-offset:-3px}
+.atz-treatment-question p{padding:0 1.15rem 1.1rem;margin:0!important;font-size:.95rem!important}
+.atz-treatment-detail .atz-editorial-treatment>.atz-editorial-cta{margin-top:2rem;padding:clamp(1.4rem,3vw,2.3rem);background:var(--cw-pale);border:0;border-radius:10px}
+.atz-editorial-cta .button{margin-top:1.1rem}
+.atz-education-note,.atz-editorial-cta .atz-education-note{font-size:.77rem!important;line-height:1.5!important;color:var(--muted);margin:1rem 0 0;scroll-margin-top:9rem}
+@media(max-width:600px){.atz-treatment-detail .atz-editorial-treatment>section{padding-block:1.35rem}.atz-treatment-detail .atz-editorial-treatment>.atz-editorial-cta{padding:1.25rem}.atz-editorial-treatment>section p{font-size:.97rem}.atz-treatment-question summary{padding:.9rem}.atz-treatment-question p{padding:0 .9rem .9rem}}

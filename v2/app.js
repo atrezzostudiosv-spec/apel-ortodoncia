@@ -710,7 +710,3 @@ if(contextualIndexes.length) {
   refreshContext();
 }
 
-if(document.querySelector('.atz-treatment-detail')){
-  const history=document.querySelector('.atz-historical-source > .notice');
-  if(history)history.textContent=({es:'Archivo de revisión: el texto histórico puede contener afirmaciones o referencias comerciales desactualizadas. No constituye una recomendación ni una garantía de resultados.',en:'Review archive: the historical text may contain outdated claims or product references. It is not a recommendation or a guarantee of results.',de:'Prüfarchiv: Der historische Text kann veraltete Aussagen oder Produktangaben enthalten. Er ist weder eine Empfehlung noch eine Ergebnisgarantie.'})[document.documentElement.lang];
-}

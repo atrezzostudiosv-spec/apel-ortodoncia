@@ -64,6 +64,16 @@ catalog_groups = [
     ("en/orthodontics/treatments/appliances/", "en/orthodontics/treatments/aligners/index.html"),
     ("de/kieferorthopaedie/behandlungen/apparaturen/", "de/kieferorthopaedie/behandlungen/aligner/index.html"),
 ]
+editorial = json.loads((ROOT / "v2/clinical-editorial.json").read_text(encoding="utf-8"))
+archive_trace = editorial["archiveTrace"]
+if len(archive_trace)!=24 or editorial["status"]!="draft_pending_clinical_and_translation_approval":
+    errors.append("Editorial archive/status mismatch")
+for path, traces in archive_trace.items():
+    historical = Parse(subprocess.check_output(["git","show",f"{editorial['historicalCommit']}:{path}"],text=True))
+    if collections.Counter(traces)!=collections.Counter(historical.blocks):
+        errors.append(f"Historical trace mismatch: {path}")
+    if parsed[path].blocks:
+        errors.append(f"Historical clinical text still in live detail: {path}")
 restructured = set()
 for catalog, aligner in catalog_groups:
     group = [p for p in pages if p.startswith(catalog) or p==aligner]
@@ -72,7 +82,9 @@ for catalog, aligner in catalog_groups:
     for path in (catalog+"index.html",aligner):
         prior.update(Parse(subprocess.check_output(["git","show",f"{BASE}:{path}"],text=True)).blocks)
     actual=collections.Counter()
-    for path in group: actual.update(parsed[path].blocks)
+    for path in group:
+        actual.update(parsed[path].blocks)
+        actual.update(archive_trace.get(path, []))
     if actual!=prior: errors.append(f"Clinical source trace lost or duplicated: {catalog}")
     if len(group)!=9: errors.append(f"Incorrect catalog route group: {catalog}")
 
@@ -201,6 +213,16 @@ async def run():
                     for index in result["contextQA"]:
                         if not index["enhanced"] or index["active"]!=1 or index["hidden"]!=(width<=760) or index["expanded"]!=("false" if width<=760 else "true") or any(not l["target"] or l["underline"]!="none" or l["listStyle"]!="none" for l in index["links"]):
                             errors.append(f"{width} contextual index {path}: {index}")
+                    if path in archive_trace:
+                        editorial_page=page.locator(".atz-editorial-treatment")
+                        if await editorial_page.count()!=1 or await editorial_page.locator("[data-editorial-section]").count()!=6 or await editorial_page.locator(".atz-treatment-question").count()!=2:
+                            errors.append(f"{width} editorial content incomplete {path}")
+                        if await page.locator(".atz-historical-source,.atz-clinical-reference,.atz-treatment-figure figcaption").count():
+                            errors.append(f"{width} internal documentation exposed {path}")
+                        if await editorial_page.get_attribute("data-editorial-status")!="pending-clinical-review":
+                            errors.append(f"{width} missing clinical review status {path}")
+                        if await page.locator('meta[name=robots]').get_attribute("content")!="noindex,nofollow":
+                            errors.append(f"{width} review noindex missing {path}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
@@ -258,7 +280,20 @@ async def run():
                 await page.wait_for_url(destinations[0])
                 if await page.locator(".atz-treatment-detail").count()!=1: errors.append(f"{width} detail missing {catalog}")
                 if await page.locator(".atz-related-treatment .link-list a").count()!=7: errors.append(f"{width} related treatments missing {catalog}")
-                if await page.locator(".atz-historical-source").get_attribute("open") is not None: errors.append(f"{width} unreviewed archive exposed {catalog}")
+                if await page.locator(".atz-historical-source").count(): errors.append(f"{width} archive exposed {catalog}")
+                question=page.locator(".atz-treatment-question").first
+                await question.locator("summary").click()
+                if not await question.locator("p").is_visible(): errors.append(f"{width} FAQ did not open {catalog}")
+                await question.locator("summary").click()
+                if await question.locator("p").is_visible(): errors.append(f"{width} FAQ did not close {catalog}")
+                if catalog.startswith("ortodoncia/"):
+                    await page.locator(".atz-editorial-section").first.scroll_into_view_if_needed()
+                    data=await page.screenshot(type="png",animations="disabled")
+                    im=Image.open(io.BytesIO(data)).convert("RGB")
+                    im.thumbnail((1000,800))
+                    stream=io.BytesIO()
+                    im.save(stream,format="JPEG",quality=65,optimize=True)
+                    print("APEL_EDITORIAL_VISUAL "+str(width)+" "+base64.b64encode(stream.getvalue()).decode(),flush=True)
                 related=page.locator(".atz-related-treatment .link-list a").first
                 dest=await related.get_attribute("href")
                 await related.click()
