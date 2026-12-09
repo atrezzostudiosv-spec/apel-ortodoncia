@@ -206,3 +206,52 @@ main:focus {outline:none}
 /* Original APEL explanatory images; no motion or new component. */
 .reader .source-illustration {margin:1rem 0 1.25rem}
 .reader .source-illustration img {width:100%;height:auto}
+
+/* ATZ-WEB-010 v1: static adaptation of CareWell Navbar, Hero, ServiceCard,
+   DoctorCard and button composition. Original APEL logos/colours and photos. */
+@font-face{font-family:Raleway;src:url("fonts/raleway-variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{font-family:Raleway,Arial,sans-serif}
+.portal-title,.motto,.ortho-title h1,.profile-cover h1,.dental-entry-inner h1,.interior-title h1,.treatment-cover h1{font-family:Raleway,Arial,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em}
+.button{border-radius:6px;gap:.5rem;font-weight:700}
+.button.secondary{border-color:var(--line)}
+.button:hover{box-shadow:0 3px 12px rgb(34 34 34 / .12)}
+.unit-header{position:sticky;top:0;background:rgb(255 255 255 / .97);z-index:50}
+.unit-header.carewell-scrolled{box-shadow:0 2px 16px -6px rgb(34 34 34 / .18)}
+.header-row{max-width:1280px;min-height:72px;margin-inline:auto;padding-inline:clamp(16px,2.5vw,32px);gap:1rem}
+.header-logo img{width:clamp(140px,14vw,200px)}
+.primary-navigation > ul{gap:.15rem .25rem}
+.primary-navigation > ul > li > a,.primary-navigation summary{font-size:.84rem;font-weight:600;border-radius:6px}
+.primary-navigation > ul > li:last-child > a{background:var(--green);font-weight:700;padding-inline:1rem}
+.primary-navigation .header-submenu{border-radius:8px;box-shadow:0 12px 30px -14px rgb(34 34 34 / .25)}
+.header-submenu a:hover,.header-submenu a:focus-visible{background:var(--soft)}
+.carewell-menu-toggle{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:white;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+@media(max-width:1279px){
+  .unit-header[data-carewell-nav] .header-row{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .unit-header[data-carewell-nav] .carewell-menu-toggle{display:inline-flex;margin-left:auto}
+  .unit-header[data-carewell-nav] .primary-navigation{width:100%;flex-basis:100%;max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+  .unit-header[data-carewell-nav][data-menu-open="false"] .primary-navigation{display:none}
+  .unit-header[data-carewell-nav] .primary-navigation > ul{display:grid;grid-template-columns:1fr}
+  .unit-header[data-carewell-nav] .header-submenu{position:static;width:100%;min-width:0;max-width:none;columns:1;box-shadow:none}
+}
+@media(min-width:1280px){
+  .primary-navigation .header-submenu{max-height:calc(100dvh - 130px);overflow:auto}
+}
+/* Hero.jsx: text/actions first and real APEL image beside it on desktop;
+   image below text on small screens. Preserve image aspect and faces. */
+.carewell-hero{position:relative;overflow:hidden;background:var(--paper)}
+.carewell-hero-inner{max-width:1280px;margin-inline:auto;padding:clamp(2rem,4vw,4rem) clamp(16px,2.5vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,3rem);min-height:clamp(420px,45vw,580px)}
+.carewell-hero-copy{min-width:0}
+.carewell-hero-copy .elabel{font-size:.75rem;font-weight:700;letter-spacing:.08em;margin-bottom:1rem}
+.carewell-hero-copy h1{font-size:clamp(2.4rem,4.2vw,3.375rem);line-height:1.15;letter-spacing:-.025em}
+.carewell-hero-copy .dental-lead,.carewell-hero-copy .motto{font-size:1rem;line-height:1.65;max-width:46ch;margin-block:1.25rem 1.75rem;color:var(--muted)}
+.carewell-hero-copy .action-row{gap:.75rem}
+.carewell-hero .carewell-hero-media{margin:0;height:auto;min-width:0;background:var(--soft);border-radius:12px;overflow:hidden}
+.carewell-hero .carewell-hero-media img{width:100%;height:auto;max-height:540px;object-fit:contain;object-position:center}
+@media(max-width:900px){
+ .carewell-hero-inner{grid-template-columns:1fr;min-height:0}
+ .carewell-hero .carewell-hero-media img{max-height:420px}
+}
+@media(max-width:480px){
+ .carewell-hero-copy .action-row .button{width:100%}
+}

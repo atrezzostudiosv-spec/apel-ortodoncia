@@ -357,10 +357,12 @@ class Site:
         page = "o-home"
         sections = self.pages[page]["sections"]
         return (
-            f'<section class="ortho-entry" data-scene="O1"><figure>{self.img("o-room", lang, eager=True)}</figure>'
-            f'<div class="wrap ortho-title"><h1>{self.title(page, lang)}</h1><div>'
-            f'<p class="motto">{self.text("motto", lang)}</p>'
-            f'{self.link("o-contacto", lang, attributes="class=button")}</div></div></section>'
+            f'<section class="ortho-entry carewell-hero" data-scene="O1"><div class="carewell-hero-inner">'
+            f'<div class="carewell-hero-copy"><h1>{self.title(page, lang)}</h1>'
+            f'<p class="motto">{self.text("motto", lang)}</p><div class="action-row">'
+            f'{self.link("o-contacto", lang, attributes="class=button")}'
+            f'{self.link("o-tratamientos", lang, attributes="class=button")}</div></div>'
+            f'<figure class="carewell-hero-media">{self.img("o-room", lang, eager=True)}</figure></div></section>'
             f'<section class="wrap section ortho-method" data-scene="O2"><div class="reader">'
             f'{self.source_notice(lang)}{self.blocks(page, lang, sections[:4])}</div>'
             f'<div class="method-links">{self.care_links(lang, "o")}</div></section>'
@@ -389,13 +391,13 @@ class Site:
         title_trace = markup(" ".join(hero_heading["block_ids"]))
         intro_trace = markup(" ".join(hero_intro["block_ids"]))
         return (
-            f'<section class="dental-entry" data-scene="D1"><div class="wrap dental-entry-inner">'
-            f'<div><p class="elabel">{self.title(page, lang)}</p>'
+            f'<section class="dental-entry carewell-hero" data-scene="D1"><div class="carewell-hero-inner">'
+            f'<div class="carewell-hero-copy"><p class="elabel">{self.title(page, lang)}</p>'
             f'<h1 data-apel-block="{title_trace}">{headline}</h1>'
             f'<p class="dental-lead" data-apel-block="{intro_trace}">{introduction}</p>'
             f'<div class="action-row">{self.link("d-citas", lang, attributes="class=button")}'
-            f'<a href="#dental-team">{self.title("d-especialistas", lang)}</a></div></div>'
-            f'<figure>{self.img("d-veronica", lang, eager=True)}</figure></div></section>'
+            f'<a class="button secondary" href="#dental-team">{self.title("d-especialistas", lang)}</a></div></div>'
+            f'<figure class="carewell-hero-media">{self.img("d-veronica", lang, eager=True)}</figure></div></section>'
             f'<div data-scene="D2">{self.narrative(lang, "d")}</div>'
             f'<section class="wrap section dental-care" data-scene="D3"><div class="dental-care-intro">'
             f'<div><h2>{self.title("d-tratamientos", lang)}</h2>{self.link("d-tratamientos", lang)}</div>'
