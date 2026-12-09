@@ -211,8 +211,8 @@ main:focus {outline:none}
 @font-face{font-family:Raleway;src:url("fonts/raleway-variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
 :root{font-family:Raleway,Arial,sans-serif}
 .portal-title,.motto,.ortho-title h1,.profile-cover h1,.dental-entry-inner h1,.interior-title h1,.treatment-cover h1{font-family:Raleway,Arial,sans-serif}
-h1,h2,h3{font-weight:700;letter-spacing:-.025em}
-.button{border-radius:6px;gap:.5rem;font-weight:700}
+h1,h2,h3{font-weight:500;letter-spacing:-.025em}
+.button{border-radius:6px;gap:.5rem;font-weight:500}
 .button.secondary{border-color:var(--line)}
 .button:hover{box-shadow:0 3px 12px rgb(34 34 34 / .12)}
 .unit-header{position:sticky;top:0;background:rgb(255 255 255 / .97);z-index:50}
@@ -221,7 +221,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.025em}
 .header-logo img{width:clamp(140px,14vw,200px)}
 .primary-navigation > ul{gap:.15rem .25rem}
 .primary-navigation > ul > li > a,.primary-navigation summary{font-size:.84rem;font-weight:600;border-radius:6px}
-.primary-navigation > ul > li:last-child > a{background:var(--green);font-weight:700;padding-inline:1rem}
+.primary-navigation > ul > li:last-child > a{background:var(--green);font-weight:500;padding-inline:1rem}
 .primary-navigation .header-submenu{border-radius:8px;box-shadow:0 12px 30px -14px rgb(34 34 34 / .25)}
 .header-submenu a:hover,.header-submenu a:focus-visible{background:var(--soft)}
 .carewell-menu-toggle{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:white;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
@@ -241,7 +241,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.025em}
 .carewell-hero{position:relative;overflow:hidden;background:var(--paper)}
 .carewell-hero-inner{max-width:1280px;margin-inline:auto;padding:clamp(2rem,4vw,4rem) clamp(16px,2.5vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,3rem);min-height:clamp(420px,45vw,580px)}
 .carewell-hero-copy{min-width:0}
-.carewell-hero-copy .elabel{font-size:.75rem;font-weight:700;letter-spacing:.08em;margin-bottom:1rem}
+.carewell-hero-copy .elabel{font-size:.75rem;font-weight:500;letter-spacing:.08em;margin-bottom:1rem}
 .carewell-hero-copy h1{font-size:clamp(2.4rem,4.2vw,3.375rem);line-height:1.15;letter-spacing:-.025em}
 .carewell-hero-copy .dental-lead,.carewell-hero-copy .motto{font-size:1rem;line-height:1.65;max-width:46ch;margin-block:1.25rem 1.75rem;color:var(--muted)}
 .carewell-hero-copy .action-row{gap:.75rem}
@@ -270,7 +270,7 @@ body:has(.unit-header) .reader h3{font-size:clamp(1.08rem,1.7vw,1.25rem)}
 body:has(.unit-header) .reader{line-height:1.75}
 body:has(.unit-header) [id]{scroll-margin-top:9rem}
 .carewell-info-bar{position:relative;z-index:2;max-width:1216px;margin:-1rem auto 1.5rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:12px;background:var(--brown);color:white;box-shadow:0 12px 30px -14px rgb(34 34 34 / .3)}
-.carewell-info-bar a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.35rem;color:white;text-decoration:none;font-size:.95rem;font-weight:700;min-height:64px}
+.carewell-info-bar a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.35rem;color:white;text-decoration:none;font-size:.95rem;font-weight:500;min-height:64px}
 .carewell-info-bar a+a{border-inline-start:1px solid rgb(255 255 255 / .25)}
 .carewell-info-bar a:hover,.carewell-info-bar a:focus-visible{background:rgb(255 255 255 / .1)}
 .carewell-info-bar a:focus-visible{outline-offset:-4px;outline-color:white}
@@ -294,7 +294,7 @@ body:has(.unit-header) main > .interior-title{max-width:none;padding-inline:max(
 .care-columns > div,.method-links > div{min-width:0}
 .care-columns .link-list,.method-links .link-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 .care-columns .link-list li,.method-links .link-list li{border:1px solid var(--line);border-radius:8px;background:white;min-width:0}
-.care-columns .link-list a,.method-links .link-list a{min-height:76px;padding:1rem;font-weight:700;line-height:1.35;font-size:.93rem}
+.care-columns .link-list a,.method-links .link-list a{min-height:76px;padding:1rem;font-weight:500;line-height:1.35;font-size:.93rem}
 .care-columns .link-list li:hover,.method-links .link-list li:hover{box-shadow:0 8px 22px -12px rgb(34 34 34 / .25);border-color:var(--brown)}
 .method-links{border:0;padding:0}
 /* ServiceDetail: two-column content and sidebar, native anchors. */
@@ -325,7 +325,7 @@ body:has(.unit-header) main > .interior-title{max-width:none;padding-inline:max(
 .picture-list figure img{aspect-ratio:3/2;object-fit:contain;background:var(--soft)}
 .picture-list figcaption{padding:.75rem 1rem;margin:0;font-size:.86rem}
 .faq{border:1px solid var(--line);border-radius:8px;padding:1rem 1.15rem;margin:.75rem 0;background:white}
-.faq summary{font-weight:700}
+.faq summary{font-weight:500}
 .faq[open]{border-color:var(--brown)}
 .patient-detail .reader{max-width:60rem;margin-inline:auto}
 .contact-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.5rem}
@@ -376,19 +376,19 @@ body:has(.unit-header){--ink:#333;--muted:#555;--line:#e0e0d9}
 .cw-icon,.cw-highlight-icon,.cw-card-icon,.cw-info-arrow{display:inline-flex;flex:none;align-items:center;justify-content:center;width:20px;height:20px}
 .cw-icon svg,.cw-highlight-icon svg,.cw-card-icon svg,.cw-info-arrow svg{width:100%;height:100%}
 .unit-header .site-utility{background:var(--cw-pale);min-height:36px;font-weight:600;gap:clamp(.65rem,2vw,1.5rem)}
-.cw-clinic-switch{font-weight:750;color:var(--cw-deep);text-decoration:none}
+.cw-clinic-switch{font-weight:500;color:var(--cw-deep);text-decoration:none}
 .header-row{gap:1rem}
-.primary-navigation > ul > li > a,.primary-navigation summary{font-weight:650;font-size:.81rem}
+.primary-navigation > ul > li > a,.primary-navigation summary{font-weight:500;font-size:.81rem}
 .primary-navigation [aria-current="page"],.header-disclosure[open]>summary{background:var(--cw-pale);color:var(--cw-deep)}
 .primary-navigation > ul > li:last-child > a{background:var(--green);color:#292b1c}
 .carewell-hero.cw-home-hero{background:white}
 .cw-home-hero .carewell-hero-inner{min-height:600px;padding-top:56px;padding-bottom:102px;gap:40px}
-.cw-home-hero .carewell-hero-copy h1{font-size:clamp(2.4rem,4.2vw,3.375rem);font-weight:750;line-height:1.15}
-.cw-home-hero .elabel,.cw-section-heading .elabel,.cw-why-copy .elabel{color:var(--cw-deep);font-weight:750;letter-spacing:.1em}
+.cw-home-hero .carewell-hero-copy h1{font-size:clamp(2.4rem,4.2vw,3.375rem);font-weight:500;line-height:1.15}
+.cw-home-hero .elabel,.cw-section-heading .elabel,.cw-why-copy .elabel{color:var(--cw-deep);font-weight:500;letter-spacing:.1em}
 .cw-home-hero .carewell-hero-media{height:100%;min-height:380px;background:linear-gradient(180deg,#fff,var(--cw-pale));border-radius:0;align-self:stretch;display:flex;align-items:end;justify-content:center;overflow:hidden}
 .cw-home-hero .carewell-hero-media img{width:100%;height:100%;max-height:510px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 90%,transparent 100%)}
 .cw-hero-highlights{display:flex;flex-wrap:wrap;gap:1rem 1.35rem;margin-top:2.4rem}
-.cw-highlight{display:flex;gap:.65rem;align-items:center;color:var(--ink);font-size:.84rem;font-weight:700;text-decoration:none}
+.cw-highlight{display:flex;gap:.65rem;align-items:center;color:var(--ink);font-size:.84rem;font-weight:500;text-decoration:none}
 .cw-highlight-icon{height:40px;width:40px;border-radius:100%;border:1px solid var(--line);background:white;box-shadow:0 2px 6px #0000000a;padding:10px}
 .cw-info{margin-top:-86px;margin-bottom:0;background:var(--apel-green-secondary);color:white;min-height:108px;box-shadow:0 12px 30px -12px rgb(100 54 8 / .18)}
 .cw-info .cw-info-item{justify-content:flex-start;align-items:flex-start;padding:1.5rem 1.25rem;gap:.85rem}
@@ -407,7 +407,7 @@ body:has(.unit-header){--ink:#333;--muted:#555;--line:#e0e0d9}
 .cw-service-link .cw-card-icon{height:44px;width:44px;padding:12px;border-radius:50%;background:var(--cw-pale);color:var(--cw-deep)}
 .cw-service-link .cw-service-text{display:grid;gap:.65rem;min-width:0;color:var(--ink)}
 .cw-service-link strong{font-size:.95rem;line-height:1.4}
-.cw-service-link .cw-more{display:flex;gap:.35rem;align-items:center;font-size:.76rem;color:var(--cw-deep);font-weight:700}
+.cw-service-link .cw-more{display:flex;gap:.35rem;align-items:center;font-size:.76rem;color:var(--cw-deep);font-weight:500}
 .cw-more .cw-icon{height:14px;width:14px}
 .care-columns .link-list li,.method-links .link-list li,.patient-grid>.link-list li{transition:transform .2s,box-shadow .2s,border-color .2s;border-radius:10px;border:1px solid var(--line);background:#fff}
 .care-columns .link-list li:hover,.method-links .link-list li:hover,.patient-grid>.link-list li:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 30px -14px rgb(100 54 8 / .16)}
@@ -462,7 +462,7 @@ body:has(.unit-header) .editorial-close{margin-inline:auto}
 .cw-sidebar-card h3{margin-bottom:1rem}
 .cw-sidebar-links{display:grid;list-style:none;padding:0;gap:.2rem;margin:0}
 .cw-sidebar-links a{display:block;color:var(--ink);font-size:.88rem;text-decoration:none;padding:.55rem .65rem;border-radius:5px}
-.cw-sidebar-links a:hover,.cw-sidebar-links a[aria-current]{background:var(--cw-pale);color:var(--cw-deep);font-weight:700}
+.cw-sidebar-links a:hover,.cw-sidebar-links a[aria-current]{background:var(--cw-pale);color:var(--cw-deep);font-weight:500}
 .cw-help-card{border-radius:10px;margin-top:1.25rem;background:var(--apel-green-secondary);padding:1.4rem;color:white}
 .cw-help-card h3{margin:.65rem 0 1.1rem}
 .cw-help-card .button{display:flex;width:100%;margin-top:.65rem;background:white;color:var(--brown);font-size:.86rem}
@@ -491,7 +491,7 @@ body:has(.unit-header) .editorial-close{margin-inline:auto}
 [data-gallery] figure a{display:block;overflow:hidden}
 [data-gallery] figure img{aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
 [data-gallery] figure:hover img{transform:scale(1.035)}
-[data-gallery] figcaption{font-weight:650;font-size:.8rem;min-height:44px}
+[data-gallery] figcaption{font-weight:500;font-size:.8rem;min-height:44px}
 .gallery-dialog{border:0;border-radius:12px;max-width:min(70rem,94vw);background:#fff;box-shadow:0 24px 70px #0005}
 .gallery-dialog img{max-height:70svh}
 .cw-gallery-controls{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.5rem}
@@ -551,3 +551,29 @@ body:has(.unit-header-d),body:has(.unit-header-o){
 .ss03 .ss03__chapter .ss03__veil{background:linear-gradient(90deg,rgba(45,24,4,.87),rgba(45,24,4,.52) 38%,rgba(45,24,4,.04) 90%),linear-gradient(0deg,rgba(45,24,4,.5),transparent 46%)}
 /* Archive trace remains in HTML; obsolete standalone BLOG markers are not displayed. */
 .source-block[hidden]{display:none!important}
+
+/* APEL — approved lighter Raleway hierarchy, 09 Dec 2026.
+   The variable font retains its original available range; UI uses 400/500/600. */
+:root{--apel-weight-regular:400;--apel-weight-medium:500;--apel-weight-semibold:600}
+body{font-family:Raleway,Arial,sans-serif;font-weight:var(--apel-weight-regular)}
+h1,h2,h3,h4,h5,h6,.portal-title,.cw-home-hero .carewell-hero-copy h1,
+body:has(.unit-header) .ats2-scene-title,body:has(.unit-header) .ss03__title,
+body:has(.unit-header) .ss03__title em{font-weight:var(--apel-weight-medium)}
+strong,b{font-weight:var(--apel-weight-semibold)}
+.button,button,.portal-action,.primary-navigation a,.primary-navigation summary,
+.primary-navigation > ul > li:last-child > a,.unit-header .site-utility,
+.unit-header .cw-clinic-switch,.header-subgroup > span,.locale [aria-current],
+.cw-highlight,.cw-service-link .cw-more,.cw-sidebar-links a[aria-current],
+.cw-sidebar-links a:hover,.cw-home-hero .elabel,.cw-section-heading .elabel,
+.cw-why-copy .elabel,.carewell-breadcrumb,.carewell-hero-copy .elabel,
+.guide summary,.faq summary,.carewell-form-preview label{font-weight:var(--apel-weight-medium)}
+.cw-info .cw-info-item{font-weight:var(--apel-weight-regular)}
+.cw-info .cw-info-text strong,.cw-service-link strong,
+.team-member h2,.team-member h3,.cw-doctor-card h3,.cw-contact-card h3,
+.cw-sidebar-card h3,.cw-help-card h3{font-weight:var(--apel-weight-semibold)}
+.cw-info .cw-info-text small,.cw-info .cw-info-text p,.cw-doctor-content p,
+.team-member p,.cw-contact-card p,[data-gallery] figcaption{font-weight:var(--apel-weight-regular)}
+.cw-info .cw-info-text strong,.cw-service-link strong{letter-spacing:0}
+.cw-home-hero .carewell-hero-copy h1,.interior-title h1,.treatment-cover h1,.profile-cover h1{letter-spacing:-.025em}
+.ats2-scope .ats2-scene-kicker,.ats2-scope .ats2-scene-tiny,
+.ss03__kicker,.ss03__index,.ss03__indicator,.ss03__link{font-weight:var(--apel-weight-medium)}

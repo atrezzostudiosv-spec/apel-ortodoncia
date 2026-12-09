@@ -121,6 +121,8 @@ async def run():
                       viewport: innerWidth,
                       imageErrors: [...document.images].filter(i => i.hasAttribute('src') && i.getAttribute('src') && i.complete && !i.naturalWidth).map(i => i.src),
                       font: getComputedStyle(document.body).fontFamily,
+                      heavyType: [...document.querySelectorAll("h1,h2,h3,h4,h5,h6,strong,b,.button,.primary-navigation a,.primary-navigation summary,.cw-info-text small,.cw-service-link .cw-more")].filter(e => Number(getComputedStyle(e).fontWeight)>600).map(e => e.tagName+":"+e.className+":"+getComputedStyle(e).fontWeight),
+                      heroWeights: [...document.querySelectorAll(".cw-home-hero h1,.cw-info-text strong,.cw-service-link strong")].map(e=>[e.matches("h1")?500:600,Number(getComputedStyle(e).fontWeight)]),
                       missingSplit: [...document.querySelectorAll('a[href]')].filter(a => a.origin === location.origin && a.pathname.startsWith('/apel-ortodoncia/') && a.pathname.endsWith('/') && a.pathname !== location.pathname && !a.hasAttribute('data-atz-link')).length,
                       links: [...document.querySelectorAll('a[href]')].filter(a=>a.origin===location.origin && a.pathname.startsWith('/apel-ortodoncia/') && a.pathname.endsWith('/')).map(a=>a.pathname),
                       transitionColor: getComputedStyle(document.documentElement).getPropertyValue('--atz-transition-color').trim(),
@@ -130,6 +132,8 @@ async def run():
                     if result["width"] > result["viewport"] + 2: errors.append(f"{width} horizontal overflow {path}: {result['width']}")
                     if result["imageErrors"]: errors.append(f"{width} broken images {path}: {result['imageErrors']}")
                     if "Raleway" not in result["font"]: errors.append(f"{width} incorrect font {path}")
+                    if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
+                    if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
                     for link in set(result["links"]):
                         if not (ROOT / (urllib.parse.unquote(link[len(PREFIX):])+"index.html")).is_file():
