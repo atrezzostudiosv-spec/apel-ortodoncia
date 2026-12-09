@@ -367,3 +367,85 @@ body:has(.unit-header) main > .interior-title{max-width:none;padding-inline:max(
 .carewell-form-preview label{display:grid;gap:.45rem;font-weight:600;font-size:.9rem}
 .carewell-form-preview input,.carewell-form-preview textarea{width:100%;min-height:44px;background:white;border:1px solid var(--line);border-radius:6px;color:var(--ink);font:inherit;padding:.65rem .8rem;opacity:1}
 .carewell-form-preview button:disabled{opacity:.65;cursor:not-allowed;border:0}
+
+/* CareWell ATZ-WEB-010 original component recovery: Hero.jsx, InfoBar.jsx,
+ ServicesGrid.jsx, WhyChoose.jsx, Doctors.jsx, CtaBanner.jsx and Footer.jsx. */
+body:has(.unit-header-d){--green:#b6c93d;--cw-deep:#59670b;--cw-pale:#f3f5e7}
+body:has(.unit-header-o){--green:#c1d540;--cw-deep:#59670b;--cw-pale:#f3f5e7}
+body:has(.unit-header){--ink:#333;--muted:#555;--line:#e0e0d9}
+.cw-icon,.cw-highlight-icon,.cw-card-icon,.cw-info-arrow{display:inline-flex;flex:none;align-items:center;justify-content:center;width:20px;height:20px}
+.cw-icon svg,.cw-highlight-icon svg,.cw-card-icon svg,.cw-info-arrow svg{width:100%;height:100%}
+.unit-header .site-utility{background:var(--cw-pale);min-height:36px;font-weight:600;gap:clamp(.65rem,2vw,1.5rem)}
+.cw-clinic-switch{font-weight:750;color:var(--cw-deep);text-decoration:none}
+.header-row{gap:1rem}
+.primary-navigation > ul > li > a,.primary-navigation summary{font-weight:650;font-size:.81rem}
+.primary-navigation [aria-current="page"],.header-disclosure[open]>summary{background:var(--cw-pale);color:var(--cw-deep)}
+.primary-navigation > ul > li:last-child > a{background:var(--green);color:#292b1c}
+.carewell-hero.cw-home-hero{background:white}
+.cw-home-hero .carewell-hero-inner{min-height:600px;padding-top:56px;padding-bottom:102px;gap:40px}
+.cw-home-hero .carewell-hero-copy h1{font-size:clamp(2.4rem,4.2vw,3.375rem);font-weight:750;line-height:1.15}
+.cw-home-hero .elabel,.cw-section-heading .elabel,.cw-why-copy .elabel{color:var(--cw-deep);font-weight:750;letter-spacing:.1em}
+.cw-home-hero .carewell-hero-media{height:100%;min-height:380px;background:linear-gradient(180deg,#fff,var(--cw-pale));border-radius:0;align-self:stretch;display:flex;align-items:end;justify-content:center;overflow:hidden}
+.cw-home-hero .carewell-hero-media img{width:100%;height:100%;max-height:510px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 90%,transparent 100%)}
+.cw-hero-highlights{display:flex;flex-wrap:wrap;gap:1rem 1.35rem;margin-top:2.4rem}
+.cw-highlight{display:flex;gap:.65rem;align-items:center;color:var(--ink);font-size:.84rem;font-weight:700;text-decoration:none}
+.cw-highlight-icon{height:40px;width:40px;border-radius:100%;border:1px solid var(--line);background:white;box-shadow:0 2px 6px #0000000a;padding:10px}
+.cw-info{margin-top:-86px;margin-bottom:0;background:linear-gradient(105deg,#758517,#59670b);color:white;min-height:108px;box-shadow:0 12px 30px -12px #59670b80}
+.cw-info .cw-info-item{justify-content:flex-start;align-items:flex-start;padding:1.5rem 1.25rem;gap:.85rem}
+.cw-info .cw-info-text{display:grid;gap:.35rem;font-size:.9rem;flex:1}
+.cw-info .cw-info-text small{font-size:.74rem;line-height:1.45;font-weight:500;opacity:.95}
+.cw-info .cw-info-arrow{height:16px;width:16px;margin-top:3px}
+.cw-section-heading{text-align:center;margin:0 auto 2.5rem;max-width:760px}
+.cw-section-heading h2{margin-top:.7rem}
+.cw-services-home{display:block;border:0;text-align:center;padding-top:5rem!important}
+.cw-services-home .dental-care-intro{display:block}
+.cw-services-home .dental-care-intro .reader{margin:auto;text-align:left;max-width:66ch}
+.cw-services-home .care-columns,.cw-services-home .method-links{display:block;text-align:left}
+.cw-services-home .care-columns>div,.cw-services-home .method-links>div{margin-bottom:1.5rem}
+.cw-services-home .care-columns .link-list,.cw-services-home .method-links .link-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.cw-service-link{display:flex!important;justify-content:flex-start!important;align-items:flex-start!important;gap:.85rem!important;padding:1.25rem!important;min-height:126px!important}
+.cw-service-link .cw-card-icon{height:44px;width:44px;padding:12px;border-radius:50%;background:var(--cw-pale);color:var(--cw-deep)}
+.cw-service-link .cw-service-text{display:grid;gap:.65rem;min-width:0;color:var(--ink)}
+.cw-service-link strong{font-size:.95rem;line-height:1.4}
+.cw-service-link .cw-more{display:flex;gap:.35rem;align-items:center;font-size:.76rem;color:var(--cw-deep);font-weight:700}
+.cw-more .cw-icon{height:14px;width:14px}
+.care-columns .link-list li,.method-links .link-list li,.patient-grid>.link-list li{transition:transform .2s,box-shadow .2s,border-color .2s;border-radius:10px;border:1px solid var(--line);background:#fff}
+.care-columns .link-list li:hover,.method-links .link-list li:hover,.patient-grid>.link-list li:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 30px -14px #59670b66}
+.cw-all-services{margin:1rem auto 0}
+.cw-why{background:linear-gradient(180deg,white,#f7f7f7)}
+.cw-why-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.cw-why-image{border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -20px #0005}
+.cw-why-image img{aspect-ratio:3/2;object-fit:cover}
+.cw-why-copy .reader{max-width:none}
+.cw-why-copy .button{margin-top:1.25rem;border-color:var(--cw-deep);color:var(--cw-deep)}
+.cw-doctors-home{text-align:center}
+.cw-doctor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;margin:auto;gap:1.5rem}
+.cw-doctor-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white;transition:transform .2s,box-shadow .2s}
+.cw-doctor-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px #0005}
+.cw-doctor-card figure{background:var(--cw-pale);overflow:hidden}
+.cw-doctor-card img{width:100%;height:250px;object-fit:contain;transition:transform .5s}
+.cw-doctor-card:hover img,.team-member:hover img{transform:scale(1.025)}
+.cw-doctor-content{padding:1.35rem;text-align:center}
+.cw-doctor-content .button{margin-top:1rem}
+.team-member figure{overflow:hidden}
+.team-member img{transition:transform .5s}
+.team-member .cw-profile{min-height:38px;padding:.4rem 1rem;font-size:.83rem;color:var(--cw-deep);border-color:var(--cw-deep)}
+.patient-grid>.link-list{display:grid;gap:.75rem}
+.cw-cta-wrap{padding-top:2rem;padding-bottom:3rem}
+.cw-cta{isolation:isolate;position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;border-radius:12px;background:linear-gradient(110deg,#758517,#59670b);color:white;padding:2.25rem clamp(1.5rem,5vw,4rem)}
+.cw-cta:before,.cw-cta:after{content:"";position:absolute;z-index:-1;background:#ffffff12;border-radius:100%;width:180px;height:180px}
+.cw-cta:before{left:-40px;top:-60px}.cw-cta:after{right:25%;bottom:-100px}
+.cw-cta .elabel{color:white;opacity:.9}.cw-cta-title h2{margin-top:.6rem}
+.cw-cta-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.cw-cta-actions .button{background:white;color:#414b1c}
+.cw-cta-actions .secondary{background:transparent;color:white;border:1px solid white}
+body:has(.unit-header) .editorial-close{margin-inline:auto}
+.foot{background:#f7f7f7;color:#333;border-top:1px solid var(--line)}
+.foot a{color:#333;font-size:.9rem;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot-grid img{background:transparent;padding:0}
+.foot a:focus-visible{outline-color:var(--ink)}
+@media(max-width:1050px){.cw-services-home .care-columns .link-list,.cw-services-home .method-links .link-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cw-home-hero .carewell-hero-inner{min-height:0;padding-top:2.5rem;padding-bottom:2rem;gap:1.5rem}.cw-home-hero .carewell-hero-media{min-height:0;height:340px}.cw-info{margin-top:-16px}.cw-why-layout{grid-template-columns:1fr}.cw-hero-highlights{margin-top:1.75rem}}
+@media(max-width:520px){.cw-home-hero .carewell-hero-media{height:270px}.cw-hero-highlights{gap:.65rem}.cw-highlight{font-size:.75rem;gap:.4rem}.cw-highlight-icon{width:32px;height:32px;padding:7px}.cw-info .cw-info-item{padding:1rem .75rem;gap:.5rem}.cw-info .cw-info-arrow{display:none}.cw-info .cw-info-text{font-size:.8rem}.cw-info .cw-info-text small{font-size:.7rem}.cw-services-home .care-columns .link-list,.cw-services-home .method-links .link-list{grid-template-columns:1fr}.cw-doctor-grid{grid-template-columns:1fr}.cw-service-link{min-height:96px!important}.cw-cta-actions,.cw-cta-actions .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.cw-doctor-card,.cw-doctor-card img,.team-member img,.care-columns .link-list li,.method-links .link-list li,.patient-grid>.link-list li{transition:none!important;transform:none!important}}

@@ -115,7 +115,7 @@ async def run():
                     result = await page.evaluate("""() => ({
                       width: document.documentElement.scrollWidth,
                       viewport: innerWidth,
-                      imageErrors: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src),
+                      imageErrors: [...document.images].filter(i => i.hasAttribute('src') && i.getAttribute('src') && i.complete && !i.naturalWidth).map(i => i.src),
                       font: getComputedStyle(document.body).fontFamily,
                       missingSplit: [...document.querySelectorAll('a[href]')].filter(a => a.origin === location.origin && a.pathname.startsWith('/apel-ortodoncia/') && a.pathname.endsWith('/') && a.pathname !== location.pathname && !a.hasAttribute('data-atz-link')).length,
                       enabledFields: [...document.querySelectorAll('.carewell-form-preview input,.carewell-form-preview textarea,.carewell-form-preview button')].filter(x=>!x.matches(':disabled')).length
@@ -126,6 +126,13 @@ async def run():
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
                     if result["enabledFields"]: errors.append(f"{width} enabled preview form {path}")
                     if browser_errors: errors.append(f"{width} JS {path}: {browser_errors}")
+                    if await page.locator("[data-gallery-photo]").count():
+                        trigger = page.locator("[data-gallery-photo]").first
+                        await trigger.click()
+                        await page.locator("dialog[open] img").wait_for(state="visible")
+                        await page.locator("dialog[open] img").evaluate("(i)=>i.decode()")
+                        await page.keyboard.press("Escape")
+                        if await page.locator("dialog[open]").count(): errors.append(f"{width} gallery close {path}")
                     if path in samples:
                         await page.screenshot(path=str(OUT / (str(width)+"-"+path.replace("/","_")+".png")),full_page=True,animations="disabled",timeout=20000)
                 except Exception as exc:

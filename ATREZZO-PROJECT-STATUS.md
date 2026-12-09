@@ -92,3 +92,6 @@ Se incorporan prototipos visuales de formulario en las nueve rutas de contacto/c
 
 ## Rectificación de referencia visual — 09/12/2026
 El usuario indica que el diseño desarrollado en APP ATREZZO es la referencia obligatoria, ya basado en CareWell. Se localiza su artefacto privado verificado, commit y CSS exactos en CAREWELL-PROVENANCE.md. La adaptación independiente previa no se considera referencia visual final. No fusionar hasta adaptar y cotejar el diseño existente, conservar las 141 rutas y verificar en navegador. No modificar APP ATREZZO ni publicar material privado.
+
+## Design direction superseded by user — 2026-12-09
+APP is the verified content and structural source, NOT a binding visual design. Library ATZ-WEB-010 CareWell original is the main design authority. Recover Hero highlights, overlapping icon InfoBar, four-column ServiceCard grid, WhyChoose split photo/copy, Doctors cards, CTA banner and light footer. Existing ATZ narrative retained after core homepage sequence. No invented testimonial, medical stats, opening hours, social links or patient claims. StatsBar and Testimonials deferred for lack of confirmed equivalent content. Use original public assets only. Preserve all original route and source block IDs. Current redesign is subject to browser QA and visual review; prior APP reference note above is superseded.
