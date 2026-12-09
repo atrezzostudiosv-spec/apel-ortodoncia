@@ -556,3 +556,49 @@ if (main?.classList.contains('portal-grid')) {
   main.classList.add('atz-portal-hero');
   for(const panel of main.querySelectorAll(':scope > a'))panel.classList.add('atz-portal-panel');
 }
+
+
+// ATREZZO header final layout. Run after the existing navigation consumers:
+// keep their semantic source links and original content sections unchanged.
+if (nav) {
+  const header = nav.closest('.unit-header');
+  const row = nav.closest('.header-row');
+  const list = nav.querySelector(':scope > ul');
+  const logo = row.querySelector('.header-logo');
+  const dental = header.classList.contains('unit-header-d');
+  const lang = document.documentElement.lang;
+  const labels = ({es:{home:'Inicio',contact:'Contacto',book:'Reserva tu cita'},en:{home:'Home',contact:'Contact',book:'Book an appointment'},de:{home:'Startseite',contact:'Kontakt',book:'Termin vereinbaren'}})[lang];
+  const items = [...list.querySelectorAll(':scope > li')];
+  const home = items.find(li=>li.firstElementChild?.matches('a') && li.firstElementChild.pathname === logo.pathname);
+  const oldBooking = items[items.length-1]?.querySelector(':scope > a');
+  if (labels && home && oldBooking) {
+    const locale = lang === 'es' ? '' : lang+'/';
+    const contactPath = siteRoot.pathname + locale + (dental?'dental/':'') +
+      (dental ? ({es:'contacto/',en:'contact/',de:'kontakt/'})[lang] :
+       ({es:'ortodoncia/contacto/',en:'orthodontics/contact/',de:'kieferorthopaedie/kontakt/'})[lang]);
+    const brand = logo.querySelector('img')?.alt || '';
+    logo.setAttribute('aria-label',brand+' — '+labels.home);
+    if (location.pathname===logo.pathname) logo.setAttribute('aria-current','page');
+    const cta = oldBooking.cloneNode(false);
+    cta.className = 'header-book-cta';
+    cta.textContent = labels.book;
+    cta.removeAttribute('aria-current');
+    cta.dataset.atzLink = '';cta.dataset.atzEffect = 'split';
+    if (dental) {
+      // Existing appointments page remains the booking destination.
+      oldBooking.href = contactPath;
+    } else {
+      // Orthodontics currently uses its contact page for appointment requests.
+      // No new booking service, contact information or active form is invented.
+      cta.href = oldBooking.href;
+    }
+    oldBooking.textContent = labels.contact;
+    oldBooking.classList.add('header-contact-link');
+    oldBooking.dataset.atzLink = '';oldBooking.dataset.atzEffect = 'split';
+    if (location.pathname===oldBooking.pathname) oldBooking.setAttribute('aria-current','page');
+    else oldBooking.removeAttribute('aria-current');
+    home.remove();
+    row.append(cta);
+    header.dataset.atzHeader = '';
+  }
+}
