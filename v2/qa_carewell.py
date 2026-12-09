@@ -61,6 +61,7 @@ for path, doc in parsed.items():
     if sorted(doc.alternates) != ["de","en","es"]:
         errors.append(f"Hreflang: {path}")
     for value in doc.refs:
+        if "apelortodoncia.blogspot.com" in value: errors.append(f"Obsolete blog link: {path}")
         if not (value.startswith(PREFIX) or value.startswith("#")): continue
         link_count += 1
         url = urllib.parse.urlsplit(value)
@@ -122,6 +123,8 @@ async def run():
                       font: getComputedStyle(document.body).fontFamily,
                       missingSplit: [...document.querySelectorAll('a[href]')].filter(a => a.origin === location.origin && a.pathname.startsWith('/apel-ortodoncia/') && a.pathname.endsWith('/') && a.pathname !== location.pathname && !a.hasAttribute('data-atz-link')).length,
                       links: [...document.querySelectorAll('a[href]')].filter(a=>a.origin===location.origin && a.pathname.startsWith('/apel-ortodoncia/') && a.pathname.endsWith('/')).map(a=>a.pathname),
+                      transitionColor: getComputedStyle(document.documentElement).getPropertyValue('--atz-transition-color').trim(),
+                      blogLinks: document.querySelectorAll('a[href*="apelortodoncia.blogspot.com"]').length,
                       enabledFields: [...document.querySelectorAll('.carewell-form-preview input,.carewell-form-preview textarea,.carewell-form-preview button')].filter(x=>!x.matches(':disabled')).length
                     })""")
                     if result["width"] > result["viewport"] + 2: errors.append(f"{width} horizontal overflow {path}: {result['width']}")
@@ -134,6 +137,7 @@ async def run():
                     if path in ("dental/index.html","ortodoncia/index.html","en/dental/index.html","en/orthodontics/index.html","de/dental/index.html","de/kieferorthopaedie/index.html"):
                         for component in (".cw-home-hero",".cw-hero-highlights",".cw-info",".cw-services-home",".cw-why",".cw-cta"):
                             if await page.locator(component).count() != 1: errors.append(f"{width} missing or duplicate component {path}: {component}")
+                    if result["blogLinks"]: errors.append(f"{width} blog still linked {path}")
                     if result["enabledFields"]: errors.append(f"{width} enabled preview form {path}")
                     if browser_errors: errors.append(f"{width} JS {path}: {browser_errors}")
                     if await page.locator("[data-gallery-photo]").count():

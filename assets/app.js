@@ -35,7 +35,7 @@ for (const link of document.querySelectorAll('a[href]')) {
 if (window.AtrezzoTransitions) {
   new window.AtrezzoTransitions({
     defaultEffect: 'split',
-    coverColor: '#643608',
+    coverColor: '#c0d72b',
     coverMs: 480,
     revealMs: 560,
     showLabel: false,
