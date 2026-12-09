@@ -3,6 +3,7 @@ TITLES = {
     "portal": ("APEL Dental · APEL Ortodoncia",) * 3,
     "o-home": ("APEL Ortodoncia", "APEL Orthodontics", "APEL Kieferorthopädie"),
     "o-doctores": ("Los doctores Apel", "The Apel doctors", "Das Ärztepaar Apel"),
+    "d-andre": ("Dr. Carlos André Apel",) * 3,
     "o-andre": ("Dr. Carlos André Apel",) * 3,
     "o-staff": ("Equipo de Ortodoncia", "Orthodontic team", "Kieferorthopädisches Team"),
     "o-filosofia": ("Filosofía de nuestra clínica", "Our clinic’s philosophy", "Unsere Praxisphilosophie"),

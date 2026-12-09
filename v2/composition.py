@@ -42,6 +42,7 @@ DENTAL_CHAPTERS = (
 )
 
 PORTRAITS = {
+    "d-andre": "o-office",
     "o-andre": "o-office",
     "d-veronica": "d-veronica",
     "d-minerva": "d-minerva",

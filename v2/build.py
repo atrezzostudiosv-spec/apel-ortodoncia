@@ -12,6 +12,7 @@ from PIL import Image, ImageOps
 
 from composition import DENTAL_CHAPTERS, ORTHO_CHAPTERS, PORTRAITS
 from labels import LANGUAGES, TITLES, UI, localize
+from dental_profile import add_dental_andre
 from navigation import DENTAL_DIRECT, DENTAL_ESTHETICS, DENTAL_PEOPLE, ORTHO_CLINIC, ORTHO_TREATMENTS
 
 CODE = Path(__file__).resolve().parent
@@ -58,6 +59,7 @@ class Site:
         self.evidence = package / "qa/v2-preflight"
         self.pages = read_json(self.editorial / "master-es.json")
         self.plan = read_json(self.editorial / "visual-plan.json")
+        add_dental_andre(self.pages, self.plan)
         self.translations = read_json(self.editorial / "translations-draft.json")["entries"]
         self.atz = {entry["id"]: entry for entry in read_json(self.evidence / "component-provenance.json")}
         self.restored = read_json(CODE / "content-restoration.json")["assets"]
@@ -116,6 +118,8 @@ class Site:
                 f'width="{entry["width"]}" height="{entry["height"]}" style="{focus}" {load}>')
 
     def link(self, page_id, lang, label=None, attributes=""):
+        if page_id == "o-andre" and getattr(self, "active_page", "").startswith("d-"):
+            page_id = "d-andre"
         label = self.title(page_id, lang) if label is None else label
         return f'<a href="{self.path(page_id, lang)}" {attributes}>{label}</a>'
 
@@ -549,6 +553,7 @@ class Site:
         )
 
     def render(self, page_id, lang):
+        self.active_page = page_id
         portal = page_id == "portal"
         unit = page_id[0]
         styles = ["page-transitions/atrezzo-transitions.css"]
@@ -624,7 +629,7 @@ def main():
         site = Site(package, Path(staging), args.fonts, args.prefix, args.public_review)
         site.build(args.pilot)
         Path(staging).rename(output)
-    print(f"{9 if args.pilot else 141} routes built at {output}")
+    print(f"{9 if args.pilot else 144} routes built at {output}")
 
 if __name__ == "__main__":
     main()
