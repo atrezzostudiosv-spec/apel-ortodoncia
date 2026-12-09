@@ -21,7 +21,8 @@ for (const [id, file] of Object.entries(modules)) {
 // retains its own same-document, modifier-key, download and reduced-motion guards.
 const siteRoot = new URL('../', import.meta.url);
 for (const link of document.querySelectorAll('a[href]')) {
-  const url = new URL(link.href, location.href);
+  let url;
+  try { url = new URL(link.href, location.href); } catch { continue; }
   if (url.origin === siteRoot.origin &&
       url.pathname.startsWith(siteRoot.pathname) &&
       !url.pathname.startsWith(siteRoot.pathname + 'assets/') &&
@@ -151,4 +152,67 @@ if (nav) {
   const onScroll = () => header.classList.toggle('carewell-scrolled', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, {passive:true});
+}
+
+// CareWell PageHero: contextual breadcrumb sourced from the current unit's
+// existing navigation and the real page title, never from demo content.
+const main = document.querySelector('main');
+if (main && nav) {
+  const title = main.querySelector('.interior-title h1, .treatment-cover h1, .profile-cover h1');
+  const home = nav.querySelector(':scope > ul > li:first-child > a');
+  if (title && home) {
+    const labels = { es:'Ruta de navegación', en:'Breadcrumb', de:'Brotkrumennavigation' };
+    const crumb = document.createElement('nav');
+    crumb.className = 'carewell-breadcrumb';
+    crumb.setAttribute('aria-label', labels[document.documentElement.lang] || labels.es);
+    const link = home.cloneNode(true);
+    link.removeAttribute('aria-current');
+    const separator = document.createElement('span');
+    separator.setAttribute('aria-hidden', 'true');
+    separator.textContent = '›';
+    const current = document.createElement('span');
+    current.setAttribute('aria-current', 'page');
+    current.textContent = title.textContent;
+    crumb.append(link, separator, current);
+    title.before(crumb);
+  }
+  // CareWell ServiceDetail: article first, related navigation card second.
+  // Existing content, anchors and accessibility remain intact.
+  for (const section of main.querySelectorAll('.treatment-reading, .profile-history')) {
+    const article = section.querySelector(':scope > article');
+    if (article) section.prepend(article);
+  }
+  // CareWell ServiceCard: preserve the original list/anchors and turn each
+  // service item into a navigable card, no fabricated descriptions or icons.
+  for (const list of main.querySelectorAll('.care-columns .link-list, .method-links .link-list')) {
+    list.classList.add('carewell-services-grid');
+  }
+  // CareWell InfoBar: four actual APEL destinations (not fictional hours,
+  // emergency availability, or contact details). Reuses marked Split links.
+  const hero = main.querySelector('.carewell-hero');
+  if (hero) {
+    const items = [...nav.querySelectorAll(':scope > ul > li')];
+    const dental = nav.closest('.unit-header').classList.contains('unit-header-d');
+    const indexes = dental ? [1,2,3,5] : [1,2,3,9];
+    const labels = {es:'Accesos rápidos',en:'Quick links',de:'Schnellzugriff'};
+    const bar = document.createElement('nav');
+    bar.className = 'carewell-info-bar';
+    bar.setAttribute('aria-label', labels[document.documentElement.lang] || labels.es);
+    for (const index of indexes) {
+      const item = items[index];
+      if (!item) continue;
+      const candidates = [...item.querySelectorAll('a[href]')];
+      const first = candidates.reduce((shortest, candidate) =>
+        !shortest || candidate.pathname.length < shortest.pathname.length ? candidate : shortest, null);
+      if (!first) continue;
+      const link = first.cloneNode(true);
+      link.removeAttribute('aria-current');
+      const arrow = document.createElement('span');
+      arrow.textContent = '→';
+      arrow.setAttribute('aria-hidden', 'true');
+      link.append(arrow);
+      bar.append(link);
+    }
+    if (bar.childElementCount === 4) hero.after(bar);
+  }
 }

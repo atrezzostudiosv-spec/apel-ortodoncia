@@ -356,12 +356,13 @@ class Site:
     def ortho_home(self, lang):
         page = "o-home"
         sections = self.pages[page]["sections"]
+        outline = 'class="button secondary"'
         return (
             f'<section class="ortho-entry carewell-hero" data-scene="O1"><div class="carewell-hero-inner">'
             f'<div class="carewell-hero-copy"><h1>{self.title(page, lang)}</h1>'
             f'<p class="motto">{self.text("motto", lang)}</p><div class="action-row">'
             f'{self.link("o-contacto", lang, attributes="class=button")}'
-            f'{self.link("o-tratamientos", lang, attributes="class=button")}</div></div>'
+            f'{self.link("o-tratamientos", lang, attributes=outline)}</div></div>'
             f'<figure class="carewell-hero-media">{self.img("o-room", lang, eager=True)}</figure></div></section>'
             f'<section class="wrap section ortho-method" data-scene="O2"><div class="reader">'
             f'{self.source_notice(lang)}{self.blocks(page, lang, sections[:4])}</div>'

@@ -207,8 +207,7 @@ main:focus {outline:none}
 .reader .source-illustration {margin:1rem 0 1.25rem}
 .reader .source-illustration img {width:100%;height:auto}
 
-/* ATZ-WEB-010 v1: static adaptation of CareWell Navbar, Hero, ServiceCard,
-   DoctorCard and button composition. Original APEL logos/colours and photos. */
+/* ATZ-WEB-010 v1: static adaptation of CareWell Navbar, Hero and button composition. Original APEL logos/colours and photos. */
 @font-face{font-family:Raleway;src:url("fonts/raleway-variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
 :root{font-family:Raleway,Arial,sans-serif}
 .portal-title,.motto,.ortho-title h1,.profile-cover h1,.dental-entry-inner h1,.interior-title h1,.treatment-cover h1{font-family:Raleway,Arial,sans-serif}
@@ -255,3 +254,107 @@ h1,h2,h3{font-weight:700;letter-spacing:-.025em}
 @media(max-width:480px){
  .carewell-hero-copy .action-row .button{width:100%}
 }
+
+/* CareWell family compositions, using existing semantic APEL markup. */
+body:has(.unit-header-o){--green:var(--green-o)}
+button,input,select,textarea{font-family:inherit}
+.unit-header:not([data-carewell-nav]){position:relative}
+body:has(.unit-header){--gutter:clamp(16px,3vw,32px);--measure:75ch}
+body:has(.unit-header) .wrap{max-width:1280px}
+body:has(.unit-header) .section{padding-block:clamp(2.5rem,5vw,5rem)}
+body:has(.unit-header) .reading-section{padding-block:clamp(2rem,4vw,4rem)}
+body:has(.unit-header) h2{font-size:clamp(1.5rem,2.4vw,2.125rem)}
+body:has(.unit-header) h3{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+body:has(.unit-header) .reader h2{font-size:clamp(1.35rem,2vw,1.75rem)}
+body:has(.unit-header) .reader h3{font-size:clamp(1.08rem,1.7vw,1.25rem)}
+body:has(.unit-header) .reader{line-height:1.75}
+body:has(.unit-header) [id]{scroll-margin-top:9rem}
+.carewell-info-bar{position:relative;z-index:2;max-width:1216px;margin:-1rem auto 1.5rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:12px;background:var(--brown);color:white;box-shadow:0 12px 30px -14px rgb(34 34 34 / .3)}
+.carewell-info-bar a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.35rem;color:white;text-decoration:none;font-size:.95rem;font-weight:700;min-height:64px}
+.carewell-info-bar a+a{border-inline-start:1px solid rgb(255 255 255 / .25)}
+.carewell-info-bar a:hover,.carewell-info-bar a:focus-visible{background:rgb(255 255 255 / .1)}
+.carewell-info-bar a:focus-visible{outline-offset:-4px;outline-color:white}
+.carewell-info-bar a span{font-size:1.3rem}
+.carewell-breadcrumb{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;color:var(--muted);font-size:.8rem;font-weight:600;margin-bottom:.75rem}
+.carewell-breadcrumb a{text-decoration:none}
+.carewell-breadcrumb a:hover{text-decoration:underline}
+.carewell-breadcrumb [aria-current]{color:var(--ink)}
+/* PageHero: calm background, responsive headline and breadcrumb. */
+body:has(.unit-header) main > .soft:has(>.interior-title),
+body:has(.unit-header) main > .patient-hero,
+body:has(.unit-header) main > .treatment-cover,
+body:has(.unit-header) main > .interior-title{background:linear-gradient(125deg,var(--soft),white 65%,color-mix(in srgb,var(--green) 14%,white));position:relative}
+body:has(.unit-header) main > .interior-title{max-width:none;padding-inline:max(var(--gutter),calc((100% - 1216px)/2))}
+.interior-title,.treatment-cover-inner{padding-block:clamp(2.5rem,5.5vw,5rem)}
+.interior-title h1,.treatment-cover h1,.profile-cover h1{font-size:clamp(2rem,3.8vw,3rem);line-height:1.15}
+.treatment-cover-inner > div > a{font-size:.85rem}
+.treatment-cover-inner .button{flex-shrink:0}
+/* ServicesGrid: use original list items as cards rather than duplicating content. */
+.care-columns,.method-links{gap:1.5rem}
+.care-columns > div,.method-links > div{min-width:0}
+.care-columns .link-list,.method-links .link-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.care-columns .link-list li,.method-links .link-list li{border:1px solid var(--line);border-radius:8px;background:white;min-width:0}
+.care-columns .link-list a,.method-links .link-list a{min-height:76px;padding:1rem;font-weight:700;line-height:1.35;font-size:.93rem}
+.care-columns .link-list li:hover,.method-links .link-list li:hover{box-shadow:0 8px 22px -12px rgb(34 34 34 / .25);border-color:var(--brown)}
+.method-links{border:0;padding:0}
+/* ServiceDetail: two-column content and sidebar, native anchors. */
+.article-layout{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(1.5rem,4vw,3rem)}
+.article-layout > article{grid-column:1;grid-row:1;max-width:var(--measure)}
+.article-layout > aside,.article-layout > nav{grid-column:2;grid-row:1}
+.article-layout > aside,.article-layout > .toc{border:1px solid var(--line);border-radius:8px;background:white;padding:1.35rem}
+.article-layout > aside > .toc{border:0;padding:0}
+.toc a{font-size:.86rem}
+.toc a:hover{text-decoration:underline}
+.profile-cover-inner figure,.clinic-cover,.picture-list figure{border-radius:12px;overflow:hidden}
+.profile-cover-inner figure{background:var(--soft)}
+/* Doctors grid from DoctorCard: actual portraits and existing biographies. */
+.team-list,#dental-team .team-list{max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;align-items:start}
+.team-list > .team-context,.team-list > .link-list{grid-column:1/-1}
+.team-list .team-member,#dental-team .team-member,#dental-team .team-member:nth-child(-n+2),#dental-team .team-member:nth-child(n+3){display:block;grid-column:auto;border:1px solid var(--line);border-radius:10px;background:white;overflow:hidden;padding:0;min-width:0}
+.team-list .team-member figure{margin:0;background:var(--soft);width:100%}
+.team-list .team-member img,#dental-team .team-member img{aspect-ratio:4/3;width:100%;object-fit:contain;object-position:center}
+.team-list .team-member > div,#dental-team .team-member > div{padding:1.2rem;text-align:center}
+.team-list .team-member h3,#dental-team .team-member h3{font-size:1.1rem}
+.team-list .team-member p{font-size:.9rem}
+.team-list .team-member h3 a{text-decoration:none}
+.team-list .team-member h3 a:hover{text-decoration:underline}
+.team-list .team-member:hover{box-shadow:0 12px 30px -18px rgb(34 34 34 / .25)}
+/* Gallery, FAQ, contact and existing native tools. */
+.picture-list{grid-template-columns:repeat(3,minmax(0,1fr));margin-block:1.5rem}
+.picture-list figure{border:1px solid var(--line);background:white}
+.picture-list figure img{aspect-ratio:3/2;object-fit:contain;background:var(--soft)}
+.picture-list figcaption{padding:.75rem 1rem;margin:0;font-size:.86rem}
+.faq{border:1px solid var(--line);border-radius:8px;padding:1rem 1.15rem;margin:.75rem 0;background:white}
+.faq summary{font-weight:700}
+.faq[open]{border-color:var(--brown)}
+.patient-detail .reader{max-width:60rem;margin-inline:auto}
+.contact-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.5rem}
+.contact-layout > div,.contact-layout > article,.studio-fieldset{background:white;border:1px solid var(--line);border-radius:10px;padding:clamp(1rem,3vw,2rem)}
+.studio-controls select,.studio-controls button{border:1px solid var(--line);border-radius:6px;padding:.5rem .75rem;background:white;color:var(--ink)}
+.studio-controls button:hover{background:var(--soft)}
+.editorial-close{background:var(--soft);border-radius:12px}
+.foot{background:var(--brown);color:white}
+.foot a{color:white}
+.foot-grid img{background:white;border-radius:4px;padding:.35rem}
+.foot a:focus-visible{outline-color:white}
+.ats2-scope,.ats2-scene-title,.ss03__title,.ss03__text,.ss03__kicker,.ss03__subline,.ss03__link,.ss03__index,.ss03__indicator{font-family:Raleway,Arial,sans-serif}
+@media(max-width:1279px){.carewell-info-bar{margin-inline:var(--gutter)}}
+@media(max-width:1000px){
+  .carewell-info-bar{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+  .carewell-info-bar a:nth-child(3){border-inline-start:0}
+  .carewell-info-bar a:nth-child(n+3){border-top:1px solid rgb(255 255 255 / .25)}
+  .team-list,#dental-team .team-list,.picture-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .method-links .link-list{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .article-layout,.contact-layout,.care-columns{grid-template-columns:1fr}
+  .article-layout > article,.article-layout > aside,.article-layout > nav{grid-column:auto;grid-row:auto}
+  .care-columns .link-list,.method-links .link-list{grid-template-columns:1fr}
+  .team-list,#dental-team .team-list,.picture-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .team-list .team-member > div,#dental-team .team-member > div{padding:.75rem}
+}
+@media(max-width:480px){
+  .team-list,#dental-team .team-list,.picture-list{grid-template-columns:1fr}
+  .carewell-info-bar a{font-size:.85rem;padding:.85rem;min-height:58px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
