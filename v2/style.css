@@ -390,7 +390,7 @@ body:has(.unit-header){--ink:#333;--muted:#555;--line:#e0e0d9}
 .cw-hero-highlights{display:flex;flex-wrap:wrap;gap:1rem 1.35rem;margin-top:2.4rem}
 .cw-highlight{display:flex;gap:.65rem;align-items:center;color:var(--ink);font-size:.84rem;font-weight:700;text-decoration:none}
 .cw-highlight-icon{height:40px;width:40px;border-radius:100%;border:1px solid var(--line);background:white;box-shadow:0 2px 6px #0000000a;padding:10px}
-.cw-info{margin-top:-86px;margin-bottom:0;background:linear-gradient(105deg,#758517,#59670b);color:white;min-height:108px;box-shadow:0 12px 30px -12px #59670b80}
+.cw-info{margin-top:-86px;margin-bottom:0;background:var(--apel-green-secondary);color:white;min-height:108px;box-shadow:0 12px 30px -12px rgb(100 54 8 / .18)}
 .cw-info .cw-info-item{justify-content:flex-start;align-items:flex-start;padding:1.5rem 1.25rem;gap:.85rem}
 .cw-info .cw-info-text{display:grid;gap:.35rem;font-size:.9rem;flex:1}
 .cw-info .cw-info-text small{font-size:.74rem;line-height:1.45;font-weight:500;opacity:.95}
@@ -410,7 +410,7 @@ body:has(.unit-header){--ink:#333;--muted:#555;--line:#e0e0d9}
 .cw-service-link .cw-more{display:flex;gap:.35rem;align-items:center;font-size:.76rem;color:var(--cw-deep);font-weight:700}
 .cw-more .cw-icon{height:14px;width:14px}
 .care-columns .link-list li,.method-links .link-list li,.patient-grid>.link-list li{transition:transform .2s,box-shadow .2s,border-color .2s;border-radius:10px;border:1px solid var(--line);background:#fff}
-.care-columns .link-list li:hover,.method-links .link-list li:hover,.patient-grid>.link-list li:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 30px -14px #59670b66}
+.care-columns .link-list li:hover,.method-links .link-list li:hover,.patient-grid>.link-list li:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 30px -14px rgb(100 54 8 / .16)}
 .cw-all-services{margin:1rem auto 0}
 .cw-why{background:linear-gradient(180deg,white,#f7f7f7)}
 .cw-why-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
@@ -432,12 +432,12 @@ body:has(.unit-header){--ink:#333;--muted:#555;--line:#e0e0d9}
 .team-member .cw-profile{min-height:38px;padding:.4rem 1rem;font-size:.83rem;color:var(--cw-deep);border-color:var(--cw-deep)}
 .patient-grid>.link-list{display:grid;gap:.75rem}
 .cw-cta-wrap{padding-top:2rem;padding-bottom:3rem}
-.cw-cta{isolation:isolate;position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;border-radius:12px;background:linear-gradient(110deg,#758517,#59670b);color:white;padding:2.25rem clamp(1.5rem,5vw,4rem)}
+.cw-cta{isolation:isolate;position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;border-radius:12px;background:var(--apel-green-secondary);color:white;padding:2.25rem clamp(1.5rem,5vw,4rem)}
 .cw-cta:before,.cw-cta:after{content:"";position:absolute;z-index:-1;background:#ffffff12;border-radius:100%;width:180px;height:180px}
 .cw-cta:before{left:-40px;top:-60px}.cw-cta:after{right:25%;bottom:-100px}
 .cw-cta .elabel{color:white;opacity:.9}.cw-cta-title h2{margin-top:.6rem}
 .cw-cta-actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.cw-cta-actions .button{background:white;color:#414b1c}
+.cw-cta-actions .button{background:white;color:var(--brown)}
 .cw-cta-actions .secondary{background:transparent;color:white;border:1px solid white}
 body:has(.unit-header) .editorial-close{margin-inline:auto}
 .foot{background:#f7f7f7;color:#333;border-top:1px solid var(--line)}
@@ -463,9 +463,9 @@ body:has(.unit-header) .editorial-close{margin-inline:auto}
 .cw-sidebar-links{display:grid;list-style:none;padding:0;gap:.2rem;margin:0}
 .cw-sidebar-links a{display:block;color:var(--ink);font-size:.88rem;text-decoration:none;padding:.55rem .65rem;border-radius:5px}
 .cw-sidebar-links a:hover,.cw-sidebar-links a[aria-current]{background:var(--cw-pale);color:var(--cw-deep);font-weight:700}
-.cw-help-card{border-radius:10px;margin-top:1.25rem;background:linear-gradient(120deg,#758517,#59670b);padding:1.4rem;color:white}
+.cw-help-card{border-radius:10px;margin-top:1.25rem;background:var(--apel-green-secondary);padding:1.4rem;color:white}
 .cw-help-card h3{margin:.65rem 0 1.1rem}
-.cw-help-card .button{display:flex;width:100%;margin-top:.65rem;background:white;color:#414b1c;font-size:.86rem}
+.cw-help-card .button{display:flex;width:100%;margin-top:.65rem;background:white;color:var(--brown);font-size:.86rem}
 .cw-help-card .secondary{background:transparent;color:white;border:1px solid white}
 .cw-about-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
 .cw-about-layout .clinic-cover{height:auto;max-height:none;align-self:start;margin:0;border-radius:12px;box-shadow:0 18px 40px -20px #0005}
@@ -505,3 +505,49 @@ body:has(.unit-header) .editorial-close{margin-inline:auto}
 @media(max-width:760px){.cw-about-layout,.cw-faq-layout{grid-template-columns:1fr}.cw-about-layout aside{grid-column:auto}.cw-faq-help{position:static}[data-gallery].picture-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.foot-grid{grid-template-columns:1fr;gap:1.5rem}.cw-contact-cards{grid-template-columns:1fr;margin-top:1.5rem}.cw-contact-card{padding:1.15rem}}
 @media(prefers-reduced-motion:reduce){[data-gallery] figure img{transition:none!important;transform:none!important}}
+
+/* APEL — brand palette adjustment, 09 Dec 2026.
+   Two sampled greens, white and existing brand brown. Existing header colors
+   deliberately retained. Original photos, logos and ATZ engines untouched. */
+:root{
+ --apel-green-primary:#c0d72b;
+ --apel-green-secondary:#acbf2e;
+ --apel-white:#fff;
+ --brown:#643608;
+ --atz-transition-color:var(--apel-green-primary);
+ --green:var(--apel-green-primary);
+ --green-o:var(--apel-green-secondary);
+ --paper:var(--apel-white);
+}
+body:has(.unit-header-d),body:has(.unit-header-o){
+ --green:var(--apel-green-primary);
+ --green-o:var(--apel-green-secondary);
+ --cw-deep:var(--brown);
+ --cw-pale:color-mix(in srgb,var(--apel-green-primary) 8%,white);
+}
+/* Keep the already approved utility bar and nav states exactly as before. */
+.unit-header{--ink:#333;--muted:#555;--cw-deep:#59670b;--cw-pale:#f3f5e7}
+.unit-header-d{--green:#b6c93d}
+.unit-header-o{--green:#c1d540}
+.cw-info,.cw-cta,.cw-help-card{background:var(--apel-green-secondary);color:var(--brown)}
+.cw-info .cw-info-item,.cw-info .cw-info-item span,.cw-info .cw-info-item small{color:var(--brown)}
+.cw-info a+a{border-color:rgb(100 54 8 / .22)}
+.cw-info .cw-info-item:focus-visible{outline-color:var(--brown)}
+.cw-cta .elabel{color:var(--brown);opacity:1}
+.cw-cta-actions .button,.cw-help-card .button{background:white;color:var(--brown)}
+.cw-cta-actions .secondary,.cw-help-card .secondary{background:transparent;color:var(--brown);border-color:var(--brown)}
+.cw-cta:before,.cw-cta:after{background:rgb(255 255 255 / .15)}
+.cw-service-link .cw-more,.carewell-breadcrumb [aria-current],.cw-footer-contact a .cw-icon{color:var(--brown)}
+.cw-why{background:white}
+.foot{background:white;border-top:2px solid var(--apel-green-secondary)}
+.ats2-scope{--ats2-black:var(--brown);--ats2-paper:white;--ats2-cream:white;--ats2-silver:var(--apel-green-primary);--ats2-accent:var(--apel-green-primary)}
+.ats2-scope :focus-visible{outline-color:var(--apel-green-primary)}
+.ats2-handoff-layout{background:var(--brown)}
+.ats2-handoff-pane::after{background:linear-gradient(90deg,rgba(45,24,4,.78),transparent 72%),linear-gradient(0deg,rgba(45,24,4,.55),transparent 58%)}
+.ss03{--ss-ink:var(--brown);--ss-milk:white;--ss-accent:var(--apel-green-primary);background:var(--brown)}
+.ss03__kicker,.ss03__index{color:white}
+.ss03__title em,.ss03__link:hover,.ss03__link:focus-visible{color:var(--apel-green-primary)}
+.ss03__link:focus-visible{outline-color:var(--apel-green-primary)}
+.ss03 .ss03__chapter .ss03__veil{background:linear-gradient(90deg,rgba(45,24,4,.87),rgba(45,24,4,.52) 38%,rgba(45,24,4,.04) 90%),linear-gradient(0deg,rgba(45,24,4,.5),transparent 46%)}
+/* Archive trace remains in HTML; obsolete standalone BLOG markers are not displayed. */
+.source-block[hidden]{display:none!important}

@@ -12,7 +12,7 @@ from PIL import Image, ImageOps
 
 from composition import DENTAL_CHAPTERS, ORTHO_CHAPTERS, PORTRAITS
 from labels import LANGUAGES, TITLES, UI, localize
-from navigation import BLOG, DENTAL_DIRECT, DENTAL_ESTHETICS, DENTAL_PEOPLE, ORTHO_CLINIC, ORTHO_TREATMENTS
+from navigation import DENTAL_DIRECT, DENTAL_ESTHETICS, DENTAL_PEOPLE, ORTHO_CLINIC, ORTHO_TREATMENTS
 
 CODE = Path(__file__).resolve().parent
 PILOT = ("portal", "o-home", "d-home")
@@ -230,7 +230,6 @@ class Site:
                 item("o-ligas"),
                 labeled("o-sos", "nav_sos"),
                 labeled("o-faq", "nav_faq"),
-                f'<a href="{BLOG}">Blog</a>',
                 item("d-home"),
                 labeled("o-contacto", "contact"),
             )
@@ -307,7 +306,8 @@ class Site:
                 elif tag not in {"p", "address"}:
                     tag = "p"
                 kind = "source-block source-date" if date_label else "source-block"
-                blocks.append(f'<{tag} class="{kind}" data-apel-block="{trace}">{label}</{tag}>')
+                hidden = ' hidden' if part['es'].strip().casefold() == 'blog' else ''
+                blocks.append(f'<{tag} class="{kind}" data-apel-block="{trace}"{hidden}>{label}</{tag}>')
                 slug = {"o-aparatos": "tipos-de-aparatos", "o-sos": "sos"}.get(page_id)
                 if slug:
                     for item in self.restored:
