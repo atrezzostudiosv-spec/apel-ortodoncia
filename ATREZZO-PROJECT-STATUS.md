@@ -98,3 +98,6 @@ APP is the verified content and structural source, NOT a binding visual design. 
 
 ## Ajuste cromático — 09/12/2026
 El usuario limita la paleta de marca a dos verdes tomados de sus capturas (aproximaciones por compresión WebP: #C0D72B y #ACBF2E), blanco #FFFFFF y café existente #643608. Se conservan expresamente los colores ya aprobados del header y submenús, incluidos sus tonos claros y activos. Split en verde, mismo movimiento. Se retira el enlace al blog externo de la navegación en ES/EN/DE; se mantienen las trazas históricas de contenido. No se altera estructura, fotografía, logo, componentes ni formularios.
+
+## Jerarquía tipográfica — 09/12/2026
+Usuario aprueba conservar Raleway y aligerar toda la interfaz: titulares y secciones 500, tarjetas 600, descripciones 400, menú y CTA 500. Se eliminan los pesos de interfaz superiores a 600 sin modificar el archivo variable original, colores, rutas, imágenes ni movimientos. Se añaden comprobaciones de peso calculado en el navegador.
