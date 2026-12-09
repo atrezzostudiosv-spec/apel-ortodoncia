@@ -7,11 +7,13 @@ from urllib.parse import unquote, urlsplit
 
 from bs4 import BeautifulSoup
 
+from dental_profile import add_dental_andre
 from build import ATZ_FILES, LANGUAGES, digest, read_json, public_review_text
 
 def compare(output, package, prefix, public_review=False):
     master = read_json(package / "qa/v2-editorial/master-es.json")
     plan = read_json(package / "qa/v2-editorial/visual-plan.json")
+    add_dental_andre(master, plan)
     translations = read_json(package / "qa/v2-editorial/translations-draft.json")["entries"]
     pinned = read_json(package / "qa/v2-preflight/component-provenance.json")
     code = Path(__file__).resolve().parent

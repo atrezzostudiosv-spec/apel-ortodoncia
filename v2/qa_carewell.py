@@ -26,7 +26,7 @@ pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("index.html")
                or p == ROOT / "index.html")
 route_counts = collections.Counter("en" if p.startswith("en/") else
                                    "de" if p.startswith("de/") else "es" for p in pages)
-if route_counts != {"es":47,"en":47,"de":47}:
+if route_counts != {"es":48,"en":48,"de":48}:
     errors.append(f"Route count mismatch: {route_counts}")
 
 class Parse(html.parser.HTMLParser):
@@ -54,13 +54,20 @@ def parse_at(path):
 
 parsed = {p:parse_at(p) for p in pages}
 link_count = 0
+dental_aliases = {
+    "dental/especialistas/andre-apel/index.html": "ortodoncia/doctores/andre-apel/index.html",
+    "en/dental/specialists/andre-apel/index.html": "en/orthodontics/doctors/andre-apel/index.html",
+    "de/dental/spezialisten/andre-apel/index.html": "de/kieferorthopaedie/aerzte/andre-apel/index.html",
+}
 for path, doc in parsed.items():
-    old = Parse(subprocess.check_output(["git","show",f"{BASE}:{path}"],text=True))
+    old = Parse(subprocess.check_output(["git","show",f"{BASE}:{dental_aliases.get(path,path)}"],text=True))
     if collections.Counter(doc.blocks) != collections.Counter(old.blocks):
         errors.append(f"Content trace changed: {path}")
     if sorted(doc.alternates) != ["de","en","es"]:
         errors.append(f"Hreflang: {path}")
     for value in doc.refs:
+        if path.startswith(("dental/","en/dental/","de/dental/")) and value.split("#")[0] in {PREFIX+p.removesuffix("index.html") for p in dental_aliases.values()}:
+            errors.append(f"Dental profile link leaves its clinic: {path} -> {value}")
         if "apelortodoncia.blogspot.com" in value: errors.append(f"Obsolete blog link: {path}")
         if not (value.startswith(PREFIX) or value.startswith("#")): continue
         link_count += 1
@@ -107,6 +114,7 @@ async def run():
             context = await browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
             await context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(ORIGIN) else route.abort())
             page = await context.new_page()
+            hero_heights = []
             browser_errors = []
             page.on("pageerror",lambda exc: browser_errors.append(str(exc)))
             for path in pages:
@@ -121,6 +129,8 @@ async def run():
                       viewport: innerWidth,
                       imageErrors: [...document.images].filter(i => i.hasAttribute('src') && i.getAttribute('src') && i.complete && !i.naturalWidth).map(i => i.src),
                       font: getComputedStyle(document.body).fontFamily,
+                      heroHeight: document.querySelector(".atz-clinic-hero")?.getBoundingClientRect().height || 0,
+                      heroImageFit: document.querySelector(".atz-hero--home .atz-hero-visual img") ? (()=>{const h=document.querySelector(".atz-hero--home"),v=h.querySelector(".atz-hero-visual"),i=v.querySelector("img");return {height:h.getBoundingClientRect().height,visual:v.getBoundingClientRect().height,image:i.getBoundingClientRect().height,fit:getComputedStyle(i).objectFit}})() : null,
                       atzHeroes: document.querySelectorAll("main .atz-clinic-hero").length,
                       atzPortal: document.querySelectorAll(".atz-portal-panel").length,
                       heroImages: [...document.querySelectorAll(".atz-hero-visual img,.atz-portal-panel .portal-photo img")].map(i=>[i.complete,i.naturalWidth]),
@@ -148,6 +158,10 @@ async def run():
                         try:
                             for photo in await page.locator(".atz-hero-visual img,.atz-portal-panel .portal-photo img").all(): await photo.evaluate("(i)=>i.decode()")
                         except Exception: errors.append(f"{width} hero photo failed {path}")
+                    if result["heroHeight"]: hero_heights.append((path, result["heroHeight"]))
+                    if result["heroImageFit"]:
+                        fit=result["heroImageFit"]
+                        if fit["fit"]!="cover" or abs(fit["visual"]-fit["image"])>2 or (width>680 and abs(fit["height"]-fit["visual"])>2): errors.append(f"{width} home image does not fill hero {path}: {fit}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
@@ -172,7 +186,7 @@ async def run():
                             if await page.locator("dialog[open] img").get_attribute("src")==old_src: errors.append(f"{width} gallery next {path}")
                         await page.keyboard.press("Escape")
                         if await page.locator("dialog[open]").count(): errors.append(f"{width} gallery close {path}")
-                    if path in ("index.html","dental/index.html","ortodoncia/index.html","ortodoncia/tratamientos/concepto/index.html","dental/especialistas/veronica-de-apel/index.html","ortodoncia/clinica/instalaciones/index.html","ortodoncia/contacto/index.html"):
+                    if path in ("index.html","dental/index.html","ortodoncia/index.html","dental/especialistas/andre-apel/index.html","ortodoncia/tratamientos/concepto/index.html","dental/especialistas/veronica-de-apel/index.html","ortodoncia/clinica/instalaciones/index.html","ortodoncia/contacto/index.html"):
                         data=await page.screenshot(type="png",animations="disabled")
                         im=Image.open(io.BytesIO(data)).convert("RGB")
                         im.thumbnail((720,650))
@@ -183,6 +197,10 @@ async def run():
                         await page.screenshot(path=str(OUT / (str(width)+"-"+path.replace("/","_")+".png")),full_page=True,animations="disabled",timeout=20000)
                 except Exception as exc:
                     errors.append(f"{width} {path}: {exc}")
+            if width>680 and hero_heights:
+                minimum=min(h for _,h in hero_heights)
+                for path,h in hero_heights:
+                    if abs(h-minimum)>2: errors.append(f"{width} inconsistent hero height {path}: {h} vs {minimum}")
             await page.goto(URL+"dental/")
             if width == 390:
                 toggle=page.locator(".carewell-menu-toggle")
