@@ -121,6 +121,12 @@ async def run():
                       viewport: innerWidth,
                       imageErrors: [...document.images].filter(i => i.hasAttribute('src') && i.getAttribute('src') && i.complete && !i.naturalWidth).map(i => i.src),
                       font: getComputedStyle(document.body).fontFamily,
+                      atzHeroes: document.querySelectorAll("main .atz-clinic-hero").length,
+                      atzPortal: document.querySelectorAll(".atz-portal-panel").length,
+                      heroImages: [...document.querySelectorAll(".atz-hero-visual img,.atz-portal-panel .portal-photo img")].map(i=>[i.complete,i.naturalWidth]),
+                      heroTitles: [...document.querySelectorAll(".atz-clinic-hero h1")].map(e=>[getComputedStyle(e).color,Number(getComputedStyle(e).fontWeight)]),
+                      heroGradient: [...document.querySelectorAll(".atz-clinic-hero,.atz-portal-panel")].every(e=>getComputedStyle(e,"::after").backgroundImage.includes("linear-gradient")),
+                      genericHero: document.querySelectorAll("main > .cw-page-hero,main > .treatment-cover,main > .profile-cover,main > .patient-hero").length,
                       heavyType: [...document.querySelectorAll("h1,h2,h3,h4,h5,h6,strong,b,.button,.primary-navigation a,.primary-navigation summary,.cw-info-text small,.cw-service-link .cw-more")].filter(e => Number(getComputedStyle(e).fontWeight)>600).map(e => e.tagName+":"+e.className+":"+getComputedStyle(e).fontWeight),
                       heroWeights: [...document.querySelectorAll(".cw-home-hero h1,.cw-info-text strong,.cw-service-link strong")].map(e=>[e.matches("h1")?500:600,Number(getComputedStyle(e).fontWeight)]),
                       missingSplit: [...document.querySelectorAll('a[href]')].filter(a => a.origin === location.origin && a.pathname.startsWith('/apel-ortodoncia/') && a.pathname.endsWith('/') && a.pathname !== location.pathname && !a.hasAttribute('data-atz-link')).length,
@@ -132,6 +138,16 @@ async def run():
                     if result["width"] > result["viewport"] + 2: errors.append(f"{width} horizontal overflow {path}: {result['width']}")
                     if result["imageErrors"]: errors.append(f"{width} broken images {path}: {result['imageErrors']}")
                     if "Raleway" not in result["font"]: errors.append(f"{width} incorrect font {path}")
+                    if path in ("index.html","en/index.html","de/index.html"):
+                        if result["atzPortal"] != 2 or result["atzHeroes"]: errors.append(f"{width} incorrect portal composition {path}")
+                    else:
+                        if result["atzHeroes"] != 1 or result["genericHero"]: errors.append(f"{width} missing ATREZZO hero or legacy cover {path}")
+                        if result["heroTitles"] != [["rgb(255, 255, 255)",500]]: errors.append(f"{width} hero title styling {path}: {result['heroTitles']}")
+                    if not result["heroGradient"]: errors.append(f"{width} missing hero gradient {path}")
+                    if not result["heroImages"] or any(not complete or not natural for complete,natural in result["heroImages"]):
+                        try:
+                            for photo in await page.locator(".atz-hero-visual img,.atz-portal-panel .portal-photo img").all(): await photo.evaluate("(i)=>i.decode()")
+                        except Exception: errors.append(f"{width} hero photo failed {path}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
@@ -156,7 +172,7 @@ async def run():
                             if await page.locator("dialog[open] img").get_attribute("src")==old_src: errors.append(f"{width} gallery next {path}")
                         await page.keyboard.press("Escape")
                         if await page.locator("dialog[open]").count(): errors.append(f"{width} gallery close {path}")
-                    if path in ("index.html","dental/index.html","ortodoncia/index.html"):
+                    if path in ("index.html","dental/index.html","ortodoncia/index.html","ortodoncia/tratamientos/concepto/index.html","dental/especialistas/veronica-de-apel/index.html","ortodoncia/clinica/instalaciones/index.html","ortodoncia/contacto/index.html"):
                         data=await page.screenshot(type="png",animations="disabled")
                         im=Image.open(io.BytesIO(data)).convert("RGB")
                         im.thumbnail((720,650))
