@@ -42,19 +42,34 @@ if (window.AtrezzoTransitions) {
   });
 }
 
+// CareWell Gallery lightbox: original APEL images, native dialog and
+// keyboard navigation; no external gallery/demo photos.
 const gallery = document.querySelector('[data-gallery]');
 if (gallery) {
   const dialog = gallery.querySelector('dialog');
   const photo = dialog.querySelector('img');
-  let trigger = null;
+  const items = [...gallery.querySelectorAll('[data-gallery-photo]')];
+  let trigger = null, active = 0;
+  const labels = ({es:['Anterior','Siguiente'],en:['Previous','Next'],de:['Zurück','Weiter']})[document.documentElement.lang];
+  function display(index) {
+    active=(index+items.length)%items.length;
+    const link=items[active];photo.src=link.href;photo.alt=link.querySelector('img').alt;
+    counter.textContent=(active+1)+' / '+items.length;
+  }
+  const controls=document.createElement('div');controls.className='cw-gallery-controls';
+  const prev=document.createElement('button');prev.type='button';prev.className='button secondary';prev.textContent='←';prev.setAttribute('aria-label',labels[0]);
+  const next=document.createElement('button');next.type='button';next.className='button secondary';next.textContent='→';next.setAttribute('aria-label',labels[1]);
+  const counter=document.createElement('span');counter.setAttribute('aria-live','polite');
+  controls.append(prev,counter,next);dialog.append(controls);
+  prev.addEventListener('click',()=>display(active-1));next.addEventListener('click',()=>display(active+1));
+  dialog.addEventListener('keydown',event=>{
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();display(active+(event.key==='ArrowRight'?1:-1));}
+  });
   gallery.addEventListener('click', event => {
     const anchor = event.target.closest('[data-gallery-photo]');
     if (!anchor || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    trigger = anchor;
-    photo.src = anchor.href;
-    photo.alt = anchor.querySelector('img').alt;
-    dialog.showModal();
+    trigger = anchor;display(items.indexOf(anchor));dialog.showModal();
   });
   dialog.addEventListener('close', () => trigger?.focus());
 }
@@ -356,6 +371,76 @@ if (main && nav) {
       const phone=document.querySelector('footer a[href^="tel:"]');
       if(phone){const call=markedLink(phone,'button secondary');call.prepend(icon('phone'));buttons.append(call);}
       inner.append(title,buttons);banner.append(inner);close.after(banner);
+    }
+  }
+  // PageHero's decorative shapes and contextual hierarchy.
+  const interior=main.querySelector('.interior-title,.treatment-cover-inner,.profile-cover-inner');
+  if(interior){
+    const wrapper=interior.matches('.interior-title')&&interior.parentElement.classList.contains('soft')?interior.parentElement:interior.closest('.patient-hero,.treatment-cover,.profile-cover')||interior;
+    wrapper.classList.add('cw-page-hero');
+    const crumb=interior.querySelector('.carewell-breadcrumb');
+    const parent=interior.querySelector('a[href]:not(.button)');
+    if(crumb&&parent&&!crumb.contains(parent)&&parent.pathname!==own){
+      const separator=el('span','','›');separator.setAttribute('aria-hidden','true');
+      crumb.insertBefore(markedLink(parent,''),crumb.lastElementChild);
+      crumb.insertBefore(separator,crumb.lastElementChild);
+    }
+  }
+  const phone=document.querySelector('footer a[href^="tel:"]');
+  const helpLabels=({es:{help:'¿Necesitas ayuda?',all:'Todos los tratamientos',quick:'Enlaces rápidos',contact:'Contacto',location:'Ubicación',phone:'Teléfono',legal:'Información'},en:{help:'Need help?',all:'All treatments',quick:'Quick links',contact:'Contact',location:'Location',phone:'Phone',legal:'Information'},de:{help:'Benötigen Sie Hilfe?',all:'Alle Behandlungen',quick:'Schnellzugriff',contact:'Kontakt',location:'Standort',phone:'Telefon',legal:'Informationen'}})[lang];
+  function helpCard(){
+    const card=el('div','cw-help-card');
+    card.append(icon('calendar'),el('h3','',helpLabels.help));
+    if(booking){const link=markedLink(booking,'button',booking.textContent.trim());link.prepend(icon('calendar'));card.append(link);}
+    if(phone){const call=markedLink(phone,'button secondary');call.prepend(icon('phone'));card.append(call);}
+    return card;
+  }
+  // ServiceDetail.jsx — actual service menu plus contextual appointment card.
+  const articleAside=main.querySelector('.treatment-reading > aside');
+  if(articleAside){
+    const panel=el('div','cw-sidebar-card'),list=el('ul','cw-sidebar-links');
+    panel.append(el('h3','',helpLabels.all));
+    const links=(dental?groupLinks(3):groupLinks(1)).filter(l=>l.pathname.startsWith(own));
+    for(const source of links){
+      const li=el('li',''),link=markedLink(source,'');
+      if(link.pathname===location.pathname)link.setAttribute('aria-current','page');
+      li.append(link);list.append(li);
+    }
+    panel.append(list);articleAside.append(panel,helpCard());
+  }
+  // About.jsx — move the existing clinic photograph to the content grid.
+  const clinicReading=main.querySelector('.clinic-reading'),clinicCover=main.querySelector('.clinic-cover');
+  if(clinicReading&&clinicCover){
+    clinicReading.classList.add('cw-about-layout');clinicReading.prepend(clinicCover);
+  }
+  // Faq.jsx — original questions with the CareWell help sidebar.
+  const faq=main.querySelector('.patient-detail:has(.faq)');
+  if(faq){faq.classList.add('cw-faq-layout');const side=el('aside','cw-faq-help');side.append(helpCard());faq.append(side);}
+  // Contact.jsx — only details already present in this page, no promised
+  // availability, fake response-time claims, or collection of personal data.
+  const contact=main.querySelector('.contact-layout');
+  if(contact){
+    const row=el('section','wrap cw-contact-cards');
+    const address=contact.querySelector('address');
+    if(address){const card=el('article','cw-contact-card');card.append(icon('clinic','cw-card-icon'),el('h3','',helpLabels.location),el('p','',address.textContent.trim()));row.append(card);}
+    const existingPhone=contact.querySelector('a[href^="tel:"]');
+    if(existingPhone){const card=el('article','cw-contact-card');card.append(icon('phone','cw-card-icon'),el('h3','',helpLabels.phone),markedLink(existingPhone,''));row.append(card);}
+    const card=el('article','cw-contact-card');card.append(icon('calendar','cw-card-icon'),el('h3','',labels.booking));
+    if(booking&&booking.pathname!==location.pathname)card.append(markedLink(booking,'',booking.textContent.trim()));
+    else card.append(el('p','',header.querySelector('.header-logo img').alt));
+    row.append(card);contact.before(row);
+  }
+  // Footer.jsx — organize real footer destinations into labeled groups.
+  const footer=document.querySelector('.foot-grid');
+  if(footer){
+    const original=[...footer.children];
+    if(original.length===3){
+      const contacts=el('div','cw-footer-contact');contacts.append(el('h3','',helpLabels.contact));
+      const call=original[0].querySelector('a[href^="tel:"]');
+      if(call){call.prepend(icon('phone'));contacts.append(call);}
+      if(booking)contacts.append(markedLink(booking,'',booking.textContent.trim()));
+      original[1].prepend(el('h3','',helpLabels.quick));original[2].prepend(el('h3','',helpLabels.legal));
+      footer.insertBefore(contacts,original[2]);
     }
   }
   for(const card of main.querySelectorAll('.team-member')){

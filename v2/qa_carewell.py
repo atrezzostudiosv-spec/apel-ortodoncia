@@ -141,6 +141,11 @@ async def run():
                         await trigger.click()
                         await page.locator("dialog[open] img").wait_for(state="visible")
                         await page.locator("dialog[open] img").evaluate("(i)=>i.decode()")
+                        old_src=await page.locator("dialog[open] img").get_attribute("src")
+                        if await page.locator("[data-gallery-photo]").count()>1:
+                            await page.keyboard.press("ArrowRight")
+                            await page.locator("dialog[open] img").evaluate("(i)=>i.decode()")
+                            if await page.locator("dialog[open] img").get_attribute("src")==old_src: errors.append(f"{width} gallery next {path}")
                         await page.keyboard.press("Escape")
                         if await page.locator("dialog[open]").count(): errors.append(f"{width} gallery close {path}")
                     if path in ("index.html","dental/index.html","ortodoncia/index.html"):

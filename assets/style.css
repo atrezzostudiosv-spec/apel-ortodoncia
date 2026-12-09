@@ -449,3 +449,59 @@ body:has(.unit-header) .editorial-close{margin-inline:auto}
 @media(max-width:900px){.cw-home-hero .carewell-hero-inner{min-height:0;padding-top:2.5rem;padding-bottom:2rem;gap:1.5rem}.cw-home-hero .carewell-hero-media{min-height:0;height:340px}.cw-info{margin-top:-16px}.cw-why-layout{grid-template-columns:1fr}.cw-hero-highlights{margin-top:1.75rem}}
 @media(max-width:520px){.cw-home-hero .carewell-hero-media{height:270px}.cw-hero-highlights{gap:.65rem}.cw-highlight{font-size:.75rem;gap:.4rem}.cw-highlight-icon{width:32px;height:32px;padding:7px}.cw-info .cw-info-item{padding:1rem .75rem;gap:.5rem}.cw-info .cw-info-arrow{display:none}.cw-info .cw-info-text{font-size:.8rem}.cw-info .cw-info-text small{font-size:.7rem}.cw-services-home .care-columns .link-list,.cw-services-home .method-links .link-list{grid-template-columns:1fr}.cw-doctor-grid{grid-template-columns:1fr}.cw-service-link{min-height:96px!important}.cw-cta-actions,.cw-cta-actions .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.cw-doctor-card,.cw-doctor-card img,.team-member img,.care-columns .link-list li,.method-links .link-list li,.patient-grid>.link-list li{transition:none!important;transform:none!important}}
+
+/* CareWell interior components: PageHero, About, ServiceDetail, Contact,
+ Faq, Gallery and Footer. No demo copy or false medical information. */
+.cw-page-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,var(--cw-pale),white 65%,var(--cw-pale))!important;isolation:isolate}
+.cw-page-hero:before,.cw-page-hero:after{content:"";position:absolute;z-index:-1;background:var(--green);opacity:.13;border-radius:100%;pointer-events:none}
+.cw-page-hero:before{width:280px;height:280px;right:-85px;top:-95px}
+.cw-page-hero:after{width:220px;height:220px;right:13%;bottom:-165px}
+.cw-section-heading:after{content:"";display:block;width:48px;height:3px;border-radius:2px;background:var(--green);margin:1rem auto 0}
+.carewell-breadcrumb [aria-current]{color:var(--cw-deep)}
+.cw-sidebar-card{padding:1.15rem;border:1px solid var(--line);border-radius:10px;background:white;margin-top:1.25rem}
+.cw-sidebar-card h3{margin-bottom:1rem}
+.cw-sidebar-links{display:grid;list-style:none;padding:0;gap:.2rem;margin:0}
+.cw-sidebar-links a{display:block;color:var(--ink);font-size:.88rem;text-decoration:none;padding:.55rem .65rem;border-radius:5px}
+.cw-sidebar-links a:hover,.cw-sidebar-links a[aria-current]{background:var(--cw-pale);color:var(--cw-deep);font-weight:700}
+.cw-help-card{border-radius:10px;margin-top:1.25rem;background:linear-gradient(120deg,#758517,#59670b);padding:1.4rem;color:white}
+.cw-help-card h3{margin:.65rem 0 1.1rem}
+.cw-help-card .button{display:flex;width:100%;margin-top:.65rem;background:white;color:#414b1c;font-size:.86rem}
+.cw-help-card .secondary{background:transparent;color:white;border:1px solid white}
+.cw-about-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.cw-about-layout .clinic-cover{height:auto;max-height:none;align-self:start;margin:0;border-radius:12px;box-shadow:0 18px 40px -20px #0005}
+.cw-about-layout .clinic-cover img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover}
+.cw-about-layout aside{grid-column:2}
+.cw-contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-top:2.5rem}
+.cw-contact-card{text-align:center;border:1px solid var(--line);border-radius:10px;padding:1.4rem;background:white}
+.cw-contact-card .cw-card-icon{height:48px;width:48px;background:var(--cw-pale);color:var(--cw-deep);border-radius:100%;padding:13px}
+.cw-contact-card h3{margin:1rem 0 .65rem}
+.cw-contact-card p,.cw-contact-card a{font-size:.9rem;color:var(--muted)}
+.cw-contact-card a:hover{color:var(--cw-deep)}
+.cw-faq-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:1.5rem;align-items:start}
+.cw-faq-layout > .action-row{grid-column:1/-1}
+.cw-faq-layout .reader{max-width:none;margin:0}
+.cw-faq-help{position:sticky;top:125px}
+.cw-faq-help .cw-help-card{margin-top:0}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:1.4rem;color:var(--cw-deep);flex:none}
+.faq[open] summary:after{content:"−"}
+[data-gallery].picture-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+[data-gallery] figure{position:relative;overflow:hidden;border-radius:10px;background:var(--cw-pale)}
+[data-gallery] figure a{display:block;overflow:hidden}
+[data-gallery] figure img{aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+[data-gallery] figure:hover img{transform:scale(1.035)}
+[data-gallery] figcaption{font-weight:650;font-size:.8rem;min-height:44px}
+.gallery-dialog{border:0;border-radius:12px;max-width:min(70rem,94vw);background:#fff;box-shadow:0 24px 70px #0005}
+.gallery-dialog img{max-height:70svh}
+.cw-gallery-controls{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.5rem}
+.cw-gallery-controls .button{min-height:38px;min-width:44px;color:var(--cw-deep)}
+.foot-grid{grid-template-columns:1.15fr 1.25fr 1fr 1fr;gap:2rem}
+.foot-grid h3{font-size:.9rem;margin-bottom:.5rem}
+.foot-grid a{font-size:.82rem;color:#555}
+.cw-footer-contact a{display:flex;align-items:center;gap:.45rem}
+.cw-footer-contact a .cw-icon{height:15px;width:15px;color:var(--cw-deep)}
+@media(max-width:1000px){[data-gallery].picture-list{grid-template-columns:repeat(3,minmax(0,1fr))}.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cw-about-layout,.cw-faq-layout{grid-template-columns:1fr}.cw-about-layout aside{grid-column:auto}.cw-faq-help{position:static}[data-gallery].picture-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.foot-grid{grid-template-columns:1fr;gap:1.5rem}.cw-contact-cards{grid-template-columns:1fr;margin-top:1.5rem}.cw-contact-card{padding:1.15rem}}
+@media(prefers-reduced-motion:reduce){[data-gallery] figure img{transition:none!important;transform:none!important}}
