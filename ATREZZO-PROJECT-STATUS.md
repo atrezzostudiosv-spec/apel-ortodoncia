@@ -101,3 +101,6 @@ El usuario limita la paleta de marca a dos verdes tomados de sus capturas (aprox
 
 ## Jerarquía tipográfica — 09/12/2026
 Usuario aprueba conservar Raleway y aligerar toda la interfaz: titulares y secciones 500, tarjetas 600, descripciones 400, menú y CTA 500. Se eliminan los pesos de interfaz superiores a 600 sin modificar el archivo variable original, colores, rutas, imágenes ni movimientos. Se añaden comprobaciones de peso calculado en el navegador.
+
+## Dirección hero ATREZZO — 09/12/2026
+Usuario solicita sustituir todas las cabeceras interiores genéricas y portadas por héroes fotográficos, degradado negro desde la izquierda, tipografía Raleway blanca y CTA verde. Se adapta el portal dividido, seis home y 132 interiores de las 141 rutas ES/EN/DE con perfiles, tratamientos, clínica, equipo y cabeceras compactas para contacto, pacientes y privacidad. Se reutilizan fotos del repositorio; para tratamientos sin foto individual se utiliza contexto real de la unidad, no una imagen clínica inventada. No se modifican archivos originales ni componentes de scroll, contenidos, transiciones, navegación o formularios. Transformación en el runtime compartido, fallback HTML existente; no se ha rediseñado 404 (documento de error independiente). QA comprueba una cabecera por ruta, portal dividido, fotos, degradado y tipografía.

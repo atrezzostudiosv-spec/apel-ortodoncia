@@ -451,3 +451,108 @@ if (main && nav) {
     }
   }
 }
+
+
+// ATREZZO photographic hero direction — preserve the existing content and
+// accessible links. No new clinical images, copy, claims or dependencies.
+if (main && nav) {
+  const header = nav.closest('.unit-header');
+  const dental = header.classList.contains('unit-header-d');
+  const lang = document.documentElement.lang;
+  const root = siteRoot.pathname;
+  const segments = location.pathname.slice(root.length).split('/').filter(Boolean);
+  if (segments[0] === 'en' || segments[0] === 'de') segments.shift();
+  segments.shift();
+  const family = segments[0] || '';
+  const slug = segments[segments.length - 1] || '';
+  const isLegal = ['privacidad','privacy','datenschutz'].includes(family);
+  const isContact = ['contacto','contact','kontakt','citas','appointments','termine'].includes(family);
+  const isPatient = ['pacientes','patients','patienten'].includes(family);
+  const isTeam = ['especialistas','specialists','spezialisten','doctores-apel','apel-doctors','apel-aerzte','equipo','team','doctores','doctors','aerzte'].includes(family);
+  const isClinic = ['clinica','clinic','praxis'].includes(family);
+  const isTreatment = ['tratamientos','treatments','behandlungen'].includes(family);
+  const room = dental ? 'd-room.webp' : 'o-room.webp';
+  const chair = dental ? room : 'o-chair.webp';
+  const reception = dental ? room : 'o-reception.webp';
+  const brand = header.querySelector('.header-logo img')?.alt || '';
+  const booking = nav.querySelector(':scope > ul > li:last-child > a');
+  function picture(file, original) {
+    const fig = document.createElement('figure');
+    fig.className = 'atz-hero-visual';
+    const img = original || document.createElement('img');
+    if (!original) {img.src = root+'assets/media/'+file;img.alt='';}
+    img.removeAttribute('loading');
+    img.setAttribute('fetchpriority','high');
+    img.setAttribute('decoding','async');
+    fig.append(img);
+    return fig;
+  }
+  function markHero(hero, kind, visual) {
+    hero.classList.add('atz-clinic-hero','atz-hero--'+kind);
+    hero.dataset.atzHero=kind;
+    hero.prepend(visual);
+  }
+  const homeHero = main.querySelector('.carewell-hero');
+  if (homeHero) {
+    const inner = homeHero.querySelector('.carewell-hero-inner');
+    const copy = inner.querySelector('.carewell-hero-copy');
+    const old = inner.querySelector('.carewell-hero-media');
+    if (old && copy) {
+      const portrait = old.querySelector('img');
+      const visual = picture(dental?'d-standing.webp':'o-standing.webp',portrait);
+      old.remove();
+      inner.classList.add('atz-hero-content');copy.classList.add('atz-hero-copy');
+      markHero(homeHero,'home',visual);
+    }
+  } else {
+    const title = main.querySelector('.interior-title h1,.treatment-cover h1,.profile-cover h1');
+    const wrapper = title?.closest('.treatment-cover,.profile-cover,.patient-hero') ||
+      (title?.closest('.interior-title')?.parentElement.classList.contains('soft') ?
+        title.closest('.interior-title').parentElement : title?.closest('.interior-title'));
+    if (title && wrapper) {
+      const profile = wrapper.matches('.profile-cover');
+      const portrait = profile ? wrapper.querySelector('figure img') : null;
+      const crumb = wrapper.querySelector('.carewell-breadcrumb');
+      const existingCTA = wrapper.querySelector('.button');
+      const hero = document.createElement('section');
+      const inner = document.createElement('div');inner.className='atz-hero-content';
+      const copy = document.createElement('div');copy.className='atz-hero-copy';
+      let kind=profile?'profile':isLegal||isContact||isPatient?'compact':isTeam?'team':isClinic?'clinic':isTreatment?'treatment':'general';
+      let file=room;
+      if (isTreatment || isPatient) file=chair;
+      if (isContact || isLegal) file=reception;
+      if (isTeam && !profile) file='o-pair.webp';
+      if (isClinic && !dental && slug !== 'instalaciones' && slug !== 'facilities' && slug !== 'raeumlichkeiten') file=reception;
+      // Use the existing clinic photo when it is already the page's designated
+      // cover; move its node, rather than duplicate a photograph immediately below.
+      const clinicCover = isClinic && main.querySelector('.clinic-reading .clinic-cover');
+      let original = portrait;
+      if (clinicCover) {
+        original = clinicCover.querySelector('img');
+        clinicCover.parentElement.classList.add('atz-clinic-body');
+        clinicCover.remove();
+      }
+      const visual = picture(file,original);
+      const eyebrow=document.createElement('p');eyebrow.className='elabel';eyebrow.textContent=brand;
+      copy.append(eyebrow);
+      if (crumb) copy.append(crumb);
+      copy.append(title);
+      if (existingCTA) {
+        const actions=document.createElement('div');actions.className='action-row';actions.append(existingCTA);copy.append(actions);
+      } else if (booking && !isLegal && !isContact && !isPatient && booking.pathname!==location.pathname) {
+        const actions=document.createElement('div');actions.className='action-row';
+        const cta=booking.cloneNode(true);cta.className='button';cta.removeAttribute('aria-current');
+        actions.append(cta);copy.append(actions);
+      }
+      inner.append(copy);hero.append(inner);
+      markHero(hero,kind,visual);
+      // The discarded wrapper only contained presentation elements, duplicated
+      // parent link, heading, breadcrumb, image and CTA; no source text.
+      wrapper.replaceWith(hero);
+    }
+  }
+}
+if (main?.classList.contains('portal-grid')) {
+  main.classList.add('atz-portal-hero');
+  for(const panel of main.querySelectorAll(':scope > a'))panel.classList.add('atz-portal-panel');
+}
