@@ -602,3 +602,109 @@ if (nav) {
     header.dataset.atzHeader = '';
   }
 }
+
+
+// ATREZZO contextual navigation: preserve every original anchor and label.
+// A shared scroll-aware index for all treatment and professional pages.
+const contextualIndexes = [...document.querySelectorAll('main .toc')];
+const contextualHeader = document.querySelector('.unit-header');
+const contextualMobile = matchMedia('(max-width: 760px)');
+const contextualReduced = matchMedia('(prefers-reduced-motion: reduce)');
+const contextualLabels = ({es:'CONTENIDO',en:'ON THIS PAGE',de:'INHALT'})[document.documentElement.lang] || 'CONTENIDO';
+function contextTarget(link) {
+  try { return document.getElementById(decodeURIComponent(link.hash.slice(1))); }
+  catch { return null; }
+}
+function contextChevron() {
+  const icon = document.createElement('span');
+  icon.className = 'atz-context-chevron';
+  icon.setAttribute('aria-hidden','true');
+  return icon;
+}
+const indexControllers = [];
+for (const [i,index] of contextualIndexes.entries()) {
+  const title = index.querySelector(':scope > h2');
+  const list = index.querySelector(':scope > ul');
+  if (!title || !list) continue;
+  const entries = [...list.querySelectorAll('a[href^="#"]')].map(link=>({link,target:contextTarget(link)})).filter(e=>e.target);
+  if (!entries.length) continue;
+  index.classList.add('atz-context-index');
+  const layout = index.closest('.article-layout');
+  if (layout) layout.classList.add('atz-context-layout');
+  const side = index.closest('aside');
+  if (side) side.classList.add('atz-context-sidebar');
+  const kicker=document.createElement('p');kicker.className='atz-context-kicker';kicker.textContent=contextualLabels;
+  index.prepend(kicker);
+  const titleText=title.textContent;
+  const desktopTitle=document.createElement('span');desktopTitle.className='atz-context-title';desktopTitle.textContent=titleText;
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='atz-context-toggle';
+  toggle.textContent=titleText;toggle.append(contextChevron());
+  list.id='atz-context-list-'+i;toggle.setAttribute('aria-controls',list.id);
+  title.replaceChildren(desktopTitle,toggle);
+  for(const entry of entries) entry.link.append(contextChevron());
+  let active=null,open=false;
+  function setOpen(value) {
+    open=value;
+    toggle.setAttribute('aria-expanded',String(value));
+    list.hidden=contextualMobile.matches&&!value;
+  }
+  function setActive(entry) {
+    if(!entry||active===entry)return;
+    for(const item of entries)item.link.removeAttribute('aria-current');
+    entry.link.setAttribute('aria-current','location');
+    active=entry;
+  }
+  function syncLayout() {setOpen(!contextualMobile.matches);}
+  toggle.addEventListener('click',()=>setOpen(!open));
+  contextualMobile.addEventListener('change',syncLayout);
+  syncLayout();
+  for(const entry of entries) {
+    entry.link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.defaultPrevented)return;
+      setActive(entry);
+      if(contextualMobile.matches){
+        setOpen(false);
+        requestAnimationFrame(()=>{
+          if(!entry.target.hasAttribute('tabindex'))entry.target.setAttribute('tabindex','-1');
+          entry.target.focus({preventScroll:true});
+        });
+      }
+    });
+  }
+  index.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&contextualMobile.matches&&open){event.preventDefault();setOpen(false);toggle.focus();}
+  });
+  function update() {
+    const threshold=(contextualHeader?.getBoundingClientRect().bottom||0)+44;
+    let current=entries[0];
+    for(const entry of entries) if(entry.target.getBoundingClientRect().top<=threshold)current=entry;
+    setActive(current);
+  }
+  indexControllers.push(update);
+}
+// Related navigational lists use the same style, without changing article links.
+for(const list of document.querySelectorAll('main .article-layout > aside > .link-list, main .cw-sidebar-links, main .clinic-reading aside .link-list, main .guide .link-list, main .team-list > .link-list')){
+  list.classList.add('atz-context-links');
+  for(const link of list.querySelectorAll(':scope > li > a')){
+    const prior=link.querySelector(':scope > span[aria-hidden="true"]');
+    if(prior)prior.remove();
+    link.append(contextChevron());
+    if(link.pathname===location.pathname&&!link.hash)link.setAttribute('aria-current','page');
+  }
+}
+if(contextualIndexes.length) {
+  let pending=false;
+  function refreshContext() {
+    pending=false;
+    const height=contextualHeader?.getBoundingClientRect().height||0;
+    document.documentElement.style.setProperty('--atz-context-header',height+'px');
+    for(const update of indexControllers)update();
+  }
+  function requestContext() {if(!pending){pending=true;requestAnimationFrame(refreshContext);}}
+  addEventListener('scroll',requestContext,{passive:true});
+  addEventListener('resize',requestContext,{passive:true});
+  addEventListener('hashchange',requestContext);
+  addEventListener('load',requestContext,{once:true});
+  if(contextualHeader&&'ResizeObserver' in window)new ResizeObserver(requestContext).observe(contextualHeader);
+  refreshContext();
+}

@@ -132,6 +132,7 @@ async def run():
                       heroHeight: document.querySelector(".atz-clinic-hero")?.getBoundingClientRect().height || 0,
                       heroImageFit: document.querySelector(".atz-hero--home .atz-hero-visual img") ? (()=>{const h=document.querySelector(".atz-hero--home"),v=h.querySelector(".atz-hero-visual"),i=v.querySelector("img");return {height:h.getBoundingClientRect().height,visual:v.getBoundingClientRect().height,image:i.getBoundingClientRect().height,fit:getComputedStyle(i).objectFit}})() : null,
                       headerQA: (()=>{const h=document.querySelector(".unit-header");if(!h)return null;const logo=h.querySelector(".header-logo"),nav=h.querySelector(".primary-navigation"),cta=h.querySelector(".header-book-cta"),contact=nav.querySelector(".header-contact-link");return {homeLinks:[...nav.querySelectorAll(":scope > ul > li > a")].filter(a=>a.pathname===logo.pathname).length,home:logo.pathname,cta:cta?.pathname,ctaLabel:cta?.textContent,contact:contact?.pathname,contactLabel:contact?.textContent,ctaOutside:!!cta&&!nav.contains(cta),ctaVisible:!!cta&&cta.getBoundingClientRect().width>0,ctaWeight:cta?Number(getComputedStyle(cta).fontWeight):0,contactBg:contact?getComputedStyle(contact).backgroundColor:null,contactCurrent:contact?.getAttribute("aria-current")||null}})(),
+                      contextQA: [...document.querySelectorAll("main .toc")].map(n=>({enhanced:n.classList.contains("atz-context-index"),links:[...n.querySelectorAll("a[href^='#']")].map(a=>({target:!!document.getElementById(decodeURIComponent(a.hash.slice(1))),underline:getComputedStyle(a).textDecorationLine,listStyle:getComputedStyle(a.closest("li")).listStyleType})),active:n.querySelectorAll("[aria-current='location']").length,hidden:n.querySelector("ul").hidden,expanded:n.querySelector("button")?.getAttribute("aria-expanded")})),
                       atzHeroes: document.querySelectorAll("main .atz-clinic-hero").length,
                       atzPortal: document.querySelectorAll(".atz-portal-panel").length,
                       heroImages: [...document.querySelectorAll(".atz-hero-visual img,.atz-portal-panel .portal-photo img")].map(i=>[i.complete,i.naturalWidth]),
@@ -177,6 +178,9 @@ async def run():
                             errors.append(f"{width} header labels {path}: {h}")
                         if width>680 and not h["contactCurrent"] and h["contactBg"]!="rgba(0, 0, 0, 0)":
                             errors.append(f"{width} contact retains CTA background {path}: {h}")
+                    for index in result["contextQA"]:
+                        if not index["enhanced"] or index["active"]!=1 or index["hidden"]!=(width<=760) or index["expanded"]!=("false" if width<=760 else "true") or any(not l["target"] or l["underline"]!="none" or l["listStyle"]!="none" for l in index["links"]):
+                            errors.append(f"{width} contextual index {path}: {index}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
@@ -216,6 +220,28 @@ async def run():
                 minimum=min(h for _,h in hero_heights)
                 for path,h in hero_heights:
                     if abs(h-minimum)>2: errors.append(f"{width} inconsistent hero height {path}: {h} vs {minimum}")
+            await page.goto(URL+"ortodoncia/tratamientos/aparatos/")
+            toc=page.locator(".atz-context-index")
+            if width==390:
+                await toc.locator("button").click()
+                if not await toc.locator("ul").is_visible(): errors.append("Mobile contextual index did not expand")
+            link=toc.locator("a[href^='#']").nth(1)
+            target=await link.get_attribute("href")
+            await link.click()
+            await page.wait_for_function("(hash)=>location.hash===hash",arg=target)
+            await page.wait_for_function("(hash)=>document.querySelector('.atz-context-index a[aria-current=location]')?.hash===hash",arg=target)
+            if width==390 and await toc.locator("ul").is_visible(): errors.append("Mobile contextual index did not collapse")
+            if width>760:
+                if await toc.evaluate("(e)=>getComputedStyle(e.closest('aside')).position")!="sticky": errors.append("Context sidebar not sticky")
+                next_target=await toc.locator("a[href^='#']").nth(2).get_attribute("href")
+                await page.locator(next_target).evaluate("(e)=>e.scrollIntoView({block:'start'})")
+                await page.wait_for_function("(hash)=>document.querySelector('.atz-context-index a[aria-current=location]')?.hash===hash",arg=next_target)
+            data=await page.screenshot(type="png",animations="disabled")
+            im=Image.open(io.BytesIO(data)).convert("RGB")
+            im.thumbnail((1000,800))
+            stream=io.BytesIO()
+            im.save(stream,format="JPEG",quality=65,optimize=True)
+            print("APEL_CONTEXT_VISUAL "+str(width)+" "+base64.b64encode(stream.getvalue()).decode(),flush=True)
             await page.goto(URL+"dental/")
             if width == 390:
                 toggle=page.locator(".carewell-menu-toggle")
