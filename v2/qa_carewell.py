@@ -1,5 +1,8 @@
 """One review check for existing public APEL pages; no form submissions."""
 import asyncio
+import base64
+import io
+from PIL import Image
 import collections
 import html.parser
 import http.server
@@ -118,12 +121,19 @@ async def run():
                       imageErrors: [...document.images].filter(i => i.hasAttribute('src') && i.getAttribute('src') && i.complete && !i.naturalWidth).map(i => i.src),
                       font: getComputedStyle(document.body).fontFamily,
                       missingSplit: [...document.querySelectorAll('a[href]')].filter(a => a.origin === location.origin && a.pathname.startsWith('/apel-ortodoncia/') && a.pathname.endsWith('/') && a.pathname !== location.pathname && !a.hasAttribute('data-atz-link')).length,
+                      links: [...document.querySelectorAll('a[href]')].filter(a=>a.origin===location.origin && a.pathname.startsWith('/apel-ortodoncia/') && a.pathname.endsWith('/')).map(a=>a.pathname),
                       enabledFields: [...document.querySelectorAll('.carewell-form-preview input,.carewell-form-preview textarea,.carewell-form-preview button')].filter(x=>!x.matches(':disabled')).length
                     })""")
                     if result["width"] > result["viewport"] + 2: errors.append(f"{width} horizontal overflow {path}: {result['width']}")
                     if result["imageErrors"]: errors.append(f"{width} broken images {path}: {result['imageErrors']}")
                     if "Raleway" not in result["font"]: errors.append(f"{width} incorrect font {path}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
+                    for link in set(result["links"]):
+                        if not (ROOT / (urllib.parse.unquote(link[len(PREFIX):])+"index.html")).is_file():
+                            errors.append(f"{width} dynamic link missing {path}: {link}")
+                    if path in ("dental/index.html","ortodoncia/index.html","en/dental/index.html","en/orthodontics/index.html","de/dental/index.html","de/kieferorthopaedie/index.html"):
+                        for component in (".cw-home-hero",".cw-hero-highlights",".cw-info",".cw-services-home",".cw-why",".cw-cta"):
+                            if await page.locator(component).count() != 1: errors.append(f"{width} missing or duplicate component {path}: {component}")
                     if result["enabledFields"]: errors.append(f"{width} enabled preview form {path}")
                     if browser_errors: errors.append(f"{width} JS {path}: {browser_errors}")
                     if await page.locator("[data-gallery-photo]").count():
@@ -133,6 +143,13 @@ async def run():
                         await page.locator("dialog[open] img").evaluate("(i)=>i.decode()")
                         await page.keyboard.press("Escape")
                         if await page.locator("dialog[open]").count(): errors.append(f"{width} gallery close {path}")
+                    if path in ("index.html","dental/index.html","ortodoncia/index.html"):
+                        data=await page.screenshot(type="png",animations="disabled")
+                        im=Image.open(io.BytesIO(data)).convert("RGB")
+                        im.thumbnail((720,650))
+                        stream=io.BytesIO()
+                        im.save(stream,format="JPEG",quality=42,optimize=True)
+                        print("APEL_VISUAL "+str(width)+"-"+path.replace("/","_")+" "+base64.b64encode(stream.getvalue()).decode(),flush=True)
                     if path in samples:
                         await page.screenshot(path=str(OUT / (str(width)+"-"+path.replace("/","_")+".png")),full_page=True,animations="disabled",timeout=20000)
                 except Exception as exc:
