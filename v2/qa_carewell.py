@@ -1,0 +1,174 @@
+"""One review check for existing public APEL pages; no form submissions."""
+import asyncio
+import collections
+import html.parser
+import http.server
+import json
+import pathlib
+import subprocess
+import threading
+import urllib.parse
+from functools import partial
+from playwright.async_api import async_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUT = ROOT / "qa-carewell-output"
+OUT.mkdir(exist_ok=True)
+PREFIX = "/apel-ortodoncia/"
+BASE = "4412f2ef914ecafe08be6329e1466cb6f52e686a"
+errors = []
+warnings = []
+pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("index.html")
+               if p.relative_to(ROOT).parts[0] in ("dental", "ortodoncia", "en", "de")
+               or p == ROOT / "index.html")
+route_counts = collections.Counter("en" if p.startswith("en/") else
+                                   "de" if p.startswith("de/") else "es" for p in pages)
+if route_counts != {"es":47,"en":47,"de":47}:
+    errors.append(f"Route count mismatch: {route_counts}")
+
+class Parse(html.parser.HTMLParser):
+    def __init__(self, value):
+        super().__init__(convert_charrefs=True)
+        self.ids = set()
+        self.blocks = []
+        self.refs = []
+        self.alternates = []
+        self.forms = []
+        self.feed(value)
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a: self.ids.add(a["id"])
+        if "data-apel-block" in a: self.blocks.append(a["data-apel-block"])
+        for attr in ("href","src"):
+            if a.get(attr): self.refs.append(a[attr])
+        if tag == "link" and a.get("rel") == "alternate":
+            self.alternates.append(a.get("hreflang"))
+        if tag == "form": self.forms.append(a)
+    handle_startendtag = handle_starttag
+
+def parse_at(path):
+    return Parse((ROOT / path).read_text(encoding="utf-8"))
+
+parsed = {p:parse_at(p) for p in pages}
+link_count = 0
+for path, doc in parsed.items():
+    old = Parse(subprocess.check_output(["git","show",f"{BASE}:{path}"],text=True))
+    if collections.Counter(doc.blocks) != collections.Counter(old.blocks):
+        errors.append(f"Content trace changed: {path}")
+    if sorted(doc.alternates) != ["de","en","es"]:
+        errors.append(f"Hreflang: {path}")
+    for value in doc.refs:
+        if not (value.startswith(PREFIX) or value.startswith("#")): continue
+        link_count += 1
+        url = urllib.parse.urlsplit(value)
+        target = urllib.parse.unquote(url.path[len(PREFIX):]) if url.path else path
+        if not target or target.endswith("/"): target += "index.html"
+        if not (ROOT / target).is_file():
+            errors.append(f"Missing resource {path} -> {value}")
+        elif url.fragment and target in parsed and urllib.parse.unquote(url.fragment) not in parsed[target].ids:
+            issue = f"Missing fragment {path} -> {value}"
+            (warnings if value in old.refs else errors).append(issue)
+    for form in doc.forms:
+        if form.get("method") != "dialog":
+            errors.append(f"Unexpected active form: {path}")
+
+for directory in ("assets/library/page-transitions", "assets/media"):
+    diff = subprocess.check_output(["git","diff","--name-only",BASE,"--",directory],text=True).strip()
+    if diff: errors.append(f"Original assets changed: {diff}")
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        p = urllib.parse.urlsplit(path).path
+        if p.startswith(PREFIX):
+            path = "/" + p[len(PREFIX):]
+        return super().translate_path(path)
+    def log_message(self, *args): pass
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+ORIGIN = f"http://127.0.0.1:{server.server_port}"
+URL = ORIGIN + PREFIX
+samples = {"index.html","dental/index.html","ortodoncia/index.html","en/dental/index.html",
+           "de/kieferorthopaedie/index.html","dental/tratamientos/index.html",
+           "dental/tratamientos/implantes/index.html","dental/especialistas/index.html",
+           "dental/especialistas/veronica-de-apel/index.html","dental/citas/index.html",
+           "ortodoncia/pacientes/preguntas-frecuentes/index.html","ortodoncia/pacientes/sos/index.html",
+           "ortodoncia/pacientes/ligas-de-colores/index.html","ortodoncia/clinica/galeria/index.html",
+           "ortodoncia/contacto/index.html"}
+
+async def run():
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch()
+        for width,height in [(1440,900),(390,844)]:
+            context = await browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
+            await context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(ORIGIN) else route.abort())
+            page = await context.new_page()
+            browser_errors = []
+            page.on("pageerror",lambda exc: browser_errors.append(str(exc)))
+            for path in pages:
+                try:
+                    browser_errors.clear()
+                    response = await page.goto(URL+path.removesuffix("index.html"),wait_until="load",timeout=20000)
+                    if not response or response.status != 200: errors.append(f"{width} HTTP {path}")
+                    await page.evaluate("document.fonts.ready")
+                    await page.locator("main").wait_for(state="visible")
+                    result = await page.evaluate("""() => ({
+                      width: document.documentElement.scrollWidth,
+                      viewport: innerWidth,
+                      imageErrors: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src),
+                      font: getComputedStyle(document.body).fontFamily,
+                      missingSplit: [...document.querySelectorAll('a[href]')].filter(a => a.origin === location.origin && a.pathname.startsWith('/apel-ortodoncia/') && a.pathname.endsWith('/') && a.pathname !== location.pathname && !a.hasAttribute('data-atz-link')).length,
+                      enabledFields: [...document.querySelectorAll('.carewell-form-preview input,.carewell-form-preview textarea,.carewell-form-preview button')].filter(x=>!x.matches(':disabled')).length
+                    })""")
+                    if result["width"] > result["viewport"] + 2: errors.append(f"{width} horizontal overflow {path}: {result['width']}")
+                    if result["imageErrors"]: errors.append(f"{width} broken images {path}: {result['imageErrors']}")
+                    if "Raleway" not in result["font"]: errors.append(f"{width} incorrect font {path}")
+                    if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
+                    if result["enabledFields"]: errors.append(f"{width} enabled preview form {path}")
+                    if browser_errors: errors.append(f"{width} JS {path}: {browser_errors}")
+                    if path in samples:
+                        await page.screenshot(path=str(OUT / (str(width)+"-"+path.replace("/","_")+".png")),full_page=True,animations="disabled",timeout=20000)
+                except Exception as exc:
+                    errors.append(f"{width} {path}: {exc}")
+            await page.goto(URL+"dental/")
+            if width == 390:
+                toggle=page.locator(".carewell-menu-toggle")
+                await toggle.click()
+                if await toggle.get_attribute("aria-expanded") != "true": errors.append("Mobile nav did not open")
+                await page.locator(".header-disclosure summary").first.click()
+                if not await page.locator(".header-disclosure").first.evaluate("(e)=>e.open"): errors.append("Mobile submenu did not open")
+            else:
+                summary=page.locator(".header-disclosure summary").first
+                await summary.hover()
+                if not await page.locator(".header-disclosure").first.evaluate("(e)=>e.open"): errors.append("Desktop hover did not open submenu")
+                await summary.focus()
+                await page.keyboard.press("Escape")
+                if await page.locator(".header-disclosure").first.evaluate("(e)=>e.open"): errors.append("Keyboard Escape failed")
+            await context.close()
+        # Real document-to-document Split with normal motion, then reduced-motion bypass.
+        for mode in ("no-preference","reduce"):
+            context=await browser.new_context(viewport={"width":1440,"height":900},reduced_motion=mode)
+            page=await context.new_page()
+            await page.goto(URL)
+            await page.locator(".portal-grid > a").first.click()
+            await page.wait_for_url(URL+"dental/")
+            await page.wait_for_timeout(800)
+            if await page.locator(".atz-transition-layer--active").count(): errors.append(f"Split overlay stuck: {mode}")
+            await page.locator(".locale a[hreflang=en]").click()
+            await page.wait_for_url(URL+"en/dental/")
+            await page.wait_for_timeout(800)
+            if await page.locator(".atz-transition-layer--active").count(): errors.append(f"Language Split overlay stuck: {mode}")
+            await context.close()
+        await browser.close()
+
+try:
+    asyncio.run(run())
+except Exception as exc:
+    errors.append(f"Browser test interrupted: {exc}")
+finally:
+    server.shutdown()
+    report = {"routes":dict(route_counts),"static_links_checked":link_count,"errors":errors,"warnings":warnings,
+              "visual_review":"Screenshots require human visual inspection; this report is not a clinical/editorial approval."}
+    (OUT/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
+    print(json.dumps(report,indent=2,ensure_ascii=False))
+if errors: raise SystemExit(1)
