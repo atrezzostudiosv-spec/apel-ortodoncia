@@ -675,3 +675,27 @@ strong,b{font-weight:var(--apel-weight-semibold)}
  .atz-hero--home .atz-hero-visual img,.ortho-entry figure.atz-hero-visual img,.dental-entry figure.atz-hero-visual img{object-fit:cover;object-position:center 12%}
  .atz-clinic-hero::after,.atz-hero--home::after,.atz-hero--profile::after,.atz-hero--team::after{background:linear-gradient(180deg,transparent 0px,rgba(16,16,16,.15) 180px,rgba(16,16,16,.85) 285px,#101010 320px)}
 }
+
+
+/* ATREZZO / APEL — standalone appointment CTA; logo is the home link. */
+.unit-header[data-atz-header] .header-row{column-gap:clamp(.65rem,1.4vw,1.35rem)}
+.unit-header[data-atz-header] .primary-navigation{margin-inline-start:auto}
+.unit-header[data-atz-header] .primary-navigation > ul > li:last-child > a{background:transparent;color:var(--ink);padding:.45rem .52rem;font-weight:500}
+.unit-header[data-atz-header] .primary-navigation > ul > li:last-child > a[aria-current="page"]{background:var(--cw-pale);color:var(--cw-deep)}
+.unit-header[data-atz-header] .header-book-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;margin-inline-start:.35rem;background:var(--green);color:#292b1c;border-radius:6px;font-size:.84rem;font-weight:500;line-height:1.25;text-decoration:none;text-align:center;transition:box-shadow .2s ease}
+.unit-header[data-atz-header] .header-book-cta:hover{box-shadow:0 3px 12px rgb(34 34 34 / .12)}
+.unit-header[data-atz-header] .header-book-cta:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+@media(min-width:1280px){.unit-header[data-atz-header] .primary-navigation > ul{flex-wrap:nowrap}.unit-header[data-atz-header] .primary-navigation > ul > li > a,.unit-header[data-atz-header] .primary-navigation summary{white-space:nowrap}.unit-header[data-atz-header] .header-book-cta{white-space:nowrap}}
+@media(max-width:1279px){
+ .unit-header[data-atz-header] .header-logo{order:0}
+ .unit-header[data-atz-header] .header-book-cta{order:1;margin-inline-start:auto}
+ .unit-header[data-atz-header] .carewell-menu-toggle{order:2;margin-left:0}
+ .unit-header[data-atz-header] .primary-navigation{order:3;margin-inline-start:0}
+}
+@media(max-width:480px){
+ .unit-header[data-atz-header] .header-row{column-gap:.45rem}
+ .unit-header[data-atz-header] .header-logo img{width:clamp(110px,31vw,140px)}
+ .unit-header[data-atz-header] .header-book-cta{font-size:.76rem;padding:.45rem .55rem;max-width:calc(100% - 166px)}
+ .unit-header[data-atz-header] .carewell-menu-toggle{min-width:40px}
+}
+@media(prefers-reduced-motion:reduce){.unit-header[data-atz-header] .header-book-cta{transition:none}}

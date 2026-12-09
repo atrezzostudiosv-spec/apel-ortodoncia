@@ -131,6 +131,7 @@ async def run():
                       font: getComputedStyle(document.body).fontFamily,
                       heroHeight: document.querySelector(".atz-clinic-hero")?.getBoundingClientRect().height || 0,
                       heroImageFit: document.querySelector(".atz-hero--home .atz-hero-visual img") ? (()=>{const h=document.querySelector(".atz-hero--home"),v=h.querySelector(".atz-hero-visual"),i=v.querySelector("img");return {height:h.getBoundingClientRect().height,visual:v.getBoundingClientRect().height,image:i.getBoundingClientRect().height,fit:getComputedStyle(i).objectFit}})() : null,
+                      headerQA: (()=>{const h=document.querySelector(".unit-header");if(!h)return null;const logo=h.querySelector(".header-logo"),nav=h.querySelector(".primary-navigation"),cta=h.querySelector(".header-book-cta"),contact=nav.querySelector(".header-contact-link");return {homeLinks:[...nav.querySelectorAll(":scope > ul > li > a")].filter(a=>a.pathname===logo.pathname).length,home:logo.pathname,cta:cta?.pathname,ctaLabel:cta?.textContent,contact:contact?.pathname,contactLabel:contact?.textContent,ctaOutside:!!cta&&!nav.contains(cta),ctaVisible:!!cta&&cta.getBoundingClientRect().width>0,ctaWeight:cta?Number(getComputedStyle(cta).fontWeight):0,contactBg:contact?getComputedStyle(contact).backgroundColor:null,contactCurrent:contact?.getAttribute("aria-current")||null}})(),
                       atzHeroes: document.querySelectorAll("main .atz-clinic-hero").length,
                       atzPortal: document.querySelectorAll(".atz-portal-panel").length,
                       heroImages: [...document.querySelectorAll(".atz-hero-visual img,.atz-portal-panel .portal-photo img")].map(i=>[i.complete,i.naturalWidth]),
@@ -162,6 +163,20 @@ async def run():
                     if result["heroImageFit"]:
                         fit=result["heroImageFit"]
                         if fit["fit"]!="cover" or abs(fit["visual"]-fit["image"])>2 or (width>680 and abs(fit["height"]-fit["visual"])>2): errors.append(f"{width} home image does not fill hero {path}: {fit}")
+                    if result["headerQA"]:
+                        h=result["headerQA"]
+                        lang="en" if path.startswith("en/") else "de" if path.startswith("de/") else "es"
+                        dental=path.startswith(("dental/","en/dental/","de/dental/"))
+                        locale="" if lang=="es" else lang+"/"
+                        home=PREFIX+locale+("dental/" if dental else {"es":"ortodoncia/","en":"orthodontics/","de":"kieferorthopaedie/"}[lang])
+                        contact=home+{"es":"contacto/","en":"contact/","de":"kontakt/"}[lang]
+                        booking=home+{"es":"citas/","en":"appointments/","de":"termine/"}[lang] if dental else contact
+                        if h["homeLinks"] or h["home"]!=home or h["cta"]!=booking or h["contact"]!=contact or not h["ctaOutside"] or not h["ctaVisible"] or h["ctaWeight"]!=500:
+                            errors.append(f"{width} header structure {path}: {h}")
+                        if h["ctaLabel"]!={"es":"Reserva tu cita","en":"Book an appointment","de":"Termin vereinbaren"}[lang] or h["contactLabel"]!={"es":"Contacto","en":"Contact","de":"Kontakt"}[lang]:
+                            errors.append(f"{width} header labels {path}: {h}")
+                        if width>680 and not h["contactCurrent"] and h["contactBg"]!="rgba(0, 0, 0, 0)":
+                            errors.append(f"{width} contact retains CTA background {path}: {h}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
