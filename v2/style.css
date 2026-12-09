@@ -263,8 +263,8 @@ body:has(.unit-header){--gutter:clamp(16px,3vw,32px);--measure:75ch}
 body:has(.unit-header) .wrap{max-width:1280px}
 body:has(.unit-header) .section{padding-block:clamp(2.5rem,5vw,5rem)}
 body:has(.unit-header) .reading-section{padding-block:clamp(2rem,4vw,4rem)}
-body:has(.unit-header) h2{font-size:clamp(1.5rem,2.4vw,2.125rem)}
-body:has(.unit-header) h3{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+body:has(.unit-header) h2:not(.ats2-scene-title,.ss03__title){font-size:clamp(1.5rem,2.4vw,2.125rem)}
+body:has(.unit-header) h3:not(.ats2-scene-title,.ss03__title){font-size:clamp(1.05rem,1.5vw,1.25rem)}
 body:has(.unit-header) .reader h2{font-size:clamp(1.35rem,2vw,1.75rem)}
 body:has(.unit-header) .reader h3{font-size:clamp(1.08rem,1.7vw,1.25rem)}
 body:has(.unit-header) .reader{line-height:1.75}
@@ -358,3 +358,12 @@ body:has(.unit-header) main > .interior-title{max-width:none;padding-inline:max(
   .carewell-info-bar a{font-size:.85rem;padding:.85rem;min-height:58px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* CareWell contact form visual prototype — no collection or submission. */
+.carewell-form-preview{margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+.carewell-form-preview h2{font-size:1.35rem}
+.form-review-note{font-size:.84rem;color:var(--muted);margin:.75rem 0 1.15rem}
+.carewell-form-preview fieldset{margin:0;padding:0;min-width:0;border:0;display:grid;gap:1rem}
+.carewell-form-preview label{display:grid;gap:.45rem;font-weight:600;font-size:.9rem}
+.carewell-form-preview input,.carewell-form-preview textarea{width:100%;min-height:44px;background:white;border:1px solid var(--line);border-radius:6px;color:var(--ink);font:inherit;padding:.65rem .8rem;opacity:1}
+.carewell-form-preview button:disabled{opacity:.65;cursor:not-allowed;border:0}

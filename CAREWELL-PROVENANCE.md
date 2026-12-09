@@ -8,3 +8,5 @@
 - No clinical content or patient media added. No DNS or form submission changes. Preview remains unchanged until browser QA.
 
 Second adaptation: actual static DOM compositions based on PageHero, InfoBar, ServiceDetail, ServicesGrid and DoctorCard; shared responsive gallery, FAQ, contact, and footer layout. No demo data or external media. The contact/appointment source markup has no form fields in this checkout; form preparation remains outstanding pending field inventory. Browser QA and full editorial reconciliation are not claimed.
+
+Contact visual mockup: nine localized pages now show a disabled four-field layout, a provisional design decision rather than a statement of original form requirements. No collection, network action, or personal data handling. 

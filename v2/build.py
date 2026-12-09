@@ -468,6 +468,19 @@ class Site:
         label = self.text("topics", lang)
         return f'<nav class="toc" aria-label="{label}"><h2>{label}</h2><ul>{"".join(items)}</ul></nav>'
 
+    def contact_form_preview(self, lang):
+        # Presentation only: no form action, names, enabled fields or submission.
+        labels = {"es":["Formulario de contacto","Nombre completo","Correo electrónico","Teléfono","Mensaje","Enviar","Vista previa: no introduzcas datos personales. El envío está desactivado."],"en":["Contact form","Full name","Email address","Phone","Message","Send","Preview: do not enter personal information. Submission is disabled."],"de":["Kontaktformular","Vollständiger Name","E-Mail-Adresse","Telefon","Nachricht","Senden","Vorschau: Bitte keine personenbezogenen Daten eingeben. Der Versand ist deaktiviert."]}
+        title, name, email, phone, message, send, note = labels[lang]
+        return (
+            f'<div class="carewell-form-preview"><h2>{title}</h2><p class="form-review-note">{note}</p>'
+            f'<fieldset disabled aria-label="{title}"><label>{name}<input type="text" autocomplete="off"></label>'
+            f'<label>{email}<input type="email" autocomplete="off"></label>'
+            f'<label>{phone}<input type="tel" autocomplete="off"></label>'
+            f'<label>{message}<textarea rows="4"></textarea></label>'
+            f'<button class="button" type="button" disabled>{send}</button></fieldset></div>'
+        )
+
     def interior(self, page_id, lang, unit):
         family = self.pages[page_id]["family"]
         photos = self.plan["pages"][page_id]["scenes"][0]["photos"]
@@ -522,7 +535,7 @@ class Site:
         if family == "contact":
             return (
                 f'<div class="soft">{heading}</div><section class="wrap reading-section contact-layout"><div>'
-                f'{call}<p class="call-note">{self.text("phone_review", lang)}</p></div>'
+                f'{call}<p class="call-note">{self.text("phone_review", lang)}</p>{self.contact_form_preview(lang)}</div>'
                 f'<article class="reader">{notice}{blocks}</article></section>'
             )
 

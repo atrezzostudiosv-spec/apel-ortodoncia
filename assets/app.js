@@ -118,6 +118,12 @@ if (nav) {
   };
   setMenu(false);
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  toggle.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      setMenu(false);
+    }
+  });
   desktop.addEventListener('change', () => setMenu(false));
   for (const group of groups) {
     group.addEventListener('pointerenter', event => {
