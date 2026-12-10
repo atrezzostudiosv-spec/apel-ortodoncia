@@ -823,3 +823,14 @@ strong,b{font-weight:var(--apel-weight-semibold)}
 .atz-concept-article .atz-editorial-cta h2{font-weight:500}
 @media(min-width:901px){.atz-concept-reading > .atz-service-sidebar{position:sticky;top:calc(var(--atz-context-header) + 18px);max-height:calc(100dvh - var(--atz-context-header) - 36px);overflow-y:auto}}
 @media(max-width:900px){.atz-concept-reading > article{grid-row:1;grid-column:1}.atz-concept-reading > aside{grid-row:2;grid-column:1}.atz-concept-article .atz-concept-image-slot{aspect-ratio:4/3}}
+
+/* ATREZZO — clean heroes without visible breadcrumb trails. */
+.carewell-breadcrumb{display:none!important}
+.atz-clinic-hero .atz-concept-visual img{object-position:68% 45%}
+.atz-clinic-hero:has(.atz-concept-visual) .atz-hero-copy h1{max-width:14ch;text-wrap:balance}
+.atz-concept-article .atz-concept-image-slot{aspect-ratio:auto;background:transparent}
+.atz-concept-article .atz-concept-image-slot img{height:auto;object-fit:contain}
+@media(max-width:680px){
+ .atz-clinic-hero .atz-concept-visual img{object-position:82% 35%}
+ .atz-clinic-hero:has(.atz-concept-visual) .atz-hero-copy h1{max-width:none;text-wrap:initial}
+}

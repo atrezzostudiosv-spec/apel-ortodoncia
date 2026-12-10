@@ -14,8 +14,11 @@
   ],
   "imageSlots": {
     "hero": "tratamiento-ortodoncia-apel-hero.webp",
-    "interior": "planificacion-tratamiento-ortodoncia-apel.webp",
-    "status": "pending_assets"
+    "interior": "apel-010-ortodoncia-planificacion-digital-mordida.webp",
+    "status": "integrated",
+    "provenance": "User-supplied Drive assets; illustrative clinical imagery, no claims about equipment ownership, patient identity or specific results.",
+    "heroBlob": "b249b0eb592202c86a63da6d6484dad6495b1dae",
+    "interiorBlob": "e82d6921632919ee78daf869da61ebc3249915bb"
   },
   "archiveTrace": {
     "ortodoncia/tratamientos/concepto/index.html": [
@@ -40,10 +43,10 @@
   "locales": [
     {
       "lang": "es",
-      "title": "Tratamiento de ortodoncia: diagnóstico y planificación | APEL",
-      "description": "Conoce cómo se planifica el tratamiento de ortodoncia en APEL: primera consulta, diagnóstico, opciones de aparatos, seguimiento y retención.",
-      "h1": "Tratamiento de ortodoncia: diagnóstico y planificación",
-      "intro": "Cada tratamiento de ortodoncia comienza conociendo las necesidades del paciente. En APEL Ortodoncia, la valoración de los dientes y la mordida, junto con tus expectativas, orienta la elaboración de un plan individualizado. El objetivo es determinar qué correcciones son necesarias y qué alternativa puede ser adecuada para tu caso.",
+      "title": "Diagnóstico y tratamiento de ortodoncia | Apel Ortodoncia",
+      "description": "Conoce cómo se planifica el tratamiento de ortodoncia en Apel Ortodoncia: primera consulta, diagnóstico, opciones de aparatos, seguimiento y retención.",
+      "h1": "Tratamiento de ortodoncia",
+      "intro": "Cada tratamiento de ortodoncia comienza conociendo las necesidades del paciente. En Apel Ortodoncia, la valoración de los dientes y la mordida, junto con tus expectativas, orienta la elaboración de un plan individualizado. El objetivo es determinar qué correcciones son necesarias y qué alternativa puede ser adecuada para tu caso.",
       "sections": [
         [
           "¿Qué busca corregir la ortodoncia?",
@@ -51,15 +54,15 @@
         ],
         [
           "La primera consulta y el diagnóstico",
-          "En la primera cita de APEL se recoge la información médica necesaria y se realiza una exploración clínica de los dientes y la mordida. Es un momento para comprender tus inquietudes, explicar los hallazgos y valorar si la ortodoncia está indicada. Según las necesidades diagnósticas, pueden utilizarse radiografías, fotografías y modelos de estudio. El análisis de estos registros permite comprender mejor la posición dental y orientar la planificación. Las pruebas radiológicas deben estar justificadas para cada caso."
+          "En la primera cita de Apel Ortodoncia se recoge la información médica necesaria y se realiza una exploración clínica de los dientes y la mordida. Es un momento para comprender tus inquietudes, explicar los hallazgos y valorar si la ortodoncia está indicada. Según las necesidades diagnósticas, pueden utilizarse radiografías, fotografías y modelos de estudio. El análisis de estos registros permite comprender mejor la posición dental y orientar la planificación. Las pruebas radiológicas deben estar justificadas para cada caso."
         ],
         [
           "Un plan de tratamiento individualizado",
-          "A partir de la valoración se definen los objetivos, los movimientos dentales previstos y las alternativas disponibles. La elección del aparato debe tener en cuenta el diagnóstico, la salud oral, la complejidad de las correcciones y las preferencias del paciente. Antes de empezar conviene conocer las limitaciones, los riesgos y los cuidados que exige cada opción. En APEL, el Dr. André Apel y su equipo participan en el enfoque especializado descrito por la clínica."
+          "A partir de la valoración se definen los objetivos, los movimientos dentales previstos y las alternativas disponibles. La elección del aparato debe tener en cuenta el diagnóstico, la salud oral, la complejidad de las correcciones y las preferencias del paciente. Antes de empezar conviene conocer las limitaciones, los riesgos y los cuidados que exige cada opción. El Dr. André Apel y la Dra. Verónica Girón de Apel son los referentes profesionales de Apel Ortodoncia."
         ],
         [
           "¿Qué opciones de ortodoncia existen?",
-          "La aparatología removible, la ortodoncia fija y los alineadores responden a necesidades diferentes. Los aparatos removibles permiten determinadas correcciones; los brackets transmiten fuerzas mediante arcos y los alineadores emplean una secuencia de férulas. La apariencia del aparato no basta para decidir qué técnica es la más adecuada. Consulta las opciones descritas por APEL y confirma en la valoración su indicación y disponibilidad."
+          "La aparatología removible, la ortodoncia fija y los alineadores responden a necesidades diferentes. Los aparatos removibles permiten determinadas correcciones; los brackets transmiten fuerzas mediante arcos y los alineadores emplean una secuencia de férulas. La apariencia del aparato no basta para decidir qué técnica es la más adecuada. Consulta las opciones descritas por Apel Ortodoncia y confirma en la valoración su indicación y disponibilidad."
         ],
         [
           "Duración, seguimiento y cuidados",
@@ -86,7 +89,7 @@
       ],
       "faqTitle": "Preguntas frecuentes sobre el tratamiento de ortodoncia",
       "ctaTitle": "El primer paso es una valoración",
-      "ctaText": "Conoce las opciones que pueden ajustarse a tus necesidades y resuelve tus dudas con el equipo de APEL Ortodoncia.",
+      "ctaText": "Conoce las opciones que pueden ajustarse a tus necesidades y resuelve tus dudas con el equipo de Apel Ortodoncia.",
       "cta": "Reserva tu cita",
       "note": "Información general que no sustituye una valoración profesional.",
       "links": [
@@ -107,14 +110,16 @@
           "ortodoncia/pacientes/inicio-tratamiento/"
         ]
       ],
-      "contact": "ortodoncia/contacto/"
+      "contact": "ortodoncia/contacto/",
+      "interiorAlt": "Especialista mostrando una representación digital de las arcadas dentales",
+      "heroCta": "Reserva tu cita"
     },
     {
       "lang": "en",
-      "title": "Orthodontic treatment: assessment and planning | APEL",
-      "description": "Learn how orthodontic treatment is planned at APEL: first consultation, diagnosis, appliance options, follow-up and retention.",
-      "h1": "Orthodontic treatment: assessment and planning",
-      "intro": "Orthodontic treatment begins with understanding each patient's needs. At APEL Orthodontics, an assessment of your teeth and bite, together with your expectations, informs an individual treatment plan. The aim is to determine which corrections are necessary and which approach may suit your case.",
+      "title": "Orthodontic treatment and planning | Apel Ortodoncia",
+      "description": "Learn how orthodontic treatment is planned at Apel Ortodoncia: first consultation, diagnosis, appliance options, follow-up and retention.",
+      "h1": "Orthodontic treatment",
+      "intro": "Orthodontic treatment begins with understanding each patient's needs. At Apel Ortodoncia, an assessment of your teeth and bite, together with your expectations, informs an individual treatment plan. The aim is to determine which corrections are necessary and which approach may suit your case.",
       "sections": [
         [
           "What does orthodontics aim to correct?",
@@ -122,15 +127,15 @@
         ],
         [
           "The first consultation and diagnosis",
-          "At the first APEL appointment, relevant medical information is collected and the teeth and bite are examined. This is an opportunity to discuss your concerns, explain the findings and assess whether orthodontic treatment is appropriate. Depending on diagnostic needs, radiographs, photographs and study models may be used. Analysis of these records helps clarify tooth position and guide planning. Radiographic examinations should be justified individually."
+          "At the first Apel Ortodoncia appointment, relevant medical information is collected and the teeth and bite are examined. This is an opportunity to discuss your concerns, explain the findings and assess whether orthodontic treatment is appropriate. Depending on diagnostic needs, radiographs, photographs and study models may be used. Analysis of these records helps clarify tooth position and guide planning. Radiographic examinations should be justified individually."
         ],
         [
           "An individual treatment plan",
-          "Assessment informs treatment objectives, planned tooth movements and available alternatives. Appliance choice should account for diagnosis, oral health, complexity and patient preferences. Before starting, it is important to understand limitations, risks and the care each option requires. Dr. André Apel and his team contribute to the specialist approach described by APEL."
+          "Assessment informs treatment objectives, planned tooth movements and available alternatives. Appliance choice should account for diagnosis, oral health, complexity and patient preferences. Before starting, it is important to understand limitations, risks and the care each option requires. Dr. André Apel and Dr. Verónica Girón de Apel are the professional faces of Apel Ortodoncia."
         ],
         [
           "What orthodontic options are available?",
-          "Removable appliances, fixed braces and aligners address different needs. Removable appliances allow selected corrections; brackets transmit forces through wires, while aligners use a sequence of trays. Appearance alone is not enough to decide which technique is most appropriate. Explore the options described by APEL and confirm suitability and availability during assessment."
+          "Removable appliances, fixed braces and aligners address different needs. Removable appliances allow selected corrections; brackets transmit forces through wires, while aligners use a sequence of trays. Appearance alone is not enough to decide which technique is most appropriate. Explore the options described by Apel Ortodoncia and confirm suitability and availability during assessment."
         ],
         [
           "Duration, monitoring and care",
@@ -157,7 +162,7 @@
       ],
       "faqTitle": "Frequently asked questions about orthodontic treatment",
       "ctaTitle": "The first step is an assessment",
-      "ctaText": "Discuss suitable options and your questions with the APEL Orthodontics team.",
+      "ctaText": "Discuss suitable options and your questions with the Apel Ortodoncia team.",
       "cta": "Book an appointment",
       "note": "General information, not a substitute for professional assessment.",
       "links": [
@@ -178,14 +183,16 @@
           "en/orthodontics/patients/starting-treatment/"
         ]
       ],
-      "contact": "en/orthodontics/contact/"
+      "contact": "en/orthodontics/contact/",
+      "interiorAlt": "Specialist showing a digital representation of the dental arches",
+      "heroCta": "Book an appointment"
     },
     {
       "lang": "de",
-      "title": "Kieferorthopädie: Diagnostik und Behandlungsplanung | APEL",
-      "description": "Erfahren Sie, wie eine kieferorthopädische Behandlung bei APEL geplant wird: Erstberatung, Diagnostik, Apparaturen, Kontrollen und Retention.",
-      "h1": "Kieferorthopädie: Diagnostik und Behandlungsplanung",
-      "intro": "Eine kieferorthopädische Behandlung beginnt mit den individuellen Bedürfnissen der Patientin oder des Patienten. Bei APEL bilden die Untersuchung von Zähnen und Biss sowie Ihre Erwartungen die Grundlage für einen persönlichen Behandlungsplan. Ziel ist es, notwendige Korrekturen und geeignete Möglichkeiten zu ermitteln.",
+      "title": "Diagnostik und Kieferorthopädie | Apel Ortodoncia",
+      "description": "Erfahren Sie, wie eine kieferorthopädische Behandlung bei Apel Ortodoncia geplant wird: Erstberatung, Diagnostik, Apparaturen, Kontrollen und Retention.",
+      "h1": "Kieferorthopädische Behandlung",
+      "intro": "Eine kieferorthopädische Behandlung beginnt mit den individuellen Bedürfnissen der Patientin oder des Patienten. Bei Apel Ortodoncia bilden die Untersuchung von Zähnen und Biss sowie Ihre Erwartungen die Grundlage für einen persönlichen Behandlungsplan. Ziel ist es, notwendige Korrekturen und geeignete Möglichkeiten zu ermitteln.",
       "sections": [
         [
           "Was kann die Kieferorthopädie korrigieren?",
@@ -193,15 +200,15 @@
         ],
         [
           "Erstberatung und Diagnostik",
-          "Beim ersten Termin bei APEL werden relevante medizinische Angaben erhoben und Zähne sowie Biss untersucht. Dabei lassen sich Ihre Anliegen besprechen, Befunde erläutern und die Behandlungsnotwendigkeit beurteilen. Je nach diagnostischem Bedarf können Röntgenaufnahmen, Fotografien und Studienmodelle eingesetzt werden. Ihre Auswertung hilft, die Zahnstellung zu verstehen und die Behandlung zu planen. Röntgenuntersuchungen müssen individuell begründet sein."
+          "Beim ersten Termin bei Apel Ortodoncia werden relevante medizinische Angaben erhoben und Zähne sowie Biss untersucht. Dabei lassen sich Ihre Anliegen besprechen, Befunde erläutern und die Behandlungsnotwendigkeit beurteilen. Je nach diagnostischem Bedarf können Röntgenaufnahmen, Fotografien und Studienmodelle eingesetzt werden. Ihre Auswertung hilft, die Zahnstellung zu verstehen und die Behandlung zu planen. Röntgenuntersuchungen müssen individuell begründet sein."
         ],
         [
           "Ein individueller Behandlungsplan",
-          "Aus der Untersuchung ergeben sich Ziele, geplante Zahnbewegungen und mögliche Alternativen. Bei der Auswahl einer Apparatur sind Diagnose, Mundgesundheit, Komplexität und persönliche Wünsche zu berücksichtigen. Vor Beginn sollten Grenzen, Risiken und Pflegeanforderungen besprochen werden. Dr. André Apel und sein Team wirken an dem von APEL beschriebenen spezialisierten Behandlungskonzept mit."
+          "Aus der Untersuchung ergeben sich Ziele, geplante Zahnbewegungen und mögliche Alternativen. Bei der Auswahl einer Apparatur sind Diagnose, Mundgesundheit, Komplexität und persönliche Wünsche zu berücksichtigen. Vor Beginn sollten Grenzen, Risiken und Pflegeanforderungen besprochen werden. Dr. André Apel und Dr. Verónica Girón de Apel stehen für das Behandlungskonzept von Apel Ortodoncia."
         ],
         [
           "Welche kieferorthopädischen Möglichkeiten gibt es?",
-          "Herausnehmbare Apparaturen, feste Zahnspangen und Aligner dienen unterschiedlichen Anforderungen. Herausnehmbare Geräte ermöglichen ausgewählte Korrekturen, Brackets übertragen Kräfte über Bögen und Aligner nutzen aufeinanderfolgende Schienen. Die Optik allein entscheidet nicht über die geeignete Methode. Informieren Sie sich über die von APEL beschriebenen Möglichkeiten und klären Sie Eignung und Verfügbarkeit im Beratungsgespräch."
+          "Herausnehmbare Apparaturen, feste Zahnspangen und Aligner dienen unterschiedlichen Anforderungen. Herausnehmbare Geräte ermöglichen ausgewählte Korrekturen, Brackets übertragen Kräfte über Bögen und Aligner nutzen aufeinanderfolgende Schienen. Die Optik allein entscheidet nicht über die geeignete Methode. Informieren Sie sich über die von Apel Ortodoncia beschriebenen Möglichkeiten und klären Sie Eignung und Verfügbarkeit im Beratungsgespräch."
         ],
         [
           "Dauer, Kontrollen und Pflege",
@@ -228,7 +235,7 @@
       ],
       "faqTitle": "Häufige Fragen zur kieferorthopädischen Behandlung",
       "ctaTitle": "Der erste Schritt ist eine Untersuchung",
-      "ctaText": "Besprechen Sie geeignete Möglichkeiten und Ihre Fragen mit dem Team von APEL.",
+      "ctaText": "Besprechen Sie geeignete Möglichkeiten und Ihre Fragen mit dem Team von Apel Ortodoncia.",
       "cta": "Termin vereinbaren",
       "note": "Allgemeine Information: kein Ersatz für eine fachliche Untersuchung.",
       "links": [
@@ -249,7 +256,9 @@
           "de/kieferorthopaedie/patienten/behandlungsbeginn/"
         ]
       ],
-      "contact": "de/kieferorthopaedie/kontakt/"
+      "contact": "de/kieferorthopaedie/kontakt/",
+      "interiorAlt": "Fachperson zeigt eine digitale Darstellung der Zahnreihen",
+      "heroCta": "Termin vereinbaren"
     }
   ]
 }
