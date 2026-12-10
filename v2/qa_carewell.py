@@ -140,6 +140,8 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-doctor-andre-retrato.webp": "b102226eb2e148c1e9157b25edd50a557dda4c9f",
+    "assets/media/apel-doctora-veronica-retrato.webp": "0afd104099969ee3df6433b6cc67195d4e6ae7ff",
     "assets/media/apel-hero-doctores-apel.webp": "4bb2690a39e2ef870db6459284b876f2d3edb92e",
     "assets/media/apel-doctores-apel.webp": "5ce5dc753591504d84fa0a33a8c22d60860c32d2",
     "assets/media/apel-com-003-hero-apnea-sueno-ronquido-movil.webp": "c5214dc5c0d49ddd50f0add4d6eb920aee9cc605",
@@ -387,6 +389,11 @@ async def run():
                             expected_photo=expected_photo or await six_body.get_attribute("data-six-hero")
                             if not (await hero_img.evaluate("(i)=>i.currentSrc")).endswith(expected_photo):
                                 errors.append(f"{width} wrong six-page hero image {path}")
+                            expected_photos={"interdisciplinary":1,"doctors":2,"sos":4,"features":2,"philosophy":2,"facilities":3}[key]
+                            if await six_body.locator(".atz-six-photo img").count()!=expected_photos:
+                                errors.append(f"{width} incorrect editorial photo count {path}")
+                            if await six_body.locator(".atz-six-accent").evaluate("(e)=>getComputedStyle(e).color")!="rgb(192, 215, 43)":
+                                errors.append(f"{width} incorrect APEL accent {path}")
                             for photo in await six_body.locator(".atz-six-photo img").all():
                                 await photo.evaluate("(i)=>i.decode()")
                         if await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":
@@ -434,7 +441,7 @@ async def run():
                             if await hero.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1672,941] or await interior.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1254,1254]:
                                 errors.append(f"{width} concept image dimensions {path}")
                         accent=page.locator(".atz-concept-title-accent")
-                        if await accent.count()!=1 or await accent.evaluate("(e)=>getComputedStyle(e).color")!=("rgb(89, 103, 11)" if width<=680 else "rgb(192, 215, 43)"):
+                        if await accent.count()!=1 or await accent.evaluate("(e)=>getComputedStyle(e).color")!="rgb(192, 215, 43)":
                             errors.append(f"{width} missing green title accent {path}")
                         if width==1440:
                             lines=await page.locator(".atz-clinic-hero h1").evaluate("(e)=>[...e.querySelectorAll('.atz-concept-title-line')].reduce((n,s)=>n+s.getBoundingClientRect().height/parseFloat(getComputedStyle(s).lineHeight),0)")
