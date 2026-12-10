@@ -1099,3 +1099,24 @@ html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2
  .atz-portal-panel .portal-title{color:var(--ink)}
  .atz-portal-panel .portal-action,.atz-portal-panel:hover .portal-action{color:var(--brown);border-color:var(--apel-green-primary)}
 }
+
+/* Mobile reading standard: justified prose, natural last line and language-aware hyphenation.
+   Titles, short labels, captions, menus and CTA alignment remain unchanged. */
+@media(max-width:680px){
+ body:has(.unit-header) main p:not(.elabel,.motto,.atz-context-kicker,.atz-education-note,.atz-clinical-reference,.ats2-scene-kicker,.atz-catalog-index,.form-review-note,[hidden],[data-apel-block="ortodoncia/tipos-de-aparatos#0025"]),
+ body:has(.unit-header) main .reader li:not(:has(> a)),
+ body:has(.unit-header) main .atz-start-prep li{
+  text-align:justify;
+  text-align-last:start;
+  -webkit-hyphens:auto;
+  hyphens:auto;
+  overflow-wrap:break-word;
+  word-break:normal;
+ }
+ /* Keep the section number beside the heading, but give its explanatory text
+    the whole reading width instead of wasting a narrow column on the left. */
+ .atz-catalog-v2 .atz-catalog-group-head{row-gap:.75rem}
+ .atz-catalog-v2 .atz-catalog-group-head>div:last-child{display:contents}
+ .atz-catalog-v2 .atz-catalog-group-head h2{grid-column:2;grid-row:1;margin:0}
+ .atz-catalog-v2 .atz-catalog-group-head p{grid-column:1/-1;grid-row:2;margin:0}
+}

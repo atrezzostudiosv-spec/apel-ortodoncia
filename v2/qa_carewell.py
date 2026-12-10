@@ -381,6 +381,12 @@ async def run():
                 if await page.locator(".atz-catalog-group").count()!=3 or await page.locator(".atz-catalog-text-card").count()!=2 or await page.locator(".atz-catalog-feature").count()!=1 or await page.locator(".atz-treatment-card-mark").count()!=0 or await page.locator(".atz-catalog-faq details").count()!=3:
                     errors.append(f"{width} editorial catalog layout incomplete {catalog}")
                 if "Apel Ortodoncia" not in await page.title(): errors.append(f"{width} catalog SEO title missing {catalog}")
+                if width<=680:
+                    for paragraph in await page.locator(".atz-catalog-intro-copy > p,.atz-catalog-group-head p,.atz-treatment-card-copy p,.atz-catalog-faq details p").all():
+                        if not await paragraph.evaluate("(e)=>getComputedStyle(e).textAlign==='justify' && getComputedStyle(e).textAlignLast==='start' && getComputedStyle(e).hyphens==='auto'"):
+                            errors.append(f"{width} mobile paragraph justification {catalog}")
+                    if not await page.locator(".atz-catalog-group-head p").first.evaluate("(e)=>Math.abs(e.getBoundingClientRect().width-e.closest('.atz-catalog-group-head').getBoundingClientRect().width)<2"):
+                        errors.append(f"{width} mobile group description does not use full width {catalog}")
                 intro=page.locator(".atz-catalog-intro-split")
                 if await intro.count()!=1 or await intro.locator(".atz-catalog-title-accent").count()!=1 or await intro.locator(".atz-catalog-intro-copy > p").count()!=2 or await intro.locator(":scope > .atz-catalog-jumps a").count()!=3 or await intro.locator(".atz-catalog-intro-copy .atz-catalog-jumps").count()!=0:
                     errors.append(f"{width} split catalog introduction incomplete {catalog}")

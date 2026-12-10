@@ -175,3 +175,7 @@ Se incorpora el WebP vertical de aparatología removible localizado en Drive, 10
 
 ## Estándar global de heroes móviles — 10/12/2026
 Referencia de maqueta aprobada: fotografía integrada con degradado inferior blanco y texto adelantado sobre la transición. Se elimina min-height rígido y bloque negro exclusivamente en <=680px; todas las páginas interiores, home Dental/Ortodoncia y portal ES/EN/DE usan composición adaptable. Se conservan textos, enlaces, assets y desktop. CTA en verde corporativo con texto café (contraste), secundarios blancos; kicker y acentos textuales verde oscuro legible sobre blanco. Los dos títulos de aparatos usan acento semántico móvil sin modificar el texto ni el desktop; concepto adapta su acento existente. No se agrega texto de maqueta ni se altera la fotografía. QA ampliado para fondo, gradiente, solape, altura natural y colores según viewport.
+
+
+## Estándar de lectura móvil — 10/12/2026
+Texto corrido justificado en móviles (<=680px), última línea al inicio, separación silábica automática según idioma y saltos de palabra de emergencia. Se conservan alineaciones de títulos, etiquetas, botones, menús y textos auxiliares identificados. En el catálogo, las descripciones de los grupos aprovechan el ancho completo bajo el encabezado numerado. No se modifican textos ni escritorio. CSS de assets/v2 sincronizado y QA de catálogo ampliado.
