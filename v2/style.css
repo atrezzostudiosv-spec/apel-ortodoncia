@@ -913,7 +913,10 @@ body[data-atz-id="ATZ-MIC-003"] .unit-header[data-atz-header] .header-book-cta .
 .atz-start-prep li:before{content:"";position:absolute;left:0;top:1.1rem;width:6px;height:6px;border-radius:50%;background:var(--apel-green-secondary)}
 .atz-start-article .atz-editorial-cta{padding:clamp(1.3rem,3vw,2.2rem);border-radius:10px;background:var(--cw-pale)}
 .atz-start-article .atz-editorial-cta .action-row{gap:.65rem;flex-wrap:wrap}
-/* The preparation card remains in normal document flow; no clipped inner scrolling. */
+/* Keep the preparation card sticky only when the entire card fits below the header. */
+@media(min-width:901px){
+ .atz-start-sidebar[data-sticky-fit="true"]{position:sticky;top:calc(var(--atz-start-header-height,var(--atz-context-header)) + 18px);align-self:start;max-height:none;overflow:visible}
+}
 @media(max-width:900px){.atz-start-layout{grid-template-columns:1fr}.atz-start-article{max-width:none}.atz-start-sidebar{position:static}}
 @media(max-width:680px){.atz-clinic-hero .atz-start-visual img{object-position:82% 36%}.atz-start-step{grid-template-columns:38px minmax(0,1fr);gap:.65rem}.atz-start-number{width:38px;height:38px;font-size:.8rem}.atz-start-steps:before{left:18px}.atz-start-step>div{padding:1rem}.atz-start-step h3{font-size:1.08rem}}
 

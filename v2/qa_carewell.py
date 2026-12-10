@@ -284,6 +284,15 @@ async def run():
                     if path in start_trace:
                         if await page.locator(".atz-start-related").count()!=0 or await page.locator(".atz-start-step").count()!=5 or await page.locator(".atz-start-prep li").count()!=3 or await page.locator(".atz-start-article .atz-treatment-question").count()!=4:
                             errors.append(f"{width} starting treatment content incomplete {path}")
+                        sidebar=page.locator(".atz-start-sidebar")
+                        if await sidebar.count()!=1:
+                            errors.append(f"{width} missing preparation card {path}")
+                        else:
+                            await sidebar.evaluate("(e)=>document.fonts.ready")
+                            if width>900 and await sidebar.evaluate("(e)=>e.getBoundingClientRect().height+document.querySelector('.unit-header').getBoundingClientRect().height+36<=document.documentElement.clientHeight"):
+                                await page.wait_for_function("getComputedStyle(document.querySelector('.atz-start-sidebar')).position==='sticky'")
+                            if await sidebar.evaluate("(e)=>getComputedStyle(e).overflowY!=='visible' || (innerWidth<=900 && getComputedStyle(e).position==='sticky')"):
+                                errors.append(f"{width} incorrect preparation sidebar overflow or mobile behavior {path}")
                         hero=page.locator(".atz-start-visual img")
                         if await hero.count()!=1:
                             errors.append(f"{width} starting treatment photo missing {path}")

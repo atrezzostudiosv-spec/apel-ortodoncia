@@ -139,3 +139,7 @@ Se retiran flechas decorativas de CTA, portal y tarjetas; galería usa etiquetas
 
 ## Inicio de tratamiento — ajuste de cierre 10/12/2026
 Se elimina el bloque lateral «Sigue informándote» en ES/EN/DE por redundancia con la navegación principal y competencia con el CTA final. Se mantiene la preparación de primera consulta, en flujo natural sin scroll interno ni recortes. Se conservan contenido, FAQ, enlaces de navegación principal, fotos, CTA y teléfono. Se actualiza el generador y la comprobación de ausencia del bloque.
+
+
+## Inicio de tratamiento — restauración sticky 10/12/2026
+Se recupera el comportamiento sticky de la única tarjeta de preparación en escritorio. Se mide la altura real del encabezado y la tarjeta; sticky solo cuando cabe completa, sin scroll interior, y limitada al grid antes del footer. En móvil o ventanas demasiado bajas queda en flujo normal para que todo el contenido sea accesible. No se repone «Sigue informándote» ni se cambia el contenido. Se sincronizan assets/v2 y QA.

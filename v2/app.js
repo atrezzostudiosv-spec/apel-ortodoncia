@@ -754,3 +754,23 @@ for(const action of document.querySelectorAll('a.button,button.button,.header-bo
   const walker=document.createTreeWalker(action,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){const node=walker.currentNode;node.nodeValue=node.nodeValue.replace(/[↗→←➜➝➔›»]/gu,'');}
 }
+
+// Starting-treatment preparation: sticky within the article grid, never an inner scroll area.
+const startSidebar=document.querySelector('.atz-start-sidebar');
+if(startSidebar){
+  const startHeader=document.querySelector('.unit-header');
+  function syncStartSidebar(){
+    const headerHeight=startHeader?.getBoundingClientRect().height||0;
+    startSidebar.style.setProperty('--atz-start-header-height',headerHeight+'px');
+    const fits=startSidebar.getBoundingClientRect().height+headerHeight+36<=document.documentElement.clientHeight;
+    startSidebar.dataset.stickyFit=String(fits);
+  }
+  syncStartSidebar();
+  window.addEventListener('resize',syncStartSidebar,{passive:true});
+  window.addEventListener('load',syncStartSidebar,{once:true});
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(syncStartSidebar);
+    observer.observe(startSidebar);
+    if(startHeader)observer.observe(startHeader);
+  }
+}
