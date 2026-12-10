@@ -128,6 +128,15 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos-movil-centrado.webp": "069b59382c939858d77ec0affb21790a21cdace4",
+    "assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos.webp": "ce5af5ccc23f819f36d831ffd9b7120a11e93c48",
+    "assets/media/apel-ort-006-brackets-esteticos-ceramicos.webp": "1d800a2924c1833c3171d09a75642fd76dc2e39d",
+    "assets/media/apel-ort-007-hero-brackets-linguales-movil.webp": "f0b81040ddf827d0f8d04961c8200f14fe68708e",
+    "assets/media/apel-ort-007-hero-brackets-linguales.webp": "5397925eff8994afb5fbad90b50a29c2c50cf9a6",
+    "assets/media/apel-ort-007-brackets-linguales.webp": "6c9d85c5bb94c17e3664dabadb044c4d8bb2612e",
+    "assets/media/apel-ort-008-hero-alineadores-transparentes-movil.webp": "3fe82895e4912903c7c0d61ba226551e77f5caa8",
+    "assets/media/apel-ort-008-hero-alineadores-transparentes.webp": "fb8711970f962eb8e655d600851bc0e44ddb6832",
+    "assets/media/apel-ort-008-alineadores-transparentes.webp": "18875a247ec623b0a71a8534fa10c6619573655c",
     "assets/media/apel-ort-004-hero-brackets-convencionales-metalicos-movil.webp": "3bfb6b88812053f01b12417110592ae4830cde1f",
     "assets/media/apel-ort-004-hero-brackets-convencionales-metalicos.webp": "b80ed7ac1b193de5b1765b1478f66dc376914702",
     "assets/media/apel-ort-004-brackets-convencionales-metalicos.webp": "6ed4637280e340a34ccd8343176e79c048ad1cad",
@@ -322,6 +331,19 @@ async def run():
                                 errors.append(f"{width} wrong metal braces responsive photo {path}")
                         if await page.locator(".atz-treatment-figure img[src$='"+detail+"']").count()!=1:
                             errors.append(f"{width} missing metal braces detail photo {path}")
+                    remaining_media={"ortodoncia/tratamientos/aparatos/brackets-esteticos/index.html":["atz-aesthetic-visual","apel-ort-006-hero-brackets-esteticos-ceramicos.webp","apel-ort-006-hero-brackets-esteticos-ceramicos-movil-centrado.webp","apel-ort-006-brackets-esteticos-ceramicos.webp"],"en/orthodontics/treatments/appliances/aesthetic-braces/index.html":["atz-aesthetic-visual","apel-ort-006-hero-brackets-esteticos-ceramicos.webp","apel-ort-006-hero-brackets-esteticos-ceramicos-movil-centrado.webp","apel-ort-006-brackets-esteticos-ceramicos.webp"],"de/kieferorthopaedie/behandlungen/apparaturen/aesthetische-brackets/index.html":["atz-aesthetic-visual","apel-ort-006-hero-brackets-esteticos-ceramicos.webp","apel-ort-006-hero-brackets-esteticos-ceramicos-movil-centrado.webp","apel-ort-006-brackets-esteticos-ceramicos.webp"],"ortodoncia/tratamientos/aparatos/brackets-linguales/index.html":["atz-lingual-visual","apel-ort-007-hero-brackets-linguales.webp","apel-ort-007-hero-brackets-linguales-movil.webp","apel-ort-007-brackets-linguales.webp"],"en/orthodontics/treatments/appliances/lingual-braces/index.html":["atz-lingual-visual","apel-ort-007-hero-brackets-linguales.webp","apel-ort-007-hero-brackets-linguales-movil.webp","apel-ort-007-brackets-linguales.webp"],"de/kieferorthopaedie/behandlungen/apparaturen/linguale-brackets/index.html":["atz-lingual-visual","apel-ort-007-hero-brackets-linguales.webp","apel-ort-007-hero-brackets-linguales-movil.webp","apel-ort-007-brackets-linguales.webp"],"ortodoncia/tratamientos/alineadores/index.html":["atz-aligner-visual","apel-ort-008-hero-alineadores-transparentes.webp","apel-ort-008-hero-alineadores-transparentes-movil.webp","apel-ort-008-alineadores-transparentes.webp"],"en/orthodontics/treatments/aligners/index.html":["atz-aligner-visual","apel-ort-008-hero-alineadores-transparentes.webp","apel-ort-008-hero-alineadores-transparentes-movil.webp","apel-ort-008-alineadores-transparentes.webp"],"de/kieferorthopaedie/behandlungen/aligner/index.html":["atz-aligner-visual","apel-ort-008-hero-alineadores-transparentes.webp","apel-ort-008-hero-alineadores-transparentes-movil.webp","apel-ort-008-alineadores-transparentes.webp"]}
+                    if path in remaining_media:
+                        cls,desktop,mobile,detail=remaining_media[path]
+                        visual=page.locator("."+cls)
+                        if await visual.count()!=1 or await visual.locator("picture source").count()!=1:
+                            errors.append(f"{width} missing remaining treatment hero {path}")
+                        else:
+                            photo=visual.locator("img")
+                            await photo.evaluate("(i)=>i.decode()")
+                            if not (await photo.evaluate("(i)=>i.currentSrc")).endswith(mobile if width<=680 else desktop):
+                                errors.append(f"{width} wrong remaining treatment responsive image {path}")
+                        if await page.locator(".atz-treatment-figure img[src$='"+detail+"']").count()!=1:
+                            errors.append(f"{width} missing remaining treatment detail {path}")
                     if path in concept_trace:
                         c=page.locator(".atz-concept-article")
                         if await c.count()!=1 or await c.locator("[data-concept-section]").count()!=6 or await c.locator(".atz-treatment-question").count()!=3:
@@ -432,14 +454,14 @@ async def run():
                 if await page.locator(".atz-catalog-group").count()!=3 or await page.locator(".atz-catalog-text-card").count()!=0 or await page.locator(".atz-treatment-card-visual img").count()!=8 or await page.locator(".atz-catalog-feature").count()!=2 or await page.locator(".atz-catalog-habit .atz-treatment-card-visual img").count()!=1 or await page.locator(".atz-treatment-card-mark").count()!=0 or await page.locator(".atz-catalog-faq details").count()!=3:
                     errors.append(f"{width} editorial catalog layout incomplete {catalog}")
                 portraits=page.locator(".atz-catalog-portrait")
-                if await portraits.count()!=2:
+                if await portraits.count()!=4:
                     errors.append(f"{width} metal braces catalogue portraits missing {catalog}")
                 else:
                     for portrait in await portraits.all():
                         await portrait.scroll_into_view_if_needed()
                         img=portrait.locator("img")
                         await img.evaluate("(i)=>i.decode()")
-                        if not await img.evaluate("""(i)=>{const box=i.closest(".atz-catalog-portrait").getBoundingClientRect(),r=i.getBoundingClientRect(),source=i.parentElement.querySelector("source");return i.naturalWidth>0 && source && (innerWidth>=1200 ? i.currentSrc.endsWith("-movil.webp") && getComputedStyle(i).objectFit==="cover" && Math.abs(r.width-box.width)<2 && Math.abs(r.height-box.height)<2 : i.currentSrc.endsWith(i.getAttribute("src"))) }"""):
+                        if not await img.evaluate("""(i)=>{const box=i.closest(".atz-catalog-portrait").getBoundingClientRect(),r=i.getBoundingClientRect(),source=i.parentElement.querySelector("source");return i.naturalWidth>0 && source && (innerWidth>=1200 ? i.currentSrc.endsWith(source.getAttribute("srcset")) && getComputedStyle(i).objectFit==="cover" && Math.abs(r.width-box.width)<2 && Math.abs(r.height-box.height)<2 : i.currentSrc.endsWith(i.getAttribute("src"))) }"""):
                             errors.append(f"{width} incorrect metal braces catalogue image fit {catalog}")
                 actions=page.locator(".atz-catalog-v2 .atz-treatment-card-action")
                 if await actions.count()!=8 or not await actions.evaluate_all("""(items)=>items.every(e=>{const s=getComputedStyle(e),p=getComputedStyle(e,"::after");return s.borderRadius==="0px" && s.backgroundColor==="rgba(0, 0, 0, 0)" && s.borderBottomWidth==="1px" && s.textTransform==="uppercase" && p.width==="13px" && p.height==="13px" && !!e.closest("a[href]")})"""):

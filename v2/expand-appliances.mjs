@@ -434,5 +434,31 @@ function adaptMetalCardPortraits(html,path){
  if(count!==2)throw Error("Expected two metal braces cards "+path);
  return result;
 }
+const remainingMedia=[{"routes":["ortodoncia/tratamientos/aparatos/brackets-esteticos/index.html","en/orthodontics/treatments/appliances/aesthetic-braces/index.html","de/kieferorthopaedie/behandlungen/apparaturen/aesthetische-brackets/index.html"],"old":"recovered-appliances-aesthetic.webp","desktop":"apel-ort-006-hero-brackets-esteticos-ceramicos.webp","mobile":"apel-ort-006-hero-brackets-esteticos-ceramicos-movil-centrado.webp","detail":"apel-ort-006-brackets-esteticos-ceramicos.webp","cls":"atz-aesthetic-visual","portrait":true,"alt":{"es":"Modelo dental con brackets estéticos cerámicos","en":"Dental model with aesthetic ceramic braces","de":"Zahnmodell mit ästhetischen Keramikbrackets"},"parts":{"es":["Brackets","estéticos"],"en":["Aesthetic","braces"],"de":["Ästhetische","Brackets"]}},{"routes":["ortodoncia/tratamientos/aparatos/brackets-linguales/index.html","en/orthodontics/treatments/appliances/lingual-braces/index.html","de/kieferorthopaedie/behandlungen/apparaturen/linguale-brackets/index.html"],"old":"recovered-appliances-lingual.webp","desktop":"apel-ort-007-hero-brackets-linguales.webp","mobile":"apel-ort-007-hero-brackets-linguales-movil.webp","detail":"apel-ort-007-brackets-linguales.webp","cls":"atz-lingual-visual","portrait":true,"alt":{"es":"Modelo dental con brackets en la cara interna de los dientes","en":"Dental model with braces on the inner surfaces of the teeth","de":"Zahnmodell mit Brackets an den Zahninnenseiten"},"parts":{"es":["Brackets","linguales"],"en":["Lingual","braces"],"de":["Linguale","Brackets"]}},{"routes":["ortodoncia/tratamientos/alineadores/index.html","en/orthodontics/treatments/aligners/index.html","de/kieferorthopaedie/behandlungen/aligner/index.html"],"old":"recovered-appliances-aligner.webp","desktop":"apel-ort-008-hero-alineadores-transparentes.webp","mobile":"apel-ort-008-hero-alineadores-transparentes-movil.webp","detail":"apel-ort-008-alineadores-transparentes.webp","cls":"atz-aligner-visual","portrait":false,"alt":{"es":"Alineador transparente y modelo dental con férula","en":"Clear aligner and dental model wearing an aligner","de":"Transparenter Aligner und Zahnmodell mit Schiene"},"parts":{"es":["Alineadores","transparentes"],"en":["Clear","aligners"],"de":["Transparente","Aligner"]}}];
+function applyRemainingMedia(html,path,media){
+ const catalog=/\/(?:aparatos|appliances|apparaturen)\/index\.html$/.test(path);
+ const targets=catalog?media:media.filter(m=>m.routes.includes(path));
+ if(!targets.length)return html;
+ const lang=html.match(/<html lang="([^"]+)"/)?.[1];
+ let s=html;
+ for(const m of targets){
+  if(!m.alt[lang])throw Error("Unknown language "+path);
+  const img='<img src="/apel-ortodoncia/assets/media/'+m.detail+'" alt="'+m.alt[lang]+'" width="1600" height="800" loading="lazy">';
+  if(catalog){
+   let n=0;
+   s=s.replace(/<div class="atz-treatment-card-visual">(<img[^>]*>)<\/div>/g,(all,old)=>{if(!old.includes(m.old))return all;n++;
+    if(m.portrait)return '<div class="atz-treatment-card-visual atz-catalog-portrait"><picture><source media="(min-width:1200px)" type="image/webp" srcset="/apel-ortodoncia/assets/media/'+m.mobile+'">'+img+'</picture></div>';
+    return '<div class="atz-treatment-card-visual">'+img+'</div>';
+   });
+   if(n!==1)throw Error("Missing catalogue image "+path+" "+m.old);
+  }else{
+   const old='<div class="treatment-cover" data-hero-image="'+m.old+'">';
+   if(!s.includes(old))throw Error("Missing cover "+path);
+   s=s.replace(old,'<div class="treatment-cover" data-hero-image="'+m.desktop+'" data-hero-mobile="'+m.mobile+'">');
+   let n=0;s=s.replace(/<img[^>]*>/g,old=>{if(!old.includes(m.old))return old;n++;return img;});if(n!==1)throw Error("Missing detail image "+path);
+  }
+ }
+ return s;
+}
 const {redesignCatalog,catalogEditorial}=await import("./enrich-appliance-catalog.mjs");
-for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,adaptMetalCardPortraits(applyMetalBracesMedia(applyHabitMedia(applyFunctionalMedia(applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p),p),p),p),p));}
+for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,applyRemainingMedia(adaptMetalCardPortraits(applyMetalBracesMedia(applyHabitMedia(applyFunctionalMedia(applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p),p),p),p),p),p,remainingMedia));}

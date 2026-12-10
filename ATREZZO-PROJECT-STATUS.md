@@ -223,3 +223,16 @@ Se incorporan seis WebP nuevos de Drive, tres por tratamiento, sin modificar byt
 
 ## Catálogo — encuadre vertical de brackets metálicos 10/12/2026
 Convencionales y autoligables reutilizan sus WebP verticales de hero como fuente responsive de las tarjetas laterales a partir de 1200px. Imagen a toda la altura con object-fit:cover y encuadre centrado sobre el modelo (50% 59%), sin deformación ni franjas blancas. Cuando la tarjeta pasa a disposición apilada se conserva el WebP horizontal de detalle. Solo las dos fichas de catálogo en ES/EN/DE; no se modifican heroes, fotografías originales, contenido ni CTA. Generador, CSS y QA sincronizados.
+
+
+## Brackets estéticos, linguales y alineadores — 10/12/2026
+Nueve WebP de Drive incorporados conservando bytes: hero horizontal y vertical específicos, figura interior y ficha del catálogo para los tres tratamientos. Se mantienen los heroes oscuros desktop y blancos móvil y el texto justificado. Estéticos y linguales usan su imagen vertical en las fichas laterales de escritorio >=1200px, como convencionales/autoligables; cuando se apilan usan imagen horizontal. Alineadores conserva composición horizontal de ancho completo. Las 8 fichas disponen ya de imágenes de la nueva serie. ES/EN/DE; generador y QA sincronizados, sin modificar textos, enlaces ni diseño aprobado. Modelos ilustrativos, no resultados clínicos.
+- assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos-movil-centrado.webp · 069b59382c939858d77ec0affb21790a21cdace4
+- assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos.webp · ce5af5ccc23f819f36d831ffd9b7120a11e93c48
+- assets/media/apel-ort-006-brackets-esteticos-ceramicos.webp · 1d800a2924c1833c3171d09a75642fd76dc2e39d
+- assets/media/apel-ort-007-hero-brackets-linguales-movil.webp · f0b81040ddf827d0f8d04961c8200f14fe68708e
+- assets/media/apel-ort-007-hero-brackets-linguales.webp · 5397925eff8994afb5fbad90b50a29c2c50cf9a6
+- assets/media/apel-ort-007-brackets-linguales.webp · 6c9d85c5bb94c17e3664dabadb044c4d8bb2612e
+- assets/media/apel-ort-008-hero-alineadores-transparentes-movil.webp · 3fe82895e4912903c7c0d61ba226551e77f5caa8
+- assets/media/apel-ort-008-hero-alineadores-transparentes.webp · fb8711970f962eb8e655d600851bc0e44ddb6832
+- assets/media/apel-ort-008-alineadores-transparentes.webp · 18875a247ec623b0a71a8534fa10c6619573655c

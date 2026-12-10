@@ -1018,20 +1018,20 @@ html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2
 /* User-supplied appliance photography. Keep existing hero dimensions and gradient. */
 .atz-hero-visual picture{display:block;width:100%;height:100%}
 .atz-clinic-hero .atz-appliance-catalog-visual img{object-position:center 55%}
-.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual) img{object-position:90% 50%}
+.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual) img{object-position:90% 50%}
 @media(max-width:680px){
  .atz-clinic-hero .atz-appliance-catalog-visual img{object-position:center 50%}
- .atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual){background:#e8e7e5}
- .atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual) img{object-fit:contain;object-position:center 36%}
+ .atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual){background:#e8e7e5}
+ .atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual) img{object-fit:contain;object-position:center 36%}
 }
 
 /* Dedicated portrait heroes: show the appliances themselves before the copy. */
 @media(max-width:680px){
- .atz-clinic-hero .atz-appliance-catalog-visual,.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual){height:clamp(420px,125vw,570px)}
- .atz-clinic-hero .atz-appliance-catalog-visual img,.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual) img{object-fit:cover;object-position:center 61%}
- .atz-clinic-hero:has(.atz-appliance-catalog-visual),.atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual)){align-items:end;min-height:var(--atz-hero-standard)}
- .atz-clinic-hero:has(.atz-appliance-catalog-visual) .atz-hero-content,.atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual)) .atz-hero-content{padding-top:calc(clamp(420px,125vw,570px) - 25px);padding-bottom:36px}
- .atz-clinic-hero:has(.atz-appliance-catalog-visual)::after,.atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual))::after{background:linear-gradient(180deg,transparent 0,transparent calc(clamp(420px,125vw,570px) - 100px),rgba(16,16,16,.25) calc(clamp(420px,125vw,570px) - 45px),#101010 clamp(420px,125vw,570px))}
+ .atz-clinic-hero .atz-appliance-catalog-visual,.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual){height:clamp(420px,125vw,570px)}
+ .atz-clinic-hero .atz-appliance-catalog-visual img,.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual) img{object-fit:cover;object-position:center 61%}
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual),.atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual)){align-items:end;min-height:var(--atz-hero-standard)}
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual) .atz-hero-content,.atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual)) .atz-hero-content{padding-top:calc(clamp(420px,125vw,570px) - 25px);padding-bottom:36px}
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual)::after,.atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual))::after{background:linear-gradient(180deg,transparent 0,transparent calc(clamp(420px,125vw,570px) - 100px),rgba(16,16,16,.25) calc(clamp(420px,125vw,570px) - 45px),#101010 clamp(420px,125vw,570px))}
 }
 
 /* APEL — approved mobile photographic hero: image fades into white editorial copy.
@@ -1041,31 +1041,31 @@ html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2
  .carewell-hero.cw-home-hero.atz-clinic-hero,
  .atz-hero--profile,.atz-hero--compact,
  .atz-clinic-hero:has(.atz-appliance-catalog-visual),
- .atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual)){
+ .atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual)){
   --atz-mobile-photo:clamp(265px,80vw,400px);
   --atz-mobile-overlap:46px;
   min-height:0;height:auto;display:block;align-items:start;background:#fff;color:var(--ink);
  }
  .atz-clinic-hero:has(.atz-appliance-catalog-visual),
- .atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual)){--atz-mobile-photo:clamp(355px,113vw,560px)}
+ .atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual)){--atz-mobile-photo:clamp(355px,113vw,560px)}
  .atz-clinic-hero.atz-hero--home,.atz-clinic-hero.atz-hero--profile,.atz-clinic-hero.atz-hero--team{--atz-mobile-photo:clamp(300px,92vw,460px)}
  .atz-clinic-hero .atz-hero-visual,
  .atz-hero--home .atz-hero-visual,
  .ortho-entry figure.atz-hero-visual,.dental-entry figure.atz-hero-visual,
- .atz-clinic-hero .atz-appliance-catalog-visual,.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual){
+ .atz-clinic-hero .atz-appliance-catalog-visual,.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual){
   position:absolute;inset:0 0 auto;width:100%;height:var(--atz-mobile-photo);min-height:0;max-height:none;background:#fff;
  }
- .atz-clinic-hero .atz-appliance-catalog-visual img,.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual) img{
+ .atz-clinic-hero .atz-appliance-catalog-visual img,.atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual) img{
   object-fit:cover;object-position:center 61%;
  }
  .atz-clinic-hero::after,.atz-hero--home::after,.atz-hero--profile::after,.atz-hero--team::after,
  .atz-clinic-hero:has(.atz-appliance-catalog-visual)::after,
- .atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual))::after{
+ .atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual))::after{
   background:linear-gradient(180deg,rgba(255,255,255,0) 0px,rgba(255,255,255,0) calc(var(--atz-mobile-photo) - 135px),rgba(255,255,255,.78) calc(var(--atz-mobile-photo) - 62px),#fff calc(var(--atz-mobile-photo) - 22px),#fff 100%);
  }
  .atz-clinic-hero .atz-hero-content,.cw-home-hero.atz-clinic-hero .atz-hero-content,.atz-hero--compact .atz-hero-content,
  .atz-clinic-hero:has(.atz-appliance-catalog-visual) .atz-hero-content,
- .atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual)) .atz-hero-content{
+ .atz-clinic-hero:has(:is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual)) .atz-hero-content{
   width:100%;max-width:none;min-height:0;height:auto;margin:0;padding:calc(var(--atz-mobile-photo) - var(--atz-mobile-overlap)) clamp(20px,5.5vw,36px) 32px;
  }
  .atz-clinic-hero .atz-hero-copy,.cw-home-hero.atz-clinic-hero .atz-hero-copy{width:100%;max-width:none;min-width:0}
