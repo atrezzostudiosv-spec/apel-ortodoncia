@@ -121,9 +121,19 @@ for path, doc in parsed.items():
         if form.get("method") != "dialog":
             errors.append(f"Unexpected active form: {path}")
 
+approved_images = {
+    "assets/media/tratamiento-ortodoncia-apel-hero.webp": "b249b0eb592202c86a63da6d6484dad6495b1dae",
+    "assets/media/apel-010-ortodoncia-planificacion-digital-mordida.webp": "e82d6921632919ee78daf869da61ebc3249915bb",
+}
 for directory in ("assets/library/page-transitions", "assets/media"):
-    diff = subprocess.check_output(["git","diff","--name-only",BASE,"--",directory],text=True).strip()
-    if diff: errors.append(f"Original assets changed: {diff}")
+    diff = subprocess.check_output(["git","diff","--name-status",BASE,"--",directory],text=True).strip()
+    for line in diff.splitlines():
+        status, _, name = line.partition("\t")
+        if status!="A" or name not in approved_images:
+            errors.append(f"Original assets changed: {line}")
+for name, sha in approved_images.items():
+    if not (ROOT/name).is_file() or subprocess.check_output(["git","hash-object",name],text=True).strip()!=sha:
+        errors.append(f"Approved photo missing or changed: {name}")
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
@@ -229,10 +239,26 @@ async def run():
                             errors.append(f"{width} missing clinical review status {path}")
                         if await page.locator('meta[name=robots]').get_attribute("content")!="noindex,nofollow":
                             errors.append(f"{width} review noindex missing {path}")
+                    if await page.locator(".carewell-breadcrumb").count():
+                        errors.append(f"{width} breadcrumb still present {path}")
                     if path in concept_trace:
                         c=page.locator(".atz-concept-article")
                         if await c.count()!=1 or await c.locator("[data-concept-section]").count()!=6 or await c.locator(".atz-treatment-question").count()!=3:
                             errors.append(f"{width} concept content missing {path}")
+                        hero=page.locator(".atz-concept-visual img")
+                        interior=c.locator("[data-image-slot] img")
+                        if await hero.count()!=1 or await interior.count()!=1:
+                            errors.append(f"{width} concept photos missing {path}")
+                        else:
+                            await hero.evaluate("(i)=>i.decode()")
+                            await interior.evaluate("(i)=>i.decode()")
+                            if await hero.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1672,941] or await interior.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1254,1254]:
+                                errors.append(f"{width} concept image dimensions {path}")
+                        if width==1440:
+                            lines=await page.locator(".atz-clinic-hero h1").evaluate("(e)=>e.getBoundingClientRect().height/parseFloat(getComputedStyle(e).lineHeight)")
+                            if lines>2.05: errors.append(f"Concept hero exceeds two lines {path}: {lines}")
+                        if "Apel Ortodoncia" not in await page.title():
+                            errors.append(f"Concept SEO brand missing {path}")
                         if await c.locator("[data-image-slot]").count()!=1:
                             errors.append(f"{width} concept photo slot missing {path}")
                         if await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":

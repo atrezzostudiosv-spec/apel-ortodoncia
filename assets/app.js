@@ -175,28 +175,9 @@ if (nav) {
   window.addEventListener('scroll', onScroll, {passive:true});
 }
 
-// CareWell PageHero: contextual breadcrumb sourced from the current unit's
-// existing navigation and the real page title, never from demo content.
+// Shared page layout — no visible breadcrumb trails.
 const main = document.querySelector('main');
 if (main && nav) {
-  const title = main.querySelector('.interior-title h1, .treatment-cover h1, .profile-cover h1');
-  const home = nav.querySelector(':scope > ul > li:first-child > a');
-  if (title && home) {
-    const labels = { es:'Ruta de navegación', en:'Breadcrumb', de:'Brotkrumennavigation' };
-    const crumb = document.createElement('nav');
-    crumb.className = 'carewell-breadcrumb';
-    crumb.setAttribute('aria-label', labels[document.documentElement.lang] || labels.es);
-    const link = home.cloneNode(true);
-    link.removeAttribute('aria-current');
-    const separator = document.createElement('span');
-    separator.setAttribute('aria-hidden', 'true');
-    separator.textContent = '›';
-    const current = document.createElement('span');
-    current.setAttribute('aria-current', 'page');
-    current.textContent = title.textContent;
-    crumb.append(link, separator, current);
-    title.before(crumb);
-  }
   // CareWell ServiceDetail: article first, related navigation card second.
   // Existing content, anchors and accessibility remain intact.
   for (const section of main.querySelectorAll('.treatment-reading, .profile-history')) {
@@ -378,13 +359,7 @@ if (main && nav) {
   if(interior){
     const wrapper=interior.matches('.interior-title')&&interior.parentElement.classList.contains('soft')?interior.parentElement:interior.closest('.patient-hero,.treatment-cover,.profile-cover')||interior;
     wrapper.classList.add('cw-page-hero');
-    const crumb=interior.querySelector('.carewell-breadcrumb');
-    const parent=interior.querySelector('a[href]:not(.button)');
-    if(crumb&&parent&&!crumb.contains(parent)&&parent.pathname!==own){
-      const separator=el('span','','›');separator.setAttribute('aria-hidden','true');
-      crumb.insertBefore(markedLink(parent,''),crumb.lastElementChild);
-      crumb.insertBefore(separator,crumb.lastElementChild);
-    }
+
   }
   const phone=document.querySelector('footer a[href^="tel:"]');
   const helpLabels=({es:{help:'¿Necesitas ayuda?',all:'Todos los tratamientos',quick:'Enlaces rápidos',contact:'Contacto',location:'Ubicación',phone:'Teléfono',legal:'Información'},en:{help:'Need help?',all:'All treatments',quick:'Quick links',contact:'Contact',location:'Location',phone:'Phone',legal:'Information'},de:{help:'Benötigen Sie Hilfe?',all:'Alle Behandlungen',quick:'Schnellzugriff',contact:'Kontakt',location:'Standort',phone:'Telefon',legal:'Informationen'}})[lang];
@@ -528,7 +503,6 @@ if (main && nav) {
     if (title && wrapper) {
       const profile = wrapper.matches('.profile-cover');
       const portrait = profile ? wrapper.querySelector('figure img') : null;
-      const crumb = wrapper.querySelector('.carewell-breadcrumb');
       const existingCTA = wrapper.querySelector('.button');
       const hero = document.createElement('section');
       const inner = document.createElement('div');inner.className='atz-hero-content';
@@ -549,10 +523,15 @@ if (main && nav) {
         clinicCover.remove();
       }
       if (wrapper.dataset.heroImage && /^recovered-appliances-[a-z-]+\.webp$/.test(wrapper.dataset.heroImage)) file=wrapper.dataset.heroImage;
+      const conceptHero = !dental && isTreatment && segments.length===2 && ['concepto','concept','konzept'].includes(slug);
+      if (conceptHero) file='tratamiento-ortodoncia-apel-hero.webp';
       const visual = picture(file,original);
+      if (conceptHero) {
+        visual.classList.add('atz-concept-visual');
+        visual.querySelector('img').alt=({es:'Especialista señalando una radiografía lateral en la pantalla',en:'Specialist pointing to a lateral radiograph on a monitor',de:'Fachperson zeigt auf eine seitliche Röntgenaufnahme am Monitor'})[lang] || '';
+      }
       const eyebrow=document.createElement('p');eyebrow.className='elabel';eyebrow.textContent=brand;
       copy.append(eyebrow);
-      if (crumb) copy.append(crumb);
       copy.append(title);
       if (existingCTA) {
         const actions=document.createElement('div');actions.className='action-row';actions.append(existingCTA);copy.append(actions);
