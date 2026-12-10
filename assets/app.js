@@ -537,7 +537,7 @@ if (main && nav) {
         img.alt=(applianceCatalogHero?{es:'Modelos de aparatos de ortodoncia, brackets y alineadores',en:'Models of orthodontic appliances, braces and aligners',de:'Modelle kieferorthopädischer Apparaturen, Brackets und Aligner'}:{es:'Dos aparatos de ortodoncia removibles de resina y alambre',en:'Two removable orthodontic appliances made of resin and wire',de:'Zwei herausnehmbare kieferorthopädische Apparaturen aus Kunststoff und Draht'})[lang];
         const responsive=document.createElement('picture');
         const source=document.createElement('source');source.media='(max-width:680px)';source.type='image/webp';
-        source.srcset=root+'assets/media/'+(applianceCatalogHero?'apel-hero-tipos-aparatos-movil.webp':'apel-ort-001-aparatologia-removible.webp');
+        source.srcset=root+'assets/media/'+(applianceCatalogHero?'apel-hero-tipos-aparatos-movil.webp':'apel-ort-001-hero-aparatologia-removible-movil-bases.webp');
         responsive.append(source,img);visual.append(responsive);
       }
       if (startHero) {

@@ -167,3 +167,7 @@ Se incorporan cuatro WebP aportados por usuario desde Drive, sin modificar sus b
 - assets/media/apel-hero-tipos-aparatos-movil.webp · 420e70c4f29fd2a81f500d2c4204dcb48458ee16
 - assets/media/apel-ort-001-hero-aparatologia-removible.webp · f7045fa9bc8763c567908cc9dc7c3c4eb8ed5490
 - assets/media/apel-ort-001-aparatologia-removible.webp · 4e507dfb4ff69875c9e9ffdfe6846ba38ac0fba2
+
+
+## Heroes móviles dedicados — 10/12/2026
+Se incorpora el WebP vertical de aparatología removible localizado en Drive, 1080×1920, blob a9dfa893f7cc1c8027fd6c716819cb056cfc4ce5. Sustituye la reutilización provisional de la imagen horizontal de detalle exclusivamente en el hero móvil. Catálogo conserva su WebP vertical. Se amplía la zona fotográfica móvil en ambos heroes para que el encuadre vertical y los aparatos sean visibles antes del texto. No se modifican las imágenes de escritorio, tarjetas ni contenido. QA actualizado para verificar currentSrc.

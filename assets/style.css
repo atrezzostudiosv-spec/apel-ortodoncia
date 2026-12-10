@@ -1024,3 +1024,12 @@ html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2
  .atz-clinic-hero .atz-removable-visual{background:#e8e7e5}
  .atz-clinic-hero .atz-removable-visual img{object-fit:contain;object-position:center 36%}
 }
+
+/* Dedicated portrait heroes: show the appliances themselves before the copy. */
+@media(max-width:680px){
+ .atz-clinic-hero .atz-appliance-catalog-visual,.atz-clinic-hero .atz-removable-visual{height:clamp(420px,125vw,570px)}
+ .atz-clinic-hero .atz-appliance-catalog-visual img,.atz-clinic-hero .atz-removable-visual img{object-fit:cover;object-position:center 61%}
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual),.atz-clinic-hero:has(.atz-removable-visual){align-items:end;min-height:var(--atz-hero-standard)}
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual) .atz-hero-content,.atz-clinic-hero:has(.atz-removable-visual) .atz-hero-content{padding-top:calc(clamp(420px,125vw,570px) - 25px);padding-bottom:36px}
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual)::after,.atz-clinic-hero:has(.atz-removable-visual)::after{background:linear-gradient(180deg,transparent 0,transparent calc(clamp(420px,125vw,570px) - 100px),rgba(16,16,16,.25) calc(clamp(420px,125vw,570px) - 45px),#101010 clamp(420px,125vw,570px))}
+}

@@ -375,7 +375,7 @@ function applyApplianceMedia(html,path){
  if(!isCatalog&&!isRemovable)return html;
  const old=html.match(/<div class="treatment-cover"(?: data-hero-image="[^"]+")?>/);if(!old)throw Error("Missing appliance cover "+path);
  const hero=isCatalog?"apel-hero-tipos-aparatos-desktop.webp":"apel-ort-001-hero-aparatologia-removible.webp";
- const mobile=isCatalog?"apel-hero-tipos-aparatos-movil.webp":"apel-ort-001-aparatologia-removible.webp";
+ const mobile=isCatalog?"apel-hero-tipos-aparatos-movil.webp":"apel-ort-001-hero-aparatologia-removible-movil-bases.webp";
  let s=html.replace(old[0],'<div class="treatment-cover" data-hero-image="'+hero+'" data-hero-mobile="'+mobile+'">');
  s=s.replace(/(<img src="\/apel-ortodoncia\/assets\/media\/)recovered-appliances-removable\.webp("[^>]*?)width="840" height="370"/g,'$1apel-ort-001-aparatologia-removible.webp$2width="1600" height="800"');
  return s;

@@ -128,6 +128,7 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-ort-001-hero-aparatologia-removible-movil-bases.webp": "a9dfa893f7cc1c8027fd6c716819cb056cfc4ce5",
     "assets/media/apel-hero-tipos-aparatos-desktop.webp": "009f70dbb174eb332c45ef4cc4701eb17d40a329",
     "assets/media/apel-hero-tipos-aparatos-movil.webp": "420e70c4f29fd2a81f500d2c4204dcb48458ee16",
     "assets/media/apel-ort-001-hero-aparatologia-removible.webp": "f7045fa9bc8763c567908cc9dc7c3c4eb8ed5490",
@@ -260,7 +261,7 @@ async def run():
                         else:
                             photo=visual.locator("img")
                             await photo.evaluate("(i)=>i.decode()")
-                            expected=("apel-hero-tipos-aparatos-movil.webp" if width<=680 else "apel-hero-tipos-aparatos-desktop.webp") if is_catalog else ("apel-ort-001-aparatologia-removible.webp" if width<=680 else "apel-ort-001-hero-aparatologia-removible.webp")
+                            expected=("apel-hero-tipos-aparatos-movil.webp" if width<=680 else "apel-hero-tipos-aparatos-desktop.webp") if is_catalog else ("apel-ort-001-hero-aparatologia-removible-movil-bases.webp" if width<=680 else "apel-ort-001-hero-aparatologia-removible.webp")
                             if not (await photo.evaluate("(i)=>i.currentSrc")).endswith(expected):
                                 errors.append(f"{width} wrong responsive appliance image {path}")
                         if not is_catalog and await page.locator(".atz-treatment-figure img[src$='apel-ort-001-aparatologia-removible.webp']").count()!=1:
