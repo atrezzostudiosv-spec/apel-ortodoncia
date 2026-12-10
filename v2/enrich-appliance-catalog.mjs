@@ -151,6 +151,17 @@ export const catalogEditorial = [
     "start": "de/kieferorthopaedie/patienten/behandlungsbeginn/"
   }
 ];
+function splitCatalogIntro(html){
+ const lang=html.match(/<html lang="([^"]+)"/)?.[1];
+ const config={es:["Tipos de aparatos","y brackets","Tipos de tratamiento"],en:["Types of orthodontic","appliances and braces","Treatment types"],de:["Arten kieferorthopädischer Apparaturen","und Zahnspangen","Behandlungsarten"]}[lang];
+ if(!config)throw Error("Unknown catalog language");
+ const old=html.match(/<div class="atz-catalog-intro">([\s\S]*?)<\/nav><\/div>/);if(!old)throw Error("Missing catalog intro");
+ const trace=old[1].match(/(<div id="o-aparatos-01"[\s\S]*?<\/div>)(<div id="o-aparatos-02"[^>]*>)(<h2[^>]*>)([\s\S]*?)<\/h2>(<p[^>]*>[\s\S]*?<\/p>)<\/div>([\s\S]*)/);
+ if(!trace||trace[4]!==config[0]+" "+config[1])throw Error("Unexpected intro title");
+ const right=trace[6].replace(/(<nav class="atz-catalog-jumps" aria-label=")[^"]*"/,"$1"+config[2]+'"');
+ const intro='<div class="atz-catalog-intro atz-catalog-intro-split"><div class="atz-catalog-heading">'+trace[1]+trace[2]+trace[5]+trace[3]+'<span class="atz-catalog-title-line">'+config[0]+'</span> <span class="atz-catalog-title-accent">'+config[1]+'</span></h2></div></div><div class="atz-catalog-intro-copy">'+right+'</nav></div></div>';
+ return html.replace(old[0],intro);
+}
 export function redesignCatalog(html,d){
  const e=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
  const old=html.match(/<section class="wrap section atz-treatment-catalog">[\s\S]*?<\/section>/);if(!old)throw Error("Catalog section missing");
@@ -169,5 +180,5 @@ export function redesignCatalog(html,d){
  const group=(n,items)=>'<section class="atz-catalog-group" id="atz-catalog-group-'+(n+1)+'"><div class="atz-catalog-group-head"><div class="atz-catalog-index" aria-hidden="true">0'+(n+1)+'</div><div><h2>'+e(d.groups[n][0])+'</h2><p>'+e(d.groups[n][1])+'</p></div></div><div class="atz-treatment-grid">'+items.map(i=>rendered[i]).join("")+'</div></section>';
  const faq='<section class="atz-catalog-faq"><h2>'+e(d.faqTitle)+'</h2>'+d.faq.map(([q,a])=>'<details class="atz-treatment-question"><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>').join("")+'</section>';
  const main='<section class="wrap section atz-treatment-catalog atz-catalog-v2"><div class="atz-catalog-intro">'+traces+'<p>'+e(d.intro)+'</p><p>'+e(d.intro2)+'</p><nav class="atz-catalog-jumps" aria-label="'+e(d.faqTitle.split(":")[0])+'">'+d.groups.map(([h],i)=>'<a href="#atz-catalog-group-'+(i+1)+'">'+e(h)+'</a>').join("")+'</nav></div>'+group(0,[0,1,2])+group(1,[3,4,5,6])+group(2,[7])+'<div class="atz-catalog-guidance"><section class="atz-catalog-decision"><h2>'+e(d.decision)+'</h2><p>'+e(d.decisionText)+'</p><a class="button secondary" href="/apel-ortodoncia/'+e(d.start)+'">'+e(d.learn)+'</a></section>'+faq+'</div><section class="atz-editorial-cta atz-catalog-cta"><div><h2>'+e(d.ctaTitle)+'</h2><p>'+e(d.ctaText)+'</p>'+note+'</div><a class="button" href="'+e(contact)+'">'+e(d.cta)+'</a></section></section>';
- return html.replace(old[0],main).replace(/<title>[^<]*<\/title>/,"<title>"+e(d.title)+"</title>").replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+e(d.description)+'">').replace(/(<div class="treatment-cover">[\s\S]*?<h1>)[\s\S]*?(<\/h1>)/,"$1"+e(d.h1)+"$2").replace(/(<div class="treatment-cover">[\s\S]*?<a href="[^"]+" class=button>)[^<]*(<\/a>)/,"$1"+e(d.cta)+"$2");
+ return splitCatalogIntro(html.replace(old[0],main).replace(/<title>[^<]*<\/title>/,"<title>"+e(d.title)+"</title>").replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+e(d.description)+'">').replace(/(<div class="treatment-cover">[\s\S]*?<h1>)[\s\S]*?(<\/h1>)/,"$1"+e(d.h1)+"$2").replace(/(<div class="treatment-cover">[\s\S]*?<a href="[^"]+" class=button>)[^<]*(<\/a>)/,"$1"+e(d.cta)+"$2"));
 }
