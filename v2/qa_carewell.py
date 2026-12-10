@@ -351,6 +351,7 @@ async def run():
                 await page.wait_for_url(ORIGIN+dest)
                 await page.locator(".atz-related-treatment > .button").click()
                 await page.wait_for_url(URL+catalog)
+            await page.emulate_media(reduced_motion="no-preference")
             await page.goto(URL+"ortodoncia/tratamientos/concepto/")
             action=page.locator(".atz-clinic-hero a.mi-cta").first
             if await action.evaluate("(e)=>getComputedStyle(e).backgroundColor")!="rgb(255, 255, 255)":
@@ -363,11 +364,15 @@ async def run():
                     errors.append("CTA hover fill is not corporate green")
                 if await action.evaluate("(e)=>getComputedStyle(e,'::before').transitionDuration")!="0.38s":
                     errors.append("CTA timing differs from library")
+            await page.mouse.move(0,0)
             await action.focus()
+            await page.keyboard.press("Tab")
+            await page.keyboard.press("Shift+Tab")
             await page.wait_for_function("getComputedStyle(document.querySelector('.atz-clinic-hero a.mi-cta'),'::before').transform==='matrix(1, 0, 0, 1, 0, 0)'")
             href=await action.get_attribute("href")
             await action.click()
             await page.wait_for_url(ORIGIN+href)
+            await page.emulate_media(reduced_motion="reduce")
             await page.goto(URL+"dental/")
             if width == 390:
                 toggle=page.locator(".carewell-menu-toggle")
