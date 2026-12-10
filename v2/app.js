@@ -23,6 +23,14 @@ const siteRoot = new URL('../', import.meta.url);
 for (const link of document.querySelectorAll('a[href]')) {
   let url;
   try { url = new URL(link.href, location.href); } catch { continue; }
+
+ // Clarify the legacy service directory label without changing any URL.
+ const complementaryLabels={es:"Tratamientos complementarios",en:"Complementary treatments",de:"Ergänzende Behandlungen"};
+ const complementaryRoutes=new Set(["ortodoncia/tratamientos/","en/orthodontics/treatments/","de/kieferorthopaedie/behandlungen/"]);
+ const legacyLabels=new Set(["Tratamientos de Ortodoncia","Orthodontic treatments","Kieferorthopädische Behandlungen"]);
+ if(complementaryRoutes.has(url.pathname.slice(siteRoot.pathname.length).replace(/index\.html$/,""))){
+   for(const node of link.childNodes){if(node.nodeType===3&&legacyLabels.has(node.textContent.trim()))node.textContent=complementaryLabels[document.documentElement.lang]||node.textContent;}
+ }
   if (url.origin === siteRoot.origin &&
       url.pathname.startsWith(siteRoot.pathname) &&
       !url.pathname.startsWith(siteRoot.pathname + 'assets/') &&

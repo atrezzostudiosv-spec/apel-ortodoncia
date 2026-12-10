@@ -1,0 +1,277 @@
+{
+  "historicalCommit": "56e5248acebe3e8b1337a22e415447ab67916916",
+  "archiveTrace": {
+    "ortodoncia/tratamientos/index.html": [
+      "ortodoncia/tratamientos#0021",
+      "ortodoncia/tratamientos#0024",
+      "ortodoncia/tratamientos#0025",
+      "ortodoncia/tratamientos#0026",
+      "ortodoncia/tratamientos#0027 ortodoncia/tratamientos#0028",
+      "ortodoncia/tratamientos#0029",
+      "ortodoncia/tratamientos#0030 ortodoncia/tratamientos#0031",
+      "ortodoncia/tratamientos#0032",
+      "ortodoncia/tratamientos#0033",
+      "ortodoncia/tratamientos#0034",
+      "ortodoncia/tratamientos#0035 ortodoncia/tratamientos#0036 ortodoncia/tratamientos#0037",
+      "ortodoncia/tratamientos#0038",
+      "ortodoncia/tratamientos#0039",
+      "ortodoncia/tratamientos#0040"
+    ],
+    "en/orthodontics/treatments/index.html": [
+      "ortodoncia/tratamientos#0021",
+      "ortodoncia/tratamientos#0024",
+      "ortodoncia/tratamientos#0025",
+      "ortodoncia/tratamientos#0026",
+      "ortodoncia/tratamientos#0027 ortodoncia/tratamientos#0028",
+      "ortodoncia/tratamientos#0029",
+      "ortodoncia/tratamientos#0030 ortodoncia/tratamientos#0031",
+      "ortodoncia/tratamientos#0032",
+      "ortodoncia/tratamientos#0033",
+      "ortodoncia/tratamientos#0034",
+      "ortodoncia/tratamientos#0035 ortodoncia/tratamientos#0036 ortodoncia/tratamientos#0037",
+      "ortodoncia/tratamientos#0038",
+      "ortodoncia/tratamientos#0039",
+      "ortodoncia/tratamientos#0040"
+    ],
+    "de/kieferorthopaedie/behandlungen/index.html": [
+      "ortodoncia/tratamientos#0021",
+      "ortodoncia/tratamientos#0024",
+      "ortodoncia/tratamientos#0025",
+      "ortodoncia/tratamientos#0026",
+      "ortodoncia/tratamientos#0027 ortodoncia/tratamientos#0028",
+      "ortodoncia/tratamientos#0029",
+      "ortodoncia/tratamientos#0030 ortodoncia/tratamientos#0031",
+      "ortodoncia/tratamientos#0032",
+      "ortodoncia/tratamientos#0033",
+      "ortodoncia/tratamientos#0034",
+      "ortodoncia/tratamientos#0035 ortodoncia/tratamientos#0036 ortodoncia/tratamientos#0037",
+      "ortodoncia/tratamientos#0038",
+      "ortodoncia/tratamientos#0039",
+      "ortodoncia/tratamientos#0040"
+    ]
+  },
+  "locales": [
+    {
+      "lang": "es",
+      "label": "Tratamientos complementarios",
+      "hero": [
+        "Tratamientos complementarios",
+        "y especializados."
+      ],
+      "title": "Tratamientos complementarios de ortodoncia en El Salvador | Apel Ortodoncia",
+      "description": "Conoce el blanqueamiento dental, piercing dental, atención relacionada con apnea y ronquido, protectores deportivos y labio y paladar hendido en Apel Ortodoncia.",
+      "intro": [
+        "Más allá de",
+        "la ortodoncia.",
+        "Además de la corrección de la posición dental y la mordida, existen necesidades relacionadas con la estética, la función y la protección de los dientes. En Apel Ortodoncia, la valoración individual permite orientar estas necesidades y, cuando corresponde, coordinar la atención con otros especialistas."
+      ],
+      "groups": [
+        [
+          "Estética dental",
+          "Opciones relacionadas con la apariencia de los dientes."
+        ],
+        [
+          "Función y protección",
+          "Atención a necesidades funcionales y protección durante la actividad deportiva."
+        ],
+        [
+          "Atención especializada",
+          "Un enfoque coordinado cuando el caso requiere diferentes especialidades."
+        ]
+      ],
+      "cards": [
+        [
+          "Blanqueamiento dental",
+          "El aclaramiento dental busca modificar la tonalidad de los dientes. Puede valorarse para un diente que se ha oscurecido o para el conjunto de la sonrisa, según las características de cada caso.",
+          "Conocer en APEL Dental",
+          "dental/tratamientos/blanqueamiento/",
+          ""
+        ],
+        [
+          "Piercing dental",
+          "Consiste en colocar un pequeño adorno sobre la superficie de un diente. Antes de decidir, conviene valorar el estado dental y los cuidados que requiere.",
+          "Conocer tratamiento",
+          "",
+          "La posibilidad de retirar el adorno no significa que el procedimiento esté libre de riesgos. Consulta las condiciones de colocación y retirada con el profesional."
+        ],
+        [
+          "Apnea y ronquido",
+          "Los ronquidos y las alteraciones del sueño pueden afectar al descanso. La valoración adecuada ayuda a distinguir estas situaciones y a orientar los siguientes pasos.",
+          "Conocer tratamiento",
+          "",
+          "El ronquido no equivale por sí solo a apnea del sueño. Ante la sospecha de apnea, es importante contar con una evaluación médica antes de determinar el tratamiento."
+        ],
+        [
+          "Protectores bucales deportivos",
+          "Los protectores individualizados ayudan a proteger los dientes frente a impactos durante la actividad deportiva, especialmente en deportes de contacto.",
+          "Conocer tratamiento",
+          "",
+          "El diseño se adapta a la boca del paciente. Conviene consultar qué protector es adecuado según el deporte y las necesidades dentales, particularmente si se lleva ortodoncia."
+        ],
+        [
+          "Labio y paladar hendido",
+          "El desarrollo dental y maxilar de las personas con labio o paladar hendido puede requerir atención integral desde etapas tempranas. El equipo de ortodoncia participa en coordinación con otros especialistas.",
+          "Conocer atención interdisciplinaria",
+          "ortodoncia/tratamientos/interdisciplinarios/",
+          ""
+        ]
+      ],
+      "cta": [
+        "Cada paciente tiene necesidades diferentes.",
+        "Conversa con el equipo de Apel Ortodoncia para conocer las opciones adecuadas para tu caso.",
+        "Reserva tu cita",
+        "ortodoncia/contacto/"
+      ],
+      "alt": "Atención dental con lámpara de blanqueamiento",
+      "note": "Información general que no sustituye una valoración profesional."
+    },
+    {
+      "lang": "en",
+      "label": "Complementary treatments",
+      "hero": [
+        "Complementary and",
+        "specialised treatments."
+      ],
+      "title": "Complementary orthodontic treatments in El Salvador | Apel Ortodoncia",
+      "description": "Explore dental whitening, tooth jewellery, sleep apnoea and snoring concerns, sports mouthguards and cleft lip and palate care at Apel Ortodoncia.",
+      "intro": [
+        "Beyond",
+        "orthodontics.",
+        "Alongside tooth alignment and bite correction, patients may have needs related to dental appearance, function and protection. At Apel Ortodoncia, an individual assessment helps guide these needs and, where appropriate, coordinate care with other specialists."
+      ],
+      "groups": [
+        [
+          "Dental aesthetics",
+          "Options related to the appearance of the teeth."
+        ],
+        [
+          "Function and protection",
+          "Functional concerns and protection during sports."
+        ],
+        [
+          "Specialised care",
+          "Coordinated care when different specialties are needed."
+        ]
+      ],
+      "cards": [
+        [
+          "Dental whitening",
+          "Dental whitening aims to lighten the shade of teeth. It may be considered for a single discoloured tooth or for the smile as a whole, depending on individual circumstances.",
+          "Explore at APEL Dental",
+          "en/dental/treatments/whitening/",
+          ""
+        ],
+        [
+          "Tooth jewellery",
+          "A small decorative jewel is placed on the surface of a tooth. Before deciding, it is worth considering dental health and the care required.",
+          "Explore treatment",
+          "",
+          "Being able to remove the jewel does not mean the procedure is free of risk. Discuss placement and removal with a dental professional."
+        ],
+        [
+          "Sleep apnoea and snoring",
+          "Snoring and sleep disturbances can affect rest. An appropriate assessment helps distinguish these concerns and guide the next steps.",
+          "Explore treatment",
+          "",
+          "Snoring alone does not establish a diagnosis of sleep apnoea. Suspected sleep apnoea calls for medical assessment before treatment is determined."
+        ],
+        [
+          "Sports mouthguards",
+          "Custom-fitted mouthguards help protect teeth from impacts during sports, particularly contact sports.",
+          "Explore treatment",
+          "",
+          "The design is adapted to the patient's mouth. Ask which mouthguard is appropriate for the sport and dental needs, particularly when wearing braces."
+        ],
+        [
+          "Cleft lip and palate",
+          "Dental and jaw development in people with a cleft lip or palate may require comprehensive care from early stages. The orthodontic team works in coordination with other specialists.",
+          "Explore interdisciplinary care",
+          "en/orthodontics/treatments/interdisciplinary/",
+          ""
+        ]
+      ],
+      "cta": [
+        "Every patient has different needs.",
+        "Speak with the Apel Ortodoncia team about suitable options for your case.",
+        "Book an appointment",
+        "en/orthodontics/contact/"
+      ],
+      "alt": "Dental care using a whitening lamp",
+      "note": "General information does not replace professional assessment."
+    },
+    {
+      "lang": "de",
+      "label": "Ergänzende Behandlungen",
+      "hero": [
+        "Ergänzende und",
+        "spezialisierte Behandlungen."
+      ],
+      "title": "Ergänzende kieferorthopädische Behandlungen in El Salvador | Apel Ortodoncia",
+      "description": "Informationen zu Zahnaufhellung, Zahnschmuck, Schlafapnoe und Schnarchen, Sportmundschutz sowie Lippen- und Gaumenspalten bei Apel Ortodoncia.",
+      "intro": [
+        "Mehr als",
+        "Kieferorthopädie.",
+        "Neben der Korrektur von Zahnstellung und Biss können Fragen zur Ästhetik, Funktion und zum Schutz der Zähne entstehen. Bei Apel Ortodoncia hilft eine individuelle Untersuchung, diese Bedürfnisse einzuordnen und bei Bedarf die Betreuung mit anderen Fachrichtungen abzustimmen."
+      ],
+      "groups": [
+        [
+          "Zahnästhetik",
+          "Möglichkeiten rund um das Erscheinungsbild der Zähne."
+        ],
+        [
+          "Funktion und Schutz",
+          "Funktionelle Anliegen und Zahnschutz beim Sport."
+        ],
+        [
+          "Spezialisierte Betreuung",
+          "Abgestimmte Betreuung, wenn mehrere Fachrichtungen erforderlich sind."
+        ]
+      ],
+      "cards": [
+        [
+          "Zahnaufhellung",
+          "Eine Zahnaufhellung soll den Farbton der Zähne aufhellen. Je nach individueller Situation kann sie für einen verfärbten Zahn oder das gesamte sichtbare Zahnbild erwogen werden.",
+          "Bei APEL Dental ansehen",
+          "de/dental/behandlungen/bleaching/",
+          ""
+        ],
+        [
+          "Zahnschmuck",
+          "Ein kleines Schmuckelement wird auf der Zahnoberfläche angebracht. Vor der Entscheidung sollten die Zahngesundheit und die erforderliche Pflege berücksichtigt werden.",
+          "Behandlung ansehen",
+          "",
+          "Die Möglichkeit, den Schmuck zu entfernen, bedeutet nicht, dass die Anwendung risikofrei ist. Besprechen Sie Anbringung und Entfernung mit einer zahnärztlichen Fachperson."
+        ],
+        [
+          "Schlafapnoe und Schnarchen",
+          "Schnarchen und Schlafstörungen können die Erholung beeinträchtigen. Eine geeignete Untersuchung hilft, diese Beschwerden einzuordnen und weitere Schritte zu planen.",
+          "Behandlung ansehen",
+          "",
+          "Schnarchen allein ist keine Diagnose einer Schlafapnoe. Bei Verdacht ist eine ärztliche Abklärung vor der Festlegung einer Behandlung wichtig."
+        ],
+        [
+          "Sportmundschutz",
+          "Individuell angepasster Mundschutz hilft, die Zähne bei sportlichen Aktivitäten vor Stößen zu schützen, insbesondere bei Kontaktsportarten.",
+          "Behandlung ansehen",
+          "",
+          "Die Form wird an den Mund angepasst. Lassen Sie sich beraten, welcher Mundschutz zur Sportart und zur Zahnsituation passt, insbesondere bei einer festen Zahnspange."
+        ],
+        [
+          "Lippen- und Gaumenspalten",
+          "Die Zahn- und Kieferentwicklung bei Menschen mit Lippen- oder Gaumenspalten kann bereits früh eine umfassende Betreuung erfordern. Das kieferorthopädische Team arbeitet mit anderen Fachrichtungen zusammen.",
+          "Interdisziplinäre Betreuung ansehen",
+          "de/kieferorthopaedie/behandlungen/interdisziplinaer/",
+          ""
+        ]
+      ],
+      "cta": [
+        "Jeder Patient hat andere Bedürfnisse.",
+        "Besprechen Sie mit dem Team von Apel Ortodoncia geeignete Möglichkeiten für Ihre Situation.",
+        "Termin vereinbaren",
+        "de/kieferorthopaedie/kontakt/"
+      ],
+      "alt": "Zahnbehandlung mit einer Aufhellungslampe",
+      "note": "Allgemeine Informationen ersetzen keine fachliche Untersuchung."
+    }
+  ]
+}

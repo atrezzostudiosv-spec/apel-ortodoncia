@@ -86,6 +86,12 @@ for path,traces in start_trace.items():
     original = Parse(subprocess.check_output(["git","show",f"{start['historicalCommit']}:{path}"],text=True))
     if collections.Counter(original.blocks)!=collections.Counter(traces) or parsed[path].blocks:
         errors.append(f"Starting treatment source trace mismatch: {path}")
+complementary = json.loads((ROOT / "v2/complementary-editorial.json").read_text(encoding="utf-8"))
+complementary_trace = complementary["archiveTrace"]
+for path,traces in complementary_trace.items():
+    original = Parse(subprocess.check_output(["git","show",f"{complementary['historicalCommit']}:{path}"],text=True))
+    if collections.Counter(original.blocks)!=collections.Counter(traces) or parsed[path].blocks:
+        errors.append(f"Complementary archive trace mismatch: {path}")
 restructured = set()
 for catalog, aligner in catalog_groups:
     group = [p for p in pages if p.startswith(catalog) or p==aligner]
@@ -105,7 +111,7 @@ for path, doc in parsed.items():
         old = doc
     else:
         old = Parse(subprocess.check_output(["git","show",f"{BASE}:{dental_aliases.get(path,path)}"],text=True))
-        if collections.Counter(doc.blocks + concept_trace.get(path, []) + start_trace.get(path, [])) != collections.Counter(old.blocks):
+        if collections.Counter(doc.blocks + concept_trace.get(path, []) + start_trace.get(path, []) + complementary_trace.get(path, [])) != collections.Counter(old.blocks):
             errors.append(f"Content trace changed: {path}")
     if sorted(doc.alternates) != ["de","en","es"]:
         errors.append(f"Hreflang: {path}")
@@ -128,6 +134,7 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-complementario-blanqueamiento.webp": "b358d015daaffa60b2cb757bf5e77757d0be14ad",
     "assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos-movil-centrado.webp": "069b59382c939858d77ec0affb21790a21cdace4",
     "assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos.webp": "ce5af5ccc23f819f36d831ffd9b7120a11e93c48",
     "assets/media/apel-ort-006-brackets-esteticos-ceramicos.webp": "1d800a2924c1833c3171d09a75642fd76dc2e39d",
@@ -344,6 +351,18 @@ async def run():
                                 errors.append(f"{width} wrong remaining treatment responsive image {path}")
                         if await page.locator(".atz-treatment-figure img[src$='"+detail+"']").count()!=1:
                             errors.append(f"{width} missing remaining treatment detail {path}")
+                    if path in complementary_trace:
+                        comp=page.locator(".atz-complementary")
+                        if await comp.locator(".atz-complementary-group").count()!=3 or await comp.locator(".atz-complementary-card").count()!=5 or await comp.locator(".atz-complementary-access").count()!=5:
+                            errors.append(f"{width} incomplete complementary page {path}")
+                        if await comp.locator(".care-columns,.catalog-source").count():
+                            errors.append(f"{width} redundant complementary directory {path}")
+                        for disclosure in await comp.locator(".atz-complementary-more").all():
+                            await disclosure.locator("summary").click()
+                            if not await disclosure.locator("p").is_visible(): errors.append(f"{width} complementary disclosure failed {path}")
+                            await disclosure.locator("summary").click()
+                        if await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":
+                            errors.append(f"{width} complementary preview protection missing {path}")
                     if path in concept_trace:
                         c=page.locator(".atz-concept-article")
                         if await c.count()!=1 or await c.locator("[data-concept-section]").count()!=6 or await c.locator(".atz-treatment-question").count()!=3:
