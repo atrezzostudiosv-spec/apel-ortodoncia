@@ -223,6 +223,14 @@ async def run():
                             errors.append(f"{width} missing clinical review status {path}")
                         if await page.locator('meta[name=robots]').get_attribute("content")!="noindex,nofollow":
                             errors.append(f"{width} review noindex missing {path}")
+                    if path in ("ortodoncia/tratamientos/concepto/index.html","en/orthodontics/treatments/concept/index.html","de/kieferorthopaedie/behandlungen/konzept/index.html"):
+                        photo=page.locator(".atz-concept-visual img")
+                        if await photo.count()!=1 or not (await photo.get_attribute("src") or "").endswith("/tratamiento-ortodoncia-apel-hero.webp"):
+                            errors.append(f"{width} incorrect concept hero {path}")
+                        else:
+                            await photo.evaluate("(i)=>i.decode()")
+                            if await photo.evaluate("(i)=>i.naturalWidth")!=1672 or await photo.evaluate("(i)=>i.naturalHeight")!=941:
+                                errors.append(f"{width} unexpected concept hero dimensions {path}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
