@@ -1033,3 +1033,69 @@ html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2
  .atz-clinic-hero:has(.atz-appliance-catalog-visual) .atz-hero-content,.atz-clinic-hero:has(.atz-removable-visual) .atz-hero-content{padding-top:calc(clamp(420px,125vw,570px) - 25px);padding-bottom:36px}
  .atz-clinic-hero:has(.atz-appliance-catalog-visual)::after,.atz-clinic-hero:has(.atz-removable-visual)::after{background:linear-gradient(180deg,transparent 0,transparent calc(clamp(420px,125vw,570px) - 100px),rgba(16,16,16,.25) calc(clamp(420px,125vw,570px) - 45px),#101010 clamp(420px,125vw,570px))}
 }
+
+/* APEL — approved mobile photographic hero: image fades into white editorial copy.
+   Desktop remains exactly as before. No fixed blank height and no duplicated text. */
+@media(max-width:680px){
+ .atz-clinic-hero,
+ .carewell-hero.cw-home-hero.atz-clinic-hero,
+ .atz-hero--profile,.atz-hero--compact,
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual),
+ .atz-clinic-hero:has(.atz-removable-visual){
+  --atz-mobile-photo:clamp(265px,80vw,400px);
+  --atz-mobile-overlap:46px;
+  min-height:0;height:auto;display:block;align-items:start;background:#fff;color:var(--ink);
+ }
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual),
+ .atz-clinic-hero:has(.atz-removable-visual){--atz-mobile-photo:clamp(355px,113vw,560px)}
+ .atz-clinic-hero.atz-hero--home,.atz-clinic-hero.atz-hero--profile,.atz-clinic-hero.atz-hero--team{--atz-mobile-photo:clamp(300px,92vw,460px)}
+ .atz-clinic-hero .atz-hero-visual,
+ .atz-hero--home .atz-hero-visual,
+ .ortho-entry figure.atz-hero-visual,.dental-entry figure.atz-hero-visual,
+ .atz-clinic-hero .atz-appliance-catalog-visual,.atz-clinic-hero .atz-removable-visual{
+  position:absolute;inset:0 0 auto;width:100%;height:var(--atz-mobile-photo);min-height:0;max-height:none;background:#fff;
+ }
+ .atz-clinic-hero .atz-appliance-catalog-visual img,.atz-clinic-hero .atz-removable-visual img{
+  object-fit:cover;object-position:center 61%;
+ }
+ .atz-clinic-hero::after,.atz-hero--home::after,.atz-hero--profile::after,.atz-hero--team::after,
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual)::after,
+ .atz-clinic-hero:has(.atz-removable-visual)::after{
+  background:linear-gradient(180deg,rgba(255,255,255,0) 0px,rgba(255,255,255,0) calc(var(--atz-mobile-photo) - 135px),rgba(255,255,255,.78) calc(var(--atz-mobile-photo) - 62px),#fff calc(var(--atz-mobile-photo) - 22px),#fff 100%);
+ }
+ .atz-clinic-hero .atz-hero-content,.cw-home-hero.atz-clinic-hero .atz-hero-content,.atz-hero--compact .atz-hero-content,
+ .atz-clinic-hero:has(.atz-appliance-catalog-visual) .atz-hero-content,
+ .atz-clinic-hero:has(.atz-removable-visual) .atz-hero-content{
+  width:100%;max-width:none;min-height:0;height:auto;margin:0;padding:calc(var(--atz-mobile-photo) - var(--atz-mobile-overlap)) clamp(20px,5.5vw,36px) 32px;
+ }
+ .atz-clinic-hero .atz-hero-copy,.cw-home-hero.atz-clinic-hero .atz-hero-copy{width:100%;max-width:none;min-width:0}
+ .atz-clinic-hero .atz-hero-copy h1,.cw-home-hero.atz-clinic-hero .atz-hero-copy h1,.atz-hero--compact .atz-hero-copy h1{
+  color:var(--ink);font-weight:500;line-height:1.13;font-size:clamp(2rem,7.8vw,3rem);text-wrap:balance;overflow-wrap:anywhere;max-width:none;
+ }
+ .atz-clinic-hero .atz-hero-copy h1.atz-concept-title{color:var(--ink)}
+ .atz-clinic-hero .atz-hero-copy .atz-concept-title-accent,.atz-clinic-hero .atz-mobile-title-accent{color:#59670b;font-weight:600}
+ .atz-clinic-hero .atz-mobile-title-line,.atz-clinic-hero .atz-mobile-title-accent{display:block}
+ .atz-clinic-hero .atz-mobile-title-line{font-weight:400}
+ .atz-clinic-hero .atz-mobile-title-accent{font-size:1.15em;line-height:1.1}
+ .atz-clinic-hero .elabel,.cw-home-hero.atz-clinic-hero .elabel{color:#59670b;font-weight:600;letter-spacing:.13em;margin:0 0 .85rem}
+ .atz-clinic-hero .elabel::after{content:"";display:block;width:34px;height:2px;background:var(--apel-green-primary);margin-top:.65rem}
+ .atz-clinic-hero .carewell-hero-copy .dental-lead,.atz-clinic-hero .carewell-hero-copy .motto{color:var(--ink);max-width:65ch;margin:1rem 0 1.25rem}
+ .atz-clinic-hero .cw-highlight{color:var(--ink)}
+ .atz-clinic-hero .cw-highlight-icon{background:var(--cw-pale);border-color:var(--line);color:#59670b}
+ .atz-clinic-hero .action-row{margin-top:1.15rem;gap:.65rem;flex-wrap:wrap}
+ .atz-clinic-hero .button{color:var(--brown);background:var(--apel-green-primary);border-color:var(--apel-green-primary)}
+ .atz-clinic-hero .button.secondary{color:var(--brown);background:white;border-color:var(--line)}
+ body[data-atz-id="ATZ-MIC-003"] .atz-clinic-hero .mi-cta[data-atz-cta]{--mi-cta-rest:var(--apel-green-primary);--mi-cta-border:var(--apel-green-primary);--mi-cta-hover:var(--apel-green-secondary);--mi-fg:var(--brown);color:var(--brown)}
+ body[data-atz-id="ATZ-MIC-003"] .atz-clinic-hero .mi-cta.secondary[data-atz-cta]{--mi-cta-rest:white;--mi-cta-border:var(--line);--mi-cta-hover:var(--apel-green-primary);--mi-fg:var(--brown);color:var(--brown)}
+ .atz-hero--home + .cw-info{margin-top:0}
+ /* The two portal entry panels use the same light fade, preserving their full link hit area. */
+ .atz-portal-hero{min-height:0;grid-template-columns:1fr}
+ .atz-portal-hero > .atz-portal-panel{--atz-portal-photo:clamp(220px,70vw,340px);min-height:0;height:auto;display:block;background:white;color:var(--ink)}
+ .atz-portal-hero > .atz-portal-panel + .atz-portal-panel{border-color:var(--line)}
+ .atz-portal-panel .portal-photo{inset:0 0 auto;height:var(--atz-portal-photo);background:white}
+ .atz-portal-panel::after{background:linear-gradient(180deg,transparent 0,transparent calc(var(--atz-portal-photo) - 120px),rgba(255,255,255,.9) calc(var(--atz-portal-photo) - 40px),#fff var(--atz-portal-photo),#fff 100%)}
+ .atz-portal-panel .portal-identity{padding:calc(var(--atz-portal-photo) - 42px) 22px 24px;gap:.65rem;position:relative}
+ .atz-portal-panel .portal-identity img{background:transparent;padding:0;max-height:2.4rem;max-width:10rem}
+ .atz-portal-panel .portal-title{color:var(--ink)}
+ .atz-portal-panel .portal-action,.atz-portal-panel:hover .portal-action{color:var(--brown);border-color:var(--apel-green-primary)}
+}

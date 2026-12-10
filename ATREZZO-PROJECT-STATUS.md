@@ -171,3 +171,7 @@ Se incorporan cuatro WebP aportados por usuario desde Drive, sin modificar sus b
 
 ## Heroes móviles dedicados — 10/12/2026
 Se incorpora el WebP vertical de aparatología removible localizado en Drive, 1080×1920, blob a9dfa893f7cc1c8027fd6c716819cb056cfc4ce5. Sustituye la reutilización provisional de la imagen horizontal de detalle exclusivamente en el hero móvil. Catálogo conserva su WebP vertical. Se amplía la zona fotográfica móvil en ambos heroes para que el encuadre vertical y los aparatos sean visibles antes del texto. No se modifican las imágenes de escritorio, tarjetas ni contenido. QA actualizado para verificar currentSrc.
+
+
+## Estándar global de heroes móviles — 10/12/2026
+Referencia de maqueta aprobada: fotografía integrada con degradado inferior blanco y texto adelantado sobre la transición. Se elimina min-height rígido y bloque negro exclusivamente en <=680px; todas las páginas interiores, home Dental/Ortodoncia y portal ES/EN/DE usan composición adaptable. Se conservan textos, enlaces, assets y desktop. CTA en verde corporativo con texto café (contraste), secundarios blancos; kicker y acentos textuales verde oscuro legible sobre blanco. Los dos títulos de aparatos usan acento semántico móvil sin modificar el texto ni el desktop; concepto adapta su acento existente. No se agrega texto de maqueta ni se altera la fotografía. QA ampliado para fondo, gradiente, solape, altura natural y colores según viewport.

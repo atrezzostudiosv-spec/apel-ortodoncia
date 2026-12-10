@@ -539,6 +539,14 @@ if (main && nav) {
         const source=document.createElement('source');source.media='(max-width:680px)';source.type='image/webp';
         source.srcset=root+'assets/media/'+(applianceCatalogHero?'apel-hero-tipos-aparatos-movil.webp':'apel-ort-001-hero-aparatologia-removible-movil-bases.webp');
         responsive.append(source,img);visual.append(responsive);
+        // Keep the original localized heading text and desktop line wrapping.
+        // On mobile only, give the second semantic phrase an editorial accent.
+        const parts=(applianceCatalogHero?{es:['Aparatos de','ortodoncia'],en:['Orthodontic','appliances'],de:['Kieferorthopädische','Apparaturen']}:{es:['Aparatología','removible'],en:['Removable','appliances'],de:['Herausnehmbare','Apparaturen']})[lang];
+        if(parts&&title.textContent.trim()===parts.join(' ')){
+          const first=document.createElement('span');first.className='atz-mobile-title-line';first.textContent=parts[0];
+          const second=document.createElement('span');second.className='atz-mobile-title-accent';second.textContent=parts[1];
+          title.replaceChildren(first,document.createTextNode(' '),second);
+        }
       }
       if (startHero) {
         visual.classList.add('atz-start-visual');

@@ -214,8 +214,13 @@ async def run():
                         if result["atzPortal"] != 2 or result["atzHeroes"]: errors.append(f"{width} incorrect portal composition {path}")
                     else:
                         if result["atzHeroes"] != 1 or result["genericHero"]: errors.append(f"{width} missing ATREZZO hero or legacy cover {path}")
-                        if result["heroTitles"] != [["rgb(255, 255, 255)",500]]: errors.append(f"{width} hero title styling {path}: {result['heroTitles']}")
+                        if result["heroTitles"] != [[("rgb(51, 51, 51)" if width<=680 else "rgb(255, 255, 255)"),500]]: errors.append(f"{width} hero title styling {path}: {result['heroTitles']}")
                     if not result["heroGradient"]: errors.append(f"{width} missing hero gradient {path}")
+                    if width<=680:
+                        mobile_hero=page.locator(".atz-clinic-hero,.atz-portal-panel")
+                        for hero in await mobile_hero.all():
+                            if not await hero.evaluate("""(e)=>{const v=e.querySelector(".atz-hero-visual,.portal-photo"),c=e.querySelector(".atz-hero-copy,.portal-identity");if(!v||!c)return false;const r=v.getBoundingClientRect(),t=c.getBoundingClientRect(),h=e.getBoundingClientRect(),style=getComputedStyle(e);const title=c.querySelector("h1,.portal-title");return style.backgroundColor==="rgb(255, 255, 255)" && style.minHeight==="0px" && getComputedStyle(e,"::after").backgroundImage.includes("rgb(255, 255, 255)") && (e.matches(".atz-portal-panel")||Math.abs(t.top-r.bottom)<=60) && t.bottom<=h.bottom+2 && title&&getComputedStyle(title).color!=="rgb(255, 255, 255)"}"""):
+                                errors.append(f"{width} mobile white hero composition {path}")
                     if not result["heroImages"] or any(not complete or not natural for complete,natural in result["heroImages"]):
                         try:
                             for photo in await page.locator(".atz-hero-visual img,.atz-portal-panel .portal-photo img").all(): await photo.evaluate("(i)=>i.decode()")
@@ -280,7 +285,7 @@ async def run():
                             if await hero.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1672,941] or await interior.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1254,1254]:
                                 errors.append(f"{width} concept image dimensions {path}")
                         accent=page.locator(".atz-concept-title-accent")
-                        if await accent.count()!=1 or await accent.evaluate("(e)=>getComputedStyle(e).color")!="rgb(192, 215, 43)":
+                        if await accent.count()!=1 or await accent.evaluate("(e)=>getComputedStyle(e).color")!=("rgb(89, 103, 11)" if width<=680 else "rgb(192, 215, 43)"):
                             errors.append(f"{width} missing green title accent {path}")
                         if width==1440:
                             lines=await page.locator(".atz-clinic-hero h1").evaluate("(e)=>[...e.querySelectorAll('.atz-concept-title-line')].reduce((n,s)=>n+s.getBoundingClientRect().height/parseFloat(getComputedStyle(s).lineHeight),0)")
@@ -420,7 +425,7 @@ async def run():
             await page.emulate_media(reduced_motion="no-preference")
             await page.goto(URL+"ortodoncia/tratamientos/concepto/")
             action=page.locator(".atz-clinic-hero a.mi-cta").first
-            if await action.evaluate("(e)=>getComputedStyle(e).backgroundColor")!="rgb(255, 255, 255)":
+            if await action.evaluate("(e)=>getComputedStyle(e).backgroundColor")!=("rgb(192, 215, 43)" if width<=680 else "rgb(255, 255, 255)"):
                 errors.append(f"{width} hero CTA base color")
             await page.wait_for_function("document.body.dataset.miReady==='true'")
             if width==1440:
