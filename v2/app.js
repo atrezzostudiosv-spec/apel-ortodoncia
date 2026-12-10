@@ -525,7 +525,13 @@ if (main && nav) {
       if (wrapper.dataset.heroImage && /^recovered-appliances-[a-z-]+\.webp$/.test(wrapper.dataset.heroImage)) file=wrapper.dataset.heroImage;
       const conceptHero = !dental && isTreatment && segments.length===2 && ['concepto','concept','konzept'].includes(slug);
       if (conceptHero) file='tratamiento-ortodoncia-apel-hero.webp';
+      const startHero = !dental && isPatient && segments.length===2 && ['inicio-tratamiento','starting-treatment','behandlungsbeginn'].includes(slug);
+      if (startHero) file='apel-hero-dr-apel-consulta-ortodoncia.webp';
       const visual = picture(file,original);
+      if (startHero) {
+        visual.classList.add('atz-start-visual');
+        visual.querySelector('img').alt=({es:'Dr. André Apel en consulta con un modelo dental',en:'Dr. André Apel in consultation with a dental model',de:'Dr. André Apel im Beratungsraum mit einem Zahnmodell'})[lang] || '';
+      }
       if (conceptHero) {
         visual.classList.add('atz-concept-visual');
         visual.querySelector('img').alt=({es:'Especialista señalando una radiografía lateral en la pantalla',en:'Specialist pointing to a lateral radiograph on a monitor',de:'Fachperson zeigt auf eine seitliche Röntgenaufnahme am Monitor'})[lang] || '';
