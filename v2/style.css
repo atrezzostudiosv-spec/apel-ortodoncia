@@ -1126,9 +1126,9 @@ html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2
    dimensions, image framing, text content and approved mobile composition. */
 @media(min-width:681px){
  .atz-clinic-hero,.carewell-hero.cw-home-hero.atz-clinic-hero,.atz-hero--profile,.atz-hero--compact{background:#fff;color:var(--ink)}
- .atz-clinic-hero::after{background:linear-gradient(90deg,#fff 0%,#fff 27%,rgba(255,255,255,.97) 39%,rgba(255,255,255,.89) 48%,rgba(255,255,255,.52) 58%,rgba(255,255,255,.12) 72%,rgba(255,255,255,0) 84%)}
+ /* One shared desktop gradient: full image color from 60% onward. */
+ .atz-clinic-hero::after,.atz-hero--home::after,.atz-hero--profile::after,.atz-hero--team::after{background:linear-gradient(90deg,#fff 0%,#fff 24%,rgba(255,255,255,.96) 31%,rgba(255,255,255,.82) 37%,rgba(255,255,255,.48) 44%,rgba(255,255,255,.16) 52%,rgba(255,255,255,0) 60%)}
  .atz-hero--home .atz-hero-visual,.ortho-entry figure.atz-hero-visual,.dental-entry figure.atz-hero-visual,.atz-hero--profile .atz-hero-visual,.atz-hero--team .atz-hero-visual{background:#fff}
- .atz-hero--home::after,.atz-hero--profile::after,.atz-hero--team::after{background:linear-gradient(90deg,#fff 0%,#fff 40%,rgba(255,255,255,.97) 45%,rgba(255,255,255,.8) 52%,rgba(255,255,255,.28) 64%,rgba(255,255,255,0) 78%)}
  .atz-clinic-hero .atz-hero-copy h1,.cw-home-hero.atz-clinic-hero .atz-hero-copy h1,.atz-clinic-hero .atz-hero-copy h1.atz-concept-title{color:var(--ink)}
  .atz-clinic-hero .atz-concept-title-accent{color:#59670b}
  .atz-clinic-hero .elabel,.cw-home-hero.atz-clinic-hero .elabel{color:#59670b}
@@ -1145,7 +1145,4 @@ html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2
  .atz-portal-panel::after{background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.97) 15%,rgba(255,255,255,.85) 24%,rgba(255,255,255,.36) 37%,rgba(255,255,255,0) 52%)}
  .atz-portal-panel .portal-title{color:var(--ink)}
  .atz-portal-panel .portal-action,.atz-portal-panel:hover .portal-action{color:var(--brown);border-color:var(--apel-green-primary)}
-}
-@media(min-width:681px) and (max-width:900px){
- .atz-clinic-hero::after,.atz-hero--home::after,.atz-hero--profile::after,.atz-hero--team::after{background:linear-gradient(90deg,#fff 0%,#fff 35%,rgba(255,255,255,.96) 48%,rgba(255,255,255,.85) 59%,rgba(255,255,255,.32) 75%,rgba(255,255,255,0) 94%)}
 }

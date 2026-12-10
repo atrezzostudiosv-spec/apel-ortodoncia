@@ -190,3 +190,7 @@ Tres WebP de Drive incorporados sin cambiar bytes: horizontal para hero desktop,
 
 ## Prueba de dirección clínica blanca en heroes de escritorio — 10/12/2026
 Por petición del usuario, variante blanca reversible en desktop/tablet (>680px) de todos los heroes y portal de ambas unidades, ES/EN/DE. Gradiente lateral blanco en interior y home, inferior blanco en portal, texto oscuro y acentos verde oscuro por contraste. CTA principal verde oficial con relleno hover verde secundario; secundario blanco. Se mantienen fotos, contenido, proporciones, transiciones y reglas móviles aprobadas. No se modifica la fotografía ni se introducen nuevos contenidos. Pendiente valoración visual del usuario. QA actualizado para superficies, gradiente y colores; bloque CSS aislado al final de assets/v2 para facilitar reversión.
+
+
+## Ajuste universal del degradado blanco de escritorio — 10/12/2026
+Se sustituye la variante invasiva por una única regla para todos los heroes clínicos (home, perfil, equipo, tratamientos y páginas interiores) en desktop/tablet desde 681px. Blanco sólido hasta 24%, transición y transparencia completa desde 60% (antes 78–94% según variante). Se eliminan las excepciones de gradiente lateral por tipo y tablet. El portal conserva su degradado vertical por su estructura distinta, y móvil conserva su estándar aprobado. No se modifican imágenes, encuadres, contenido ni CTAs. Pendiente comprobar composición visual y legibilidad de títulos largos.
