@@ -128,6 +128,9 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-ort-002-hero-aparatologia-funcional-movil.webp": "f315eb917b87e093d640d94e573ab38b717d1b45",
+    "assets/media/apel-ort-002-aparatologia-funcional-hero.webp": "33b0ae5d6b9fe3de2919bbe943aab08e8e0c9234",
+    "assets/media/apel-ort-002-aparatologia-funcional.webp": "c8f64b4de6727b2e47a002c0c78f7e491bb59101",
     "assets/media/apel-ort-001-hero-aparatologia-removible-movil-bases.webp": "a9dfa893f7cc1c8027fd6c716819cb056cfc4ce5",
     "assets/media/apel-hero-tipos-aparatos-desktop.webp": "009f70dbb174eb332c45ef4cc4701eb17d40a329",
     "assets/media/apel-hero-tipos-aparatos-movil.webp": "420e70c4f29fd2a81f500d2c4204dcb48458ee16",
@@ -271,6 +274,18 @@ async def run():
                                 errors.append(f"{width} wrong responsive appliance image {path}")
                         if not is_catalog and await page.locator(".atz-treatment-figure img[src$='apel-ort-001-aparatologia-removible.webp']").count()!=1:
                             errors.append(f"{width} missing removable detail image {path}")
+                    if path in ["ortodoncia/tratamientos/aparatos/aparatologia-funcional/index.html","en/orthodontics/treatments/appliances/functional-appliances/index.html","de/kieferorthopaedie/behandlungen/apparaturen/funktionsapparaturen/index.html"]:
+                        visual=page.locator(".atz-functional-visual")
+                        if await visual.count()!=1 or await visual.locator("picture source").count()!=1:
+                            errors.append(f"{width} missing functional responsive hero {path}")
+                        else:
+                            photo=visual.locator("img")
+                            await photo.evaluate("(i)=>i.decode()")
+                            expected="apel-ort-002-hero-aparatologia-funcional-movil.webp" if width<=680 else "apel-ort-002-aparatologia-funcional-hero.webp"
+                            if not (await photo.evaluate("(i)=>i.currentSrc")).endswith(expected):
+                                errors.append(f"{width} wrong functional responsive photo {path}")
+                        if await page.locator(".atz-treatment-figure img[src$='apel-ort-002-aparatologia-funcional.webp']").count()!=1:
+                            errors.append(f"{width} missing functional detail photo {path}")
                     if path in concept_trace:
                         c=page.locator(".atz-concept-article")
                         if await c.count()!=1 or await c.locator("[data-concept-section]").count()!=6 or await c.locator(".atz-treatment-question").count()!=3:

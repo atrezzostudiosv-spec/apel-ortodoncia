@@ -528,21 +528,23 @@ if (main && nav) {
       if (startHero) file='apel-hero-dr-apel-consulta-ortodoncia.webp';
       const applianceCatalogHero=!dental && isTreatment && segments.length===2 && ['aparatos','appliances','apparaturen'].includes(slug);
       const removableHero=!dental && isTreatment && segments.length===3 && ['aparatologia-removible','removable-appliances','herausnehmbare-apparaturen'].includes(slug);
+      const functionalHero=!dental && isTreatment && segments.length===3 && ['aparatologia-funcional','functional-appliances','funktionsapparaturen'].includes(slug);
+      if(functionalHero)file='apel-ort-002-aparatologia-funcional-hero.webp';
       if(applianceCatalogHero)file='apel-hero-tipos-aparatos-desktop.webp';
       if(removableHero)file='apel-ort-001-hero-aparatologia-removible.webp';
       const visual = picture(file,original);
-      if(applianceCatalogHero||removableHero){
-        visual.classList.add(applianceCatalogHero?'atz-appliance-catalog-visual':'atz-removable-visual');
+      if(applianceCatalogHero||removableHero||functionalHero){
+        visual.classList.add(applianceCatalogHero?'atz-appliance-catalog-visual':functionalHero?'atz-functional-visual':'atz-removable-visual');
         const img=visual.querySelector('img');
-        img.alt=(applianceCatalogHero?{es:'Modelos de aparatos de ortodoncia, brackets y alineadores',en:'Models of orthodontic appliances, braces and aligners',de:'Modelle kieferorthopädischer Apparaturen, Brackets und Aligner'}:{es:'Dos aparatos de ortodoncia removibles de resina y alambre',en:'Two removable orthodontic appliances made of resin and wire',de:'Zwei herausnehmbare kieferorthopädische Apparaturen aus Kunststoff und Draht'})[lang];
+        img.alt=(applianceCatalogHero?{es:'Modelos de aparatos de ortodoncia, brackets y alineadores',en:'Models of orthodontic appliances, braces and aligners',de:'Modelle kieferorthopädischer Apparaturen, Brackets und Aligner'}:functionalHero?{es:'Aparatos funcionales de resina y alambre, uno sobre un modelo dental',en:'Functional resin and wire appliances, one on a dental model',de:'Funktionsapparaturen aus Kunststoff und Draht, eine auf einem Zahnmodell'}:{es:'Dos aparatos de ortodoncia removibles de resina y alambre',en:'Two removable orthodontic appliances made of resin and wire',de:'Zwei herausnehmbare kieferorthopädische Apparaturen aus Kunststoff und Draht'})[lang];
         const responsive=document.createElement('picture');
         const source=document.createElement('source');source.media='(max-width:680px)';source.type='image/webp';
-        source.srcset=root+'assets/media/'+(applianceCatalogHero?'apel-hero-tipos-aparatos-movil.webp':'apel-ort-001-hero-aparatologia-removible-movil-bases.webp');
+        source.srcset=root+'assets/media/'+(applianceCatalogHero?'apel-hero-tipos-aparatos-movil.webp':functionalHero?'apel-ort-002-hero-aparatologia-funcional-movil.webp':'apel-ort-001-hero-aparatologia-removible-movil-bases.webp');
         responsive.append(source,img);visual.append(responsive);
         // Keep the original localized heading text and desktop line wrapping.
         // On mobile only, give the second semantic phrase an editorial accent.
-        const parts=(applianceCatalogHero?{es:['Aparatos de','ortodoncia'],en:['Orthodontic','appliances'],de:['Kieferorthopädische','Apparaturen']}:{es:['Aparatología','removible'],en:['Removable','appliances'],de:['Herausnehmbare','Apparaturen']})[lang];
-        if(parts&&title.textContent.trim()===parts.join(' ')){
+        const parts=(applianceCatalogHero?{es:['Aparatos de','ortodoncia'],en:['Orthodontic','appliances'],de:['Kieferorthopädische','Apparaturen']}:functionalHero?{es:['Aparatología','funcional'],en:['Functional','appliances'],de:['Funktionsapparaturen','']}:{es:['Aparatología','removible'],en:['Removable','appliances'],de:['Herausnehmbare','Apparaturen']})[lang];
+        if(parts&&parts[1]&&title.textContent.trim()===parts.join(' ')){
           const first=document.createElement('span');first.className='atz-mobile-title-line';first.textContent=parts[0];
           const second=document.createElement('span');second.className='atz-mobile-title-accent';second.textContent=parts[1];
           title.replaceChildren(first,document.createTextNode(' '),second);

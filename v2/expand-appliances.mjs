@@ -380,5 +380,12 @@ function applyApplianceMedia(html,path){
  s=s.replace(/(<img src="\/apel-ortodoncia\/assets\/media\/)recovered-appliances-removable\.webp("[^>]*?)width="840" height="370"/g,'$1apel-ort-001-aparatologia-removible.webp$2width="1600" height="800"');
  return s;
 }
+function applyFunctionalMedia(html,path){
+ const isCatalog=/\/(?:aparatos|appliances|apparaturen)\/index\.html$/.test(path),isFunctional=/\/(?:aparatologia-funcional|functional-appliances|funktionsapparaturen)\/index\.html$/.test(path);
+ if(!isCatalog&&!isFunctional)return html;
+ let s=html;
+ if(isFunctional)s=s.replace('data-hero-image="recovered-appliances-functional.webp"','data-hero-image="apel-ort-002-aparatologia-funcional-hero.webp" data-hero-mobile="apel-ort-002-hero-aparatologia-funcional-movil.webp"');
+ return s.replace(/(<img src="\/apel-ortodoncia\/assets\/media\/)recovered-appliances-functional\.webp("[^>]*?)width="840" height="370"/g,'$1apel-ort-002-aparatologia-funcional.webp$2width="1600" height="800"');
+}
 const {redesignCatalog,catalogEditorial}=await import("./enrich-appliance-catalog.mjs");
-for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p));}
+for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,applyFunctionalMedia(applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p),p));}

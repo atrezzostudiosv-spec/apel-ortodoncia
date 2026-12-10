@@ -179,3 +179,10 @@ Referencia de maqueta aprobada: fotografía integrada con degradado inferior bla
 
 ## Estándar de lectura móvil — 10/12/2026
 Texto corrido justificado en móviles (<=680px), última línea al inicio, separación silábica automática según idioma y saltos de palabra de emergencia. Se conservan alineaciones de títulos, etiquetas, botones, menús y textos auxiliares identificados. En el catálogo, las descripciones de los grupos aprovechan el ancho completo bajo el encabezado numerado. No se modifican textos ni escritorio. CSS de assets/v2 sincronizado y QA de catálogo ampliado.
+
+
+## Aparatología funcional — imágenes 10/12/2026
+Tres WebP de Drive incorporados sin cambiar bytes: horizontal para hero desktop, vertical para hero móvil, detalle para figura interior y tarjeta catálogo. ES/EN/DE. Reutiliza el estándar móvil aprobado con degradado blanco y texto integrado; se conserva el contenido y escritorio de otras páginas. Generador y QA sincronizados.
+- assets/media/apel-ort-002-hero-aparatologia-funcional-movil.webp · f315eb917b87e093d640d94e573ab38b717d1b45
+- assets/media/apel-ort-002-aparatologia-funcional-hero.webp · 33b0ae5d6b9fe3de2919bbe943aab08e8e0c9234
+- assets/media/apel-ort-002-aparatologia-funcional.webp · c8f64b4de6727b2e47a002c0c78f7e491bb59101
