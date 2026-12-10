@@ -917,3 +917,8 @@ body[data-atz-id="ATZ-MIC-003"] .unit-header[data-atz-header] .header-book-cta .
 @media(min-width:901px){.atz-start-sidebar{position:sticky;top:calc(var(--atz-context-header) + 18px);max-height:calc(100dvh - var(--atz-context-header) - 36px);overflow-y:auto}}
 @media(max-width:900px){.atz-start-layout{grid-template-columns:1fr}.atz-start-article{max-width:none}.atz-start-sidebar{position:static}}
 @media(max-width:680px){.atz-clinic-hero .atz-start-visual img{object-position:82% 36%}.atz-start-step{grid-template-columns:38px minmax(0,1fr);gap:.65rem}.atz-start-number{width:38px;height:38px;font-size:.8rem}.atz-start-steps:before{left:18px}.atz-start-step>div{padding:1rem}.atz-start-step h3{font-size:1.08rem}}
+
+/* Clean client presentation, including before the shared module executes. */
+.review-status,.carewell-form-preview,.call-note,main .notice#review:not([data-apel-block]){display:none!important}
+.atz-privacy-contact{max-width:65ch;padding-block:clamp(2rem,4vw,3rem)}
+.atz-privacy-contact p{line-height:1.75;margin:0 0 1.25rem}

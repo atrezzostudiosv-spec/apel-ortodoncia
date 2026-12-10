@@ -1,3 +1,26 @@
+
+/* Presentation mode: editorial controls remain internal, not in the patient UI.
+   Preserve clinical advice, accessibility, original source traces and noindex. */
+const internalPresentationNotes = new Set(["Vista previa para revisión. El contenido clínico histórico y las traducciones EN/DE están pendientes de validación.","Review preview. Historical clinical content and the English and German translations are pending validation.","Vorschau zur Prüfung. Historische klinische Inhalte und die englischen und deutschen Übersetzungen sind noch nicht validiert.","Borrador privado · contenido histórico pendiente de revisión","Private draft · archived content pending review","Privater Entwurf · historische Inhalte werden geprüft","Especialidades según los perfiles profesionales originales; vigencia pendiente de confirmación.","Specialties are shown according to the original professional profiles; current status is pending confirmation.","Die Fachgebiete entsprechen den ursprünglichen Berufsprofilen; ihre aktuelle Gültigkeit ist noch zu bestätigen.","Teléfono publicado en la fuente histórica. Vigencia por confirmar.","Phone listed in the archive. Current availability to be confirmed.","Telefonnummer aus dem Archiv. Aktuelle Gültigkeit wird geprüft."]);
+for (const el of document.querySelectorAll('.review-status,.carewell-form-preview')) el.remove();
+for (const el of document.querySelectorAll('main p:not([data-apel-block])')) {
+  if(internalPresentationNotes.has(el.textContent.trim())) el.remove();
+}
+const studioPresentation = document.querySelector('[data-studio]');
+if(studioPresentation){
+  const words=({
+    es:['Simulador de colores','Los colores son orientativos. Consulta las opciones disponibles en la clínica.'],
+    en:['Braces colour simulator','Colours are illustrative. Ask the clinic about available options.'],
+    de:['Farbensimulator','Die Farben dienen zur Orientierung. Erfragen Sie die verfügbaren Optionen in der Praxis.']
+  })[document.documentElement.lang];
+  if(words){
+    const legend=studioPresentation.querySelector('legend');
+    if(legend)legend.textContent=words[0];
+    studioPresentation.querySelector('svg')?.setAttribute('aria-label',words[0]);
+    const note=document.createElement('p');note.className='atz-education-note';note.textContent=words[1];
+    studioPresentation.append(note);
+  }
+}
 const modules = {
   'ATZ-SEC-004': './library/secciones/ATZ-SEC-004.js',
   'ATZ-SEC-007': './library/secciones/ATZ-SEC-007.js',
