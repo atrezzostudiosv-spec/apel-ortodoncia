@@ -80,6 +80,12 @@ for path,traces in concept_trace.items():
     original = Parse(subprocess.check_output(["git","show",f"{concept['historicalCommit']}:{path}"],text=True))
     if collections.Counter(original.blocks)!=collections.Counter(traces) or parsed[path].blocks:
         errors.append(f"Concept archive trace mismatch: {path}")
+start = json.loads((ROOT / "v2/starting-treatment-editorial.json").read_text(encoding="utf-8"))
+start_trace = start["archiveTrace"]
+for path,traces in start_trace.items():
+    original = Parse(subprocess.check_output(["git","show",f"{start['historicalCommit']}:{path}"],text=True))
+    if collections.Counter(original.blocks)!=collections.Counter(traces) or parsed[path].blocks:
+        errors.append(f"Starting treatment source trace mismatch: {path}")
 restructured = set()
 for catalog, aligner in catalog_groups:
     group = [p for p in pages if p.startswith(catalog) or p==aligner]
@@ -99,7 +105,7 @@ for path, doc in parsed.items():
         old = doc
     else:
         old = Parse(subprocess.check_output(["git","show",f"{BASE}:{dental_aliases.get(path,path)}"],text=True))
-        if collections.Counter(doc.blocks + concept_trace.get(path, [])) != collections.Counter(old.blocks):
+        if collections.Counter(doc.blocks + concept_trace.get(path, []) + start_trace.get(path, [])) != collections.Counter(old.blocks):
             errors.append(f"Content trace changed: {path}")
     if sorted(doc.alternates) != ["de","en","es"]:
         errors.append(f"Hreflang: {path}")
@@ -122,6 +128,7 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-hero-dr-apel-consulta-ortodoncia.webp": "8666b122f61fa3e690bc0d4381381f8616eacd18",
     "assets/media/tratamiento-ortodoncia-apel-hero.webp": "b249b0eb592202c86a63da6d6484dad6495b1dae",
     "assets/media/apel-010-ortodoncia-planificacion-digital-mordida.webp": "e82d6921632919ee78daf869da61ebc3249915bb",
 }
@@ -274,6 +281,18 @@ async def run():
                     if await actions.count():
                         if await actions.evaluate_all("(a)=>a.some(e=>!e.matches('.mi-cta[data-atz-cta]')||e.querySelectorAll('.mi-arrow span').length!==2||!e.querySelector('.atz-cta-label'))"):
                             errors.append(f"{width} missing CTA Arrow & Fill {path}")
+                    if path in start_trace:
+                        if await page.locator(".atz-start-step").count()!=5 or await page.locator(".atz-start-prep li").count()!=3 or await page.locator(".atz-start-article .atz-treatment-question").count()!=4:
+                            errors.append(f"{width} starting treatment content incomplete {path}")
+                        hero=page.locator(".atz-start-visual img")
+                        if await hero.count()!=1:
+                            errors.append(f"{width} starting treatment photo missing {path}")
+                        else:
+                            await hero.evaluate("(i)=>i.decode()")
+                            if await hero.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1664,936]:
+                                errors.append(f"{width} starting treatment image dimensions {path}")
+                        if "Apel Ortodoncia" not in await page.title() or await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":
+                            errors.append(f"{width} starting treatment metadata {path}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
@@ -305,7 +324,7 @@ async def run():
                         stream=io.BytesIO()
                         im.save(stream,format="JPEG",quality=42,optimize=True)
                         print("APEL_VISUAL "+str(width)+"-"+path.replace("/","_")+" "+base64.b64encode(stream.getvalue()).decode(),flush=True)
-                    if path in samples or path in restructured and path.startswith("ortodoncia/"):
+                    if path in samples or path in start_trace and path.startswith("ortodoncia/") or path in restructured and path.startswith("ortodoncia/"):
                         await page.screenshot(path=str(OUT / (str(width)+"-"+path.replace("/","_")+".png")),full_page=True,animations="disabled",timeout=20000)
                 except Exception as exc:
                     errors.append(f"{width} {path}: {exc}")

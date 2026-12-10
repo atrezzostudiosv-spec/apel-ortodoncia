@@ -1,0 +1,287 @@
+{
+  "status": "draft_pending_clinical_and_translation_approval",
+  "historicalCommit": "2250ab84b0daedf19c46242f8ad8388d6e1eb869",
+  "sources": [
+    "https://bos.org.uk/patients/treatments/faqs/",
+    "https://archive.bos.org.uk/BOS-Homepage/Orthodontics-for-Adults/FAQ/What-happens-at-the-first-appointment",
+    "https://archive.bos.org.uk/BOS-Homepage/Orthodontics-for-Adults/Everything-you-should-know-before-having-your-teeth-straightened/What-should-I-expect-from-my-orthodontist-or-dentist",
+    "https://www.nhs.uk/tests-and-treatments/braces-and-orthodontics/",
+    "https://bos.org.uk/professionals-members/advice-sheets-and-guidelines/"
+  ],
+  "sourceDistinction": "Five stages, study records and discussion of costs derive from Apel's original page. Preparatory advice, individual justification of records, duration caveats and retention guidance are general clinical education. No prices or new clinic services added.",
+  "hero": {
+    "file": "apel-hero-dr-apel-consulta-ortodoncia.webp",
+    "blob": "8666b122f61fa3e690bc0d4381381f8616eacd18",
+    "width": 1664,
+    "height": 936,
+    "provenance": "User-supplied Drive image, illustrative; no patient shown."
+  },
+  "archiveTrace": {
+    "ortodoncia/pacientes/inicio-tratamiento/index.html": [
+      "ortodoncia/inicio-de-tratamiento#0021",
+      "ortodoncia/inicio-de-tratamiento#0024",
+      "ortodoncia/inicio-de-tratamiento#0025 ortodoncia/inicio-de-tratamiento#0026",
+      "ortodoncia/inicio-de-tratamiento#0027 ortodoncia/inicio-de-tratamiento#0028",
+      "ortodoncia/inicio-de-tratamiento#0029 ortodoncia/inicio-de-tratamiento#0030",
+      "ortodoncia/inicio-de-tratamiento#0031",
+      "ortodoncia/inicio-de-tratamiento#0032",
+      "ortodoncia/inicio-de-tratamiento#0033"
+    ],
+    "en/orthodontics/patients/starting-treatment/index.html": [
+      "ortodoncia/inicio-de-tratamiento#0021",
+      "ortodoncia/inicio-de-tratamiento#0024",
+      "ortodoncia/inicio-de-tratamiento#0025 ortodoncia/inicio-de-tratamiento#0026",
+      "ortodoncia/inicio-de-tratamiento#0027 ortodoncia/inicio-de-tratamiento#0028",
+      "ortodoncia/inicio-de-tratamiento#0029 ortodoncia/inicio-de-tratamiento#0030",
+      "ortodoncia/inicio-de-tratamiento#0031",
+      "ortodoncia/inicio-de-tratamiento#0032",
+      "ortodoncia/inicio-de-tratamiento#0033"
+    ],
+    "de/kieferorthopaedie/patienten/behandlungsbeginn/index.html": [
+      "ortodoncia/inicio-de-tratamiento#0021",
+      "ortodoncia/inicio-de-tratamiento#0024",
+      "ortodoncia/inicio-de-tratamiento#0025 ortodoncia/inicio-de-tratamiento#0026",
+      "ortodoncia/inicio-de-tratamiento#0027 ortodoncia/inicio-de-tratamiento#0028",
+      "ortodoncia/inicio-de-tratamiento#0029 ortodoncia/inicio-de-tratamiento#0030",
+      "ortodoncia/inicio-de-tratamiento#0031",
+      "ortodoncia/inicio-de-tratamiento#0032",
+      "ortodoncia/inicio-de-tratamiento#0033"
+    ]
+  },
+  "locales": [
+    {
+      "lang": "es",
+      "title": "Primera consulta de ortodoncia y etapas del tratamiento | Apel Ortodoncia",
+      "description": "Descubre cómo empezar tu tratamiento en Apel Ortodoncia: primera consulta, registros diagnósticos, explicación del plan y costes, seguimiento y retenedores.",
+      "h1": "Inicio de tratamiento",
+      "cta": "Reserva tu cita",
+      "call": "Llamar · +503 2243-9979",
+      "introTitle": "Tu primera visita a Apel Ortodoncia",
+      "intro": "Empezar un tratamiento de ortodoncia implica mucho más que elegir un aparato. En Apel Ortodoncia, el proceso comienza escuchando tus inquietudes y valorando tus dientes y tu mordida. Con el Dr. André Apel y la Dra. Verónica Girón de Apel como referentes profesionales de la clínica, queremos que conozcas las etapas del tratamiento y las decisiones que conviene comprender antes de iniciarlo.",
+      "stepsTitle": "Cinco etapas de tu tratamiento",
+      "steps": [
+        [
+          "Primera consulta",
+          "En la primera cita se recoge la información médica necesaria y se examinan los dientes y la relación de la mordida. La valoración permite identificar las alteraciones que requieren atención, determinar si está indicada la ortodoncia y conversar sobre tus expectativas. Puedes plantear tus dudas sobre estética, comodidad, función y las opciones de tratamiento."
+        ],
+        [
+          "Registros y diagnóstico",
+          "Cuando se necesita completar el estudio, los registros diagnósticos ayudan a preparar un plan individualizado. El proceso descrito por Apel Ortodoncia incluye modelos de estudio de yeso, radiografías de cráneo y panorámicas y fotografías clínicas. Las pruebas deben seleccionarse según la necesidad de cada paciente; no todas tienen que realizarse en la primera visita."
+        ],
+        [
+          "Explicación del plan de tratamiento",
+          "Con la información obtenida se presentan los objetivos, el tratamiento propuesto, la duración estimada y sus costes. Es el momento de aclarar dudas sobre el aparato, los cuidados, las limitaciones y las alternativas. Antes de empezar, es importante entender qué se pretende corregir y qué colaboración se espera de ti. La duración es una estimación, no una garantía."
+        ],
+        [
+          "Inicio y seguimiento",
+          "Una vez acordado el plan, se inicia el tratamiento individualizado. Los controles permiten valorar la evolución y ajustar las indicaciones cuando sea necesario. Mantener una higiene cuidadosa, acudir a las citas y seguir las pautas de uso del aparato ayuda a reducir complicaciones y favorece el progreso previsto."
+        ],
+        [
+          "Finalización y retención",
+          "Cuando termina la fase activa, los retenedores ayudan a mantener la posición alcanzada y a limitar los desplazamientos posteriores de los dientes. La pauta y el tipo de retención dependen de cada caso. Conviene comprender desde el principio que la retención forma parte del tratamiento y que el seguimiento puede continuar tras retirar el aparato."
+        ]
+      ],
+      "prepTitle": "Cómo preparar tu primera cita",
+      "prepIntro": "Para aprovechar la consulta, te recomendamos tener presente lo siguiente:",
+      "prep": [
+        "Informa sobre enfermedades, medicamentos, alergias y antecedentes dentales relevantes.",
+        "Si tienes registros dentales o radiografías anteriores, pregunta si es útil llevarlos.",
+        "Anota tus dudas y expectativas sobre el tratamiento, el tiempo estimado y los costes."
+      ],
+      "faqTitle": "Preguntas frecuentes antes de empezar",
+      "faq": [
+        [
+          "¿Me colocarán un aparato en la primera consulta?",
+          "La primera cita está orientada a la valoración. El inicio de la aparatología depende del diagnóstico y del plan acordado."
+        ],
+        [
+          "¿Cuándo conoceré el coste de mi ortodoncia?",
+          "Apel Ortodoncia describe la explicación de los costes como parte de la entrega del plan de tratamiento. El importe depende de las necesidades individuales; esta guía no establece tarifas."
+        ],
+        [
+          "¿Necesito radiografías nuevas si ya tengo algunas?",
+          "El profesional debe valorar si los registros anteriores son suficientes o si está justificado obtener otros."
+        ],
+        [
+          "¿Cuánto dura el tratamiento de ortodoncia?",
+          "La duración estimada se explica al presentar el plan. Puede variar según la complejidad, la respuesta de los tejidos y la evolución del tratamiento."
+        ]
+      ],
+      "relatedTitle": "Sigue informándote",
+      "related": [
+        [
+          "Concepto de tratamiento",
+          "ortodoncia/tratamientos/concepto/"
+        ],
+        [
+          "Tipos de aparatos",
+          "ortodoncia/tratamientos/aparatos/"
+        ],
+        [
+          "Alineadores",
+          "ortodoncia/tratamientos/alineadores/"
+        ]
+      ],
+      "contact": "ortodoncia/contacto/",
+      "endTitle": "El primer paso es una consulta",
+      "endText": "Conoce tus necesidades y conversa con el equipo de Apel Ortodoncia sobre el tratamiento adecuado para tu caso.",
+      "note": "Información general que no sustituye una valoración profesional."
+    },
+    {
+      "lang": "en",
+      "title": "First orthodontic consultation and treatment stages | Apel Ortodoncia",
+      "description": "Learn how to start treatment at Apel Ortodoncia: first consultation, diagnostic records, treatment plan and costs, follow-up and retainers.",
+      "h1": "Starting treatment",
+      "cta": "Book an appointment",
+      "call": "Call · +503 2243-9979",
+      "introTitle": "Your first visit to Apel Ortodoncia",
+      "intro": "Starting orthodontic treatment involves more than choosing an appliance. At Apel Ortodoncia, the process begins by listening to your concerns and assessing your teeth and bite. With Dr. André Apel and Dr. Verónica Girón de Apel as the clinic's professional representatives, we want you to understand the treatment stages and the decisions to consider before starting.",
+      "stepsTitle": "Five stages of your treatment",
+      "steps": [
+        [
+          "First consultation",
+          "At your first appointment, relevant medical information is collected and the teeth and bite are examined. Assessment helps identify concerns, determine whether orthodontics is appropriate and discuss your expectations. You can ask about appearance, comfort, function and treatment options."
+        ],
+        [
+          "Diagnostic records and assessment",
+          "When further assessment is needed, diagnostic records help prepare an individual plan. The process described by Apel Ortodoncia includes plaster study models, skull and panoramic radiographs, and clinical photographs. Examinations should be selected according to individual need; they do not all have to take place at the first visit."
+        ],
+        [
+          "Explaining the treatment plan",
+          "The information collected informs the objectives, proposed treatment, estimated duration and costs. This is the time to clarify questions about appliances, care, limitations and alternatives. Before starting, it is important to understand what is to be corrected and what cooperation is expected. Duration is an estimate, not a guarantee."
+        ],
+        [
+          "Starting treatment and follow-up",
+          "Once a plan is agreed, individual treatment begins. Reviews help assess progress and adjust instructions when necessary. Careful oral hygiene, attending appointments and following appliance instructions help reduce complications and support progress."
+        ],
+        [
+          "Completion and retention",
+          "After active treatment, retainers help maintain the achieved position and limit later tooth movement. The type and schedule of retention depend on the individual case. Retention is part of treatment, and follow-up may continue after the appliance is removed."
+        ]
+      ],
+      "prepTitle": "Preparing for your first appointment",
+      "prepIntro": "To make the most of your consultation, consider the following:",
+      "prep": [
+        "Share relevant medical conditions, medication, allergies and dental history.",
+        "If you have previous dental records or radiographs, ask whether bringing them would be useful.",
+        "Write down your questions and expectations about treatment, estimated duration and costs."
+      ],
+      "faqTitle": "Questions before starting treatment",
+      "faq": [
+        [
+          "Will I get an appliance at my first appointment?",
+          "The first consultation focuses on assessment. Starting appliance treatment depends on the diagnosis and agreed plan."
+        ],
+        [
+          "When will I know the cost of treatment?",
+          "Apel Ortodoncia describes discussion of costs as part of presenting the treatment plan. The amount depends on individual needs; this guide does not establish fees."
+        ],
+        [
+          "Do I need new radiographs if I already have some?",
+          "The clinician should assess whether previous records are sufficient or whether further examinations are justified."
+        ],
+        [
+          "How long does orthodontic treatment take?",
+          "An estimated duration is discussed when the plan is presented. Complexity, tissue response and treatment progress can affect it."
+        ]
+      ],
+      "relatedTitle": "Explore more",
+      "related": [
+        [
+          "Treatment concept",
+          "en/orthodontics/treatments/concept/"
+        ],
+        [
+          "Types of appliances",
+          "en/orthodontics/treatments/appliances/"
+        ],
+        [
+          "Clear aligners",
+          "en/orthodontics/treatments/aligners/"
+        ]
+      ],
+      "contact": "en/orthodontics/contact/",
+      "endTitle": "The first step is a consultation",
+      "endText": "Discuss your needs and appropriate treatment options with the Apel Ortodoncia team.",
+      "note": "General information, not a substitute for professional assessment."
+    },
+    {
+      "lang": "de",
+      "title": "Erstberatung und Behandlungsablauf | Apel Ortodoncia",
+      "description": "So beginnt Ihre kieferorthopädische Behandlung bei Apel Ortodoncia: Erstberatung, Diagnostik, Behandlungsplan und Kosten, Kontrollen und Retention.",
+      "h1": "Behandlungsbeginn",
+      "cta": "Termin vereinbaren",
+      "call": "Anrufen · +503 2243-9979",
+      "introTitle": "Ihr erster Besuch bei Apel Ortodoncia",
+      "intro": "Eine kieferorthopädische Behandlung beginnt nicht mit der Wahl einer Zahnspange, sondern mit Ihren Anliegen und der Untersuchung von Zähnen und Biss. Dr. André Apel und Dr. Verónica Girón de Apel stehen für die fachliche Identität von Apel Ortodoncia. Hier erfahren Sie, welche Behandlungsschritte vorgesehen sind und welche Entscheidungen vor Beginn wichtig sind.",
+      "stepsTitle": "Fünf Schritte Ihrer Behandlung",
+      "steps": [
+        [
+          "Erstberatung",
+          "Beim ersten Termin werden relevante medizinische Angaben erhoben und Zähne sowie Biss untersucht. Die Untersuchung dient dazu, Auffälligkeiten zu erkennen, die Behandlungsnotwendigkeit zu beurteilen und Ihre Erwartungen zu besprechen. Fragen zu Ästhetik, Komfort, Funktion und Behandlungsmöglichkeiten sind willkommen."
+        ],
+        [
+          "Diagnostische Unterlagen",
+          "Falls weitere Untersuchungen erforderlich sind, helfen diagnostische Unterlagen bei der individuellen Planung. Das von Apel Ortodoncia beschriebene Vorgehen umfasst Gipsmodelle, Schädel- und Panoramaaufnahmen sowie klinische Fotografien. Untersuchungen werden nach individuellem Bedarf ausgewählt und müssen nicht sämtlich beim ersten Termin stattfinden."
+        ],
+        [
+          "Besprechung des Behandlungsplans",
+          "Anhand der Befunde werden Ziele, vorgeschlagene Behandlung, voraussichtliche Dauer und Kosten erläutert. Dabei können Fragen zu Apparaturen, Pflege, Grenzen und Alternativen geklärt werden. Vor Beginn sollten die Behandlungsziele und die erforderliche Mitarbeit verständlich sein. Die Dauer ist eine Schätzung, keine Garantie."
+        ],
+        [
+          "Behandlungsbeginn und Kontrollen",
+          "Nach Abstimmung des Plans beginnt die individuelle Behandlung. Kontrollen helfen, den Verlauf zu beurteilen und Hinweise bei Bedarf anzupassen. Sorgfältige Mundhygiene, regelmäßige Termine und Beachtung der Tragehinweise helfen, Komplikationen zu verringern und den Verlauf zu unterstützen."
+        ],
+        [
+          "Abschluss und Retention",
+          "Nach der aktiven Behandlung helfen Retainer, die erreichte Zahnstellung zu erhalten und spätere Verschiebungen zu begrenzen. Art und Tragezeit richten sich nach dem Einzelfall. Retention gehört zur Behandlung; auch nach Entfernung der Apparatur können Kontrollen erforderlich sein."
+        ]
+      ],
+      "prepTitle": "Vorbereitung auf den ersten Termin",
+      "prepIntro": "Für ein hilfreiches Beratungsgespräch können Sie Folgendes vorbereiten:",
+      "prep": [
+        "Informieren Sie über relevante Erkrankungen, Medikamente, Allergien und frühere Zahnbehandlungen.",
+        "Fragen Sie, ob vorhandene zahnärztliche Unterlagen oder Röntgenaufnahmen mitgebracht werden sollen.",
+        "Notieren Sie Ihre Fragen und Erwartungen zu Behandlung, voraussichtlicher Dauer und Kosten."
+      ],
+      "faqTitle": "Häufige Fragen vor Behandlungsbeginn",
+      "faq": [
+        [
+          "Bekomme ich beim ersten Termin eine Zahnspange?",
+          "Die Erstberatung dient der Untersuchung. Der Beginn der Apparaturbehandlung richtet sich nach Diagnose und abgestimmtem Plan."
+        ],
+        [
+          "Wann erfahre ich die Behandlungskosten?",
+          "Apel Ortodoncia beschreibt die Kostenbesprechung als Teil der Vorstellung des Behandlungsplans. Die Höhe hängt vom individuellen Bedarf ab; hier werden keine Preise festgelegt."
+        ],
+        [
+          "Sind neue Röntgenaufnahmen erforderlich, wenn bereits welche vorliegen?",
+          "Die Fachperson beurteilt, ob vorhandene Aufnahmen ausreichen oder weitere Untersuchungen begründet sind."
+        ],
+        [
+          "Wie lange dauert eine kieferorthopädische Behandlung?",
+          "Bei der Besprechung des Plans wird die voraussichtliche Dauer erläutert. Komplexität, Gewebereaktion und Verlauf können sie beeinflussen."
+        ]
+      ],
+      "relatedTitle": "Weitere Informationen",
+      "related": [
+        [
+          "Behandlungskonzept",
+          "de/kieferorthopaedie/behandlungen/konzept/"
+        ],
+        [
+          "Arten von Apparaturen",
+          "de/kieferorthopaedie/behandlungen/apparaturen/"
+        ],
+        [
+          "Aligner",
+          "de/kieferorthopaedie/behandlungen/aligner/"
+        ]
+      ],
+      "contact": "de/kieferorthopaedie/kontakt/",
+      "endTitle": "Der erste Schritt ist ein Beratungsgespräch",
+      "endText": "Besprechen Sie Ihre Bedürfnisse und geeignete Behandlungsmöglichkeiten mit dem Team von Apel Ortodoncia.",
+      "note": "Allgemeine Information: kein Ersatz für eine fachliche Untersuchung."
+    }
+  ]
+}
