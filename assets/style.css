@@ -931,3 +931,47 @@ body[data-atz-id="ATZ-MIC-003"] .mi-cta[data-atz-cta] .atz-cta-label{justify-con
 .cw-help-card{width:100%;min-width:0;max-width:100%;padding:clamp(.85rem,2vw,1.4rem);box-sizing:border-box}
 body:has(.unit-header) .cw-help-card h3{display:block;max-width:100%;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35;font-size:clamp(1rem,1.5vw,1.25rem);margin:.65rem 0 1.1rem}
 .cw-help-card .button{min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+
+/* Editorial appliance catalogue — grouped clinical choices, not a dense product grid. */
+.atz-catalog-v2{padding-block:clamp(3rem,6vw,6rem)}
+.atz-catalog-v2 .atz-catalog-intro{max-width:76ch;margin:0 0 clamp(3rem,6vw,5.5rem)}
+body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro h2{font-size:clamp(1.9rem,3.2vw,2.8rem);letter-spacing:-.03em;line-height:1.15;margin:0 0 1rem}
+.atz-catalog-v2 .atz-catalog-intro p{font-size:1.02rem;line-height:1.8;margin:.8rem 0;color:var(--ink)}
+.atz-catalog-v2 .atz-catalog-intro [data-apel-block="ortodoncia/tipos-de-aparatos#0025"]{font-size:.84rem;letter-spacing:.06em;color:var(--brown);margin:.65rem 0 1.15rem}
+.atz-catalog-jumps{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.6rem}
+.atz-catalog-jumps a{border:1px solid var(--line);border-radius:999px;padding:.65rem .95rem;font-size:.84rem;text-decoration:none;color:var(--brown);background:var(--cw-pale);min-height:44px;display:inline-flex;align-items:center}
+.atz-catalog-jumps a:is(:hover,:focus-visible){background:var(--apel-green-primary);border-color:var(--apel-green-primary)}
+.atz-catalog-group{margin:0 0 clamp(3.5rem,7vw,6.5rem);scroll-margin-top:calc(var(--atz-context-header) + 60px)}
+.atz-catalog-group-head{display:grid;grid-template-columns:52px minmax(0,1fr);gap:1.25rem;align-items:start;max-width:76ch;margin:0 0 1.8rem}
+.atz-catalog-index{border-top:2px solid var(--apel-green-secondary);font-size:1rem;color:var(--brown);padding-top:.6rem;font-weight:500;line-height:1.2}
+body:has(.unit-header) .atz-catalog-group-head h2{font-size:clamp(1.55rem,2.7vw,2.25rem);letter-spacing:-.025em;line-height:1.22;margin:0 0 .65rem}
+.atz-catalog-group-head p{line-height:1.75;color:var(--muted);margin:0;font-size:.98rem}
+.atz-catalog-v2 .atz-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,3vw,2.4rem)}
+.atz-catalog-v2 .atz-treatment-card{border-radius:12px;border-color:var(--line);box-shadow:none}
+.atz-catalog-v2 .atz-treatment-card-visual{aspect-ratio:840/370;background:#fff;border-bottom:1px solid var(--line)}
+.atz-catalog-v2 .atz-treatment-card-visual img{object-fit:contain;display:block}
+.atz-catalog-v2 .atz-treatment-card-copy{padding:clamp(1.4rem,3vw,2.1rem);min-width:0}
+body:has(.unit-header) .atz-catalog-v2 .atz-treatment-card h3{font-size:clamp(1.3rem,2vw,1.8rem);font-weight:500;line-height:1.22;letter-spacing:-.02em;overflow-wrap:anywhere;margin:0 0 .4rem}
+.atz-catalog-v2 .atz-treatment-card p{font-size:.98rem;line-height:1.75;color:var(--muted);margin:.65rem 0 1rem}
+.atz-catalog-v2 .atz-treatment-card-action{margin-top:auto;justify-content:center;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:.7rem 1rem;min-height:44px;font-size:.84rem;line-height:1.4;background:white;transition:background .25s ease,border-color .25s ease}
+.atz-catalog-v2 .atz-treatment-card a:is(:hover,:focus-visible) .atz-treatment-card-action{background:var(--apel-green-primary);border-color:var(--apel-green-primary);color:var(--brown)}
+.atz-catalog-v2 .atz-catalog-text-card{background:var(--cw-pale);border-left:3px solid var(--apel-green-secondary)}
+.atz-catalog-v2 .atz-catalog-text-card .atz-treatment-card-copy{justify-content:center;padding-block:clamp(1.8rem,4vw,3rem)}
+.atz-catalog-v2 .atz-catalog-text-card .atz-treatment-card-action{margin-top:1rem}
+.atz-catalog-v2 .atz-catalog-wide{grid-column:1/-1}
+.atz-catalog-v2 .atz-catalog-wide .atz-treatment-card-copy{max-width:75ch}
+.atz-catalog-v2 .atz-catalog-feature{grid-column:1/-1}
+.atz-catalog-v2 .atz-catalog-feature>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.atz-catalog-v2 .atz-catalog-feature .atz-treatment-card-visual{aspect-ratio:auto;min-height:220px;border-bottom:0;border-right:1px solid var(--line)}
+.atz-catalog-v2 .atz-catalog-feature .atz-treatment-card-copy{justify-content:center}
+.atz-catalog-v2 .atz-catalog-feature .atz-treatment-card-action{margin-top:1rem}
+.atz-catalog-guidance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);padding-top:2.5rem;border-top:1px solid var(--line);margin-bottom:3rem;align-items:start}
+.atz-catalog-decision p,.atz-catalog-faq p,.atz-catalog-cta p{line-height:1.75}
+.atz-catalog-decision .button{margin-top:1rem}
+.atz-catalog-faq h2,.atz-catalog-decision h2{margin-bottom:1rem}
+.atz-catalog-cta{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:clamp(1.5rem,4vw,3rem);background:var(--cw-pale);border-radius:12px}
+.atz-catalog-cta>div{max-width:70ch}
+.atz-catalog-cta .button{flex:none}
+.atz-catalog-cta .atz-education-note{margin-top:1rem}
+@media(max-width:760px){.atz-catalog-v2 .atz-treatment-grid,.atz-catalog-guidance,.atz-catalog-v2 .atz-catalog-feature>a{grid-template-columns:1fr}.atz-catalog-group-head{grid-template-columns:34px minmax(0,1fr);gap:.8rem}.atz-catalog-v2 .atz-catalog-feature .atz-treatment-card-visual{aspect-ratio:840/370;min-height:0;border-right:0;border-bottom:1px solid var(--line)}.atz-catalog-cta{align-items:flex-start;flex-direction:column;gap:1rem}}
+@media(prefers-reduced-motion:reduce){.atz-catalog-v2 .atz-treatment-card-action{transition:none}}

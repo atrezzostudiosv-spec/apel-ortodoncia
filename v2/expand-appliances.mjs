@@ -370,4 +370,5 @@ const root=process.argv[2];if(!root)throw Error('Pass generated site root');
 const paths=["ortodoncia/tratamientos/aparatos/index.html","en/orthodontics/treatments/appliances/index.html","de/kieferorthopaedie/behandlungen/apparaturen/index.html","ortodoncia/tratamientos/alineadores/index.html","en/orthodontics/treatments/aligners/index.html","de/kieferorthopaedie/behandlungen/aligner/index.html"];
 const inputs=Object.fromEntries(paths.map(p=>[p,fs.readFileSync(path.join(root,p),'utf8')]));
 const editorial=JSON.parse(fs.readFileSync(new URL('./clinical-editorial.json',import.meta.url),'utf8'));
-for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}
+const {redesignCatalog,catalogEditorial}=await import("./enrich-appliance-catalog.mjs");
+for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,i<0?html:redesignCatalog(html,catalogEditorial[i]));}

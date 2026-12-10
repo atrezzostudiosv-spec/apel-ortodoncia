@@ -355,6 +355,9 @@ async def run():
                 await page.goto(URL+catalog)
                 cards=page.locator(".atz-treatment-card > a")
                 if await cards.count()!=8: errors.append(f"{width} incorrect catalog size {catalog}")
+                if await page.locator(".atz-catalog-group").count()!=3 or await page.locator(".atz-catalog-text-card").count()!=2 or await page.locator(".atz-catalog-feature").count()!=1 or await page.locator(".atz-treatment-card-mark").count()!=0 or await page.locator(".atz-catalog-faq details").count()!=3:
+                    errors.append(f"{width} editorial catalog layout incomplete {catalog}")
+                if "Apel Ortodoncia" not in await page.title(): errors.append(f"{width} catalog SEO title missing {catalog}")
                 destinations=await cards.evaluate_all("(a)=>a.map(x=>x.href)")
                 if len(set(destinations))!=8 or any("#" in x for x in destinations): errors.append(f"{width} catalog links not independent {catalog}")
                 if catalog.startswith("ortodoncia/"):
