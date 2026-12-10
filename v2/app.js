@@ -57,8 +57,8 @@ if (gallery) {
     counter.textContent=(active+1)+' / '+items.length;
   }
   const controls=document.createElement('div');controls.className='cw-gallery-controls';
-  const prev=document.createElement('button');prev.type='button';prev.className='button secondary';prev.textContent='←';prev.setAttribute('aria-label',labels[0]);
-  const next=document.createElement('button');next.type='button';next.className='button secondary';next.textContent='→';next.setAttribute('aria-label',labels[1]);
+  const prev=document.createElement('button');prev.type='button';prev.className='button secondary';prev.textContent=labels[0];prev.setAttribute('aria-label',labels[0]);
+  const next=document.createElement('button');next.type='button';next.className='button secondary';next.textContent=labels[1];next.setAttribute('aria-label',labels[1]);
   const counter=document.createElement('span');counter.setAttribute('aria-live','polite');
   controls.append(prev,counter,next);dialog.append(controls);
   prev.addEventListener('click',()=>display(active-1));next.addEventListener('click',()=>display(active+1));
@@ -250,7 +250,6 @@ if (main && nav) {
       const content=el('span','cw-service-text');
       const heading=el('strong','',title);
       const more=el('span','cw-more',labels.more);
-      more.append(icon('arrow'));
       content.append(heading,more);
       for(const node of [...link.childNodes])if(node.nodeType===3||node.nodeName==='SPAN'&&node.getAttribute('aria-hidden')==='true'&&!node.classList.contains('cw-card-icon'))node.remove();
       link.append(content);
@@ -284,7 +283,7 @@ if (main && nav) {
       const l=markedLink(source,'cw-info-item',labels[key]);l.textContent='';
       const detail=el('span','cw-info-text');
       detail.append(el('strong','',labels[key]),el('small','',source.textContent.trim()));
-      l.append(icon(shape),detail,icon('arrow','cw-info-arrow'));bar.append(l);
+      l.append(icon(shape),detail);bar.append(l);
     }
     hero.after(bar);
     // ServicesGrid and WhyChoose: preserve original paragraphs and all IDs.
@@ -366,7 +365,7 @@ if (main && nav) {
   function helpCard(){
     const card=el('div','cw-help-card');
     card.append(icon('calendar'),el('h3','',helpLabels.help));
-    if(booking){const link=markedLink(booking,'button',booking.textContent.trim());link.prepend(icon('calendar'));card.append(link);}
+    if(booking){const link=markedLink(booking,'button',({es:'Agendar cita',en:'Book an appointment',de:'Termin vereinbaren'})[lang]);link.prepend(icon('calendar'));card.append(link);}
     if(phone){const call=markedLink(phone,'button secondary');call.prepend(icon('phone'));card.append(call);}
     return card;
   }
@@ -742,10 +741,16 @@ if(atzActionLinks.length){
     const label=document.createElement('span');label.className='atz-cta-label';
     while(a.firstChild)label.append(a.firstChild);
     a.append(label);
-    const arrow=document.createElement('span');arrow.className='mi-arrow';
-    arrow.setAttribute('aria-hidden','true');
-    for(let i=0;i<2;i++){const layer=document.createElement('span');layer.textContent='↗';arrow.append(layer);}
-    a.append(arrow);
   }
   import('./library/microinteractions/ATZ-MIC-003.js').then(({mount})=>mount(document.body)).catch(error=>console.error('APEL: ATZ-MIC-003',error));
+}
+
+// APEL presentation: preserve private review metadata and disabled forms, without exposing internal labels.
+for(const element of document.querySelectorAll('.review-status,.notice[id="review"],.carewell-form-preview')) element.hidden=true;
+// Keep useful phone/calendar icons and navigation disclosure indicators; remove decorative CTA arrows.
+for(const action of document.querySelectorAll('a.button,button.button,.header-book-cta,.portal-action,.cw-service-link,.cw-info-item')){
+  for(const node of action.querySelectorAll('.mi-arrow,.cw-info-arrow')) node.remove();
+  for(const node of action.querySelectorAll('[aria-hidden="true"]')) if(/^[\s↗→←➜➝➔›»]+$/u.test(node.textContent)&&node.textContent.trim()) node.remove();
+  const walker=document.createTreeWalker(action,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){const node=walker.currentNode;node.nodeValue=node.nodeValue.replace(/[↗→←➜➝➔›»]/gu,'');}
 }

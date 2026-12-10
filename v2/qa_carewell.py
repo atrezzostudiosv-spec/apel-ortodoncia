@@ -279,8 +279,8 @@ async def run():
                             errors.append(f"{width} duplicated service navigation {path}")
                     actions=page.locator("a.button[href]:not([data-gallery] a):not(.cw-gallery-controls a),a.header-book-cta[href]")
                     if await actions.count():
-                        if await actions.evaluate_all("(a)=>a.some(e=>!e.matches('.mi-cta[data-atz-cta]')||e.querySelectorAll('.mi-arrow span').length!==2||!e.querySelector('.atz-cta-label'))"):
-                            errors.append(f"{width} missing CTA Arrow & Fill {path}")
+                        if await actions.evaluate_all("(a)=>a.some(e=>!e.matches('.mi-cta[data-atz-cta]')||e.querySelectorAll('.mi-arrow').length!==0||!e.querySelector('.atz-cta-label'))"):
+                            errors.append(f"{width} missing arrowless CTA fill {path}")
                     if path in start_trace:
                         if await page.locator(".atz-start-step").count()!=5 or await page.locator(".atz-start-prep li").count()!=3 or await page.locator(".atz-start-article .atz-treatment-question").count()!=4:
                             errors.append(f"{width} starting treatment content incomplete {path}")
