@@ -123,7 +123,36 @@
         "ortodoncia/contacto/"
       ],
       "alt": "Atención dental con lámpara de blanqueamiento",
-      "note": "Información general que no sustituye una valoración profesional."
+      "note": "Información general que no sustituye una valoración profesional.",
+      "photos": [
+        {
+          "desktop": "apel-com-001-blanqueamiento-dental.webp",
+          "portrait": "apel-com-001-hero-blanqueamiento-dental-movil.webp",
+          "alt": {
+            "es": "Detalle ilustrativo de una sonrisa",
+            "en": "Illustrative close-up of a smile",
+            "de": "Illustrative Nahaufnahme eines Lächelns"
+          }
+        },
+        {
+          "desktop": "apel-com-002-piercings-dentales.webp",
+          "portrait": "apel-com-002-hero-piercings-dentales-movil.webp",
+          "alt": {
+            "es": "Sonrisa con un pequeño adorno dental",
+            "en": "Smile with a small tooth jewel",
+            "de": "Lächeln mit einem kleinen Zahnschmuck"
+          }
+        },
+        {
+          "desktop": "apel-com-003-apnea-sueno-ronquido.webp",
+          "portrait": "apel-com-003-hero-apnea-sueno-ronquido-movil.webp",
+          "alt": {
+            "es": "Dos personas descansando en la cama",
+            "en": "Two people resting in bed",
+            "de": "Zwei Personen ruhen im Bett"
+          }
+        }
+      ]
     },
     {
       "lang": "en",
@@ -197,7 +226,36 @@
         "en/orthodontics/contact/"
       ],
       "alt": "Dental care using a whitening lamp",
-      "note": "General information does not replace professional assessment."
+      "note": "General information does not replace professional assessment.",
+      "photos": [
+        {
+          "desktop": "apel-com-001-blanqueamiento-dental.webp",
+          "portrait": "apel-com-001-hero-blanqueamiento-dental-movil.webp",
+          "alt": {
+            "es": "Detalle ilustrativo de una sonrisa",
+            "en": "Illustrative close-up of a smile",
+            "de": "Illustrative Nahaufnahme eines Lächelns"
+          }
+        },
+        {
+          "desktop": "apel-com-002-piercings-dentales.webp",
+          "portrait": "apel-com-002-hero-piercings-dentales-movil.webp",
+          "alt": {
+            "es": "Sonrisa con un pequeño adorno dental",
+            "en": "Smile with a small tooth jewel",
+            "de": "Lächeln mit einem kleinen Zahnschmuck"
+          }
+        },
+        {
+          "desktop": "apel-com-003-apnea-sueno-ronquido.webp",
+          "portrait": "apel-com-003-hero-apnea-sueno-ronquido-movil.webp",
+          "alt": {
+            "es": "Dos personas descansando en la cama",
+            "en": "Two people resting in bed",
+            "de": "Zwei Personen ruhen im Bett"
+          }
+        }
+      ]
     },
     {
       "lang": "de",
@@ -271,7 +329,36 @@
         "de/kieferorthopaedie/kontakt/"
       ],
       "alt": "Zahnbehandlung mit einer Aufhellungslampe",
-      "note": "Allgemeine Informationen ersetzen keine fachliche Untersuchung."
+      "note": "Allgemeine Informationen ersetzen keine fachliche Untersuchung.",
+      "photos": [
+        {
+          "desktop": "apel-com-001-blanqueamiento-dental.webp",
+          "portrait": "apel-com-001-hero-blanqueamiento-dental-movil.webp",
+          "alt": {
+            "es": "Detalle ilustrativo de una sonrisa",
+            "en": "Illustrative close-up of a smile",
+            "de": "Illustrative Nahaufnahme eines Lächelns"
+          }
+        },
+        {
+          "desktop": "apel-com-002-piercings-dentales.webp",
+          "portrait": "apel-com-002-hero-piercings-dentales-movil.webp",
+          "alt": {
+            "es": "Sonrisa con un pequeño adorno dental",
+            "en": "Smile with a small tooth jewel",
+            "de": "Lächeln mit einem kleinen Zahnschmuck"
+          }
+        },
+        {
+          "desktop": "apel-com-003-apnea-sueno-ronquido.webp",
+          "portrait": "apel-com-003-hero-apnea-sueno-ronquido-movil.webp",
+          "alt": {
+            "es": "Dos personas descansando en la cama",
+            "en": "Two people resting in bed",
+            "de": "Zwei Personen ruhen im Bett"
+          }
+        }
+      ]
     }
   ]
 }

@@ -548,7 +548,18 @@ if (main && nav) {
       if(functionalHero)file='apel-ort-002-aparatologia-funcional-hero.webp';
       if(applianceCatalogHero)file='apel-hero-tipos-aparatos-desktop.webp';
       if(removableHero)file='apel-ort-001-hero-aparatologia-removible.webp';
+      const complementaryHero=!dental && !!main.querySelector(".atz-complementary");
+      if(complementaryHero)file='apel-com-001-hero-blanqueamiento-dental.webp';
       const visual = picture(file,original);
+      if(complementaryHero){
+        visual.classList.add('atz-complementary-visual');
+        const img=visual.querySelector('img');
+        img.alt=({es:'Sonrisa ilustrativa',en:'Illustrative smile',de:'Illustratives Lächeln'})[lang];
+        const responsive=document.createElement('picture');
+        const source=document.createElement('source');source.media='(max-width:680px)';source.type='image/webp';
+        source.srcset=root+'assets/media/apel-com-001-hero-blanqueamiento-dental-movil.webp';
+        responsive.append(source,img);visual.append(responsive);
+      }
       if(remainingApplianceHero||applianceCatalogHero||removableHero||functionalHero||habitHero||conventionalHero||selfLigatingHero){
         visual.classList.add(remainingApplianceHero?remainingApplianceHero.cls:applianceCatalogHero?'atz-appliance-catalog-visual':functionalHero?'atz-functional-visual':habitHero?'atz-habit-visual':conventionalHero?'atz-conventional-visual':selfLigatingHero?'atz-self-ligating-visual':'atz-removable-visual');
         const img=visual.querySelector('img');

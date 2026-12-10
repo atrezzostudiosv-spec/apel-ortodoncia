@@ -248,3 +248,7 @@ Se conserva sticky de toda la columna derecha bajo el encabezado, limitado por e
 
 ## Tratamientos complementarios y especializados — 10/12/2026
 Maqueta aprobada: hero oscuro escritorio/blanco móvil, introducción editorial, tres familias y cinco prestaciones originales, CTA de cierre. URL y hreflang intactos; nombre del menú actualizado por ruta. Blanqueamiento enlaza APEL Dental, labio/paladar hendido enlaza interdisciplinarios; piercing, apnea y protectores amplían información mediante details nativo sin rutas ficticias. Imagen de blanqueamiento de Drive incorporada; hero utiliza temporalmente foto existente de clínica, las otras cuatro fichas son editoriales sin imágenes hasta recibir originales. Se eliminan promesas de ausencia de riesgos y garantía; oferta vigente pendiente de confirmación clínica, noindex mantenido. ES/EN/DE; traza histórica en JSON y generador reproducible. No se modifican las otras páginas.
+
+
+## Tratamientos complementarios — nuevas imágenes 10/12/2026
+Siete WebP nuevos de Drive conservados byte a byte. Blanqueamiento, piercing y apnea/ronquido usan vertical en tarjeta lateral (>=901px) y horizontal cuando se apilan. Hero general provisional con sonrisa ilustrativa de blanqueamiento (horizontal escritorio y vertical móvil), no como evidencia de resultado clínico. Se mantiene la foto de clínica anterior en assets. Pendientes imagen específica de hero general, protectores deportivos y labio/paladar hendido. No se crean rutas ni se cambian textos clínicos. ES/EN/DE; generador y QA sincronizados.

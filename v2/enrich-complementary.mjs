@@ -1,12 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
+function complementaryPhoto(p,lang){
+ const e=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+ const prefix="/apel-ortodoncia/assets/media/";
+ return '<figure class="atz-complementary-photo"><picture><source media="(min-width:901px)" type="image/webp" srcset="'+prefix+p.portrait+'"><img src="'+prefix+p.desktop+'" alt="'+e(p.alt[lang])+'" width="1600" height="800" loading="lazy" decoding="async"></picture></figure>';
+}
 function renderComplementary(html,d){
  const e=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
  const prefix="/apel-ortodoncia/";
  const old=html.match(/<main id="content" tabindex="-1">[\s\S]*?<\/main>/)?.[0];if(!old)throw Error("Missing main");
  const card=(x,i)=>{
   const [h,p,action,url,more]=x, id="o-tratamientos-0"+(i+3);
-  const photo=i===0?'<figure class="atz-complementary-photo"><img src="'+prefix+'assets/media/apel-complementario-blanqueamiento.webp" alt="'+e(d.alt)+'" width="1672" height="941" loading="lazy" decoding="async"></figure>':'';
+  const photo=d.photos?.[i]?complementaryPhoto(d.photos[i],d.lang):"";
   const access=url?'<a class="atz-complementary-access" href="'+prefix+url+'">'+e(action)+'</a>':'<details class="atz-complementary-more"><summary class="atz-complementary-access">'+e(action)+'</summary><p>'+e(more)+'</p></details>';
   return '<article class="atz-complementary-card'+(photo?' has-photo':'')+'" id="'+id+'" data-treatment="'+i+'">'+photo+'<div class="atz-complementary-copy"><h3>'+e(h)+'</h3><p>'+e(p)+'</p>'+access+'</div></article>';
  };

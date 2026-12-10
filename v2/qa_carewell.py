@@ -134,6 +134,13 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-com-003-hero-apnea-sueno-ronquido-movil.webp": "c5214dc5c0d49ddd50f0add4d6eb920aee9cc605",
+    "assets/media/apel-com-003-apnea-sueno-ronquido.webp": "2885b94eaef32b3de94a5464d573db6351da0157",
+    "assets/media/apel-com-002-hero-piercings-dentales-movil.webp": "f9b3d47045c70c3754e9eba1d3d0869f931f3218",
+    "assets/media/apel-com-002-piercings-dentales.webp": "46759a026766cc7c74f4887cd96b8971428e5e9a",
+    "assets/media/apel-com-001-hero-blanqueamiento-dental-movil.webp": "393b0d47c55ac725d4e9e0e60e8adbcc7fbd8b8b",
+    "assets/media/apel-com-001-hero-blanqueamiento-dental.webp": "413ef8768fff2f23733f329bc7f83b2693200ea0",
+    "assets/media/apel-com-001-blanqueamiento-dental.webp": "162de75b89616c3a10cbfed4ebffe6fb145ee321",
     "assets/media/apel-complementario-blanqueamiento.webp": "b358d015daaffa60b2cb757bf5e77757d0be14ad",
     "assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos-movil-centrado.webp": "069b59382c939858d77ec0affb21790a21cdace4",
     "assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos.webp": "ce5af5ccc23f819f36d831ffd9b7120a11e93c48",
@@ -357,6 +364,23 @@ async def run():
                             errors.append(f"{width} incomplete complementary page {path}")
                         if await comp.locator(".care-columns,.catalog-source").count():
                             errors.append(f"{width} redundant complementary directory {path}")
+                        comp_photos=comp.locator(".atz-complementary-photo img")
+                        if await comp_photos.count()!=3:
+                            errors.append(f"{width} missing complementary treatment photographs {path}")
+                        else:
+                            for photo in await comp_photos.all():
+                                await photo.scroll_into_view_if_needed()
+                                await photo.evaluate("(i)=>i.decode()")
+                                if not await photo.evaluate("""(i)=>{const s=i.parentElement.querySelector("source");return i.naturalWidth>0 && getComputedStyle(i).objectFit==="cover" && !!s && i.currentSrc.endsWith(innerWidth>=901?s.getAttribute("srcset"):i.getAttribute("src"))}"""):
+                                    errors.append(f"{width} wrong complementary card image {path}")
+                        comp_hero=page.locator(".atz-complementary-visual img")
+                        if await comp_hero.count()!=1:
+                            errors.append(f"{width} missing complementary responsive hero {path}")
+                        else:
+                            await comp_hero.evaluate("(i)=>i.decode()")
+                            expected="apel-com-001-hero-blanqueamiento-dental"+("-movil.webp" if width<=680 else ".webp")
+                            if not (await comp_hero.evaluate("(i)=>i.currentSrc")).endswith(expected):
+                                errors.append(f"{width} wrong complementary hero image {path}")
                         for disclosure in await comp.locator(".atz-complementary-more").all():
                             await disclosure.locator("summary").click()
                             if not await disclosure.locator("p").is_visible(): errors.append(f"{width} complementary disclosure failed {path}")
