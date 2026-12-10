@@ -279,8 +279,8 @@ async def run():
                             errors.append(f"{width} duplicated service navigation {path}")
                     actions=page.locator("a.button[href]:not([data-gallery] a):not(.cw-gallery-controls a),a.header-book-cta[href]")
                     if await actions.count():
-                        if await actions.evaluate_all("(a)=>a.some(e=>!e.matches('.mi-cta[data-atz-cta]')||e.querySelectorAll('.mi-arrow span').length!==2||!e.querySelector('.atz-cta-label'))"):
-                            errors.append(f"{width} missing CTA Arrow & Fill {path}")
+                        if await actions.evaluate_all("(a)=>a.some(e=>!e.matches('.mi-cta[data-atz-cta]')||e.querySelectorAll('.mi-arrow').length!==0||/[↗→➜➝⟶➔]/.test(e.textContent)||!e.querySelector('.atz-cta-label'))"):
+                            errors.append(f"{width} invalid CTA fill-only layout {path}")
                     if path in start_trace:
                         if await page.locator(".atz-start-step").count()!=5 or await page.locator(".atz-start-prep li").count()!=3 or await page.locator(".atz-start-article .atz-treatment-question").count()!=4:
                             errors.append(f"{width} starting treatment content incomplete {path}")
@@ -293,6 +293,35 @@ async def run():
                                 errors.append(f"{width} starting treatment image dimensions {path}")
                         if "Apel Ortodoncia" not in await page.title() or await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":
                             errors.append(f"{width} starting treatment metadata {path}")
+                    if await page.locator(".review-status,.carewell-form-preview").count():
+                        errors.append(f"{width} editorial UI remains {path}")
+                    presentation_text = await page.locator("body").inner_text()
+                    for phrase in ["Vista previa para revisión. El contenido clínico histórico y las traducciones EN/DE están pendientes de validación.","Review preview. Historical clinical content and the English and German translations are pending validation.","Vorschau zur Prüfung. Historische klinische Inhalte und die englischen und deutschen Übersetzungen sind noch nicht validiert.","Borrador privado · contenido histórico pendiente de revisión","Private draft · archived content pending review","Privater Entwurf · historische Inhalte werden geprüft","Especialidades según los perfiles profesionales originales; vigencia pendiente de confirmación.","Specialties are shown according to the original professional profiles; current status is pending confirmation.","Die Fachgebiete entsprechen den ursprünglichen Berufsprofilen; ihre aktuelle Gültigkeit ist noch zu bestätigen.","Teléfono publicado en la fuente histórica. Vigencia por confirmar.","Phone listed in the archive. Current availability to be confirmed.","Telefonnummer aus dem Archiv. Aktuelle Gültigkeit wird geprüft.","Simulación de colores · paleta de demostración","Colour simulation · demonstration palette","Farbsimulation · Beispielpalette","Política de privacidad pendiente de revisión.","Privacy policy pending review.","Die Datenschutzerklärung wird noch geprüft."]:
+                        if phrase in presentation_text:
+                            errors.append(f"{width} internal note visible {path}: {phrase}")
+                    if path in ["dental/privacidad/index.html","ortodoncia/privacidad/index.html","en/dental/privacy/index.html","en/orthodontics/privacy/index.html","de/dental/datenschutz/index.html","de/kieferorthopaedie/datenschutz/index.html"] and await page.locator(".atz-privacy-contact a.button").count()!=1:
+                        errors.append(f"{width} privacy contact missing {path}")
+                    if await page.locator('meta[name=robots]').get_attribute("content")!="noindex,nofollow":
+                        errors.append(f"{width} preview indexing guard missing {path}")
+                    for card in await page.locator(".cw-help-card").all():
+                        primary=card.locator("a.button:not(.secondary)")
+                        if await primary.count():
+                            lang="en" if path.startswith("en/") else "de" if path.startswith("de/") else "es"
+                            expected={"es":"Reserva tu cita","en":"Book an appointment","de":"Termin vereinbaren"}[lang]
+                            if (await primary.locator(".atz-cta-label").inner_text()).strip()!=expected:
+                                errors.append(f"{width} incorrect help CTA label {path}")
+                        clipped=await card.evaluate("""e=>{
+                          const r=e.getBoundingClientRect();
+                          if([...e.querySelectorAll('a.button')].some(a=>a.getBoundingClientRect().bottom>r.bottom+1))return true;
+                          for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){
+                            if(/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)&&p.clientHeight<p.scrollHeight-2){
+                              const b=p.getBoundingClientRect();
+                              if(r.bottom>b.bottom+1||r.top<b.top-1)return true;
+                            }
+                          }
+                          return false;
+                        }""")
+                        if clipped: errors.append(f"{width} help card clipped {path}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
