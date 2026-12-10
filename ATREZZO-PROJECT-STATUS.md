@@ -155,3 +155,7 @@ Se enriquecen las tres versiones de la página de catálogo, con introducción, 
 
 ## Catálogo de aparatos — introducción editorial a dos columnas 10/12/2026
 Referencia visual aportada por usuario: composición de PES con titular separado del texto. APEL conserva contenido y trazas; nombre de marca como kicker con línea verde, titular partido en dos pesos con segunda línea verde oscuro ya existente (#59670b, contraste sobre blanco), cuerpo y navegación de saltos a la derecha. Una columna en móvil/tablet estrecha. Sin cambiar cards, textos, rutas ni fotos. Actualizado generador y QA.
+
+
+## Catálogo — composición editorial aprobada 10/12/2026
+Se implementa la referencia visual aprobada: primera línea más pequeña y ligera, segunda línea dominante en peso 800 y verde oficial #C0D72B con punto final; divisor vertical verde fino en escritorio; tres accesos con iconos lineales propios en una fila independiente a todo el ancho, apilados en móvil. Se conservan los párrafos, rutas, trazas y tarjetas. El verde lima en blanco se mantiene por petición explícita como decisión visual (contraste bajo); no se aplica a texto descriptivo. Se sincronizan assets/v2 y QA.

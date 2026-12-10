@@ -359,10 +359,12 @@ async def run():
                     errors.append(f"{width} editorial catalog layout incomplete {catalog}")
                 if "Apel Ortodoncia" not in await page.title(): errors.append(f"{width} catalog SEO title missing {catalog}")
                 intro=page.locator(".atz-catalog-intro-split")
-                if await intro.count()!=1 or await intro.locator(".atz-catalog-title-accent").count()!=1 or await intro.locator(".atz-catalog-intro-copy > p").count()!=2 or await intro.locator(".atz-catalog-jumps a").count()!=3:
+                if await intro.count()!=1 or await intro.locator(".atz-catalog-title-accent").count()!=1 or await intro.locator(".atz-catalog-intro-copy > p").count()!=2 or await intro.locator(":scope > .atz-catalog-jumps a").count()!=3 or await intro.locator(".atz-catalog-intro-copy .atz-catalog-jumps").count()!=0:
                     errors.append(f"{width} split catalog introduction incomplete {catalog}")
                 elif await intro.evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length!==(innerWidth>900?2:1)"):
                     errors.append(f"{width} split catalog intro responsive columns {catalog}")
+                if await intro.locator(".atz-catalog-title-accent").evaluate("(e)=>getComputedStyle(e).color!=='rgb(192, 215, 43)' || Number(getComputedStyle(e).fontWeight)!==800 || parseFloat(getComputedStyle(e).fontSize)<=parseFloat(getComputedStyle(e.previousElementSibling).fontSize)"):
+                    errors.append(f"{width} catalog headline accent mismatch {catalog}")
                 destinations=await cards.evaluate_all("(a)=>a.map(x=>x.href)")
                 if len(set(destinations))!=8 or any("#" in x for x in destinations): errors.append(f"{width} catalog links not independent {catalog}")
                 if catalog.startswith("ortodoncia/"):

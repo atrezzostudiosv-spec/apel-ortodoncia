@@ -151,6 +151,20 @@ export const catalogEditorial = [
     "start": "de/kieferorthopaedie/patienten/behandlungsbeginn/"
   }
 ];
+function finalizeCatalogIntro(html){
+ const match=html.match(/<div class="atz-catalog-intro atz-catalog-intro-split">[\s\S]*?<\/nav><\/div><\/div>/);if(!match)throw Error("Missing split introduction");
+ const nav=match[0].match(/<nav class="atz-catalog-jumps"[\s\S]*?<\/nav>/)?.[0];if(!nav)throw Error("Missing catalog navigation");
+ const icons=[
+ '<path d="M12 21v-9M12 15C5 15 3 10 3 5c5 0 9 2 9 7M12 13c0-6 4-9 9-9 0 6-3 10-9 10"/>',
+ '<path d="M12 5c-2-2-7-3-9 1-2 4 0 8 2 13 1 3 4 3 5 0l1-4c.4-1.6 1.6-1.6 2 0l1 4c1 3 4 3 5 0 2-5 4-9 2-13-2-4-7-3-9-1Z"/>',
+ '<path d="M3 19C3 9 7 3 12 3s9 6 9 16c0 2-4 2-4 0 0-7-2-11-5-11s-5 4-5 11c0 2-4 2-4 0Z"/><path d="m6 11 2 1m1-5 1 2m4-2-1 2m5 2-2 1"/>'
+ ];
+ let i=0;
+ const newNav=nav.replace(/(<a href="#atz-catalog-group-[123]">)([^<]+)<\/a>/g,(_,a,label)=>a+'<svg class="atz-catalog-jump-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+icons[i++]+'</svg><span>'+label+'</span></a>');
+ if(i!==3)throw Error("Missing group jump links");
+ const intro=match[0].replace(nav,"").replace(/(<span class="atz-catalog-title-accent">)([^<]+)(<\/span>)/,(_,a,b,c)=>a+b.replace(/\.$/,"")+"."+c).replace(/<\/div><\/div>$/,"</div>"+newNav+"</div>");
+ return html.replace(match[0],intro);
+}
 function splitCatalogIntro(html){
  const lang=html.match(/<html lang="([^"]+)"/)?.[1];
  const config={es:["Tipos de aparatos","y brackets","Tipos de tratamiento"],en:["Types of orthodontic","appliances and braces","Treatment types"],de:["Arten kieferorthopädischer Apparaturen","und Zahnspangen","Behandlungsarten"]}[lang];
@@ -160,7 +174,7 @@ function splitCatalogIntro(html){
  if(!trace||trace[4]!==config[0]+" "+config[1])throw Error("Unexpected intro title");
  const right=trace[6].replace(/(<nav class="atz-catalog-jumps" aria-label=")[^"]*"/,"$1"+config[2]+'"');
  const intro='<div class="atz-catalog-intro atz-catalog-intro-split"><div class="atz-catalog-heading">'+trace[1]+trace[2]+trace[5]+trace[3]+'<span class="atz-catalog-title-line">'+config[0]+'</span> <span class="atz-catalog-title-accent">'+config[1]+'</span></h2></div></div><div class="atz-catalog-intro-copy">'+right+'</nav></div></div>';
- return html.replace(old[0],intro);
+ return finalizeCatalogIntro(html.replace(old[0],intro));
 }
 export function redesignCatalog(html,d){
  const e=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");

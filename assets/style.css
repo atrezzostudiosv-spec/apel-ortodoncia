@@ -990,3 +990,27 @@ body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:cla
 html[lang=de] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(1.9rem,3.35vw,3.2rem)}
 @media(max-width:900px){.atz-catalog-v2 .atz-catalog-intro-split{grid-template-columns:1fr;gap:1.65rem;align-items:start}.atz-catalog-intro-split .atz-catalog-heading h2::after{margin-top:1.1rem}}
 @media(max-width:600px){body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(2rem,8vw,2.7rem)}html[lang=de] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(1.75rem,6.7vw,2.4rem)}}
+
+/* Approved editorial introduction — full-width navigation beneath two balanced columns. */
+.atz-catalog-v2 .atz-catalog-intro-split{column-gap:clamp(2rem,4vw,4.5rem);row-gap:clamp(2.2rem,5vw,4rem);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(3rem,5.4vw,5.1rem);font-weight:300;line-height:1.04;letter-spacing:-.045em}
+.atz-catalog-intro-split .atz-catalog-title-line{font-size:.64em;font-weight:300;line-height:1.2}
+.atz-catalog-intro-split .atz-catalog-title-accent{font-size:1em;font-weight:800;color:var(--apel-green-primary);margin-top:.1em;line-height:1.06}
+.atz-catalog-intro-split .atz-catalog-intro-copy{border-inline-start:1px solid var(--apel-green-primary);padding-inline-start:clamp(1.5rem,3vw,3rem)}
+.atz-catalog-intro-split .atz-catalog-intro-copy>p:last-child{margin-bottom:0}
+.atz-catalog-intro-split > .atz-catalog-jumps{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,1.5vw,1.25rem);margin:0}
+.atz-catalog-intro-split > .atz-catalog-jumps a{justify-content:center;text-align:center;gap:.7rem;min-height:60px;padding:.9rem 1rem;font-size:clamp(.85rem,1.15vw,1rem);line-height:1.4;min-width:0}
+.atz-catalog-jump-icon{width:24px;height:24px;flex:none}
+.atz-catalog-intro-split > .atz-catalog-jumps a span{min-width:0;overflow-wrap:anywhere}
+html[lang=de] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(2.5rem,4.1vw,4.2rem)}
+html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(2.5rem,4.35vw,4.25rem)}
+@media(max-width:900px){
+ .atz-catalog-v2 .atz-catalog-intro-split{grid-template-columns:1fr;gap:1.8rem;align-items:start}
+ .atz-catalog-intro-split .atz-catalog-intro-copy{border:0;padding:0}
+ .atz-catalog-intro-split > .atz-catalog-jumps{grid-template-columns:1fr;gap:.65rem}
+ .atz-catalog-intro-split > .atz-catalog-jumps a{justify-content:flex-start;text-align:left;min-height:52px;padding:.75rem 1.15rem}
+}
+@media(max-width:600px){
+ body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(2.7rem,11vw,3.8rem)}
+ html[lang=de] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2,html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(2.1rem,8vw,3rem)}
+}
