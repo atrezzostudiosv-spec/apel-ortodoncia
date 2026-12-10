@@ -198,3 +198,10 @@ Se sustituye la variante invasiva por una única regla para todos los heroes cl�
 
 ## Restauración del hero oscuro original en escritorio — 10/12/2026
 El usuario rechaza la prueba blanca desktop por pérdida de definición y transición visible. Se restablecen exactamente assets/style.css, v2/style.css y las expectativas QA del commit e6318f9 (anterior a la prueba blanca). Se conservan el degradado blanco móvil aprobado, texto justificado, imágenes funcionales y removibles responsive, y el resto de cambios. El portal desktop recupera también su composición oscura original. No se toca ningún HTML ni imagen.
+
+
+## Aparatos rompehábitos — imágenes 10/12/2026
+Tres WebP de Drive incorporados sin cambiar bytes: horizontal para hero desktop, vertical para hero móvil, detalle para figura interior y tarjeta catálogo. ES/EN/DE. La tarjeta antes sin foto pasa a composición horizontal de ancho completo, conservando sus textos y enlaces. Desktop negro original; móvil blanco y texto justificado según estándar aprobado. Generador y QA sincronizados. No se modifica contenido clínico.
+- assets/media/apel-ort-003-hero-aparatos-rompehabitos-movil.webp · 53a32167f066921ac5544f9d333ac019aea21b9c
+- assets/media/apel-ort-003-hero-aparatos-rompehabitos.webp · 794c49ac65b1035637ad61be26d6ca0d6c31da06
+- assets/media/apel-ort-003-aparatos-rompehabitos.webp · aa8f7db810e7d8e6d18f93ab32c6b2aa753b5dcb

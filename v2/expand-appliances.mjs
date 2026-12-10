@@ -387,5 +387,19 @@ function applyFunctionalMedia(html,path){
  if(isFunctional)s=s.replace('data-hero-image="recovered-appliances-functional.webp"','data-hero-image="apel-ort-002-aparatologia-funcional-hero.webp" data-hero-mobile="apel-ort-002-hero-aparatologia-funcional-movil.webp"');
  return s.replace(/(<img src="\/apel-ortodoncia\/assets\/media\/)recovered-appliances-functional\.webp("[^>]*?)width="840" height="370"/g,'$1apel-ort-002-aparatologia-funcional.webp$2width="1600" height="800"');
 }
+function applyHabitMedia(html,path){
+ const isCatalog=/\/(?:aparatos|appliances|apparaturen)\/index\.html$/.test(path),isHabit=/\/(?:aparatos-rompehabitos|habit-breaking-appliances|gewohnheitsentwoehnung)\/index\.html$/.test(path);
+ if(!isCatalog&&!isHabit)return html;
+ const lang=html.match(/<html lang="([^"]+)"/)?.[1];
+ const alt={es:"Modelo dental con aparato rompehábitos de alambre",en:"Dental model with a wire habit-breaking appliance",de:"Zahnmodell mit einer Apparatur zur Gewohnheitsentwöhnung aus Draht"}[lang];if(!alt)throw Error("Unknown language "+path);
+ const img='<img src="/apel-ortodoncia/assets/media/apel-ort-003-aparatos-rompehabitos.webp" alt="'+alt+'" width="1600" height="800" loading="lazy">';
+ if(isCatalog){
+  const card=html.match(/<article class="atz-treatment-card atz-catalog-text-card atz-catalog-wide">[\s\S]*?<\/article>/)?.[0];if(!card||!card.includes('id="o-aparatos-05"'))throw Error("Missing habit card "+path);
+  return html.replace(card,card.replace('atz-catalog-text-card atz-catalog-wide','atz-catalog-feature atz-catalog-habit').replace('<div class="atz-treatment-card-copy">','<div class="atz-treatment-card-visual">'+img+'</div><div class="atz-treatment-card-copy">'));
+ }
+ if(!html.includes('<div class="treatment-cover">'))throw Error("Missing habit cover "+path);
+ const first=html.match(/<section class="atz-editorial-section" data-editorial-section="0">[\s\S]*?<\/section>/)?.[0];if(!first)throw Error("Missing first section "+path);
+ return html.replace('<div class="treatment-cover">','<div class="treatment-cover" data-hero-image="apel-ort-003-hero-aparatos-rompehabitos.webp" data-hero-mobile="apel-ort-003-hero-aparatos-rompehabitos-movil.webp">').replace(first,first+'<figure class="atz-treatment-figure">'+img+'</figure>');
+}
 const {redesignCatalog,catalogEditorial}=await import("./enrich-appliance-catalog.mjs");
-for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,applyFunctionalMedia(applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p),p));}
+for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,applyHabitMedia(applyFunctionalMedia(applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p),p),p));}

@@ -128,6 +128,9 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-ort-003-hero-aparatos-rompehabitos-movil.webp": "53a32167f066921ac5544f9d333ac019aea21b9c",
+    "assets/media/apel-ort-003-hero-aparatos-rompehabitos.webp": "794c49ac65b1035637ad61be26d6ca0d6c31da06",
+    "assets/media/apel-ort-003-aparatos-rompehabitos.webp": "aa8f7db810e7d8e6d18f93ab32c6b2aa753b5dcb",
     "assets/media/apel-ort-002-hero-aparatologia-funcional-movil.webp": "f315eb917b87e093d640d94e573ab38b717d1b45",
     "assets/media/apel-ort-002-aparatologia-funcional-hero.webp": "33b0ae5d6b9fe3de2919bbe943aab08e8e0c9234",
     "assets/media/apel-ort-002-aparatologia-funcional.webp": "c8f64b4de6727b2e47a002c0c78f7e491bb59101",
@@ -286,6 +289,18 @@ async def run():
                                 errors.append(f"{width} wrong functional responsive photo {path}")
                         if await page.locator(".atz-treatment-figure img[src$='apel-ort-002-aparatologia-funcional.webp']").count()!=1:
                             errors.append(f"{width} missing functional detail photo {path}")
+                    if path in ["ortodoncia/tratamientos/aparatos/aparatos-rompehabitos/index.html","en/orthodontics/treatments/appliances/habit-breaking-appliances/index.html","de/kieferorthopaedie/behandlungen/apparaturen/gewohnheitsentwoehnung/index.html"]:
+                        visual=page.locator(".atz-habit-visual")
+                        if await visual.count()!=1 or await visual.locator("picture source").count()!=1:
+                            errors.append(f"{width} missing habit responsive hero {path}")
+                        else:
+                            photo=visual.locator("img")
+                            await photo.evaluate("(i)=>i.decode()")
+                            expected="apel-ort-003-hero-aparatos-rompehabitos-movil.webp" if width<=680 else "apel-ort-003-hero-aparatos-rompehabitos.webp"
+                            if not (await photo.evaluate("(i)=>i.currentSrc")).endswith(expected):
+                                errors.append(f"{width} wrong habit responsive photo {path}")
+                        if await page.locator(".atz-treatment-figure img[src$='apel-ort-003-aparatos-rompehabitos.webp']").count()!=1:
+                            errors.append(f"{width} missing habit detail photo {path}")
                     if path in concept_trace:
                         c=page.locator(".atz-concept-article")
                         if await c.count()!=1 or await c.locator("[data-concept-section]").count()!=6 or await c.locator(".atz-treatment-question").count()!=3:
@@ -393,7 +408,7 @@ async def run():
                 await page.goto(URL+catalog)
                 cards=page.locator(".atz-treatment-card > a")
                 if await cards.count()!=8: errors.append(f"{width} incorrect catalog size {catalog}")
-                if await page.locator(".atz-catalog-group").count()!=3 or await page.locator(".atz-catalog-text-card").count()!=2 or await page.locator(".atz-catalog-feature").count()!=1 or await page.locator(".atz-treatment-card-mark").count()!=0 or await page.locator(".atz-catalog-faq details").count()!=3:
+                if await page.locator(".atz-catalog-group").count()!=3 or await page.locator(".atz-catalog-text-card").count()!=1 or await page.locator(".atz-catalog-feature").count()!=2 or await page.locator(".atz-catalog-habit .atz-treatment-card-visual img").count()!=1 or await page.locator(".atz-treatment-card-mark").count()!=0 or await page.locator(".atz-catalog-faq details").count()!=3:
                     errors.append(f"{width} editorial catalog layout incomplete {catalog}")
                 if "Apel Ortodoncia" not in await page.title(): errors.append(f"{width} catalog SEO title missing {catalog}")
                 if width<=680:
