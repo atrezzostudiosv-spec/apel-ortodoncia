@@ -431,6 +431,16 @@ async def run():
                 if await cards.count()!=8: errors.append(f"{width} incorrect catalog size {catalog}")
                 if await page.locator(".atz-catalog-group").count()!=3 or await page.locator(".atz-catalog-text-card").count()!=0 or await page.locator(".atz-treatment-card-visual img").count()!=8 or await page.locator(".atz-catalog-feature").count()!=2 or await page.locator(".atz-catalog-habit .atz-treatment-card-visual img").count()!=1 or await page.locator(".atz-treatment-card-mark").count()!=0 or await page.locator(".atz-catalog-faq details").count()!=3:
                     errors.append(f"{width} editorial catalog layout incomplete {catalog}")
+                portraits=page.locator(".atz-catalog-portrait")
+                if await portraits.count()!=2:
+                    errors.append(f"{width} metal braces catalogue portraits missing {catalog}")
+                else:
+                    for portrait in await portraits.all():
+                        await portrait.scroll_into_view_if_needed()
+                        img=portrait.locator("img")
+                        await img.evaluate("(i)=>i.decode()")
+                        if not await img.evaluate("""(i)=>{const box=i.closest(".atz-catalog-portrait").getBoundingClientRect(),r=i.getBoundingClientRect(),source=i.parentElement.querySelector("source");return i.naturalWidth>0 && source && (innerWidth>=1200 ? i.currentSrc.endsWith("-movil.webp") && getComputedStyle(i).objectFit==="cover" && Math.abs(r.width-box.width)<2 && Math.abs(r.height-box.height)<2 : i.currentSrc.endsWith(i.getAttribute("src"))) }"""):
+                            errors.append(f"{width} incorrect metal braces catalogue image fit {catalog}")
                 actions=page.locator(".atz-catalog-v2 .atz-treatment-card-action")
                 if await actions.count()!=8 or not await actions.evaluate_all("""(items)=>items.every(e=>{const s=getComputedStyle(e),p=getComputedStyle(e,"::after");return s.borderRadius==="0px" && s.backgroundColor==="rgba(0, 0, 0, 0)" && s.borderBottomWidth==="1px" && s.textTransform==="uppercase" && p.width==="13px" && p.height==="13px" && !!e.closest("a[href]")})"""):
                     errors.append(f"{width} delicate editorial treatment access {catalog}")

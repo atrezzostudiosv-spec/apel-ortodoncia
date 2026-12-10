@@ -422,5 +422,17 @@ function applyMetalBracesMedia(html,path){
  if(!s.includes(names[i]))throw Error("Missing detail "+path);
  return s;
 }
+function adaptMetalCardPortraits(html,path){
+ if(!/\/(?:aparatos|appliances|apparaturen)\/index\.html$/.test(path))return html;
+ const portraits={"apel-ort-004-brackets-convencionales-metalicos.webp":"apel-ort-004-hero-brackets-convencionales-metalicos-movil.webp","apel-ort-005-brackets-autoligables-metalicos.webp":"apel-ort-005-hero-brackets-autoligables-movil.webp"};
+ let count=0;
+ const result=html.replace(/<div class="atz-treatment-card-visual">(<img[^>]*src="\/apel-ortodoncia\/assets\/media\/([^"]+)"[^>]*>)<\/div>/g,(all,img,name)=>{
+  if(!Object.prototype.hasOwnProperty.call(portraits,name))return all;
+  count++;
+  return '<div class="atz-treatment-card-visual atz-catalog-portrait"><picture><source media="(min-width:1200px)" type="image/webp" srcset="/apel-ortodoncia/assets/media/'+portraits[name]+'">'+img+'</picture></div>';
+ });
+ if(count!==2)throw Error("Expected two metal braces cards "+path);
+ return result;
+}
 const {redesignCatalog,catalogEditorial}=await import("./enrich-appliance-catalog.mjs");
-for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,applyMetalBracesMedia(applyHabitMedia(applyFunctionalMedia(applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p),p),p),p));}
+for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,adaptMetalCardPortraits(applyMetalBracesMedia(applyHabitMedia(applyFunctionalMedia(applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p),p),p),p),p));}

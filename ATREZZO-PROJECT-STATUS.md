@@ -219,3 +219,7 @@ Se incorporan seis WebP nuevos de Drive, tres por tratamiento, sin modificar byt
 - assets/media/apel-ort-005-hero-brackets-autoligables-movil.webp · 9f7420f442498c08fe05693bcd9f1f86b3b4371d
 - assets/media/apel-ort-005-hero-brackets-autoligables.webp · bc4ad2aaf1da540da033fc2f115ed1a3151f4e6d
 - assets/media/apel-ort-005-brackets-autoligables-metalicos.webp · e5b890445f0ebdbd782278aaa911545141d9d370
+
+
+## Catálogo — encuadre vertical de brackets metálicos 10/12/2026
+Convencionales y autoligables reutilizan sus WebP verticales de hero como fuente responsive de las tarjetas laterales a partir de 1200px. Imagen a toda la altura con object-fit:cover y encuadre centrado sobre el modelo (50% 59%), sin deformación ni franjas blancas. Cuando la tarjeta pasa a disposición apilada se conserva el WebP horizontal de detalle. Solo las dos fichas de catálogo en ES/EN/DE; no se modifican heroes, fotografías originales, contenido ni CTA. Generador, CSS y QA sincronizados.
