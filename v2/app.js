@@ -755,9 +755,8 @@ for(const action of document.querySelectorAll('a.button,button.button,.header-bo
   while(walker.nextNode()){const node=walker.currentNode;node.nodeValue=node.nodeValue.replace(/[↗→←➜➝➔›»]/gu,'');}
 }
 
-// Starting-treatment preparation: sticky within the article grid, never an inner scroll area.
-const startSidebar=document.querySelector('.atz-start-sidebar');
-if(startSidebar){
+// Patient preparation and treatment concept: sticky only when the full sidebar fits, with no inner scrolling.
+for(const startSidebar of document.querySelectorAll('.atz-start-sidebar,.atz-concept-reading > .atz-service-sidebar')){
   const startHeader=document.querySelector('.unit-header');
   function syncStartSidebar(){
     const headerHeight=startHeader?.getBoundingClientRect().height||0;

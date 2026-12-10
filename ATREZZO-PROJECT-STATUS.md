@@ -143,3 +143,7 @@ Se elimina el bloque lateral «Sigue informándote» en ES/EN/DE por redundancia
 
 ## Inicio de tratamiento — restauración sticky 10/12/2026
 Se recupera el comportamiento sticky de la única tarjeta de preparación en escritorio. Se mide la altura real del encabezado y la tarjeta; sticky solo cuando cabe completa, sin scroll interior, y limitada al grid antes del footer. En móvil o ventanas demasiado bajas queda en flujo normal para que todo el contenido sea accesible. No se repone «Sigue informándote» ni se cambia el contenido. Se sincronizan assets/v2 y QA.
+
+
+## Concepto de tratamiento — lateral completo 10/12/2026
+Se elimina la altura máxima y el scroll interno del lateral de concepto (ES/EN/DE), preservando Todos los tratamientos y ¿Necesitas ayuda? con ambos CTA. Se reutiliza la detección de espacio disponible bajo el encabezado para sticky solo si cabe íntegro, limitado al grid antes del footer. En móvil o ventanas bajas, flujo natural sin recorte. No se modifican textos, enlaces ni otras páginas. Assets/v2 sincronizados y QA ampliado.

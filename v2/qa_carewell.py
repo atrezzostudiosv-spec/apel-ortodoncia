@@ -269,6 +269,16 @@ async def run():
                             if lines>2.05: errors.append(f"Concept hero exceeds two lines {path}: {lines}")
                         if "Apel Ortodoncia" not in await page.title():
                             errors.append(f"Concept SEO brand missing {path}")
+                        concept_side=page.locator(".atz-concept-reading > .atz-service-sidebar")
+                        if await concept_side.count()!=1 or await concept_side.locator(".cw-sidebar-card").count()!=1 or await concept_side.locator(".cw-help-card .button").count()!=2:
+                            errors.append(f"{width} missing concept sidebar or help buttons {path}")
+                        else:
+                            await concept_side.evaluate("(e)=>document.fonts.ready")
+                            await page.wait_for_function("document.querySelector('.atz-concept-reading > .atz-service-sidebar').hasAttribute('data-sticky-fit')")
+                            if await concept_side.evaluate("(e)=>getComputedStyle(e).overflowY!=='visible' || getComputedStyle(e).maxHeight!=='none'"):
+                                errors.append(f"{width} concept sidebar clipped or internally scrollable {path}")
+                            if await concept_side.evaluate("(e)=> (getComputedStyle(e).position==='sticky') !== (innerWidth>900 && e.getBoundingClientRect().height+document.querySelector('.unit-header').getBoundingClientRect().height+36<=document.documentElement.clientHeight)"):
+                                errors.append(f"{width} concept sidebar sticky fit mismatch {path}")
                         if await c.locator("[data-image-slot]").count()!=1:
                             errors.append(f"{width} concept photo slot missing {path}")
                         if await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":
