@@ -205,3 +205,7 @@ Tres WebP de Drive incorporados sin cambiar bytes: horizontal para hero desktop,
 - assets/media/apel-ort-003-hero-aparatos-rompehabitos-movil.webp · 53a32167f066921ac5544f9d333ac019aea21b9c
 - assets/media/apel-ort-003-hero-aparatos-rompehabitos.webp · 794c49ac65b1035637ad61be26d6ca0d6c31da06
 - assets/media/apel-ort-003-aparatos-rompehabitos.webp · aa8f7db810e7d8e6d18f93ab32c6b2aa753b5dcb
+
+
+## Catálogo editorial — diseño ligero aprobado 10/12/2026
+Composición de catálogo sin bordes exteriores ni sombras, fotografía con esquinas suaves, texto y accesos editoriales de una línea inferior verde y signo + de 13px sin círculo. Toda la ficha conserva su enlace y foco accesible; se conserva el contenido y las 8 rutas, incluyendo alineadores al final. Dos columnas amplias, rompehábitos y alineadores como destacados horizontales, brackets en fichas horizontales en pantallas >=1200px y adaptación a una columna en móvil. Sin iconos dentales en fichas ni botones repetidos. Brackets convencionales permanece editorial sin foto propia; Drive no pudo verificarse (404), no se inventan imágenes. Se mantiene el hero oscuro desktop y blanco móvil, introducción y navegación de saltos aprobadas, SEO y fotografías originales. CSS assets/v2 sincronizado; QA de estructura, accesos, responsive y enlaces.

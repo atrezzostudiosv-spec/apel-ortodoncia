@@ -410,6 +410,15 @@ async def run():
                 if await cards.count()!=8: errors.append(f"{width} incorrect catalog size {catalog}")
                 if await page.locator(".atz-catalog-group").count()!=3 or await page.locator(".atz-catalog-text-card").count()!=1 or await page.locator(".atz-catalog-feature").count()!=2 or await page.locator(".atz-catalog-habit .atz-treatment-card-visual img").count()!=1 or await page.locator(".atz-treatment-card-mark").count()!=0 or await page.locator(".atz-catalog-faq details").count()!=3:
                     errors.append(f"{width} editorial catalog layout incomplete {catalog}")
+                actions=page.locator(".atz-catalog-v2 .atz-treatment-card-action")
+                if await actions.count()!=8 or not await actions.evaluate_all("""(items)=>items.every(e=>{const s=getComputedStyle(e),p=getComputedStyle(e,"::after");return s.borderRadius==="0px" && s.backgroundColor==="rgba(0, 0, 0, 0)" && s.borderBottomWidth==="1px" && s.textTransform==="uppercase" && p.width==="13px" && p.height==="13px" && !!e.closest("a[href]")})"""):
+                    errors.append(f"{width} delicate editorial treatment access {catalog}")
+                if not await page.locator(".atz-catalog-v2 .atz-treatment-card").evaluate_all("(items)=>items.every(e=>getComputedStyle(e).borderTopWidth==='0px')"):
+                    errors.append(f"{width} unwanted outer catalogue card border {catalog}")
+                if width>=1200 and not await page.locator("#atz-catalog-group-2 .atz-treatment-card:not(.atz-catalog-text-card) > a").evaluate_all("(items)=>items.every(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length===2)"):
+                    errors.append(f"{width} fixed braces landscape layout {catalog}")
+                if width<=760 and not await page.locator(".atz-catalog-v2 .atz-treatment-grid").evaluate_all("(items)=>items.every(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length===1)"):
+                    errors.append(f"{width} catalogue mobile grid {catalog}")
                 if "Apel Ortodoncia" not in await page.title(): errors.append(f"{width} catalog SEO title missing {catalog}")
                 if width<=680:
                     for paragraph in await page.locator(".atz-catalog-intro-copy > p,.atz-catalog-group-head p,.atz-treatment-card-copy p,.atz-catalog-faq details p").all():
