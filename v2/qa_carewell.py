@@ -373,8 +373,26 @@ async def run():
                             await page.wait_for_function("document.querySelector('.atz-concept-reading > .atz-service-sidebar').hasAttribute('data-sticky-fit')")
                             if await concept_side.evaluate("(e)=>getComputedStyle(e).overflowY!=='visible' || getComputedStyle(e).maxHeight!=='none'"):
                                 errors.append(f"{width} concept sidebar clipped or internally scrollable {path}")
-                            if await concept_side.evaluate("(e)=> (getComputedStyle(e).position==='sticky') !== (innerWidth>900 && e.getBoundingClientRect().height+document.querySelector('.unit-header').getBoundingClientRect().height+36<=document.documentElement.clientHeight)"):
+                            if await concept_side.evaluate("(e)=> (getComputedStyle(e).position==='sticky') !== (innerWidth>900 && Math.ceil(e.getBoundingClientRect().height+document.querySelector('.unit-header').getBoundingClientRect().height+36)<=document.documentElement.clientHeight)"):
                                 errors.append(f"{width} concept sidebar sticky fit mismatch {path}")
+                            if width>=1200 and height>=850 and await concept_side.evaluate("(e)=>getComputedStyle(e).position!=='sticky'"):
+                                errors.append(f"{width} concept sidebar must fit standard desktop viewport {path}")
+                            if await concept_side.evaluate("(e)=>getComputedStyle(e).position==='sticky'"):
+                                result_sticky=await concept_side.evaluate("""async e=>{
+                                  const saved=window.scrollY,top=parseFloat(getComputedStyle(e).top),parent=e.parentElement;
+                                  const y=parent.getBoundingClientRect().top+saved-top;
+                                  const room=parent.getBoundingClientRect().height-e.getBoundingClientRect().height;
+                                  if(room<180)return true;
+                                  const settle=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                                  try{
+                                    window.scrollTo({top:y+60,behavior:'instant'});await settle();
+                                    const a=e.getBoundingClientRect();
+                                    window.scrollTo({top:y+150,behavior:'instant'});await settle();
+                                    const b=e.getBoundingClientRect(),header=document.querySelector('.unit-header').getBoundingClientRect();
+                                    return Math.abs(a.top-b.top)<2 && b.top>=header.bottom-1 && b.bottom<=document.documentElement.clientHeight+1;
+                                  }finally{window.scrollTo({top:saved,behavior:'instant'});await settle();}
+                                }""")
+                                if not result_sticky: errors.append(f"{width} concept sidebar does not remain fixed during reading {path}")
                         if await c.locator("[data-image-slot]").count()!=1:
                             errors.append(f"{width} concept photo slot missing {path}")
                         if await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":

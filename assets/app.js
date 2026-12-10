@@ -792,12 +792,13 @@ for(const startSidebar of document.querySelectorAll('.atz-start-sidebar,.atz-con
   function syncStartSidebar(){
     const headerHeight=startHeader?.getBoundingClientRect().height||0;
     startSidebar.style.setProperty('--atz-start-header-height',headerHeight+'px');
-    const fits=startSidebar.getBoundingClientRect().height+headerHeight+36<=document.documentElement.clientHeight;
+    const fits=Math.ceil(startSidebar.getBoundingClientRect().height+headerHeight+36)<=document.documentElement.clientHeight;
     startSidebar.dataset.stickyFit=String(fits);
   }
   syncStartSidebar();
   window.addEventListener('resize',syncStartSidebar,{passive:true});
   window.addEventListener('load',syncStartSidebar,{once:true});
+  document.fonts?.ready.then(syncStartSidebar);
   if('ResizeObserver' in window){
     const observer=new ResizeObserver(syncStartSidebar);
     observer.observe(startSidebar);

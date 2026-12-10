@@ -240,3 +240,7 @@ Nueve WebP de Drive incorporados conservando bytes: hero horizontal y vertical e
 
 ## Equilibrio editorial de las fichas de brackets — 10/12/2026
 Se amplían autoligables, estéticos y linguales con un segundo párrafo basado en sus fichas clínicas existentes (funcionamiento, selección, adaptación e higiene). Los cuatro tratamientos tienen dos párrafos, sin afirmaciones nuevas de eficacia ni promesas de resultados. Se mantiene convencional intacto. En escritorio >=1200px, las cuatro tarjetas comparten altura de fila; en móvil mantienen altura natural y texto justificado. ES/EN/DE; se conservan fotos, enlaces, CTA y estructura. Generador y QA sincronizados.
+
+
+## Concepto de tratamiento — columna lateral fija 10/12/2026
+Se conserva sticky de toda la columna derecha bajo el encabezado, limitado por el final de la sección. Se reduce verticalmente el espaciado de navegación y ayuda solo en escritorio 901px+ con altura de ventana hasta 1000px, sin eliminar enlaces ni botones ni introducir scroll interno. Objetivos interactivos de 44px. Si una ventana excepcionalmente baja no permite que todo el bloque quepa, conserva desplazamiento natural para no ocultar contenido. Móvil sin cambios. Cálculo de ajuste actualizado tras cargar fuentes, y QA comprueba posición real en dos puntos de lectura y ausencia de recortes. ES/EN/DE.
