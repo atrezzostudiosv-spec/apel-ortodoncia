@@ -194,3 +194,7 @@ Por petición del usuario, variante blanca reversible en desktop/tablet (>680px)
 
 ## Ajuste universal del degradado blanco de escritorio — 10/12/2026
 Se sustituye la variante invasiva por una única regla para todos los heroes clínicos (home, perfil, equipo, tratamientos y páginas interiores) en desktop/tablet desde 681px. Blanco sólido hasta 24%, transición y transparencia completa desde 60% (antes 78–94% según variante). Se eliminan las excepciones de gradiente lateral por tipo y tablet. El portal conserva su degradado vertical por su estructura distinta, y móvil conserva su estándar aprobado. No se modifican imágenes, encuadres, contenido ni CTAs. Pendiente comprobar composición visual y legibilidad de títulos largos.
+
+
+## Restauración del hero oscuro original en escritorio — 10/12/2026
+El usuario rechaza la prueba blanca desktop por pérdida de definición y transición visible. Se restablecen exactamente assets/style.css, v2/style.css y las expectativas QA del commit e6318f9 (anterior a la prueba blanca). Se conservan el degradado blanco móvil aprobado, texto justificado, imágenes funcionales y removibles responsive, y el resto de cambios. El portal desktop recupera también su composición oscura original. No se toca ningún HTML ni imagen.

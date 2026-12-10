@@ -217,12 +217,8 @@ async def run():
                         if result["atzPortal"] != 2 or result["atzHeroes"]: errors.append(f"{width} incorrect portal composition {path}")
                     else:
                         if result["atzHeroes"] != 1 or result["genericHero"]: errors.append(f"{width} missing ATREZZO hero or legacy cover {path}")
-                        if result["heroTitles"] != [["rgb(51, 51, 51)",500]]: errors.append(f"{width} hero title styling {path}: {result['heroTitles']}")
+                        if result["heroTitles"] != [[("rgb(51, 51, 51)" if width<=680 else "rgb(255, 255, 255)"),500]]: errors.append(f"{width} hero title styling {path}: {result['heroTitles']}")
                     if not result["heroGradient"]: errors.append(f"{width} missing hero gradient {path}")
-                    if width>680:
-                        for hero in await page.locator(".atz-clinic-hero,.atz-portal-panel").all():
-                            if not await hero.evaluate("""(e)=>getComputedStyle(e).backgroundColor==="rgb(255, 255, 255)" && getComputedStyle(e,"::after").backgroundImage.includes("rgb(255, 255, 255)") && getComputedStyle(e.querySelector("h1,.portal-title")).color!=="rgb(255, 255, 255)" """):
-                                errors.append(f"{width} desktop light hero composition {path}")
                     if width<=680:
                         mobile_hero=page.locator(".atz-clinic-hero,.atz-portal-panel")
                         for hero in await mobile_hero.all():
@@ -304,7 +300,7 @@ async def run():
                             if await hero.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1672,941] or await interior.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1254,1254]:
                                 errors.append(f"{width} concept image dimensions {path}")
                         accent=page.locator(".atz-concept-title-accent")
-                        if await accent.count()!=1 or await accent.evaluate("(e)=>getComputedStyle(e).color")!="rgb(89, 103, 11)":
+                        if await accent.count()!=1 or await accent.evaluate("(e)=>getComputedStyle(e).color")!=("rgb(89, 103, 11)" if width<=680 else "rgb(192, 215, 43)"):
                             errors.append(f"{width} missing green title accent {path}")
                         if width==1440:
                             lines=await page.locator(".atz-clinic-hero h1").evaluate("(e)=>[...e.querySelectorAll('.atz-concept-title-line')].reduce((n,s)=>n+s.getBoundingClientRect().height/parseFloat(getComputedStyle(s).lineHeight),0)")
@@ -450,13 +446,13 @@ async def run():
             await page.emulate_media(reduced_motion="no-preference")
             await page.goto(URL+"ortodoncia/tratamientos/concepto/")
             action=page.locator(".atz-clinic-hero a.mi-cta").first
-            if await action.evaluate("(e)=>getComputedStyle(e).backgroundColor")!="rgb(192, 215, 43)":
+            if await action.evaluate("(e)=>getComputedStyle(e).backgroundColor")!=("rgb(192, 215, 43)" if width<=680 else "rgb(255, 255, 255)"):
                 errors.append(f"{width} hero CTA base color")
             await page.wait_for_function("document.body.dataset.miReady==='true'")
             if width==1440:
                 await action.hover()
                 await page.wait_for_function("getComputedStyle(document.querySelector('.atz-clinic-hero a.mi-cta'),'::before').transform==='matrix(1, 0, 0, 1, 0, 0)'")
-                if await action.evaluate("(e)=>getComputedStyle(e,'::before').backgroundColor")!="rgb(172, 191, 46)":
+                if await action.evaluate("(e)=>getComputedStyle(e,'::before').backgroundColor")!="rgb(192, 215, 43)":
                     errors.append("CTA hover fill is not corporate green")
                 if await action.evaluate("(e)=>getComputedStyle(e,'::before').transitionDuration")!="0.38s":
                     errors.append("CTA timing differs from library")
