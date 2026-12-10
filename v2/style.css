@@ -802,3 +802,7 @@ strong,b{font-weight:var(--apel-weight-semibold)}
 .atz-editorial-cta .button{margin-top:1.1rem}
 .atz-education-note,.atz-editorial-cta .atz-education-note{font-size:.77rem!important;line-height:1.5!important;color:var(--muted);margin:1rem 0 0;scroll-margin-top:9rem}
 @media(max-width:600px){.atz-treatment-detail .atz-editorial-treatment>section{padding-block:1.35rem}.atz-treatment-detail .atz-editorial-treatment>.atz-editorial-cta{padding:1.25rem}.atz-editorial-treatment>section p{font-size:.97rem}.atz-treatment-question summary{padding:.9rem}.atz-treatment-question p{padding:0 .9rem .9rem}}
+
+/* Concept of orthodontic treatment — approved user-supplied photograph. */
+.atz-clinic-hero .atz-concept-visual img{object-position:72% 45%}
+@media(max-width:680px){.atz-clinic-hero .atz-concept-visual img{object-position:76% 32%}}

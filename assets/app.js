@@ -533,7 +533,14 @@ if (main && nav) {
         clinicCover.remove();
       }
       if (wrapper.dataset.heroImage && /^recovered-appliances-[a-z-]+\.webp$/.test(wrapper.dataset.heroImage)) file=wrapper.dataset.heroImage;
+      const conceptHero = !dental && isTreatment && segments.length===2 && ['concepto','concept','konzept'].includes(slug);
+      if (conceptHero) file='tratamiento-ortodoncia-apel-hero.webp';
       const visual = picture(file,original);
+      if (conceptHero) {
+        visual.classList.add('atz-concept-visual');
+        const image=visual.querySelector('img');
+        image.alt=({es:'Especialista señalando una radiografía lateral en la pantalla',en:'Specialist pointing to a lateral radiograph on a monitor',de:'Fachperson zeigt auf eine seitliche Röntgenaufnahme am Monitor'})[lang] || '';
+      }
       const eyebrow=document.createElement('p');eyebrow.className='elabel';eyebrow.textContent=brand;
       copy.append(eyebrow);
       if (crumb) copy.append(crumb);
