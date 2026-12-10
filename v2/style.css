@@ -922,3 +922,16 @@ body[data-atz-id="ATZ-MIC-003"] .unit-header[data-atz-header] .header-book-cta .
 .review-status,.carewell-form-preview,.call-note,main .notice#review:not([data-apel-block]){display:none!important}
 .atz-privacy-contact{max-width:65ch;padding-block:clamp(2rem,4vw,3rem)}
 .atz-privacy-contact p{line-height:1.75;margin:0 0 1.25rem}
+
+/* APEL — CTA fill only. Keep meaningful navigation and gallery controls. */
+body[data-atz-id="ATZ-MIC-003"] .mi-cta[data-atz-cta]{justify-content:center;gap:0}
+body[data-atz-id="ATZ-MIC-003"] .mi-cta[data-atz-cta] .mi-arrow{display:none!important}
+body[data-atz-id="ATZ-MIC-003"] .mi-cta[data-atz-cta] .atz-cta-label{justify-content:center;text-align:center}
+body[data-atz-id="ATZ-MIC-003"] .unit-header[data-atz-header] .header-book-cta.mi-cta{padding-inline:1rem}
+.cw-help-card{height:auto;max-height:none;overflow:visible;min-width:0;padding:1.4rem}
+.cw-help-card .button{width:100%;min-width:0;height:auto;white-space:normal}
+.cw-help-card .atz-cta-label{flex-wrap:wrap}
+ /* The complete treatment sidebar must flow with the article. Its stacked
+    cards cannot be constrained to a single viewport without cropping. */
+.article-layout > aside.atz-service-sidebar:has(> .cw-help-card){position:static;max-height:none;height:auto;overflow:visible;align-self:start}
+@media(max-width:480px){body[data-atz-id="ATZ-MIC-003"] .unit-header[data-atz-header] .header-book-cta.mi-cta{padding-inline:.65rem}}
