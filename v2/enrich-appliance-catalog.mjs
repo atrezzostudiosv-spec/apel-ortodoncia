@@ -24,7 +24,10 @@ export const catalogEditorial = [
       "",
       "",
       "Se utilizan cuando está indicado abordar hábitos orales persistentes y su posible efecto sobre el desarrollo de la mordida.",
-      "El arco y los brackets trabajan conjuntamente para guiar el movimiento dental. Durante el tratamiento es importante prestar especial atención a la higiene."
+      "El arco y los brackets trabajan conjuntamente para guiar el movimiento dental. Durante el tratamiento es importante prestar especial atención a la higiene.",
+      "Los arcos se ajustan durante los controles para guiar el movimiento de los dientes. Como en otros sistemas fijos, es importante mantener una higiene cuidadosa.",
+      "Los arcos permiten dirigir los movimientos dentales mediante fuerzas planificadas. La elección del material depende de la mordida, las necesidades del tratamiento y las características individuales.",
+      "El arco conecta los brackets desde esa superficie para guiar el movimiento dental. Su posición puede requerir un periodo de adaptación y una atención especial a la higiene."
     ],
     "self": "Incorporan un mecanismo de cierre que mantiene el arco en el bracket. Pueden existir versiones metálicas y estéticas; la elección depende del plan de tratamiento.",
     "decision": "¿Cómo saber qué aparato de ortodoncia necesito?",
@@ -74,7 +77,10 @@ export const catalogEditorial = [
       "",
       "",
       "They may be indicated to address persistent oral habits and their potential effect on bite development.",
-      "The archwire and brackets work together to guide tooth movement. Careful oral hygiene is particularly important during treatment."
+      "The archwire and brackets work together to guide tooth movement. Careful oral hygiene is particularly important during treatment.",
+      "The wire is adjusted during appointments to guide tooth movement. As with other fixed braces, careful oral hygiene is important.",
+      "Archwires guide tooth movement using planned forces. The choice of material depends on the bite, treatment requirements and the patient's individual needs.",
+      "The wire connects the brackets on the inner surfaces to guide tooth movement. Their position may require a period of adjustment and particular attention to oral hygiene."
     ],
     "self": "An integrated closure holds the wire in the bracket. Metal and aesthetic versions may be available; the choice depends on the treatment plan.",
     "decision": "How do I know which orthodontic appliance I need?",
@@ -124,7 +130,10 @@ export const catalogEditorial = [
       "",
       "",
       "Sie können angezeigt sein, um anhaltende Mundgewohnheiten und deren mögliche Auswirkungen auf die Bissentwicklung zu behandeln.",
-      "Bogen und Brackets wirken zusammen, um Zahnbewegungen zu steuern. Eine sorgfältige Mundhygiene ist während der Behandlung besonders wichtig."
+      "Bogen und Brackets wirken zusammen, um Zahnbewegungen zu steuern. Eine sorgfältige Mundhygiene ist während der Behandlung besonders wichtig.",
+      "Der Bogen wird bei Kontrollterminen angepasst, um Zahnbewegungen zu steuern. Wie bei anderen festen Zahnspangen ist eine sorgfältige Mundhygiene wichtig.",
+      "Bögen steuern Zahnbewegungen mit gezielten Kräften. Die Materialwahl hängt von der Bisslage, den Behandlungsanforderungen und den individuellen Voraussetzungen ab.",
+      "Der Bogen verbindet die Brackets auf den Zahninnenseiten und steuert die Zahnbewegung. Diese Position kann eine Eingewöhnungszeit und besondere Sorgfalt bei der Mundhygiene erfordern."
     ],
     "self": "Ein integrierter Verschluss hält den Bogen im Bracket. Metallische und ästhetische Varianten sind möglich; die Wahl richtet sich nach dem Behandlungsplan.",
     "decision": "Welche kieferorthopädische Apparatur brauche ich?",
@@ -187,6 +196,7 @@ export function redesignCatalog(html,d){
   s=s.replace(/<h2>([\s\S]*?)<\/h2>/,"<h3>$1</h3>").replace(/ <span aria-hidden="true">→<\/span>/,"");
   if(i===4)s=s.replace(/<p>[\s\S]*?<\/p>/,"<p>"+e(d.self)+"</p>");
   if(i===2||i===3){s=s.replace('class="atz-treatment-card"','class="atz-treatment-card atz-catalog-text-card'+(i===2?' atz-catalog-wide':'')+'"').replace(/<div class="atz-treatment-card-visual">[\s\S]*?<\/div>/,"").replace("</p>","</p><p>"+e(d.extra[i])+"</p>");}
+  if(i>=4&&i<=6)s=s.replace("</p>","</p><p>"+e(d.extra[i])+"</p>");
   if(i===7)s=s.replace('class="atz-treatment-card"','class="atz-treatment-card atz-catalog-feature"');
   return s;
  }

@@ -463,6 +463,11 @@ async def run():
                         await img.evaluate("(i)=>i.decode()")
                         if not await img.evaluate("""(i)=>{const box=i.closest(".atz-catalog-portrait").getBoundingClientRect(),r=i.getBoundingClientRect(),source=i.parentElement.querySelector("source");return i.naturalWidth>0 && source && (innerWidth>=1200 ? i.currentSrc.endsWith(source.getAttribute("srcset")) && getComputedStyle(i).objectFit==="cover" && Math.abs(r.width-box.width)<2 && Math.abs(r.height-box.height)<2 : i.currentSrc.endsWith(i.getAttribute("src"))) }"""):
                             errors.append(f"{width} incorrect metal braces catalogue image fit {catalog}")
+                fixed_cards=page.locator("#atz-catalog-group-2 .atz-treatment-card")
+                if await fixed_cards.count()!=4 or not await fixed_cards.evaluate_all("(cards)=>cards.every(c=>c.querySelectorAll('.atz-treatment-card-copy > p').length===2)"):
+                    errors.append(f"{width} uneven fixed braces editorial copy {catalog}")
+                if width>=1200 and not await fixed_cards.evaluate_all("(cards)=>{const hs=cards.map(c=>c.getBoundingClientRect().height);return Math.max(...hs)-Math.min(...hs)<2}"):
+                    errors.append(f"{width} uneven fixed braces card heights {catalog}")
                 actions=page.locator(".atz-catalog-v2 .atz-treatment-card-action")
                 if await actions.count()!=8 or not await actions.evaluate_all("""(items)=>items.every(e=>{const s=getComputedStyle(e),p=getComputedStyle(e,"::after");return s.borderRadius==="0px" && s.backgroundColor==="rgba(0, 0, 0, 0)" && s.borderBottomWidth==="1px" && s.textTransform==="uppercase" && p.width==="13px" && p.height==="13px" && !!e.closest("a[href]")})"""):
                     errors.append(f"{width} delicate editorial treatment access {catalog}")

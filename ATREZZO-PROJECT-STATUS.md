@@ -236,3 +236,7 @@ Nueve WebP de Drive incorporados conservando bytes: hero horizontal y vertical e
 - assets/media/apel-ort-008-hero-alineadores-transparentes-movil.webp · 3fe82895e4912903c7c0d61ba226551e77f5caa8
 - assets/media/apel-ort-008-hero-alineadores-transparentes.webp · fb8711970f962eb8e655d600851bc0e44ddb6832
 - assets/media/apel-ort-008-alineadores-transparentes.webp · 18875a247ec623b0a71a8534fa10c6619573655c
+
+
+## Equilibrio editorial de las fichas de brackets — 10/12/2026
+Se amplían autoligables, estéticos y linguales con un segundo párrafo basado en sus fichas clínicas existentes (funcionamiento, selección, adaptación e higiene). Los cuatro tratamientos tienen dos párrafos, sin afirmaciones nuevas de eficacia ni promesas de resultados. Se mantiene convencional intacto. En escritorio >=1200px, las cuatro tarjetas comparten altura de fila; en móvil mantienen altura natural y texto justificado. ES/EN/DE; se conservan fotos, enlaces, CTA y estructura. Generador y QA sincronizados.
