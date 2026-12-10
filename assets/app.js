@@ -705,3 +705,41 @@ if(contextualIndexes.length) {
   refreshContext();
 }
 
+
+
+// ATZ-MIC-003 — CTA Arrow & Fill. Original library runtime; native links.
+// The scope is document-wide, but only selected action links are styled.
+if (document.querySelector('.atz-concept-visual')) {
+  const title = document.querySelector('.atz-clinic-hero h1');
+  const parts = ({
+    es: ['Tratamiento de','ortodoncia',1],
+    en: ['Orthodontic','treatment',0],
+    de: ['Kieferorthopädische','Behandlung',0]
+  })[document.documentElement.lang];
+  if (title && parts && title.textContent.trim()===parts[0]+' '+parts[1]) {
+    const lines=parts.slice(0,2).map((text,i)=>{
+      const span=document.createElement('span');
+      span.className='atz-concept-title-line'+(i===parts[2]?' atz-concept-title-accent':'');
+      span.textContent=text;
+      return span;
+    });
+    title.replaceChildren(lines[0],document.createTextNode(' '),lines[1]);
+    title.classList.add('atz-concept-title');
+  }
+}
+const atzActionLinks=[...document.querySelectorAll('a.button[href], a.header-book-cta[href]')].filter(a=>!a.closest('[data-gallery],.cw-gallery-controls'));
+if(atzActionLinks.length){
+  document.body.dataset.atzId='ATZ-MIC-003';
+  for(const a of atzActionLinks){
+    a.classList.add('mi-cta');
+    a.dataset.atzCta='';
+    const label=document.createElement('span');label.className='atz-cta-label';
+    while(a.firstChild)label.append(a.firstChild);
+    a.append(label);
+    const arrow=document.createElement('span');arrow.className='mi-arrow';
+    arrow.setAttribute('aria-hidden','true');
+    for(let i=0;i<2;i++){const layer=document.createElement('span');layer.textContent='↗';arrow.append(layer);}
+    a.append(arrow);
+  }
+  import('./library/microinteractions/ATZ-MIC-003.js').then(({mount})=>mount(document.body)).catch(error=>console.error('APEL: ATZ-MIC-003',error));
+}
