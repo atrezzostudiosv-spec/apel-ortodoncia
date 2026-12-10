@@ -74,6 +74,12 @@ for path, traces in archive_trace.items():
         errors.append(f"Historical trace mismatch: {path}")
     if parsed[path].blocks:
         errors.append(f"Historical clinical text still in live detail: {path}")
+concept = json.loads((ROOT / "v2/concept-editorial.json").read_text(encoding="utf-8"))
+concept_trace = concept["archiveTrace"]
+for path,traces in concept_trace.items():
+    original = Parse(subprocess.check_output(["git","show",f"{concept['historicalCommit']}:{path}"],text=True))
+    if collections.Counter(original.blocks)!=collections.Counter(traces) or parsed[path].blocks:
+        errors.append(f"Concept archive trace mismatch: {path}")
 restructured = set()
 for catalog, aligner in catalog_groups:
     group = [p for p in pages if p.startswith(catalog) or p==aligner]
@@ -93,7 +99,7 @@ for path, doc in parsed.items():
         old = doc
     else:
         old = Parse(subprocess.check_output(["git","show",f"{BASE}:{dental_aliases.get(path,path)}"],text=True))
-        if collections.Counter(doc.blocks) != collections.Counter(old.blocks):
+        if collections.Counter(doc.blocks + concept_trace.get(path, [])) != collections.Counter(old.blocks):
             errors.append(f"Content trace changed: {path}")
     if sorted(doc.alternates) != ["de","en","es"]:
         errors.append(f"Hreflang: {path}")
@@ -223,6 +229,18 @@ async def run():
                             errors.append(f"{width} missing clinical review status {path}")
                         if await page.locator('meta[name=robots]').get_attribute("content")!="noindex,nofollow":
                             errors.append(f"{width} review noindex missing {path}")
+                    if path in concept_trace:
+                        c=page.locator(".atz-concept-article")
+                        if await c.count()!=1 or await c.locator("[data-concept-section]").count()!=6 or await c.locator(".atz-treatment-question").count()!=3:
+                            errors.append(f"{width} concept content missing {path}")
+                        if await c.locator("[data-image-slot]").count()!=1:
+                            errors.append(f"{width} concept photo slot missing {path}")
+                        if await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":
+                            errors.append(f"{width} concept preview protection missing {path}")
+                    for side in await page.locator(".atz-service-sidebar").all():
+                        links=await side.locator(".cw-sidebar-links a").evaluate_all("(a)=>a.map(x=>x.href)")
+                        if len(links)!=len(set(links)) or await side.locator(":scope > ul.link-list").count():
+                            errors.append(f"{width} duplicated service navigation {path}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")

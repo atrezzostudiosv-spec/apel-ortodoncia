@@ -406,7 +406,23 @@ if (main && nav) {
       if(link.pathname===location.pathname)link.setAttribute('aria-current','page');
       li.append(link);list.append(li);
     }
-    panel.append(list);articleAside.append(panel,helpCard());
+    // Merge original related routes into the main service directory, once.
+    // Preserve unique destinations, including those absent from the header.
+    const seen=new Set([...list.querySelectorAll('a[href]')].map(a=>a.href));
+    for(const old of [...articleAside.querySelectorAll(':scope > ul.link-list')]){
+      for(const li of [...old.children]){
+        const link=li.querySelector('a[href]');
+        if(link&&!seen.has(link.href)){seen.add(link.href);list.append(li);}
+      }
+      if(!old.querySelector('li:not(:has(a[href]))'))old.remove();
+    }
+    for(const li of [...list.children]){
+      const link=li.querySelector('a[href]');
+      if(link?.pathname===location.pathname&&!link.hash)link.setAttribute('aria-current','page');
+    }
+    panel.append(list);
+    articleAside.classList.add('atz-service-sidebar');
+    articleAside.append(panel,helpCard());
   }
   // About.jsx — move the existing clinic photograph to the content grid.
   const clinicReading=main.querySelector('.clinic-reading'),clinicCover=main.querySelector('.clinic-cover');

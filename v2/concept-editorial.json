@@ -1,0 +1,255 @@
+{
+  "status": "draft_pending_clinical_and_translation_approval",
+  "historicalCommit": "30d2309d5f4a22734db9d89ee1bd78dab8189fe8",
+  "sources": [
+    "https://bos.org.uk/patients/treatments/faqs/",
+    "https://archive.bos.org.uk/BOS-Homepage/Orthodontics-for-Adults/FAQ/What-happens-at-the-first-appointment",
+    "https://www.nhs.uk/tests-and-treatments/braces-and-orthodontics/",
+    "https://www.nhsinform.scot/tests-and-treatments/non-surgical-procedures/orthodontics",
+    "https://leaflets.ekhuft.nhs.uk/orthodontic-treatment-what-you-need-to-know/html/"
+  ],
+  "seoSources": [
+    "https://developers.google.com/search/docs/appearance/title-link",
+    "https://developers.google.com/search/docs/appearance/snippet"
+  ],
+  "imageSlots": {
+    "hero": "tratamiento-ortodoncia-apel-hero.webp",
+    "interior": "planificacion-tratamiento-ortodoncia-apel.webp",
+    "status": "pending_assets"
+  },
+  "archiveTrace": {
+    "ortodoncia/tratamientos/concepto/index.html": [
+      "ortodoncia/Concepto-de-tratamiento#0021",
+      "ortodoncia/Concepto-de-tratamiento#0024",
+      "ortodoncia/Concepto-de-tratamiento#0025 ortodoncia/Concepto-de-tratamiento#0026 ortodoncia/Concepto-de-tratamiento#0027 ortodoncia/Concepto-de-tratamiento#0028",
+      "ortodoncia/Concepto-de-tratamiento#0029"
+    ],
+    "en/orthodontics/treatments/concept/index.html": [
+      "ortodoncia/Concepto-de-tratamiento#0021",
+      "ortodoncia/Concepto-de-tratamiento#0024",
+      "ortodoncia/Concepto-de-tratamiento#0025 ortodoncia/Concepto-de-tratamiento#0026 ortodoncia/Concepto-de-tratamiento#0027 ortodoncia/Concepto-de-tratamiento#0028",
+      "ortodoncia/Concepto-de-tratamiento#0029"
+    ],
+    "de/kieferorthopaedie/behandlungen/konzept/index.html": [
+      "ortodoncia/Concepto-de-tratamiento#0021",
+      "ortodoncia/Concepto-de-tratamiento#0024",
+      "ortodoncia/Concepto-de-tratamiento#0025 ortodoncia/Concepto-de-tratamiento#0026 ortodoncia/Concepto-de-tratamiento#0027 ortodoncia/Concepto-de-tratamiento#0028",
+      "ortodoncia/Concepto-de-tratamiento#0029"
+    ]
+  },
+  "locales": [
+    {
+      "lang": "es",
+      "title": "Tratamiento de ortodoncia: diagnóstico y planificación | APEL",
+      "description": "Conoce cómo se planifica el tratamiento de ortodoncia en APEL: primera consulta, diagnóstico, opciones de aparatos, seguimiento y retención.",
+      "h1": "Tratamiento de ortodoncia: diagnóstico y planificación",
+      "intro": "Cada tratamiento de ortodoncia comienza conociendo las necesidades del paciente. En APEL Ortodoncia, la valoración de los dientes y la mordida, junto con tus expectativas, orienta la elaboración de un plan individualizado. El objetivo es determinar qué correcciones son necesarias y qué alternativa puede ser adecuada para tu caso.",
+      "sections": [
+        [
+          "¿Qué busca corregir la ortodoncia?",
+          "La ortodoncia estudia y trata las alteraciones de la posición de los dientes y de la mordida. Puede considerarse ante apiñamiento, espacios entre dientes, dientes girados o dificultades en la relación entre las arcadas. En niños y adolescentes también importa la etapa de crecimiento. En adultos, el estado de los dientes, las encías y los tejidos de soporte ayuda a determinar qué movimientos son posibles. No todas las irregularidades requieren tratamiento."
+        ],
+        [
+          "La primera consulta y el diagnóstico",
+          "En la primera cita de APEL se recoge la información médica necesaria y se realiza una exploración clínica de los dientes y la mordida. Es un momento para comprender tus inquietudes, explicar los hallazgos y valorar si la ortodoncia está indicada. Según las necesidades diagnósticas, pueden utilizarse radiografías, fotografías y modelos de estudio. El análisis de estos registros permite comprender mejor la posición dental y orientar la planificación. Las pruebas radiológicas deben estar justificadas para cada caso."
+        ],
+        [
+          "Un plan de tratamiento individualizado",
+          "A partir de la valoración se definen los objetivos, los movimientos dentales previstos y las alternativas disponibles. La elección del aparato debe tener en cuenta el diagnóstico, la salud oral, la complejidad de las correcciones y las preferencias del paciente. Antes de empezar conviene conocer las limitaciones, los riesgos y los cuidados que exige cada opción. En APEL, el Dr. André Apel y su equipo participan en el enfoque especializado descrito por la clínica."
+        ],
+        [
+          "¿Qué opciones de ortodoncia existen?",
+          "La aparatología removible, la ortodoncia fija y los alineadores responden a necesidades diferentes. Los aparatos removibles permiten determinadas correcciones; los brackets transmiten fuerzas mediante arcos y los alineadores emplean una secuencia de férulas. La apariencia del aparato no basta para decidir qué técnica es la más adecuada. Consulta las opciones descritas por APEL y confirma en la valoración su indicación y disponibilidad."
+        ],
+        [
+          "Duración, seguimiento y cuidados",
+          "No existe un plazo universal. La duración depende de la complejidad del caso, la respuesta de los tejidos, la etapa de crecimiento cuando corresponda y el cumplimiento de las indicaciones. Durante el tratamiento, las revisiones permiten comprobar el progreso y ajustar el plan si es necesario. La higiene oral y las visitas al dentista son esenciales para reducir el riesgo de caries y problemas de encías."
+        ],
+        [
+          "La retención después del tratamiento",
+          "Al terminar los movimientos activos, suele ser necesaria una fase de retención. Los retenedores ayudan a mantener la posición alcanzada mientras los tejidos se adaptan y a limitar desplazamientos posteriores. El tipo de retenedor y su pauta de uso deben ajustarse a las necesidades de cada paciente. El seguimiento sigue siendo importante después de retirar el aparato."
+        ]
+      ],
+      "faq": [
+        [
+          "¿Necesito ortodoncia si mis dientes parecen rectos?",
+          "La apariencia no permite valorar por sí sola la mordida ni la salud oral. Una exploración especializada ayuda a determinar si existe una necesidad de tratamiento."
+        ],
+        [
+          "¿Se puede elegir el aparato antes de la consulta?",
+          "Puedes expresar tus preferencias, pero la elección debe basarse en el diagnóstico y en los movimientos que se necesitan."
+        ],
+        [
+          "¿Es posible conocer la duración exacta desde el principio?",
+          "El profesional puede plantear una estimación tras la valoración, pero la evolución puede requerir ajustes."
+        ]
+      ],
+      "faqTitle": "Preguntas frecuentes sobre el tratamiento de ortodoncia",
+      "ctaTitle": "El primer paso es una valoración",
+      "ctaText": "Conoce las opciones que pueden ajustarse a tus necesidades y resuelve tus dudas con el equipo de APEL Ortodoncia.",
+      "cta": "Reserva tu cita",
+      "note": "Información general que no sustituye una valoración profesional.",
+      "links": [
+        [
+          "Tipos de aparatos",
+          "ortodoncia/tratamientos/aparatos/"
+        ],
+        [
+          "Alineadores",
+          "ortodoncia/tratamientos/alineadores/"
+        ],
+        [
+          "Dr. André Apel",
+          "ortodoncia/doctores/andre-apel/"
+        ],
+        [
+          "Inicio de tratamiento",
+          "ortodoncia/pacientes/inicio-tratamiento/"
+        ]
+      ],
+      "contact": "ortodoncia/contacto/"
+    },
+    {
+      "lang": "en",
+      "title": "Orthodontic treatment: assessment and planning | APEL",
+      "description": "Learn how orthodontic treatment is planned at APEL: first consultation, diagnosis, appliance options, follow-up and retention.",
+      "h1": "Orthodontic treatment: assessment and planning",
+      "intro": "Orthodontic treatment begins with understanding each patient's needs. At APEL Orthodontics, an assessment of your teeth and bite, together with your expectations, informs an individual treatment plan. The aim is to determine which corrections are necessary and which approach may suit your case.",
+      "sections": [
+        [
+          "What does orthodontics aim to correct?",
+          "Orthodontics assesses and treats irregular tooth positions and bite relationships. It may be considered for crowding, gaps, rotated teeth or discrepancies between the dental arches. Growth stage also matters in children and adolescents. In adults, the health of the teeth, gums and supporting tissues helps determine which movements are possible. Not every irregularity needs treatment."
+        ],
+        [
+          "The first consultation and diagnosis",
+          "At the first APEL appointment, relevant medical information is collected and the teeth and bite are examined. This is an opportunity to discuss your concerns, explain the findings and assess whether orthodontic treatment is appropriate. Depending on diagnostic needs, radiographs, photographs and study models may be used. Analysis of these records helps clarify tooth position and guide planning. Radiographic examinations should be justified individually."
+        ],
+        [
+          "An individual treatment plan",
+          "Assessment informs treatment objectives, planned tooth movements and available alternatives. Appliance choice should account for diagnosis, oral health, complexity and patient preferences. Before starting, it is important to understand limitations, risks and the care each option requires. Dr. André Apel and his team contribute to the specialist approach described by APEL."
+        ],
+        [
+          "What orthodontic options are available?",
+          "Removable appliances, fixed braces and aligners address different needs. Removable appliances allow selected corrections; brackets transmit forces through wires, while aligners use a sequence of trays. Appearance alone is not enough to decide which technique is most appropriate. Explore the options described by APEL and confirm suitability and availability during assessment."
+        ],
+        [
+          "Duration, monitoring and care",
+          "There is no universal duration. Complexity, tissue response, growth stage where relevant and adherence to instructions all influence progress. Reviews allow the clinician to monitor changes and adjust the plan if necessary. Good oral hygiene and regular dental visits help reduce the risk of decay and gum problems."
+        ],
+        [
+          "Retention after treatment",
+          "Once active tooth movements finish, a retention phase is usually needed. Retainers help maintain the achieved position while tissues adapt and limit later movement. The type of retainer and wearing schedule should reflect individual needs. Follow-up remains important after the appliance is removed."
+        ]
+      ],
+      "faq": [
+        [
+          "Do I need orthodontics if my teeth look straight?",
+          "Appearance alone cannot establish the bite relationship or oral health. A specialist examination helps determine whether treatment is needed."
+        ],
+        [
+          "Can I choose an appliance before consultation?",
+          "You can express your preferences, but the choice should be based on diagnosis and the movements required."
+        ],
+        [
+          "Can the exact treatment duration be known in advance?",
+          "An estimate may be discussed after assessment, but progress can require changes."
+        ]
+      ],
+      "faqTitle": "Frequently asked questions about orthodontic treatment",
+      "ctaTitle": "The first step is an assessment",
+      "ctaText": "Discuss suitable options and your questions with the APEL Orthodontics team.",
+      "cta": "Book an appointment",
+      "note": "General information, not a substitute for professional assessment.",
+      "links": [
+        [
+          "Types of appliances",
+          "en/orthodontics/treatments/appliances/"
+        ],
+        [
+          "Clear aligners",
+          "en/orthodontics/treatments/aligners/"
+        ],
+        [
+          "Dr. André Apel",
+          "en/orthodontics/doctors/andre-apel/"
+        ],
+        [
+          "Starting treatment",
+          "en/orthodontics/patients/starting-treatment/"
+        ]
+      ],
+      "contact": "en/orthodontics/contact/"
+    },
+    {
+      "lang": "de",
+      "title": "Kieferorthopädie: Diagnostik und Behandlungsplanung | APEL",
+      "description": "Erfahren Sie, wie eine kieferorthopädische Behandlung bei APEL geplant wird: Erstberatung, Diagnostik, Apparaturen, Kontrollen und Retention.",
+      "h1": "Kieferorthopädie: Diagnostik und Behandlungsplanung",
+      "intro": "Eine kieferorthopädische Behandlung beginnt mit den individuellen Bedürfnissen der Patientin oder des Patienten. Bei APEL bilden die Untersuchung von Zähnen und Biss sowie Ihre Erwartungen die Grundlage für einen persönlichen Behandlungsplan. Ziel ist es, notwendige Korrekturen und geeignete Möglichkeiten zu ermitteln.",
+      "sections": [
+        [
+          "Was kann die Kieferorthopädie korrigieren?",
+          "Die Kieferorthopädie untersucht und behandelt Fehlstellungen der Zähne und Bissabweichungen. Sie kann bei Engstand, Zahnlücken, gedrehten Zähnen oder Abweichungen zwischen den Zahnreihen infrage kommen. Bei Kindern und Jugendlichen spielt die Wachstumsphase eine Rolle. Bei Erwachsenen bestimmen auch Zähne, Zahnfleisch und Zahnhalteapparat die möglichen Bewegungen. Nicht jede Unregelmäßigkeit muss behandelt werden."
+        ],
+        [
+          "Erstberatung und Diagnostik",
+          "Beim ersten Termin bei APEL werden relevante medizinische Angaben erhoben und Zähne sowie Biss untersucht. Dabei lassen sich Ihre Anliegen besprechen, Befunde erläutern und die Behandlungsnotwendigkeit beurteilen. Je nach diagnostischem Bedarf können Röntgenaufnahmen, Fotografien und Studienmodelle eingesetzt werden. Ihre Auswertung hilft, die Zahnstellung zu verstehen und die Behandlung zu planen. Röntgenuntersuchungen müssen individuell begründet sein."
+        ],
+        [
+          "Ein individueller Behandlungsplan",
+          "Aus der Untersuchung ergeben sich Ziele, geplante Zahnbewegungen und mögliche Alternativen. Bei der Auswahl einer Apparatur sind Diagnose, Mundgesundheit, Komplexität und persönliche Wünsche zu berücksichtigen. Vor Beginn sollten Grenzen, Risiken und Pflegeanforderungen besprochen werden. Dr. André Apel und sein Team wirken an dem von APEL beschriebenen spezialisierten Behandlungskonzept mit."
+        ],
+        [
+          "Welche kieferorthopädischen Möglichkeiten gibt es?",
+          "Herausnehmbare Apparaturen, feste Zahnspangen und Aligner dienen unterschiedlichen Anforderungen. Herausnehmbare Geräte ermöglichen ausgewählte Korrekturen, Brackets übertragen Kräfte über Bögen und Aligner nutzen aufeinanderfolgende Schienen. Die Optik allein entscheidet nicht über die geeignete Methode. Informieren Sie sich über die von APEL beschriebenen Möglichkeiten und klären Sie Eignung und Verfügbarkeit im Beratungsgespräch."
+        ],
+        [
+          "Dauer, Kontrollen und Pflege",
+          "Eine allgemeingültige Behandlungsdauer gibt es nicht. Komplexität, Gewebereaktion, gegebenenfalls Wachstum und Mitarbeit beeinflussen den Verlauf. Bei Kontrollen werden Fortschritte beurteilt und der Plan bei Bedarf angepasst. Gute Mundhygiene und regelmäßige zahnärztliche Untersuchungen helfen, Karies und Zahnfleischproblemen vorzubeugen."
+        ],
+        [
+          "Retention nach der Behandlung",
+          "Nach Abschluss der aktiven Zahnbewegungen ist meist eine Retentionsphase notwendig. Retainer helfen, die erreichte Zahnstellung während der Gewebeanpassung zu erhalten und spätere Verschiebungen zu begrenzen. Art und Tragezeit richten sich nach den individuellen Bedürfnissen. Auch nach Entfernung der Apparatur sind Kontrollen wichtig."
+        ]
+      ],
+      "faq": [
+        [
+          "Brauche ich Kieferorthopädie, wenn meine Zähne gerade aussehen?",
+          "Das Aussehen allein erlaubt keine Beurteilung von Biss oder Mundgesundheit. Eine fachliche Untersuchung klärt, ob eine Behandlung erforderlich ist."
+        ],
+        [
+          "Kann ich die Apparatur vor der Beratung auswählen?",
+          "Sie können Wünsche äußern. Die Auswahl sollte sich aber nach der Diagnose und den notwendigen Bewegungen richten."
+        ],
+        [
+          "Kann die genaue Dauer vorab festgelegt werden?",
+          "Nach der Untersuchung kann eine Schätzung besprochen werden. Der Verlauf kann Anpassungen erfordern."
+        ]
+      ],
+      "faqTitle": "Häufige Fragen zur kieferorthopädischen Behandlung",
+      "ctaTitle": "Der erste Schritt ist eine Untersuchung",
+      "ctaText": "Besprechen Sie geeignete Möglichkeiten und Ihre Fragen mit dem Team von APEL.",
+      "cta": "Termin vereinbaren",
+      "note": "Allgemeine Information: kein Ersatz für eine fachliche Untersuchung.",
+      "links": [
+        [
+          "Arten von Apparaturen",
+          "de/kieferorthopaedie/behandlungen/apparaturen/"
+        ],
+        [
+          "Aligner",
+          "de/kieferorthopaedie/behandlungen/aligner/"
+        ],
+        [
+          "Dr. André Apel",
+          "de/kieferorthopaedie/aerzte/andre-apel/"
+        ],
+        [
+          "Behandlungsbeginn",
+          "de/kieferorthopaedie/patienten/behandlungsbeginn/"
+        ]
+      ],
+      "contact": "de/kieferorthopaedie/kontakt/"
+    }
+  ]
+}
