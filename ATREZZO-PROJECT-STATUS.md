@@ -209,3 +209,13 @@ Tres WebP de Drive incorporados sin cambiar bytes: horizontal para hero desktop,
 
 ## Catálogo editorial — diseño ligero aprobado 10/12/2026
 Composición de catálogo sin bordes exteriores ni sombras, fotografía con esquinas suaves, texto y accesos editoriales de una línea inferior verde y signo + de 13px sin círculo. Toda la ficha conserva su enlace y foco accesible; se conserva el contenido y las 8 rutas, incluyendo alineadores al final. Dos columnas amplias, rompehábitos y alineadores como destacados horizontales, brackets en fichas horizontales en pantallas >=1200px y adaptación a una columna en móvil. Sin iconos dentales en fichas ni botones repetidos. Brackets convencionales permanece editorial sin foto propia; Drive no pudo verificarse (404), no se inventan imágenes. Se mantiene el hero oscuro desktop y blanco móvil, introducción y navegación de saltos aprobadas, SEO y fotografías originales. CSS assets/v2 sincronizado; QA de estructura, accesos, responsive y enlaces.
+
+
+## Brackets convencionales y autoligables — 10/12/2026
+Se incorporan seis WebP nuevos de Drive, tres por tratamiento, sin modificar bytes. Hero horizontal con degradado negro original, hero vertical con degradado blanco aprobado, figura interior y ficha del catálogo con su imagen correspondiente. Convencionales deja de ser ficha sin foto; autoligables utiliza el modelo metálico aportado, conservando el texto sobre variantes estéticas. Ocho fichas con imagen, accesos editoriales y contenido intactos, ES/EN/DE. Generador y QA sincronizados. Ilustraciones de modelos dentales, no resultados clínicos.
+- assets/media/apel-ort-004-hero-brackets-convencionales-metalicos-movil.webp · 3bfb6b88812053f01b12417110592ae4830cde1f
+- assets/media/apel-ort-004-hero-brackets-convencionales-metalicos.webp · b80ed7ac1b193de5b1765b1478f66dc376914702
+- assets/media/apel-ort-004-brackets-convencionales-metalicos.webp · 6ed4637280e340a34ccd8343176e79c048ad1cad
+- assets/media/apel-ort-005-hero-brackets-autoligables-movil.webp · 9f7420f442498c08fe05693bcd9f1f86b3b4371d
+- assets/media/apel-ort-005-hero-brackets-autoligables.webp · bc4ad2aaf1da540da033fc2f115ed1a3151f4e6d
+- assets/media/apel-ort-005-brackets-autoligables-metalicos.webp · e5b890445f0ebdbd782278aaa911545141d9d370

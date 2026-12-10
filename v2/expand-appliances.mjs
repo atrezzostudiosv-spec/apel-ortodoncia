@@ -401,5 +401,26 @@ function applyHabitMedia(html,path){
  const first=html.match(/<section class="atz-editorial-section" data-editorial-section="0">[\s\S]*?<\/section>/)?.[0];if(!first)throw Error("Missing first section "+path);
  return html.replace('<div class="treatment-cover">','<div class="treatment-cover" data-hero-image="apel-ort-003-hero-aparatos-rompehabitos.webp" data-hero-mobile="apel-ort-003-hero-aparatos-rompehabitos-movil.webp">').replace(first,first+'<figure class="atz-treatment-figure">'+img+'</figure>');
 }
+function applyMetalBracesMedia(html,path){
+ const isCatalog=/\/(?:aparatos|appliances|apparaturen)\/index\.html$/.test(path),isConv=/\/(?:brackets-convencionales|conventional-braces|konventionelle-brackets)\/index\.html$/.test(path),isSelf=/\/(?:brackets-autoligables|self-ligating-braces|selbstligierende-brackets)\/index\.html$/.test(path);
+ if(!isCatalog&&!isConv&&!isSelf)return html;
+ const lang=html.match(/<html lang="([^"]+)"/)?.[1];
+ const alt={es:["Modelo dental con brackets metálicos convencionales","Modelo dental con brackets metálicos autoligables"],en:["Dental model with conventional metal braces","Dental model with self-ligating metal braces"],de:["Zahnmodell mit konventionellen Metallbrackets","Zahnmodell mit selbstligierenden Metallbrackets"]}[lang];if(!alt)throw Error("Unknown language "+path);
+ const names=["apel-ort-004-brackets-convencionales-metalicos.webp","apel-ort-005-brackets-autoligables-metalicos.webp"];
+ const img=i=>'<img src="/apel-ortodoncia/assets/media/'+names[i]+'" alt="'+alt[i]+'" width="1600" height="800" loading="lazy">';
+ if(isCatalog){
+  let seen=0;const s=html.replace(/<article class="atz-treatment-card[^"]*">[\s\S]*?<\/article>/g,card=>{
+   if(card.includes('id="o-aparatos-06"')){seen++;return card.replace('class="atz-treatment-card atz-catalog-text-card"','class="atz-treatment-card"').replace('<div class="atz-treatment-card-copy">','<div class="atz-treatment-card-visual">'+img(0)+'</div><div class="atz-treatment-card-copy">');}
+   if(card.includes('id="o-aparatos-07"')){seen++;return card.replace(/<img[^>]*recovered-appliances-aesthetic-self\.webp[^>]*>/,img(1));}
+   return card;
+  });if(seen!==2||!names.every(n=>s.includes(n)))throw Error("Missing braces cards "+path);return s;
+ }
+ const i=isConv?0:1,hero=isConv?"apel-ort-004-hero-brackets-convencionales-metalicos":"apel-ort-005-hero-brackets-autoligables";
+ let s=html.replace(/<div class="treatment-cover"[^>]*>/,'<div class="treatment-cover" data-hero-image="'+hero+'.webp" data-hero-mobile="'+hero+'-movil.webp">');
+ if(isConv){const first=s.match(/<section class="atz-editorial-section" data-editorial-section="0">[\s\S]*?<\/section>/)?.[0];if(!first)throw Error("Missing intro "+path);s=s.replace(first,first+'<figure class="atz-treatment-figure">'+img(0)+'</figure>');}
+ else{s=s.replace(/<img[^>]*recovered-appliances-aesthetic-self\.webp[^>]*>/g,img(1));}
+ if(!s.includes(names[i]))throw Error("Missing detail "+path);
+ return s;
+}
 const {redesignCatalog,catalogEditorial}=await import("./enrich-appliance-catalog.mjs");
-for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,applyHabitMedia(applyFunctionalMedia(applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p),p),p));}
+for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,applyMetalBracesMedia(applyHabitMedia(applyFunctionalMedia(applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p),p),p),p));}

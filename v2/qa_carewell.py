@@ -128,6 +128,12 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-ort-004-hero-brackets-convencionales-metalicos-movil.webp": "3bfb6b88812053f01b12417110592ae4830cde1f",
+    "assets/media/apel-ort-004-hero-brackets-convencionales-metalicos.webp": "b80ed7ac1b193de5b1765b1478f66dc376914702",
+    "assets/media/apel-ort-004-brackets-convencionales-metalicos.webp": "6ed4637280e340a34ccd8343176e79c048ad1cad",
+    "assets/media/apel-ort-005-hero-brackets-autoligables-movil.webp": "9f7420f442498c08fe05693bcd9f1f86b3b4371d",
+    "assets/media/apel-ort-005-hero-brackets-autoligables.webp": "bc4ad2aaf1da540da033fc2f115ed1a3151f4e6d",
+    "assets/media/apel-ort-005-brackets-autoligables-metalicos.webp": "e5b890445f0ebdbd782278aaa911545141d9d370",
     "assets/media/apel-ort-003-hero-aparatos-rompehabitos-movil.webp": "53a32167f066921ac5544f9d333ac019aea21b9c",
     "assets/media/apel-ort-003-hero-aparatos-rompehabitos.webp": "794c49ac65b1035637ad61be26d6ca0d6c31da06",
     "assets/media/apel-ort-003-aparatos-rompehabitos.webp": "aa8f7db810e7d8e6d18f93ab32c6b2aa753b5dcb",
@@ -301,6 +307,21 @@ async def run():
                                 errors.append(f"{width} wrong habit responsive photo {path}")
                         if await page.locator(".atz-treatment-figure img[src$='apel-ort-003-aparatos-rompehabitos.webp']").count()!=1:
                             errors.append(f"{width} missing habit detail photo {path}")
+                    if path in ["ortodoncia/tratamientos/aparatos/brackets-convencionales/index.html","en/orthodontics/treatments/appliances/conventional-braces/index.html","de/kieferorthopaedie/behandlungen/apparaturen/konventionelle-brackets/index.html"] or path in ["ortodoncia/tratamientos/aparatos/brackets-autoligables/index.html","en/orthodontics/treatments/appliances/self-ligating-braces/index.html","de/kieferorthopaedie/behandlungen/apparaturen/selbstligierende-brackets/index.html"]:
+                        conventional=path in ["ortodoncia/tratamientos/aparatos/brackets-convencionales/index.html","en/orthodontics/treatments/appliances/conventional-braces/index.html","de/kieferorthopaedie/behandlungen/apparaturen/konventionelle-brackets/index.html"]
+                        visual=page.locator(".atz-conventional-visual" if conventional else ".atz-self-ligating-visual")
+                        stem="apel-ort-004-hero-brackets-convencionales-metalicos" if conventional else "apel-ort-005-hero-brackets-autoligables"
+                        detail="apel-ort-004-brackets-convencionales-metalicos.webp" if conventional else "apel-ort-005-brackets-autoligables-metalicos.webp"
+                        if await visual.count()!=1 or await visual.locator("picture source").count()!=1:
+                            errors.append(f"{width} missing metal braces responsive hero {path}")
+                        else:
+                            photo=visual.locator("img")
+                            await photo.evaluate("(i)=>i.decode()")
+                            expected=stem+("-movil.webp" if width<=680 else ".webp")
+                            if not (await photo.evaluate("(i)=>i.currentSrc")).endswith(expected):
+                                errors.append(f"{width} wrong metal braces responsive photo {path}")
+                        if await page.locator(".atz-treatment-figure img[src$='"+detail+"']").count()!=1:
+                            errors.append(f"{width} missing metal braces detail photo {path}")
                     if path in concept_trace:
                         c=page.locator(".atz-concept-article")
                         if await c.count()!=1 or await c.locator("[data-concept-section]").count()!=6 or await c.locator(".atz-treatment-question").count()!=3:
@@ -408,7 +429,7 @@ async def run():
                 await page.goto(URL+catalog)
                 cards=page.locator(".atz-treatment-card > a")
                 if await cards.count()!=8: errors.append(f"{width} incorrect catalog size {catalog}")
-                if await page.locator(".atz-catalog-group").count()!=3 or await page.locator(".atz-catalog-text-card").count()!=1 or await page.locator(".atz-catalog-feature").count()!=2 or await page.locator(".atz-catalog-habit .atz-treatment-card-visual img").count()!=1 or await page.locator(".atz-treatment-card-mark").count()!=0 or await page.locator(".atz-catalog-faq details").count()!=3:
+                if await page.locator(".atz-catalog-group").count()!=3 or await page.locator(".atz-catalog-text-card").count()!=0 or await page.locator(".atz-treatment-card-visual img").count()!=8 or await page.locator(".atz-catalog-feature").count()!=2 or await page.locator(".atz-catalog-habit .atz-treatment-card-visual img").count()!=1 or await page.locator(".atz-treatment-card-mark").count()!=0 or await page.locator(".atz-catalog-faq details").count()!=3:
                     errors.append(f"{width} editorial catalog layout incomplete {catalog}")
                 actions=page.locator(".atz-catalog-v2 .atz-treatment-card-action")
                 if await actions.count()!=8 or not await actions.evaluate_all("""(items)=>items.every(e=>{const s=getComputedStyle(e),p=getComputedStyle(e,"::after");return s.borderRadius==="0px" && s.backgroundColor==="rgba(0, 0, 0, 0)" && s.borderBottomWidth==="1px" && s.textTransform==="uppercase" && p.width==="13px" && p.height==="13px" && !!e.closest("a[href]")})"""):
