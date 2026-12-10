@@ -282,7 +282,7 @@ async def run():
                         if await actions.evaluate_all("(a)=>a.some(e=>!e.matches('.mi-cta[data-atz-cta]')||e.querySelectorAll('.mi-arrow').length!==0||!e.querySelector('.atz-cta-label'))"):
                             errors.append(f"{width} missing arrowless CTA fill {path}")
                     if path in start_trace:
-                        if await page.locator(".atz-start-step").count()!=5 or await page.locator(".atz-start-prep li").count()!=3 or await page.locator(".atz-start-article .atz-treatment-question").count()!=4:
+                        if await page.locator(".atz-start-related").count()!=0 or await page.locator(".atz-start-step").count()!=5 or await page.locator(".atz-start-prep li").count()!=3 or await page.locator(".atz-start-article .atz-treatment-question").count()!=4:
                             errors.append(f"{width} starting treatment content incomplete {path}")
                         hero=page.locator(".atz-start-visual img")
                         if await hero.count()!=1:

@@ -135,3 +135,7 @@ Usuario autoriza enriquecimiento SEO y diseño de la página en tres idiomas. Ci
 
 ## Limpieza de presentación — 10/12/2026
 Se retiran flechas decorativas de CTA, portal y tarjetas; galería usa etiquetas Anterior/Siguiente traducidas. ATZ-MIC-003 mantiene relleno verde, foco y duración. Tarjeta de ayuda con texto multilínea sin recorte y CTA «Agendar cita» (traducciones equivalentes), conservando el destino y teléfono. Se ocultan avisos de revisión y formularios de prueba desactivados de la interfaz, no se activa ningún envío ni se declara validación clínica. Se conservan notas de educación clínica, trazabilidad interna y noindex. Se sincronizan assets y v2; QA actualizado para CTA sin flecha.
+
+
+## Inicio de tratamiento — ajuste de cierre 10/12/2026
+Se elimina el bloque lateral «Sigue informándote» en ES/EN/DE por redundancia con la navegación principal y competencia con el CTA final. Se mantiene la preparación de primera consulta, en flujo natural sin scroll interno ni recortes. Se conservan contenido, FAQ, enlaces de navegación principal, fotos, CTA y teléfono. Se actualiza el generador y la comprobación de ausencia del bloque.
