@@ -526,7 +526,20 @@ if (main && nav) {
       if (conceptHero) file='tratamiento-ortodoncia-apel-hero.webp';
       const startHero = !dental && isPatient && segments.length===2 && ['inicio-tratamiento','starting-treatment','behandlungsbeginn'].includes(slug);
       if (startHero) file='apel-hero-dr-apel-consulta-ortodoncia.webp';
+      const applianceCatalogHero=!dental && isTreatment && segments.length===2 && ['aparatos','appliances','apparaturen'].includes(slug);
+      const removableHero=!dental && isTreatment && segments.length===3 && ['aparatologia-removible','removable-appliances','herausnehmbare-apparaturen'].includes(slug);
+      if(applianceCatalogHero)file='apel-hero-tipos-aparatos-desktop.webp';
+      if(removableHero)file='apel-ort-001-hero-aparatologia-removible.webp';
       const visual = picture(file,original);
+      if(applianceCatalogHero||removableHero){
+        visual.classList.add(applianceCatalogHero?'atz-appliance-catalog-visual':'atz-removable-visual');
+        const img=visual.querySelector('img');
+        img.alt=(applianceCatalogHero?{es:'Modelos de aparatos de ortodoncia, brackets y alineadores',en:'Models of orthodontic appliances, braces and aligners',de:'Modelle kieferorthopädischer Apparaturen, Brackets und Aligner'}:{es:'Dos aparatos de ortodoncia removibles de resina y alambre',en:'Two removable orthodontic appliances made of resin and wire',de:'Zwei herausnehmbare kieferorthopädische Apparaturen aus Kunststoff und Draht'})[lang];
+        const responsive=document.createElement('picture');
+        const source=document.createElement('source');source.media='(max-width:680px)';source.type='image/webp';
+        source.srcset=root+'assets/media/'+(applianceCatalogHero?'apel-hero-tipos-aparatos-movil.webp':'apel-ort-001-aparatologia-removible.webp');
+        responsive.append(source,img);visual.append(responsive);
+      }
       if (startHero) {
         visual.classList.add('atz-start-visual');
         visual.querySelector('img').alt=({es:'Dr. André Apel en consulta con un modelo dental',en:'Dr. André Apel in consultation with a dental model',de:'Dr. André Apel im Beratungsraum mit einem Zahnmodell'})[lang] || '';

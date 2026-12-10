@@ -159,3 +159,11 @@ Referencia visual aportada por usuario: composición de PES con titular separado
 
 ## Catálogo — composición editorial aprobada 10/12/2026
 Se implementa la referencia visual aprobada: primera línea más pequeña y ligera, segunda línea dominante en peso 800 y verde oficial #C0D72B con punto final; divisor vertical verde fino en escritorio; tres accesos con iconos lineales propios en una fila independiente a todo el ancho, apilados en móvil. Se conservan los párrafos, rutas, trazas y tarjetas. El verde lima en blanco se mantiene por petición explícita como decisión visual (contraste bajo); no se aplica a texto descriptivo. Se sincronizan assets/v2 y QA.
+
+
+## Fotografías de catálogo y aparatología removible — 10/12/2026
+Se incorporan cuatro WebP aportados por usuario desde Drive, sin modificar sus bytes. Catálogo: hero horizontal y vertical según viewport. Removible: hero panorámico en escritorio; imagen de detalle en móvil (encuadre completo) y figura interior; se actualiza también la tarjeta de catálogo para coherencia visual. Se mantienen los archivos históricos, textos y dimensiones del hero. Alt ES/EN/DE, picture responsive, QA de origen y blob. No se presentan las ilustraciones como resultados clínicos ni se atribuyen marcas.
+- assets/media/apel-hero-tipos-aparatos-desktop.webp · 009f70dbb174eb332c45ef4cc4701eb17d40a329
+- assets/media/apel-hero-tipos-aparatos-movil.webp · 420e70c4f29fd2a81f500d2c4204dcb48458ee16
+- assets/media/apel-ort-001-hero-aparatologia-removible.webp · f7045fa9bc8763c567908cc9dc7c3c4eb8ed5490
+- assets/media/apel-ort-001-aparatologia-removible.webp · 4e507dfb4ff69875c9e9ffdfe6846ba38ac0fba2

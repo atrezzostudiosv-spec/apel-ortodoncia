@@ -370,5 +370,15 @@ const root=process.argv[2];if(!root)throw Error('Pass generated site root');
 const paths=["ortodoncia/tratamientos/aparatos/index.html","en/orthodontics/treatments/appliances/index.html","de/kieferorthopaedie/behandlungen/apparaturen/index.html","ortodoncia/tratamientos/alineadores/index.html","en/orthodontics/treatments/aligners/index.html","de/kieferorthopaedie/behandlungen/aligner/index.html"];
 const inputs=Object.fromEntries(paths.map(p=>[p,fs.readFileSync(path.join(root,p),'utf8')]));
 const editorial=JSON.parse(fs.readFileSync(new URL('./clinical-editorial.json',import.meta.url),'utf8'));
+function applyApplianceMedia(html,path){
+ const isCatalog=/\/(?:aparatos|appliances|apparaturen)\/index\.html$/.test(path),isRemovable=/\/(?:aparatologia-removible|removable-appliances|herausnehmbare-apparaturen)\/index\.html$/.test(path);
+ if(!isCatalog&&!isRemovable)return html;
+ const old=html.match(/<div class="treatment-cover"(?: data-hero-image="[^"]+")?>/);if(!old)throw Error("Missing appliance cover "+path);
+ const hero=isCatalog?"apel-hero-tipos-aparatos-desktop.webp":"apel-ort-001-hero-aparatologia-removible.webp";
+ const mobile=isCatalog?"apel-hero-tipos-aparatos-movil.webp":"apel-ort-001-aparatologia-removible.webp";
+ let s=html.replace(old[0],'<div class="treatment-cover" data-hero-image="'+hero+'" data-hero-mobile="'+mobile+'">');
+ s=s.replace(/(<img src="\/apel-ortodoncia\/assets\/media\/)recovered-appliances-removable\.webp("[^>]*?)width="840" height="370"/g,'$1apel-ort-001-aparatologia-removible.webp$2width="1600" height="800"');
+ return s;
+}
 const {redesignCatalog,catalogEditorial}=await import("./enrich-appliance-catalog.mjs");
-for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,i<0?html:redesignCatalog(html,catalogEditorial[i]));}
+for(const [p,html] of Object.entries(enrich(expand(inputs,data),editorial).pages)){const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});const i=paths.slice(0,3).indexOf(p);fs.writeFileSync(f,applyApplianceMedia(i<0?html:redesignCatalog(html,catalogEditorial[i]),p));}

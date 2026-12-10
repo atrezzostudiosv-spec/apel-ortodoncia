@@ -1014,3 +1014,13 @@ html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2
  body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(2.7rem,11vw,3.8rem)}
  html[lang=de] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2,html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2{font-size:clamp(2.1rem,8vw,3rem)}
 }
+
+/* User-supplied appliance photography. Keep existing hero dimensions and gradient. */
+.atz-hero-visual picture{display:block;width:100%;height:100%}
+.atz-clinic-hero .atz-appliance-catalog-visual img{object-position:center 55%}
+.atz-clinic-hero .atz-removable-visual img{object-position:90% 50%}
+@media(max-width:680px){
+ .atz-clinic-hero .atz-appliance-catalog-visual img{object-position:center 50%}
+ .atz-clinic-hero .atz-removable-visual{background:#e8e7e5}
+ .atz-clinic-hero .atz-removable-visual img{object-fit:contain;object-position:center 36%}
+}

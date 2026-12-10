@@ -128,6 +128,10 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-hero-tipos-aparatos-desktop.webp": "009f70dbb174eb332c45ef4cc4701eb17d40a329",
+    "assets/media/apel-hero-tipos-aparatos-movil.webp": "420e70c4f29fd2a81f500d2c4204dcb48458ee16",
+    "assets/media/apel-ort-001-hero-aparatologia-removible.webp": "f7045fa9bc8763c567908cc9dc7c3c4eb8ed5490",
+    "assets/media/apel-ort-001-aparatologia-removible.webp": "4e507dfb4ff69875c9e9ffdfe6846ba38ac0fba2",
     "assets/media/apel-hero-dr-apel-consulta-ortodoncia.webp": "8666b122f61fa3e690bc0d4381381f8616eacd18",
     "assets/media/tratamiento-ortodoncia-apel-hero.webp": "b249b0eb592202c86a63da6d6484dad6495b1dae",
     "assets/media/apel-010-ortodoncia-planificacion-digital-mordida.webp": "e82d6921632919ee78daf869da61ebc3249915bb",
@@ -248,6 +252,19 @@ async def run():
                             errors.append(f"{width} review noindex missing {path}")
                     if await page.locator(".carewell-breadcrumb").count():
                         errors.append(f"{width} breadcrumb still present {path}")
+                    if path in ["ortodoncia/tratamientos/aparatos/index.html","en/orthodontics/treatments/appliances/index.html","de/kieferorthopaedie/behandlungen/apparaturen/index.html"] or path in ["ortodoncia/tratamientos/aparatos/aparatologia-removible/index.html","en/orthodontics/treatments/appliances/removable-appliances/index.html","de/kieferorthopaedie/behandlungen/apparaturen/herausnehmbare-apparaturen/index.html"]:
+                        is_catalog=path in ["ortodoncia/tratamientos/aparatos/index.html","en/orthodontics/treatments/appliances/index.html","de/kieferorthopaedie/behandlungen/apparaturen/index.html"]
+                        visual=page.locator(".atz-appliance-catalog-visual" if is_catalog else ".atz-removable-visual")
+                        if await visual.count()!=1 or await visual.locator("picture source").count()!=1:
+                            errors.append(f"{width} missing responsive appliance hero {path}")
+                        else:
+                            photo=visual.locator("img")
+                            await photo.evaluate("(i)=>i.decode()")
+                            expected=("apel-hero-tipos-aparatos-movil.webp" if width<=680 else "apel-hero-tipos-aparatos-desktop.webp") if is_catalog else ("apel-ort-001-aparatologia-removible.webp" if width<=680 else "apel-ort-001-hero-aparatologia-removible.webp")
+                            if not (await photo.evaluate("(i)=>i.currentSrc")).endswith(expected):
+                                errors.append(f"{width} wrong responsive appliance image {path}")
+                        if not is_catalog and await page.locator(".atz-treatment-figure img[src$='apel-ort-001-aparatologia-removible.webp']").count()!=1:
+                            errors.append(f"{width} missing removable detail image {path}")
                     if path in concept_trace:
                         c=page.locator(".atz-concept-article")
                         if await c.count()!=1 or await c.locator("[data-concept-section]").count()!=6 or await c.locator(".atz-treatment-question").count()!=3:
