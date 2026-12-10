@@ -92,6 +92,12 @@ for path,traces in complementary_trace.items():
     original = Parse(subprocess.check_output(["git","show",f"{complementary['historicalCommit']}:{path}"],text=True))
     if collections.Counter(original.blocks)!=collections.Counter(traces) or parsed[path].blocks:
         errors.append(f"Complementary archive trace mismatch: {path}")
+six = json.loads((ROOT / "v2/six-editorial.json").read_text(encoding="utf-8"))
+six_trace = six["archiveTrace"]
+for path,traces in six_trace.items():
+    original = Parse(subprocess.check_output(["git","show",f"{six['historicalCommit']}:{path}"],text=True))
+    if collections.Counter(original.blocks)!=collections.Counter(traces) or parsed[path].blocks:
+        errors.append(f"Six editorial archive trace mismatch: {path}")
 restructured = set()
 for catalog, aligner in catalog_groups:
     group = [p for p in pages if p.startswith(catalog) or p==aligner]
@@ -111,7 +117,7 @@ for path, doc in parsed.items():
         old = doc
     else:
         old = Parse(subprocess.check_output(["git","show",f"{BASE}:{dental_aliases.get(path,path)}"],text=True))
-        if collections.Counter(doc.blocks + concept_trace.get(path, []) + start_trace.get(path, []) + complementary_trace.get(path, [])) != collections.Counter(old.blocks):
+        if collections.Counter(doc.blocks + concept_trace.get(path, []) + start_trace.get(path, []) + complementary_trace.get(path, []) + six_trace.get(path, [])) != collections.Counter(old.blocks):
             errors.append(f"Content trace changed: {path}")
     if sorted(doc.alternates) != ["de","en","es"]:
         errors.append(f"Hreflang: {path}")
@@ -134,6 +140,8 @@ for path, doc in parsed.items():
             errors.append(f"Unexpected active form: {path}")
 
 approved_images = {
+    "assets/media/apel-hero-doctores-apel.webp": "4bb2690a39e2ef870db6459284b876f2d3edb92e",
+    "assets/media/apel-doctores-apel.webp": "5ce5dc753591504d84fa0a33a8c22d60860c32d2",
     "assets/media/apel-com-003-hero-apnea-sueno-ronquido-movil.webp": "c5214dc5c0d49ddd50f0add4d6eb920aee9cc605",
     "assets/media/apel-com-003-apnea-sueno-ronquido.webp": "2885b94eaef32b3de94a5464d573db6351da0157",
     "assets/media/apel-com-002-hero-piercings-dentales-movil.webp": "f9b3d47045c70c3754e9eba1d3d0869f931f3218",
@@ -358,6 +366,31 @@ async def run():
                                 errors.append(f"{width} wrong remaining treatment responsive image {path}")
                         if await page.locator(".atz-treatment-figure img[src$='"+detail+"']").count()!=1:
                             errors.append(f"{width} missing remaining treatment detail {path}")
+                    if path in six_trace:
+                        six_body=page.locator(".atz-six")
+                        if await six_body.count()!=1 or await six_body.locator(".atz-six-intro").count()!=1 or await six_body.locator(".atz-six-cta .button").count()!=1:
+                            errors.append(f"{width} missing six-page editorial layout {path}")
+                        else:
+                            key=await six_body.get_attribute("data-six-page")
+                            expected={"interdisciplinary":9,"doctors":3,"sos":7,"features":6,"philosophy":5,"facilities":8}[key]
+                            if await six_body.locator(".atz-six-item").count()!=expected:
+                                errors.append(f"{width} incomplete editorial content {path}")
+                            if await six_body.locator(".atz-six-urgent").count()!=(1 if key=="sos" else 0):
+                                errors.append(f"{width} SOS urgency information {path}")
+                            if key=="sos" and await six_body.locator(".atz-six-jumps a").count()!=6:
+                                errors.append(f"{width} SOS quick navigation {path}")
+                            if key=="doctors" and await six_body.locator(".atz-six-group-0 .atz-six-access").count()!=2:
+                                errors.append(f"{width} doctor profile links {path}")
+                            hero_img=page.locator(".atz-clinic-hero .atz-hero-visual img")
+                            await hero_img.evaluate("(i)=>i.decode()")
+                            expected_photo=await six_body.get_attribute("data-six-mobile") if width<=680 else None
+                            expected_photo=expected_photo or await six_body.get_attribute("data-six-hero")
+                            if not (await hero_img.evaluate("(i)=>i.currentSrc")).endswith(expected_photo):
+                                errors.append(f"{width} wrong six-page hero image {path}")
+                            for photo in await six_body.locator(".atz-six-photo img").all():
+                                await photo.evaluate("(i)=>i.decode()")
+                        if await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":
+                            errors.append(f"{width} six-page preview protection missing {path}")
                     if path in complementary_trace:
                         comp=page.locator(".atz-complementary")
                         if await comp.locator(".atz-complementary-group").count()!=3 or await comp.locator(".atz-complementary-card").count()!=5 or await comp.locator(".atz-complementary-access").count()!=5:
@@ -500,7 +533,7 @@ async def run():
                         stream=io.BytesIO()
                         im.save(stream,format="JPEG",quality=42,optimize=True)
                         print("APEL_VISUAL "+str(width)+"-"+path.replace("/","_")+" "+base64.b64encode(stream.getvalue()).decode(),flush=True)
-                    if path in samples or path in start_trace and path.startswith("ortodoncia/") or path in restructured and path.startswith("ortodoncia/"):
+                    if path in samples or path in six_trace and path.startswith("ortodoncia/") or path in start_trace and path.startswith("ortodoncia/") or path in restructured and path.startswith("ortodoncia/"):
                         await page.screenshot(path=str(OUT / (str(width)+"-"+path.replace("/","_")+".png")),full_page=True,animations="disabled",timeout=20000)
                 except Exception as exc:
                     errors.append(f"{width} {path}: {exc}")

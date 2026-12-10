@@ -1299,3 +1299,92 @@ body:has(.unit-header) .atz-complementary-copy h3{font-size:clamp(1.25rem,1.9vw,
 @media(max-width:680px){
  .atz-clinic-hero .atz-complementary-visual img{object-position:center 45%}
 }
+
+/* APEL — six editorial pages, each with a distinct information architecture. */
+.atz-six{--six-space:clamp(2.6rem,6vw,5.25rem)}
+.atz-six-title>span{display:block;color:var(--apel-green-primary);font-weight:600}
+.atz-clinic-hero .atz-hero-copy h1.atz-six-title{font-size:clamp(2.2rem,4vw,4.2rem);line-height:1.08;max-width:18ch;text-wrap:initial}
+.atz-six-hero--doctors .atz-hero-visual img{object-position:85% center}
+.atz-six-hero--philosophy .atz-hero-visual img{object-position:70% 22%}
+.atz-six-legacy{display:block;height:0}
+.atz-six-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(1.7rem,4vw,4.5rem);margin-bottom:var(--six-space)}
+.atz-six-intro>p{font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.85;border-inline-start:1px solid var(--apel-green-primary);padding-inline-start:clamp(1.3rem,3vw,2.7rem);margin:0}
+.atz-six-kicker{display:flex;align-items:center;gap:.75rem;color:var(--brown);font-size:.8rem;font-weight:600;letter-spacing:.13em;margin:0 0 1.15rem}
+.atz-six-kicker::before{content:"";width:28px;height:2px;background:var(--apel-green-primary);flex:none}
+body:has(.unit-header) .atz-six-intro h2{font-size:clamp(2.6rem,4.7vw,4.5rem);line-height:1.08;font-weight:300;letter-spacing:-.04em;margin:0}
+.atz-six-intro h2>span{display:block}
+.atz-six-intro h2>span:first-child{font-size:.72em}
+.atz-six-intro .atz-six-accent{color:#59670b;font-weight:700}
+.atz-six-intro h2::after{content:"";display:block;width:70px;height:2px;background:var(--apel-green-primary);margin-top:1.3rem}
+.atz-six-group{margin-bottom:var(--six-space);border-top:1px solid var(--line);padding-top:clamp(1.5rem,3vw,2.4rem)}
+.atz-six-group-heading{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start;gap:1.1rem;margin-bottom:clamp(1.25rem,3vw,2rem)}
+.atz-six-group-heading>span{font-size:.86rem;color:var(--brown);border-top:2px solid var(--apel-green-primary);padding-top:.55rem;width:34px}
+body:has(.unit-header) .atz-six-group-heading h2{font-size:clamp(1.65rem,2.75vw,2.5rem);line-height:1.2;font-weight:500;letter-spacing:-.025em;margin:0}
+.atz-six-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,2.2rem);align-items:stretch}
+.atz-six-item{min-width:0;display:grid;align-content:start;border-bottom:1px solid var(--line);padding:1.3rem 0;scroll-margin-top:calc(var(--atz-context-header) + 32px)}
+.atz-six-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.atz-six-number{font-size:.75rem;letter-spacing:.11em;color:#59670b;margin-bottom:.6rem;font-weight:600}
+body:has(.unit-header) .atz-six-copy h3{font-size:clamp(1.25rem,1.9vw,1.65rem);font-weight:600;line-height:1.25;letter-spacing:-.02em;margin:0 0 .65rem}
+.atz-six-copy p{color:var(--muted);font-size:1rem;line-height:1.75;margin:0 0 .7rem}
+.atz-six-copy p:last-child{margin-bottom:0}
+.atz-six-photo{margin:0;overflow:hidden;border-radius:14px;min-width:0;background:var(--cw-pale)}
+.atz-six-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.atz-six-access{display:flex;align-items:center;justify-content:space-between;gap:.75rem;align-self:stretch;min-height:44px;padding:.65rem 0;border-bottom:1px solid var(--apel-green-secondary);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ink);text-decoration:none}
+.atz-six-access::after{content:"";width:13px;height:13px;flex:0 0 13px;background:linear-gradient(#59670b,#59670b) center/100% 1px no-repeat,linear-gradient(#59670b,#59670b) center/1px 100% no-repeat;transition:transform .25s ease}
+.atz-six-access:hover,.atz-six-access:focus-visible{color:#59670b;border-bottom-color:var(--brown);text-decoration:none}
+.atz-six-access:hover::after{transform:rotate(90deg)}
+.atz-six-related{margin-bottom:var(--six-space);border-top:1px solid var(--line);padding-top:1.5rem}
+.atz-six-related h2{font-size:1.35rem;font-weight:500}
+.atz-six-related>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.atz-six-cta,.atz-six-urgent{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:var(--cw-pale);border-radius:14px;padding:clamp(1.4rem,3vw,2.8rem)}
+.atz-six-cta h2,.atz-six-urgent h2{margin:0 0 .55rem;font-weight:600}
+.atz-six-cta p,.atz-six-urgent p{margin:0 0 .5rem;line-height:1.7}
+.atz-six-cta .button,.atz-six-urgent .button{flex:none}
+.atz-six--interdisciplinary .atz-six-group-0 .atz-six-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.atz-six--interdisciplinary .atz-six-group-1 .atz-six-grid,.atz-six--doctors .atz-six-group-1 .atz-six-grid{grid-template-columns:1fr}
+.atz-six--interdisciplinary .atz-six-group-1 .atz-six-item,.atz-six--doctors .atz-six-group-1 .atz-six-item{border:0;background:var(--cw-pale);border-radius:14px;padding:clamp(1.3rem,3vw,2.4rem)}
+.atz-six--doctors .atz-six-group-0 .atz-six-item{border:0;padding:0;grid-template-rows:auto 1fr;gap:1.3rem}
+.atz-six--doctors .atz-six-group-0 .atz-six-photo{aspect-ratio:4/3}
+.atz-six--doctors .atz-six-group-0 .atz-six-photo img{object-position:center 35%}
+.atz-six--doctors .atz-six-number{display:none}
+.atz-six--doctors .atz-six-role{color:#59670b;font-size:.85rem;font-weight:600}
+.atz-six--doctors .atz-six-access{margin-top:auto}
+.atz-six--features .atz-six-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.atz-six--features .atz-six-item{border:0;border-radius:14px;background:var(--cw-pale);padding:clamp(1.2rem,2.4vw,2rem)}
+.atz-six--philosophy .atz-six-grid{grid-template-columns:1fr;gap:0}
+.atz-six--philosophy .atz-six-copy{display:grid;grid-template-columns:55px minmax(0,.72fr) minmax(0,1.28fr);gap:1.5rem;align-items:start}
+.atz-six--philosophy .atz-six-copy p,.atz-six--philosophy .atz-six-copy h3{margin:0}
+.atz-six--philosophy .atz-six-item{padding:clamp(1.4rem,3vw,2.4rem) 0}
+.atz-six--facilities .atz-six-group-0 .atz-six-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.atz-six--facilities .atz-six-group-0 .atz-six-item{padding:0 0 1.2rem;gap:1rem}
+.atz-six--facilities .atz-six-group-0 .atz-six-photo{aspect-ratio:4/3}
+.atz-six--facilities .atz-six-group-0 .atz-six-number{display:none}
+.atz-six-urgent{border-left:3px solid var(--brown);margin-bottom:1.5rem;background:#f7f5eb}
+.atz-six-urgent h2{color:var(--brown)}
+.atz-six-jumps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:var(--six-space)}
+.atz-six-jumps a{display:flex;align-items:center;padding:.7rem 1rem;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--brown);font-size:.9rem;text-decoration:none}
+.atz-six-jumps a:hover{background:var(--cw-pale)}
+.atz-six--sos .atz-six-grid{grid-template-columns:1fr;gap:0}
+.atz-six--sos .atz-six-item.has-photo{grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:1.6rem;align-items:center}
+.atz-six--sos .atz-six-item.has-photo .atz-six-photo{grid-column:2;grid-row:1;aspect-ratio:840/370}
+.atz-six--sos .atz-six-item.has-photo .atz-six-copy{grid-column:1;grid-row:1}
+.atz-six--sos .atz-six-photo img{object-fit:contain}
+.atz-six--sos .atz-six-item{padding:1.5rem 0}
+@media(max-width:1050px){.atz-six--interdisciplinary .atz-six-group-0 .atz-six-grid,.atz-six--features .atz-six-grid,.atz-six--facilities .atz-six-group-0 .atz-six-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.atz-six-intro{grid-template-columns:1fr;gap:1.6rem}.atz-six-intro>p{border:0;padding:0}.atz-six-jumps{grid-template-columns:repeat(2,minmax(0,1fr))}.atz-six-cta,.atz-six-urgent{flex-direction:column;align-items:flex-start}.atz-six--philosophy .atz-six-copy{grid-template-columns:36px minmax(0,1fr);gap:.8rem}.atz-six--philosophy .atz-six-copy p{grid-column:2}.atz-six-group-heading{grid-template-columns:34px minmax(0,1fr);gap:.8rem}}
+@media(max-width:680px){
+ .atz-clinic-hero .atz-hero-copy h1.atz-six-title{font-size:clamp(1.85rem,7.2vw,2.75rem);max-width:none}
+ .atz-six-title>span{color:#59670b}
+ .atz-six-hero--doctors{--atz-mobile-photo:clamp(325px,104vw,450px)}
+ .atz-six-hero--doctors .atz-hero-visual img{object-position:50% 20%}
+ .atz-six-hero--philosophy .atz-hero-visual img{object-position:65% 25%}
+ body:has(.unit-header) .atz-six-intro h2{font-size:clamp(2.3rem,9vw,3.25rem)}
+ .atz-six-grid,.atz-six--interdisciplinary .atz-six-group-0 .atz-six-grid,.atz-six--features .atz-six-grid,.atz-six--facilities .atz-six-group-0 .atz-six-grid,.atz-six-related>div,.atz-six-jumps{grid-template-columns:1fr;gap:1.1rem}
+ .atz-six--sos .atz-six-item.has-photo{grid-template-columns:1fr;gap:1rem}.atz-six--sos .atz-six-item.has-photo .atz-six-photo,.atz-six--sos .atz-six-item.has-photo .atz-six-copy{grid-column:1;grid-row:auto}
+ .atz-six--sos .atz-six-item.has-photo .atz-six-photo{max-width:280px;width:100%}
+ .atz-six p:not(.atz-six-kicker):not(.atz-six-role){text-align:justify;hyphens:auto}
+ .atz-six-kicker,.atz-six-role{text-align:start!important}
+ .atz-six-cta .button,.atz-six-urgent .button{max-width:100%;white-space:normal}
+ .atz-six-group-heading h2{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){.atz-six-access::after{transition:none}.atz-six-access:hover::after{transform:none}}

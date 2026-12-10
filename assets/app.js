@@ -550,7 +550,18 @@ if (main && nav) {
       if(removableHero)file='apel-ort-001-hero-aparatologia-removible.webp';
       const complementaryHero=!dental && !!main.querySelector(".atz-complementary");
       if(complementaryHero)file='apel-com-001-hero-blanqueamiento-dental.webp';
+      const sixPage=main.querySelector('[data-six-page]');
+      if(sixPage){file=sixPage.dataset.sixHero;original=null;}
       const visual = picture(file,original);
+      if(sixPage){
+        hero.classList.add('atz-six-hero--'+sixPage.dataset.sixPage);
+        const img=visual.querySelector('img');img.alt=sixPage.dataset.sixHeroAlt||'';
+        if(sixPage.dataset.sixMobile){
+          const responsive=document.createElement('picture'),source=document.createElement('source');
+          source.media='(max-width:680px)';source.type='image/webp';source.srcset=root+'assets/media/'+sixPage.dataset.sixMobile;
+          responsive.append(source,img);visual.append(responsive);
+        }
+      }
       if(complementaryHero){
         visual.classList.add('atz-complementary-visual');
         const img=visual.querySelector('img');

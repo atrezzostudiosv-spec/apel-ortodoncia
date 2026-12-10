@@ -1,0 +1,998 @@
+{
+  "historicalCommit": "cedb0a5b33955c11dce36853032100bfa9c31356",
+  "archiveTrace": {
+    "ortodoncia/tratamientos/interdisciplinarios/index.html": [
+      "ortodoncia/tratamientos-interdisciplinarios#0021",
+      "ortodoncia/tratamientos-interdisciplinarios#0024",
+      "ortodoncia/tratamientos-interdisciplinarios#0025",
+      "ortodoncia/tratamientos-interdisciplinarios#0026",
+      "ortodoncia/tratamientos-interdisciplinarios#0027",
+      "ortodoncia/tratamientos-interdisciplinarios#0028",
+      "ortodoncia/tratamientos-interdisciplinarios#0029",
+      "ortodoncia/tratamientos-interdisciplinarios#0030",
+      "ortodoncia/tratamientos-interdisciplinarios#0031",
+      "ortodoncia/tratamientos-interdisciplinarios#0032",
+      "ortodoncia/tratamientos-interdisciplinarios#0033",
+      "ortodoncia/tratamientos-interdisciplinarios#0034",
+      "ortodoncia/tratamientos-interdisciplinarios#0035",
+      "ortodoncia/tratamientos-interdisciplinarios#0036",
+      "ortodoncia/tratamientos-interdisciplinarios#0037",
+      "ortodoncia/tratamientos-interdisciplinarios#0038",
+      "ortodoncia/tratamientos-interdisciplinarios#0039",
+      "ortodoncia/tratamientos-interdisciplinarios#0040",
+      "ortodoncia/tratamientos-interdisciplinarios#0041",
+      "ortodoncia/tratamientos-interdisciplinarios#0042",
+      "ortodoncia/tratamientos-interdisciplinarios#0043"
+    ],
+    "en/orthodontics/treatments/interdisciplinary/index.html": [
+      "ortodoncia/tratamientos-interdisciplinarios#0021",
+      "ortodoncia/tratamientos-interdisciplinarios#0024",
+      "ortodoncia/tratamientos-interdisciplinarios#0025",
+      "ortodoncia/tratamientos-interdisciplinarios#0026",
+      "ortodoncia/tratamientos-interdisciplinarios#0027",
+      "ortodoncia/tratamientos-interdisciplinarios#0028",
+      "ortodoncia/tratamientos-interdisciplinarios#0029",
+      "ortodoncia/tratamientos-interdisciplinarios#0030",
+      "ortodoncia/tratamientos-interdisciplinarios#0031",
+      "ortodoncia/tratamientos-interdisciplinarios#0032",
+      "ortodoncia/tratamientos-interdisciplinarios#0033",
+      "ortodoncia/tratamientos-interdisciplinarios#0034",
+      "ortodoncia/tratamientos-interdisciplinarios#0035",
+      "ortodoncia/tratamientos-interdisciplinarios#0036",
+      "ortodoncia/tratamientos-interdisciplinarios#0037",
+      "ortodoncia/tratamientos-interdisciplinarios#0038",
+      "ortodoncia/tratamientos-interdisciplinarios#0039",
+      "ortodoncia/tratamientos-interdisciplinarios#0040",
+      "ortodoncia/tratamientos-interdisciplinarios#0041",
+      "ortodoncia/tratamientos-interdisciplinarios#0042",
+      "ortodoncia/tratamientos-interdisciplinarios#0043"
+    ],
+    "de/kieferorthopaedie/behandlungen/interdisziplinaer/index.html": [
+      "ortodoncia/tratamientos-interdisciplinarios#0021",
+      "ortodoncia/tratamientos-interdisciplinarios#0024",
+      "ortodoncia/tratamientos-interdisciplinarios#0025",
+      "ortodoncia/tratamientos-interdisciplinarios#0026",
+      "ortodoncia/tratamientos-interdisciplinarios#0027",
+      "ortodoncia/tratamientos-interdisciplinarios#0028",
+      "ortodoncia/tratamientos-interdisciplinarios#0029",
+      "ortodoncia/tratamientos-interdisciplinarios#0030",
+      "ortodoncia/tratamientos-interdisciplinarios#0031",
+      "ortodoncia/tratamientos-interdisciplinarios#0032",
+      "ortodoncia/tratamientos-interdisciplinarios#0033",
+      "ortodoncia/tratamientos-interdisciplinarios#0034",
+      "ortodoncia/tratamientos-interdisciplinarios#0035",
+      "ortodoncia/tratamientos-interdisciplinarios#0036",
+      "ortodoncia/tratamientos-interdisciplinarios#0037",
+      "ortodoncia/tratamientos-interdisciplinarios#0038",
+      "ortodoncia/tratamientos-interdisciplinarios#0039",
+      "ortodoncia/tratamientos-interdisciplinarios#0040",
+      "ortodoncia/tratamientos-interdisciplinarios#0041",
+      "ortodoncia/tratamientos-interdisciplinarios#0042",
+      "ortodoncia/tratamientos-interdisciplinarios#0043"
+    ],
+    "ortodoncia/doctores-apel/index.html": [
+      "ortodoncia/doctores-apel#0021",
+      "ortodoncia/doctores-apel#0024",
+      "ortodoncia/doctores-apel#0025",
+      "ortodoncia/doctores-apel#0026",
+      "ortodoncia/doctores-apel#0027",
+      "ortodoncia/doctores-apel#0028",
+      "ortodoncia/doctores-apel#0029",
+      "ortodoncia/doctores-apel#0030",
+      "ortodoncia/doctores-apel#0031 ortodoncia/doctores-apel#0032",
+      "ortodoncia/doctores-apel#0033",
+      "ortodoncia/doctores-apel#0034 ortodoncia/doctores-apel#0035 ortodoncia/doctores-apel#0036",
+      "ortodoncia/doctores-apel#0037",
+      "ortodoncia/doctores-apel#0038",
+      "ortodoncia/doctores-apel#0039",
+      "ortodoncia/doctores-apel#0040",
+      "ortodoncia/doctores-apel#0041 ortodoncia/doctores-apel#0042",
+      "ortodoncia/doctores-apel#0043",
+      "ortodoncia/doctores-apel#0044",
+      "ortodoncia/doctores-apel#0045",
+      "ortodoncia/doctores-apel#0046",
+      "ortodoncia/doctores-apel#0047",
+      "ortodoncia/doctores-apel#0048",
+      "ortodoncia/doctores-apel#0049",
+      "ortodoncia/doctores-apel#0050 ortodoncia/doctores-apel#0051",
+      "ortodoncia/doctores-apel#0052",
+      "ortodoncia/doctores-apel#0053",
+      "ortodoncia/doctores-apel#0054",
+      "ortodoncia/doctores-apel#0055"
+    ],
+    "en/orthodontics/apel-doctors/index.html": [
+      "ortodoncia/doctores-apel#0021",
+      "ortodoncia/doctores-apel#0024",
+      "ortodoncia/doctores-apel#0025",
+      "ortodoncia/doctores-apel#0026",
+      "ortodoncia/doctores-apel#0027",
+      "ortodoncia/doctores-apel#0028",
+      "ortodoncia/doctores-apel#0029",
+      "ortodoncia/doctores-apel#0030",
+      "ortodoncia/doctores-apel#0031 ortodoncia/doctores-apel#0032",
+      "ortodoncia/doctores-apel#0033",
+      "ortodoncia/doctores-apel#0034 ortodoncia/doctores-apel#0035 ortodoncia/doctores-apel#0036",
+      "ortodoncia/doctores-apel#0037",
+      "ortodoncia/doctores-apel#0038",
+      "ortodoncia/doctores-apel#0039",
+      "ortodoncia/doctores-apel#0040",
+      "ortodoncia/doctores-apel#0041 ortodoncia/doctores-apel#0042",
+      "ortodoncia/doctores-apel#0043",
+      "ortodoncia/doctores-apel#0044",
+      "ortodoncia/doctores-apel#0045",
+      "ortodoncia/doctores-apel#0046",
+      "ortodoncia/doctores-apel#0047",
+      "ortodoncia/doctores-apel#0048",
+      "ortodoncia/doctores-apel#0049",
+      "ortodoncia/doctores-apel#0050 ortodoncia/doctores-apel#0051",
+      "ortodoncia/doctores-apel#0052",
+      "ortodoncia/doctores-apel#0053",
+      "ortodoncia/doctores-apel#0054",
+      "ortodoncia/doctores-apel#0055"
+    ],
+    "de/kieferorthopaedie/apel-aerzte/index.html": [
+      "ortodoncia/doctores-apel#0021",
+      "ortodoncia/doctores-apel#0024",
+      "ortodoncia/doctores-apel#0025",
+      "ortodoncia/doctores-apel#0026",
+      "ortodoncia/doctores-apel#0027",
+      "ortodoncia/doctores-apel#0028",
+      "ortodoncia/doctores-apel#0029",
+      "ortodoncia/doctores-apel#0030",
+      "ortodoncia/doctores-apel#0031 ortodoncia/doctores-apel#0032",
+      "ortodoncia/doctores-apel#0033",
+      "ortodoncia/doctores-apel#0034 ortodoncia/doctores-apel#0035 ortodoncia/doctores-apel#0036",
+      "ortodoncia/doctores-apel#0037",
+      "ortodoncia/doctores-apel#0038",
+      "ortodoncia/doctores-apel#0039",
+      "ortodoncia/doctores-apel#0040",
+      "ortodoncia/doctores-apel#0041 ortodoncia/doctores-apel#0042",
+      "ortodoncia/doctores-apel#0043",
+      "ortodoncia/doctores-apel#0044",
+      "ortodoncia/doctores-apel#0045",
+      "ortodoncia/doctores-apel#0046",
+      "ortodoncia/doctores-apel#0047",
+      "ortodoncia/doctores-apel#0048",
+      "ortodoncia/doctores-apel#0049",
+      "ortodoncia/doctores-apel#0050 ortodoncia/doctores-apel#0051",
+      "ortodoncia/doctores-apel#0052",
+      "ortodoncia/doctores-apel#0053",
+      "ortodoncia/doctores-apel#0054",
+      "ortodoncia/doctores-apel#0055"
+    ],
+    "ortodoncia/pacientes/sos/index.html": [
+      "ortodoncia/sos#0021",
+      "ortodoncia/sos#0024",
+      "ortodoncia/sos#0025",
+      "ortodoncia/sos#0026",
+      "ortodoncia/sos#0027 ortodoncia/sos#0028",
+      "ortodoncia/sos#0029",
+      "ortodoncia/sos#0030 ortodoncia/sos#0031",
+      "ortodoncia/sos#0032",
+      "ortodoncia/sos#0033 ortodoncia/sos#0034",
+      "ortodoncia/sos#0035",
+      "ortodoncia/sos#0036 ortodoncia/sos#0037",
+      "ortodoncia/sos#0038",
+      "ortodoncia/sos#0039",
+      "ortodoncia/sos#0040",
+      "ortodoncia/sos#0041",
+      "ortodoncia/sos#0042",
+      "ortodoncia/sos#0043 ortodoncia/sos#0044"
+    ],
+    "en/orthodontics/patients/sos/index.html": [
+      "ortodoncia/sos#0021",
+      "ortodoncia/sos#0024",
+      "ortodoncia/sos#0025",
+      "ortodoncia/sos#0026",
+      "ortodoncia/sos#0027 ortodoncia/sos#0028",
+      "ortodoncia/sos#0029",
+      "ortodoncia/sos#0030 ortodoncia/sos#0031",
+      "ortodoncia/sos#0032",
+      "ortodoncia/sos#0033 ortodoncia/sos#0034",
+      "ortodoncia/sos#0035",
+      "ortodoncia/sos#0036 ortodoncia/sos#0037",
+      "ortodoncia/sos#0038",
+      "ortodoncia/sos#0039",
+      "ortodoncia/sos#0040",
+      "ortodoncia/sos#0041",
+      "ortodoncia/sos#0042",
+      "ortodoncia/sos#0043 ortodoncia/sos#0044"
+    ],
+    "de/kieferorthopaedie/patienten/sos/index.html": [
+      "ortodoncia/sos#0021",
+      "ortodoncia/sos#0024",
+      "ortodoncia/sos#0025",
+      "ortodoncia/sos#0026",
+      "ortodoncia/sos#0027 ortodoncia/sos#0028",
+      "ortodoncia/sos#0029",
+      "ortodoncia/sos#0030 ortodoncia/sos#0031",
+      "ortodoncia/sos#0032",
+      "ortodoncia/sos#0033 ortodoncia/sos#0034",
+      "ortodoncia/sos#0035",
+      "ortodoncia/sos#0036 ortodoncia/sos#0037",
+      "ortodoncia/sos#0038",
+      "ortodoncia/sos#0039",
+      "ortodoncia/sos#0040",
+      "ortodoncia/sos#0041",
+      "ortodoncia/sos#0042",
+      "ortodoncia/sos#0043 ortodoncia/sos#0044"
+    ]
+  },
+  "routes": [
+    [
+      "ortodoncia/tratamientos/interdisciplinarios",
+      "en/orthodontics/treatments/interdisciplinary",
+      "de/kieferorthopaedie/behandlungen/interdisziplinaer"
+    ],
+    [
+      "ortodoncia/doctores-apel",
+      "en/orthodontics/apel-doctors",
+      "de/kieferorthopaedie/apel-aerzte"
+    ],
+    [
+      "ortodoncia/pacientes/sos",
+      "en/orthodontics/patients/sos",
+      "de/kieferorthopaedie/patienten/sos"
+    ]
+  ],
+  "specs": [
+    {
+      "key": "interdisciplinary",
+      "hero": "apel-hero-dr-apel-consulta-ortodoncia.webp",
+      "heroAlt": [
+        "Dr. André Apel en el consultorio",
+        "Dr André Apel in the consulting room",
+        "Dr. André Apel im Behandlungszimmer"
+      ],
+      "h": [
+        "Tratamientos interdisciplinarios",
+        "Interdisciplinary treatment",
+        "Interdisziplinäre Behandlung"
+      ],
+      "accent": [
+        "en ortodoncia.",
+        "in orthodontics.",
+        "in der Kieferorthopädie."
+      ],
+      "introH": [
+        "Una visión integral",
+        "A comprehensive approach",
+        "Ein ganzheitlicher Blick"
+      ],
+      "introAccent": [
+        "de tu salud bucal.",
+        "to oral health.",
+        "auf Ihre Mundgesundheit."
+      ],
+      "intro": [
+        "La posición de los dientes y la mordida forman parte de un conjunto más amplio de necesidades de salud bucal. En Apel Ortodoncia trabajamos en coordinación con profesionales de otras áreas cuando el caso requiere una valoración complementaria. Cada especialidad aporta su perspectiva para orientar un plan de atención individualizado.",
+        "Tooth alignment and the bite are part of a broader picture of oral health. At Apel Ortodoncia we coordinate with other disciplines when additional assessment is needed. Each specialty contributes its perspective to guide individual care.",
+        "Zahnstellung und Biss sind Teil der gesamten Mundgesundheit. Bei Apel Ortodoncia arbeiten wir mit anderen Fachrichtungen zusammen, wenn eine ergänzende Untersuchung nötig ist. Jede Fachrichtung trägt zur individuellen Behandlungsplanung bei."
+      ],
+      "groups": [
+        {
+          "title": [
+            "Especialidades que trabajan en conjunto",
+            "Specialties working together",
+            "Fachrichtungen im Zusammenspiel"
+          ],
+          "entries": [
+            {
+              "h": [
+                "Odontología general",
+                "General dentistry",
+                "Allgemeine Zahnmedizin"
+              ],
+              "p": [
+                "Valoración de la salud dental y coordinación de los cuidados generales antes y durante la ortodoncia.",
+                "Assessment of dental health and coordination of general care before and during orthodontics.",
+                "Beurteilung der Zahngesundheit und Abstimmung der allgemeinen Versorgung vor und während der Kieferorthopädie."
+              ],
+              "id": "",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Cirugía dental",
+                "Dental surgery",
+                "Zahnchirurgie"
+              ],
+              "p": [
+                "Interconsulta cuando se requieren extracciones complejas u otros procedimientos quirúrgicos.",
+                "Consultation when complex extractions or other surgical procedures are needed.",
+                "Fachliche Abstimmung bei komplexen Extraktionen oder anderen chirurgischen Eingriffen."
+              ],
+              "id": "",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Implantología",
+                "Implant dentistry",
+                "Implantologie"
+              ],
+              "p": [
+                "Coordinación de los espacios y la posición dental cuando se plantea sustituir dientes ausentes.",
+                "Coordination of tooth position and spacing when replacing missing teeth is considered.",
+                "Abstimmung von Zahnstellung und Platzangebot, wenn fehlende Zähne ersetzt werden sollen."
+              ],
+              "id": "",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Periodoncia",
+                "Periodontics",
+                "Parodontologie"
+              ],
+              "p": [
+                "Valoración de las encías y del hueso que sostiene los dientes cuando su estado influye en el tratamiento.",
+                "Assessment of gums and supporting bone when their condition affects treatment.",
+                "Beurteilung von Zahnfleisch und stützendem Knochen, wenn deren Zustand die Behandlung beeinflusst."
+              ],
+              "id": "",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Odontopediatría",
+                "Paediatric dentistry",
+                "Kinderzahnmedizin"
+              ],
+              "p": [
+                "Atención dental del niño en coordinación con la evaluación de su desarrollo y crecimiento.",
+                "Children’s dental care coordinated with assessment of dental development and growth.",
+                "Zahnärztliche Betreuung von Kindern in Abstimmung mit der Beurteilung ihrer Entwicklung."
+              ],
+              "id": "",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Rehabilitación oral y endodoncia",
+                "Oral rehabilitation and endodontics",
+                "Orale Rehabilitation und Endodontie"
+              ],
+              "p": [
+                "Valoración de las necesidades restauradoras y de los tratamientos de conductos cuando están indicados.",
+                "Assessment of restorative needs and root canal treatment when indicated.",
+                "Beurteilung restaurativer Maßnahmen und erforderlicher Wurzelkanalbehandlungen."
+              ],
+              "id": "",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Terapia del lenguaje",
+                "Speech and language therapy",
+                "Logopädie"
+              ],
+              "p": [
+                "Colaboración con logopedas cuando las necesidades del paciente requieren una valoración de la función oral.",
+                "Collaboration with speech and language therapists when oral function needs assessment.",
+                "Zusammenarbeit mit logopädischen Fachpersonen, wenn die orale Funktion beurteilt werden muss."
+              ],
+              "id": "",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Pediatría",
+                "Paediatrics",
+                "Kinderheilkunde"
+              ],
+              "p": [
+                "Interconsulta para considerar la salud general del niño cuando resulta relevante para la atención dental.",
+                "Consultation to consider the child’s general health when relevant to dental care.",
+                "Abstimmung zum allgemeinen Gesundheitszustand des Kindes, wenn dieser für die Zahnbehandlung relevant ist."
+              ],
+              "id": "",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "title": [
+            "Atención en situaciones especiales",
+            "Care in special circumstances",
+            "Betreuung in besonderen Situationen"
+          ],
+          "entries": [
+            {
+              "h": [
+                "Cada caso requiere una evaluación propia",
+                "Every case needs individual assessment",
+                "Jeder Fall braucht eine individuelle Beurteilung"
+              ],
+              "p": [
+                "Los pacientes con síndromes, alergias, secuelas de accidentes, anomalías dentales u óseas severas y labio o paladar hendido pueden necesitar coordinación con otras especialidades. La valoración permite identificar las necesidades y organizar la atención según cada situación.",
+                "Patients with syndromes, allergies, accident-related injuries, severe dental or skeletal anomalies, or cleft lip or palate may need coordinated care across specialties. Assessment helps identify individual needs.",
+                "Bei Syndromen, Allergien, Unfallfolgen, ausgeprägten Zahn- oder Kieferanomalien sowie Lippen- oder Gaumenspalten kann eine fachübergreifende Abstimmung nötig sein. Die Untersuchung dient dazu, den individuellen Bedarf zu erkennen."
+              ],
+              "id": "o-interdisciplinarios-03",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "concept",
+          [
+            "Concepto de tratamiento",
+            "Treatment approach",
+            "Behandlungskonzept"
+          ]
+        ],
+        [
+          "complementary",
+          [
+            "Tratamientos complementarios",
+            "Complementary treatments",
+            "Ergänzende Behandlungen"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "doctors",
+      "hero": "apel-hero-doctores-apel.webp",
+      "mobile": "apel-doctores-apel.webp",
+      "heroAlt": [
+        "Dr. André Apel y Dra. Verónica de Apel",
+        "Dr André Apel and Dr Verónica de Apel",
+        "Dr. André Apel und Dr. Verónica de Apel"
+      ],
+      "h": [
+        "Los doctores",
+        "Meet the",
+        "Das Ärztepaar"
+      ],
+      "accent": [
+        "Apel.",
+        "Apel doctors.",
+        "Apel."
+      ],
+      "introH": [
+        "Formación y experiencia.",
+        "Training and experience.",
+        "Ausbildung und Erfahrung."
+      ],
+      "introAccent": [
+        "Una visión compartida.",
+        "A shared approach.",
+        "Eine gemeinsame Vision."
+      ],
+      "intro": [
+        "El Dr. André Apel y la Dra. María Verónica Girón de Apel dirigen APEL. Ambos se formaron en El Salvador y realizaron estudios posteriores en la Universidad de Rostock, Alemania. Su experiencia reúne la ortodoncia, la odontología general y la colaboración con especialistas de distintas áreas.",
+        "Dr André Apel and Dr María Verónica Girón de Apel lead APEL. Both trained in El Salvador and pursued further studies at the University of Rostock, Germany. Their experience brings together orthodontics, general dentistry and collaboration across specialties.",
+        "Dr. André Apel und Dr. María Verónica Girón de Apel leiten APEL. Beide absolvierten ihre Ausbildung in El Salvador und weitere Studien an der Universität Rostock. Ihre Erfahrung verbindet Kieferorthopädie, allgemeine Zahnmedizin und die Zusammenarbeit verschiedener Fachrichtungen."
+      ],
+      "groups": [
+        {
+          "title": [
+            "Conoce a los doctores Apel",
+            "Get to know the Apel doctors",
+            "Lernen Sie die Ärzte Apel kennen"
+          ],
+          "entries": [
+            {
+              "h": [
+                "Dr. Carlos André Apel",
+                "Dr Carlos André Apel",
+                "Dr. Carlos André Apel"
+              ],
+              "p": [
+                "Doctor en Cirugía Dental por la Universidad Evangélica de El Salvador (1995–1999). Maestría en Ortodoncia y Ortopedia Maxilofacial en la Universidad de Rostock (2006–2009), con capacitación en confección de aparatos (2005–2007). Su trayectoria incluye práctica clínica en El Salvador y Alemania, docencia y actividades académicas de ortodoncia.",
+                "Doctor of Dental Surgery, Universidad Evangélica de El Salvador (1995–1999). Master’s in Orthodontics and Maxillofacial Orthopaedics, University of Rostock (2006–2009), with appliance fabrication training (2005–2007). His background includes clinical practice in El Salvador and Germany, teaching and orthodontic academic activities.",
+                "Studium der Zahnchirurgie an der Universidad Evangélica de El Salvador (1995–1999). Masterstudium in Kieferorthopädie an der Universität Rostock (2006–2009), mit Ausbildung in der Herstellung kieferorthopädischer Apparaturen (2005–2007). Seine Laufbahn umfasst klinische Tätigkeit in El Salvador und Deutschland sowie Lehre und fachwissenschaftliche Aktivitäten."
+              ],
+              "id": "o-doctores-03",
+              "img": "o-office.webp",
+              "alt": [
+                "Retrato del Dr. André Apel",
+                "Portrait of Dr André Apel",
+                "Porträt von Dr. André Apel"
+              ],
+              "link": "andre",
+              "role": [
+                "Ortodoncia y ortopedia maxilofacial",
+                "Orthodontics and maxillofacial orthopaedics",
+                "Kieferorthopädie"
+              ]
+            },
+            {
+              "h": [
+                "Dra. María Verónica Girón de Apel",
+                "Dr María Verónica Girón de Apel",
+                "Dr. María Verónica Girón de Apel"
+              ],
+              "p": [
+                "Estudió Cirugía Dental en la Universidad Evangélica de El Salvador (1998–2003) y obtuvo su doctorado en 2004. Realizó una pasantía en odontología restauradora en la Universidad de Rostock (2007–2009), además de formación en aparatología removible. Su experiencia incluye práctica odontológica en San Salvador y Brake, Alemania.",
+                "Studied dental surgery at Universidad Evangélica de El Salvador (1998–2003) and obtained her dental doctorate in 2004. She completed a placement in restorative dentistry at the University of Rostock (2007–2009), along with training in removable appliances. Her experience includes dental practice in San Salvador and Brake, Germany.",
+                "Studium der Zahnchirurgie an der Universidad Evangélica de El Salvador (1998–2003), Abschluss als Doktorin der Zahnchirurgie 2004. Praktikum im Bereich restaurative Zahnmedizin an der Universität Rostock (2007–2009) sowie Weiterbildung zu herausnehmbaren Apparaturen. Ihre Erfahrung umfasst zahnärztliche Tätigkeit in San Salvador und Brake, Deutschland."
+              ],
+              "id": "o-doctores-04",
+              "img": "d-veronica.webp",
+              "alt": [
+                "Retrato de la Dra. Verónica Girón de Apel",
+                "Portrait of Dr Verónica Girón de Apel",
+                "Porträt von Dr. Verónica Girón de Apel"
+              ],
+              "link": "veronica",
+              "role": [
+                "Cirugía dental y odontología general",
+                "Dental surgery and general dentistry",
+                "Zahnchirurgie und allgemeine Zahnmedizin"
+              ]
+            }
+          ]
+        },
+        {
+          "title": [
+            "Un equipo, diferentes áreas",
+            "One team, different disciplines",
+            "Ein Team, verschiedene Fachbereiche"
+          ],
+          "entries": [
+            {
+              "h": [
+                "Atención integral",
+                "Comprehensive care",
+                "Umfassende Betreuung"
+              ],
+              "p": [
+                "La colaboración entre los doctores, el equipo clínico y otros especialistas permite orientar cada necesidad dental hacia el profesional adecuado. Conoce también al equipo que acompaña a los pacientes durante su tratamiento.",
+                "Collaboration among the doctors, clinical team and other specialists helps direct dental needs to the appropriate professional. Meet the team that supports patients throughout treatment.",
+                "Die Zusammenarbeit der Ärzte, des Praxisteams und weiterer Fachpersonen hilft, zahnmedizinische Anliegen an die passende Fachrichtung zu leiten. Lernen Sie auch das Team kennen, das Patienten während der Behandlung begleitet."
+              ],
+              "id": "o-doctores-05",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "team",
+          [
+            "Conoce al equipo de Ortodoncia",
+            "Meet the orthodontic team",
+            "Das Praxisteam kennenlernen"
+          ]
+        ],
+        [
+          "philosophy",
+          [
+            "Nuestra filosofía",
+            "Our philosophy",
+            "Unsere Philosophie"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "sos",
+      "hero": "o-chair.webp",
+      "heroAlt": [
+        "Equipamiento de atención ortodóncica",
+        "Orthodontic treatment equipment",
+        "Kieferorthopädische Behandlungsausstattung"
+      ],
+      "h": [
+        "SOS Ortodoncia",
+        "Orthodontic SOS",
+        "SOS Kieferorthopädie"
+      ],
+      "accent": [
+        "Estamos para ayudarte.",
+        "Help when you need it.",
+        "Hilfe bei Beschwerden."
+      ],
+      "introH": [
+        "¿Tienes una incidencia",
+        "Having a problem",
+        "Ein Problem"
+      ],
+      "introAccent": [
+        "con tus aparatos?",
+        "with your appliance?",
+        "mit Ihrer Zahnspange?"
+      ],
+      "intro": [
+        "Un bracket suelto, un alambre que molesta o un retenedor despegado pueden generar dudas. Esta guía te ayuda a identificar qué ha ocurrido y qué medidas temporales puedes tomar mientras contactas con Apel Ortodoncia. No sustituye una valoración profesional.",
+        "A loose bracket, irritating wire or detached retainer can cause concern. This guide helps you identify the problem and take temporary measures while contacting Apel Ortodoncia. It does not replace professional assessment.",
+        "Ein lockeres Bracket, ein störender Draht oder ein gelöster Retainer können verunsichern. Diese Hinweise helfen Ihnen, das Problem einzuordnen und vorläufige Maßnahmen zu treffen, während Sie Apel Ortodoncia kontaktieren. Sie ersetzen keine fachliche Untersuchung."
+      ],
+      "urgent": [
+        "Busca atención urgente si tienes dificultad para respirar o tragar, sangrado abundante que no se detiene, un traumatismo importante, o dolor intenso acompañado de fiebre o hinchazón facial. No esperes a tu próxima cita de ortodoncia.",
+        "Seek urgent care if you have trouble breathing or swallowing, heavy bleeding that does not stop, a significant injury, or severe pain with fever or facial swelling. Do not wait for your next orthodontic appointment.",
+        "Suchen Sie dringend medizinische Hilfe bei Atem- oder Schluckbeschwerden, anhaltender starker Blutung, einer erheblichen Verletzung oder starken Schmerzen mit Fieber oder Gesichtsschwellung. Warten Sie nicht auf den nächsten kieferorthopädischen Termin."
+      ],
+      "groups": [
+        {
+          "title": [
+            "Identifica lo que te ocurre",
+            "Identify the problem",
+            "Erkennen Sie das Problem"
+          ],
+          "entries": [
+            {
+              "h": [
+                "Un bracket se ha despegado",
+                "A bracket has come loose",
+                "Ein Bracket hat sich gelöst"
+              ],
+              "p": [
+                "Avisa a la clínica para que te indique cuándo acudir. Si una pieza se desprende por completo, guárdala para la consulta. Evita alimentos duros o pegajosos y no intentes pegarla por tu cuenta.",
+                "Tell the clinic so it can advise when to come in. If a piece comes off completely, keep it for the appointment. Avoid hard or sticky foods and do not try to glue it yourself.",
+                "Informieren Sie die Praxis, damit sie den Termin abstimmen kann. Bewahren Sie ein vollständig gelöstes Teil für den Termin auf. Vermeiden Sie harte oder klebrige Lebensmittel und kleben Sie es nicht selbst fest."
+              ],
+              "id": "o-sos-03",
+              "img": "recovered-sos-bracket.webp",
+              "alt": [
+                "Ilustración de brackets",
+                "Illustration of brackets",
+                "Abbildung von Brackets"
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "El alambre pincha o se ha soltado",
+                "A wire is poking or has come loose",
+                "Ein Draht sticht oder ist locker"
+              ],
+              "p": [
+                "Si el extremo roza la mejilla, utiliza cera de ortodoncia como protección temporal. Contacta con la clínica para recibir instrucciones y programar la revisión. No cortes ni fuerces el alambre por tu cuenta.",
+                "If the end rubs your cheek, orthodontic wax can provide temporary protection. Contact the clinic for guidance and a review. Do not cut or force the wire yourself.",
+                "Wenn das Ende an der Wange reibt, kann orthodontisches Wachs vorübergehend schützen. Kontaktieren Sie die Praxis für Hinweise und einen Kontrolltermin. Schneiden oder verbiegen Sie den Draht nicht selbst."
+              ],
+              "id": "o-sos-04",
+              "img": "recovered-sos-wire.webp",
+              "alt": [
+                "Ilustración del arco de ortodoncia",
+                "Illustration of an orthodontic archwire",
+                "Abbildung eines kieferorthopädischen Bogens"
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Se ha caído una liga o cadena elástica",
+                "An elastic ligature or chain has come off",
+                "Eine Ligatur oder elastische Kette ist abgefallen"
+              ],
+              "p": [
+                "Aunque el arco siga en su sitio, comunica lo ocurrido al equipo. Te indicarán si puede esperar al control previsto o necesita una revisión antes. No sustituyas la liga por materiales caseros.",
+                "Even if the wire remains in place, let the team know. They will advise whether it can wait until your scheduled visit or needs earlier attention. Do not substitute household materials.",
+                "Auch wenn der Bogen noch richtig liegt, informieren Sie das Team. Es entscheidet, ob der reguläre Termin ausreicht oder eine frühere Kontrolle nötig ist. Verwenden Sie keinen Haushaltsersatz."
+              ],
+              "id": "o-sos-05",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "El retenedor fijo se ha despegado",
+                "A fixed retainer has come loose",
+                "Ein festsitzender Retainer hat sich gelöst"
+              ],
+              "p": [
+                "Solicita una revisión cuanto antes. Al perder una zona de fijación, el retenedor puede dejar de mantener correctamente la posición dental. No tires del alambre ni intentes adherirlo de nuevo.",
+                "Arrange a review promptly. A loose bonding point may prevent the retainer from maintaining tooth position properly. Do not pull on the wire or try to rebond it yourself.",
+                "Vereinbaren Sie zeitnah eine Kontrolle. Eine gelöste Klebestelle kann die Haltefunktion beeinträchtigen. Ziehen Sie nicht am Draht und versuchen Sie nicht, ihn selbst wieder anzukleben."
+              ],
+              "id": "o-sos-06",
+              "img": "recovered-sos-retainer.webp",
+              "alt": [
+                "Ilustración de retenedor fijo",
+                "Illustration of a fixed retainer",
+                "Abbildung eines festsitzenden Retainers"
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Molestias después de un control",
+                "Discomfort after an adjustment",
+                "Beschwerden nach einer Kontrolle"
+              ],
+              "p": [
+                "Puede aparecer sensibilidad temporal al masticar. Los alimentos de consistencia blanda pueden ayudar durante esos días. Si el dolor es intenso, persiste o empeora, contacta con el profesional que lleva tu tratamiento.",
+                "Temporary tenderness when chewing can occur. Soft foods may help during this period. If pain is severe, persistent or worsening, contact your treating professional.",
+                "Vorübergehende Empfindlichkeit beim Kauen ist möglich. Weiche Speisen können in dieser Zeit helfen. Bei starken, anhaltenden oder zunehmenden Schmerzen kontaktieren Sie Ihre behandelnde Fachperson."
+              ],
+              "id": "o-sos-07",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            },
+            {
+              "h": [
+                "Problemas con un aparato removible",
+                "Problems with a removable appliance",
+                "Probleme mit einer herausnehmbaren Apparatur"
+              ],
+              "p": [
+                "Si no encaja, se rompe, se pierde o provoca una presión excesiva, ponte en contacto con la clínica. No lo fuerces ni lo modifiques por tu cuenta; el equipo te indicará cómo proceder.",
+                "If it does not fit, breaks, is lost or causes excessive pressure, contact the clinic. Do not force or alter it yourself; the team will advise what to do next.",
+                "Wenn die Apparatur nicht passt, beschädigt ist, verloren geht oder übermäßigen Druck verursacht, kontaktieren Sie die Praxis. Erzwingen Sie den Sitz nicht und verändern Sie die Apparatur nicht selbst."
+              ],
+              "id": "o-sos-08",
+              "img": "",
+              "alt": [
+                ""
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "title": [
+            "Cuida tus aparatos entre consultas",
+            "Care between visits",
+            "Pflege zwischen den Terminen"
+          ],
+          "entries": [
+            {
+              "h": [
+                "Hábitos que ayudan a prevenir incidencias",
+                "Habits that help prevent problems",
+                "Gewohnheiten, die Problemen vorbeugen"
+              ],
+              "p": [
+                "Parte los alimentos firmes en trozos pequeños, evita los que puedan dañar los aparatos y mantén una higiene cuidadosa. Cumple tus controles y avisa al equipo si notas un cambio o una molestia.",
+                "Cut firm foods into small pieces, avoid foods that could damage appliances and maintain careful oral hygiene. Attend scheduled reviews and tell the team about changes or discomfort.",
+                "Schneiden Sie feste Lebensmittel in kleine Stücke, vermeiden Sie Speisen, die Apparaturen beschädigen können, und achten Sie auf sorgfältige Mundhygiene. Nehmen Sie Kontrolltermine wahr und melden Sie Veränderungen oder Beschwerden."
+              ],
+              "id": "o-sos-09",
+              "img": "recovered-sos-advice.webp",
+              "alt": [
+                "Ilustración de higiene dental",
+                "Dental hygiene illustration",
+                "Abbildung zur Zahnpflege"
+              ],
+              "link": "",
+              "role": [
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "faq",
+          [
+            "Preguntas frecuentes",
+            "Frequently asked questions",
+            "Häufige Fragen"
+          ]
+        ],
+        [
+          "start",
+          [
+            "Inicio de tratamiento",
+            "Starting treatment",
+            "Behandlungsbeginn"
+          ]
+        ]
+      ]
+    }
+  ],
+  "linkPaths": {
+    "concept": [
+      "ortodoncia/tratamientos/concepto",
+      "en/orthodontics/treatments/concept",
+      "de/kieferorthopaedie/behandlungen/konzept"
+    ],
+    "complementary": [
+      "ortodoncia/tratamientos",
+      "en/orthodontics/treatments",
+      "de/kieferorthopaedie/behandlungen"
+    ],
+    "andre": [
+      "ortodoncia/doctores/andre-apel",
+      "en/orthodontics/doctors/andre-apel",
+      "de/kieferorthopaedie/aerzte/andre-apel"
+    ],
+    "veronica": [
+      "dental/especialistas/veronica-de-apel",
+      "en/dental/specialists/veronica-de-apel",
+      "de/dental/spezialisten/veronica-de-apel"
+    ],
+    "team": [
+      "ortodoncia/equipo",
+      "en/orthodontics/team",
+      "de/kieferorthopaedie/team"
+    ],
+    "faq": [
+      "ortodoncia/pacientes/preguntas-frecuentes",
+      "en/orthodontics/patients/faq",
+      "de/kieferorthopaedie/patienten/faq"
+    ],
+    "start": [
+      "ortodoncia/pacientes/inicio-tratamiento",
+      "en/orthodontics/patients/starting-treatment",
+      "de/kieferorthopaedie/patienten/behandlungsbeginn"
+    ],
+    "gallery": [
+      "ortodoncia/clinica/galeria",
+      "en/orthodontics/clinic/gallery",
+      "de/kieferorthopaedie/praxis/galerie"
+    ],
+    "contact": [
+      "ortodoncia/contacto",
+      "en/orthodontics/contact",
+      "de/kieferorthopaedie/kontakt"
+    ],
+    "facilities": [
+      "ortodoncia/clinica/instalaciones",
+      "en/orthodontics/clinic/facilities",
+      "de/kieferorthopaedie/praxis/raeumlichkeiten"
+    ],
+    "features": [
+      "ortodoncia/clinica/caracteristicas",
+      "en/orthodontics/clinic/features",
+      "de/kieferorthopaedie/praxis/merkmale"
+    ],
+    "philosophy": [
+      "ortodoncia/clinica/filosofia",
+      "en/orthodontics/clinic/philosophy",
+      "de/kieferorthopaedie/praxis/philosophie"
+    ],
+    "doctors": [
+      "ortodoncia/doctores-apel",
+      "en/orthodontics/apel-doctors",
+      "de/kieferorthopaedie/apel-aerzte"
+    ],
+    "sos": [
+      "ortodoncia/pacientes/sos",
+      "en/orthodontics/patients/sos",
+      "de/kieferorthopaedie/patienten/sos"
+    ]
+  },
+  "global": {
+    "book": [
+      "Reserva tu cita",
+      "Book an appointment",
+      "Termin vereinbaren"
+    ],
+    "call": [
+      "Llamar a la clínica",
+      "Call the clinic",
+      "Praxis anrufen"
+    ],
+    "cta": [
+      "Estamos para atenderte.",
+      "We are here to help.",
+      "Wir sind für Sie da."
+    ],
+    "ctaText": [
+      "Conversa con el equipo de Apel Ortodoncia sobre tus necesidades y los siguientes pasos.",
+      "Speak with the Apel Ortodoncia team about your needs and next steps.",
+      "Besprechen Sie Ihre Bedürfnisse und die nächsten Schritte mit dem Team von Apel Ortodoncia."
+    ],
+    "urgent": [
+      "Cuándo buscar atención urgente",
+      "When to seek urgent care",
+      "Wann dringende Hilfe nötig ist"
+    ],
+    "profile": [
+      "Ver perfil completo",
+      "View full profile",
+      "Vollständiges Profil ansehen"
+    ],
+    "related": [
+      "Sigue conociendo APEL",
+      "Explore more about APEL",
+      "Mehr über APEL erfahren"
+    ],
+    "note": [
+      "Información general que no sustituye una valoración profesional.",
+      "General information does not replace professional assessment.",
+      "Allgemeine Informationen ersetzen keine fachliche Untersuchung."
+    ]
+  },
+  "clinicalSources": {
+    "sos": [
+      "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
+      "https://aaoinfo.org/whats-trending/life-during-treatment/",
+      "https://aaoinfo.org/resources/faqs/page/2/"
+    ]
+  }
+}
