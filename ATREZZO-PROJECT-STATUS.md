@@ -186,3 +186,7 @@ Tres WebP de Drive incorporados sin cambiar bytes: horizontal para hero desktop,
 - assets/media/apel-ort-002-hero-aparatologia-funcional-movil.webp · f315eb917b87e093d640d94e573ab38b717d1b45
 - assets/media/apel-ort-002-aparatologia-funcional-hero.webp · 33b0ae5d6b9fe3de2919bbe943aab08e8e0c9234
 - assets/media/apel-ort-002-aparatologia-funcional.webp · c8f64b4de6727b2e47a002c0c78f7e491bb59101
+
+
+## Prueba de dirección clínica blanca en heroes de escritorio — 10/12/2026
+Por petición del usuario, variante blanca reversible en desktop/tablet (>680px) de todos los heroes y portal de ambas unidades, ES/EN/DE. Gradiente lateral blanco en interior y home, inferior blanco en portal, texto oscuro y acentos verde oscuro por contraste. CTA principal verde oficial con relleno hover verde secundario; secundario blanco. Se mantienen fotos, contenido, proporciones, transiciones y reglas móviles aprobadas. No se modifica la fotografía ni se introducen nuevos contenidos. Pendiente valoración visual del usuario. QA actualizado para superficies, gradiente y colores; bloque CSS aislado al final de assets/v2 para facilitar reversión.

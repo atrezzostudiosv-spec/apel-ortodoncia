@@ -1120,3 +1120,32 @@ html[lang=en] body:has(.unit-header) .atz-catalog-v2 .atz-catalog-intro-split h2
  .atz-catalog-v2 .atz-catalog-group-head h2{grid-column:2;grid-row:1;margin:0}
  .atz-catalog-v2 .atz-catalog-group-head p{grid-column:1/-1;grid-row:2;margin:0}
 }
+
+/* APEL — light clinical hero trial, desktop/tablet only.
+   Shared white surface with dark type, preserving the existing photos,
+   dimensions, image framing, text content and approved mobile composition. */
+@media(min-width:681px){
+ .atz-clinic-hero,.carewell-hero.cw-home-hero.atz-clinic-hero,.atz-hero--profile,.atz-hero--compact{background:#fff;color:var(--ink)}
+ .atz-clinic-hero::after{background:linear-gradient(90deg,#fff 0%,#fff 27%,rgba(255,255,255,.97) 39%,rgba(255,255,255,.89) 48%,rgba(255,255,255,.52) 58%,rgba(255,255,255,.12) 72%,rgba(255,255,255,0) 84%)}
+ .atz-hero--home .atz-hero-visual,.ortho-entry figure.atz-hero-visual,.dental-entry figure.atz-hero-visual,.atz-hero--profile .atz-hero-visual,.atz-hero--team .atz-hero-visual{background:#fff}
+ .atz-hero--home::after,.atz-hero--profile::after,.atz-hero--team::after{background:linear-gradient(90deg,#fff 0%,#fff 40%,rgba(255,255,255,.97) 45%,rgba(255,255,255,.8) 52%,rgba(255,255,255,.28) 64%,rgba(255,255,255,0) 78%)}
+ .atz-clinic-hero .atz-hero-copy h1,.cw-home-hero.atz-clinic-hero .atz-hero-copy h1,.atz-clinic-hero .atz-hero-copy h1.atz-concept-title{color:var(--ink)}
+ .atz-clinic-hero .atz-concept-title-accent{color:#59670b}
+ .atz-clinic-hero .elabel,.cw-home-hero.atz-clinic-hero .elabel{color:#59670b}
+ .atz-clinic-hero .carewell-breadcrumb,.atz-clinic-hero .carewell-breadcrumb a{color:var(--brown)}
+ .atz-clinic-hero .carewell-breadcrumb [aria-current]{color:#59670b}
+ .atz-clinic-hero .carewell-hero-copy .dental-lead,.atz-clinic-hero .carewell-hero-copy .motto,.atz-clinic-hero .cw-highlight{color:var(--ink)}
+ .atz-clinic-hero .cw-highlight-icon{background:var(--cw-pale);border-color:var(--line);color:#59670b}
+ .atz-clinic-hero .button{background:var(--apel-green-primary);color:var(--brown);border-color:var(--apel-green-primary)}
+ .atz-clinic-hero .button.secondary{background:white;color:var(--brown);border-color:var(--line)}
+ body[data-atz-id="ATZ-MIC-003"] .atz-clinic-hero .mi-cta[data-atz-cta]{--mi-cta-rest:var(--apel-green-primary);--mi-cta-border:var(--apel-green-primary);--mi-cta-hover:var(--apel-green-secondary);--mi-fg:var(--brown);color:var(--brown)}
+ body[data-atz-id="ATZ-MIC-003"] .atz-clinic-hero .mi-cta.secondary[data-atz-cta]{--mi-cta-rest:white;--mi-cta-border:var(--line);--mi-cta-hover:var(--apel-green-primary);--mi-fg:var(--brown);color:var(--brown)}
+ .atz-portal-hero > .atz-portal-panel{background:white;color:var(--ink)}
+ .atz-portal-hero > .atz-portal-panel + .atz-portal-panel{border-color:var(--line)}
+ .atz-portal-panel::after{background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.97) 15%,rgba(255,255,255,.85) 24%,rgba(255,255,255,.36) 37%,rgba(255,255,255,0) 52%)}
+ .atz-portal-panel .portal-title{color:var(--ink)}
+ .atz-portal-panel .portal-action,.atz-portal-panel:hover .portal-action{color:var(--brown);border-color:var(--apel-green-primary)}
+}
+@media(min-width:681px) and (max-width:900px){
+ .atz-clinic-hero::after,.atz-hero--home::after,.atz-hero--profile::after,.atz-hero--team::after{background:linear-gradient(90deg,#fff 0%,#fff 35%,rgba(255,255,255,.96) 48%,rgba(255,255,255,.85) 59%,rgba(255,255,255,.32) 75%,rgba(255,255,255,0) 94%)}
+}
