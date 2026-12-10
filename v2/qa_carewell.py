@@ -179,7 +179,7 @@ async def run():
                       font: getComputedStyle(document.body).fontFamily,
                       heroHeight: document.querySelector(".atz-clinic-hero")?.getBoundingClientRect().height || 0,
                       heroImageFit: document.querySelector(".atz-hero--home .atz-hero-visual img") ? (()=>{const h=document.querySelector(".atz-hero--home"),v=h.querySelector(".atz-hero-visual"),i=v.querySelector("img");return {height:h.getBoundingClientRect().height,visual:v.getBoundingClientRect().height,image:i.getBoundingClientRect().height,fit:getComputedStyle(i).objectFit}})() : null,
-                      headerQA: (()=>{const h=document.querySelector(".unit-header");if(!h)return null;const logo=h.querySelector(".header-logo"),nav=h.querySelector(".primary-navigation"),cta=h.querySelector(".header-book-cta"),contact=nav.querySelector(".header-contact-link");return {homeLinks:[...nav.querySelectorAll(":scope > ul > li > a")].filter(a=>a.pathname===logo.pathname).length,home:logo.pathname,cta:cta?.pathname,ctaLabel:cta?.textContent,contact:contact?.pathname,contactLabel:contact?.textContent,ctaOutside:!!cta&&!nav.contains(cta),ctaVisible:!!cta&&cta.getBoundingClientRect().width>0,ctaWeight:cta?Number(getComputedStyle(cta).fontWeight):0,contactBg:contact?getComputedStyle(contact).backgroundColor:null,contactCurrent:contact?.getAttribute("aria-current")||null}})(),
+                      headerQA: (()=>{const h=document.querySelector(".unit-header");if(!h)return null;const logo=h.querySelector(".header-logo"),nav=h.querySelector(".primary-navigation"),cta=h.querySelector(".header-book-cta"),contact=nav.querySelector(".header-contact-link");return {homeLinks:[...nav.querySelectorAll(":scope > ul > li > a")].filter(a=>a.pathname===logo.pathname).length,home:logo.pathname,cta:cta?.pathname,ctaLabel:cta?.querySelector('.atz-cta-label')?.textContent,contact:contact?.pathname,contactLabel:contact?.textContent,ctaOutside:!!cta&&!nav.contains(cta),ctaVisible:!!cta&&cta.getBoundingClientRect().width>0,ctaWeight:cta?Number(getComputedStyle(cta).fontWeight):0,contactBg:contact?getComputedStyle(contact).backgroundColor:null,contactCurrent:contact?.getAttribute("aria-current")||null}})(),
                       contextQA: [...document.querySelectorAll("main .toc")].map(n=>({enhanced:n.classList.contains("atz-context-index"),links:[...n.querySelectorAll("a[href^='#']")].map(a=>({target:!!document.getElementById(decodeURIComponent(a.hash.slice(1))),underline:getComputedStyle(a).textDecorationLine,listStyle:getComputedStyle(a.closest("li")).listStyleType})),active:n.querySelectorAll("[aria-current='location']").length,hidden:n.querySelector("ul").hidden,expanded:n.querySelector("button")?.getAttribute("aria-expanded")})),
                       atzHeroes: document.querySelectorAll("main .atz-clinic-hero").length,
                       atzPortal: document.querySelectorAll(".atz-portal-panel").length,
@@ -254,8 +254,11 @@ async def run():
                             await interior.evaluate("(i)=>i.decode()")
                             if await hero.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1672,941] or await interior.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")!=[1254,1254]:
                                 errors.append(f"{width} concept image dimensions {path}")
+                        accent=page.locator(".atz-concept-title-accent")
+                        if await accent.count()!=1 or await accent.evaluate("(e)=>getComputedStyle(e).color")!="rgb(192, 215, 43)":
+                            errors.append(f"{width} missing green title accent {path}")
                         if width==1440:
-                            lines=await page.locator(".atz-clinic-hero h1").evaluate("(e)=>e.getBoundingClientRect().height/parseFloat(getComputedStyle(e).lineHeight)")
+                            lines=await page.locator(".atz-clinic-hero h1").evaluate("(e)=>[...e.querySelectorAll('.atz-concept-title-line')].reduce((n,s)=>n+s.getBoundingClientRect().height/parseFloat(getComputedStyle(s).lineHeight),0)")
                             if lines>2.05: errors.append(f"Concept hero exceeds two lines {path}: {lines}")
                         if "Apel Ortodoncia" not in await page.title():
                             errors.append(f"Concept SEO brand missing {path}")
@@ -267,6 +270,10 @@ async def run():
                         links=await side.locator(".cw-sidebar-links a").evaluate_all("(a)=>a.map(x=>x.href)")
                         if len(links)!=len(set(links)) or await side.locator(":scope > ul.link-list").count():
                             errors.append(f"{width} duplicated service navigation {path}")
+                    actions=page.locator("a.button[href]:not([data-gallery] a):not(.cw-gallery-controls a),a.header-book-cta[href]")
+                    if await actions.count():
+                        if await actions.evaluate_all("(a)=>a.some(e=>!e.matches('.mi-cta[data-atz-cta]')||e.querySelectorAll('.mi-arrow span').length!==2||!e.querySelector('.atz-cta-label'))"):
+                            errors.append(f"{width} missing CTA Arrow & Fill {path}")
                     if result["heavyType"]: errors.append(f"{width} overly heavy typography {path}: {result['heavyType']}")
                     if any(expected!=actual for expected,actual in result["heroWeights"]): errors.append(f"{width} typography hierarchy {path}: {result['heroWeights']}")
                     if result["missingSplit"]: errors.append(f"{width} missing Split links {path}")
@@ -344,6 +351,28 @@ async def run():
                 await page.wait_for_url(ORIGIN+dest)
                 await page.locator(".atz-related-treatment > .button").click()
                 await page.wait_for_url(URL+catalog)
+            await page.emulate_media(reduced_motion="no-preference")
+            await page.goto(URL+"ortodoncia/tratamientos/concepto/")
+            action=page.locator(".atz-clinic-hero a.mi-cta").first
+            if await action.evaluate("(e)=>getComputedStyle(e).backgroundColor")!="rgb(255, 255, 255)":
+                errors.append(f"{width} hero CTA base color")
+            await page.wait_for_function("document.body.dataset.miReady==='true'")
+            if width==1440:
+                await action.hover()
+                await page.wait_for_function("getComputedStyle(document.querySelector('.atz-clinic-hero a.mi-cta'),'::before').transform==='matrix(1, 0, 0, 1, 0, 0)'")
+                if await action.evaluate("(e)=>getComputedStyle(e,'::before').backgroundColor")!="rgb(192, 215, 43)":
+                    errors.append("CTA hover fill is not corporate green")
+                if await action.evaluate("(e)=>getComputedStyle(e,'::before').transitionDuration")!="0.38s":
+                    errors.append("CTA timing differs from library")
+            await page.mouse.move(0,0)
+            await action.focus()
+            await page.keyboard.press("Tab")
+            await page.keyboard.press("Shift+Tab")
+            await page.wait_for_function("getComputedStyle(document.querySelector('.atz-clinic-hero a.mi-cta'),'::before').transform==='matrix(1, 0, 0, 1, 0, 0)'")
+            href=await action.get_attribute("href")
+            await action.click()
+            await page.wait_for_url(ORIGIN+href)
+            await page.emulate_media(reduced_motion="reduce")
             await page.goto(URL+"dental/")
             if width == 390:
                 toggle=page.locator(".carewell-menu-toggle")
@@ -363,6 +392,11 @@ async def run():
         for mode in ("no-preference","reduce"):
             context=await browser.new_context(viewport={"width":1440,"height":900},reduced_motion=mode)
             page=await context.new_page()
+            await page.goto(URL+"ortodoncia/tratamientos/concepto/")
+            await page.wait_for_function("document.body.dataset.miReady==='true'")
+            cta=page.locator(".atz-clinic-hero a.mi-cta").first
+            if mode=="reduce" and await cta.evaluate("(e)=>getComputedStyle(e,'::before').transitionDuration")!="0s":
+                errors.append("CTA reduced motion not respected")
             await page.goto(URL)
             await page.locator(".portal-grid > a").first.click()
             await page.wait_for_url(URL+"dental/")
