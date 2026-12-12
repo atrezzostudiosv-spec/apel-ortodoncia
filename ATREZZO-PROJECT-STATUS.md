@@ -260,3 +260,7 @@ Siete WebP nuevos de Drive conservados byte a byte. Blanqueamiento, piercing y a
 
 ## Refinamiento de las seis páginas y corrección de marca — 10/12/2026
 Se elimina #59670b del CSS compartido; el acento de títulos, signos + y decoración usa el verde oficial #c0d72b, y texto pequeño marrón para contraste. Doctores usa Hero-doctores-apel.webp de Drive a ancho completo y su versión móvil, perfiles individuales alternados con retratos actualizados; interdisciplinarios combina directorio abierto y planificación; características incorpora recepción y espera; filosofía alterna valores con fotografías; instalaciones reorganiza su recorrido visual; SOS conserva prioridad de lectura y navegación directa. Sin alterar textos clínicos, rutas ni fotos originales. Generador de seis páginas conserva asignaciones de imagen y QA verifica fotografías y color.
+
+
+## Interdisciplinarios — composición editorial aprobada 12/12/2026
+Tres familias clínicas agrupan las ocho áreas de colaboración, cinco situaciones especiales en bloque destacado, recuperación de interconsultas del Dr. André Apel y CTA específico. Enlaces integrados; sin directorio redundante. Se mantienen URL, anclas, trazabilidad histórica, noindex y ES/EN/DE. Logo, tipografía, verde #c0d72b y sistema de hero existente intactos. Se reutilizan las dos fotografías APEL ya disponibles, sin imágenes ficticias de la maqueta. Sin promesas clínicas ni afirmación de especialidades internas. Generador y QA sincronizados.

@@ -443,29 +443,29 @@
         "Dr. André Apel im Behandlungszimmer"
       ],
       "h": [
-        "Tratamientos interdisciplinarios",
-        "Interdisciplinary treatment",
-        "Interdisziplinäre Behandlung"
+        "Tratamientos",
+        "Interdisciplinary",
+        "Interdisziplinäre"
       ],
       "accent": [
-        "en ortodoncia.",
-        "in orthodontics.",
-        "in der Kieferorthopädie."
+        "interdisciplinarios.",
+        "orthodontics.",
+        "Kieferorthopädie."
       ],
       "introH": [
-        "Una visión integral",
-        "A comprehensive approach",
-        "Ein ganzheitlicher Blick"
+        "Diferentes especialidades.",
+        "Different specialties.",
+        "Verschiedene Fachrichtungen."
       ],
       "introAccent": [
-        "de tu salud bucal.",
-        "to oral health.",
-        "auf Ihre Mundgesundheit."
+        "Un objetivo común.",
+        "A shared goal.",
+        "Ein gemeinsames Ziel."
       ],
       "intro": [
-        "La posición de los dientes y la mordida forman parte de un conjunto más amplio de necesidades de salud bucal. En Apel Ortodoncia trabajamos en coordinación con profesionales de otras áreas cuando el caso requiere una valoración complementaria. Cada especialidad aporta su perspectiva para orientar un plan de atención individualizado.",
-        "Tooth alignment and the bite are part of a broader picture of oral health. At Apel Ortodoncia we coordinate with other disciplines when additional assessment is needed. Each specialty contributes its perspective to guide individual care.",
-        "Zahnstellung und Biss sind Teil der gesamten Mundgesundheit. Bei Apel Ortodoncia arbeiten wir mit anderen Fachrichtungen zusammen, wenn eine ergänzende Untersuchung nötig ist. Jede Fachrichtung trägt zur individuellen Behandlungsplanung bei."
+        "Algunos tratamientos de ortodoncia requieren la colaboración de profesionales de distintas áreas de la salud. En Apel Ortodoncia coordinamos la valoración de los dientes, la mordida y las necesidades complementarias con otros especialistas cuando el caso lo requiere. Esta colaboración permite orientar las decisiones clínicas teniendo en cuenta la salud bucal del paciente en su conjunto.",
+        "Some orthodontic treatments require collaboration across healthcare disciplines. At Apel Ortodoncia, we coordinate assessment of the teeth, bite and related needs with other specialists when appropriate. This collaboration helps guide clinical decisions with the patient's overall oral health in mind.",
+        "Manche kieferorthopädischen Behandlungen erfordern die Zusammenarbeit verschiedener Gesundheitsfachrichtungen. Bei Apel Ortodoncia stimmen wir die Beurteilung von Zähnen, Biss und ergänzendem Behandlungsbedarf bei Bedarf mit anderen Fachpersonen ab. So kann die gesamte Mundgesundheit bei klinischen Entscheidungen berücksichtigt werden."
       ],
       "groups": [
         {
@@ -695,7 +695,163 @@
             "Ergänzende Behandlungen"
           ]
         ]
-      ]
+      ],
+      "editorial": {
+        "title": [
+          "Tratamientos interdisciplinarios de ortodoncia en El Salvador | Apel Ortodoncia",
+          "Interdisciplinary orthodontic treatment in El Salvador | Apel Ortodoncia",
+          "Interdisziplinäre Kieferorthopädie in El Salvador | Apel Ortodoncia"
+        ],
+        "description": [
+          "Conoce cómo Apel Ortodoncia coordina tratamientos con diferentes especialistas para atender necesidades dentales, funcionales y casos que requieren atención integral.",
+          "Learn how Apel Ortodoncia coordinates care with other specialists to address dental and functional needs and cases requiring comprehensive assessment.",
+          "Erfahren Sie, wie Apel Ortodoncia die Behandlung mit anderen Fachrichtungen bei zahnmedizinischen, funktionellen und komplexen Anliegen abstimmt."
+        ],
+        "familiesHeading": [
+          "Especialidades que",
+          "Specialties that",
+          "Fachrichtungen, die"
+        ],
+        "familiesAccent": [
+          "se complementan.",
+          "complement each other.",
+          "sich ergänzen."
+        ],
+        "families": [
+          {
+            "h": [
+              "Salud y conservación dental",
+              "Dental health and preservation",
+              "Zahngesundheit und Zahnerhalt"
+            ],
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "p": [
+              "El estado de los dientes, las encías y los tejidos de soporte orienta la planificación y el cuidado durante la ortodoncia.",
+              "The condition of teeth, gums and supporting tissues informs orthodontic planning and care.",
+              "Der Zustand von Zähnen, Zahnfleisch und Stützgewebe beeinflusst die kieferorthopädische Planung und Betreuung."
+            ]
+          },
+          {
+            "h": [
+              "Cirugía y rehabilitación",
+              "Surgery and rehabilitation",
+              "Chirurgie und Rehabilitation"
+            ],
+            "indices": [
+              1,
+              2
+            ],
+            "p": [
+              "La coordinación resulta importante cuando se necesitan procedimientos quirúrgicos o se plantea sustituir dientes ausentes.",
+              "Coordination is important when surgery is needed or replacement of missing teeth is considered.",
+              "Eine Abstimmung ist wichtig, wenn chirurgische Eingriffe oder der Ersatz fehlender Zähne erwogen werden."
+            ]
+          },
+          {
+            "h": [
+              "Desarrollo y función oral",
+              "Development and oral function",
+              "Entwicklung und orale Funktion"
+            ],
+            "indices": [
+              4,
+              7,
+              6
+            ],
+            "p": [
+              "El crecimiento, la salud general y las necesidades funcionales pueden requerir una valoración conjunta, especialmente durante la infancia.",
+              "Growth, general health and functional needs may call for joint assessment, especially during childhood.",
+              "Wachstum, allgemeine Gesundheit und funktionelle Bedürfnisse können besonders im Kindesalter eine gemeinsame Beurteilung erfordern."
+            ]
+          }
+        ],
+        "specialH": [
+          "Necesidades diferentes.",
+          "Different needs.",
+          "Unterschiedliche Bedürfnisse."
+        ],
+        "specialAccent": [
+          "Atención individualizada.",
+          "Individualised care.",
+          "Individuelle Betreuung."
+        ],
+        "specialP": [
+          "Algunas condiciones de salud o alteraciones dentales y óseas requieren una planificación que tenga en cuenta las circunstancias de cada paciente. La colaboración entre profesionales puede ser especialmente relevante en casos como los siguientes.",
+          "Certain health conditions or dental and skeletal anomalies require planning that considers each patient's circumstances. Collaboration across disciplines can be particularly relevant in cases such as the following.",
+          "Bestimmte gesundheitliche Bedingungen oder Zahn- und Kieferanomalien erfordern eine Planung, die individuelle Umstände berücksichtigt. Die fachübergreifende Zusammenarbeit kann insbesondere in folgenden Fällen relevant sein."
+        ],
+        "specialItems": [
+          [
+            "Pacientes con síndromes",
+            "Patients with syndromes",
+            "Patienten mit Syndromen"
+          ],
+          [
+            "Pacientes con alergias",
+            "Patients with allergies",
+            "Patienten mit Allergien"
+          ],
+          [
+            "Secuelas de accidentes",
+            "Consequences of accidents",
+            "Unfallfolgen"
+          ],
+          [
+            "Anomalías dentales y óseas severas",
+            "Severe dental and skeletal anomalies",
+            "Ausgeprägte Zahn- und Kieferanomalien"
+          ],
+          [
+            "Labio y paladar hendido",
+            "Cleft lip and palate",
+            "Lippen- und Gaumenspalten"
+          ]
+        ],
+        "teamH": [
+          "Trabajamos",
+          "We work",
+          "Wir arbeiten"
+        ],
+        "teamAccent": [
+          "en equipo.",
+          "as a team.",
+          "im Team."
+        ],
+        "teamP": [
+          "El Dr. André Apel, especialista en Ortodoncia y Ortopedia Maxilofacial formado en la Universidad de Rostock, Alemania, colabora con otros profesionales mediante interconsultas. Junto con el equipo de Apel Ortodoncia, participa en la valoración de las necesidades ortodóncicas y en la coordinación del tratamiento cuando intervienen distintas especialidades.",
+          "Dr André Apel, a specialist in orthodontics and maxillofacial orthopaedics trained at the University of Rostock, Germany, collaborates with other professionals through consultations. Together with the Apel Ortodoncia team, he assesses orthodontic needs and helps coordinate treatment when different specialties are involved.",
+          "Dr. André Apel, Fachzahnarzt für Kieferorthopädie mit Ausbildung an der Universität Rostock, arbeitet im Rahmen fachlicher Konsultationen mit anderen Fachpersonen zusammen. Gemeinsam mit dem Team von Apel Ortodoncia beurteilt er den kieferorthopädischen Bedarf und unterstützt die Abstimmung bei Beteiligung mehrerer Fachrichtungen."
+        ],
+        "teamLink": [
+          "Conoce al Dr. Apel",
+          "Meet Dr Apel",
+          "Dr. Apel kennenlernen"
+        ],
+        "conceptLink": [
+          "Nuestro concepto de tratamiento",
+          "Our treatment approach",
+          "Unser Behandlungskonzept"
+        ],
+        "ctaH": [
+          "El tratamiento comienza",
+          "Treatment begins",
+          "Die Behandlung beginnt"
+        ],
+        "ctaAccent": [
+          "entendiendo tus necesidades.",
+          "with understanding your needs.",
+          "mit dem Verständnis Ihrer Bedürfnisse."
+        ],
+        "ctaP": [
+          "Conversemos sobre tu caso y las opciones de valoración que pueden ser adecuadas para ti.",
+          "Speak with us about your case and the assessment options that may be appropriate for you.",
+          "Besprechen Sie mit uns Ihre Situation und die Möglichkeiten einer geeigneten Untersuchung."
+        ]
+      }
     },
     {
       "key": "doctors",

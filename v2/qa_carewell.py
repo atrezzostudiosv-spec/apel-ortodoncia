@@ -374,9 +374,14 @@ async def run():
                             errors.append(f"{width} missing six-page editorial layout {path}")
                         else:
                             key=await six_body.get_attribute("data-six-page")
-                            expected={"interdisciplinary":9,"doctors":3,"sos":7,"features":6,"philosophy":5,"facilities":8}[key]
+                            expected={"interdisciplinary":4,"doctors":3,"sos":7,"features":6,"philosophy":5,"facilities":8}[key]
                             if await six_body.locator(".atz-six-item").count()!=expected:
                                 errors.append(f"{width} incomplete editorial content {path}")
+                            if key=="interdisciplinary":
+                                if await six_body.locator(".atz-inter-family").count()!=3 or await six_body.locator(".atz-inter-family li").count()!=8 or await six_body.locator(".atz-inter-special li").count()!=5:
+                                    errors.append(f"{width} incomplete interdisciplinary editorial grouping {path}")
+                                if await six_body.locator(".atz-six-related").count()!=0 or await six_body.locator(".atz-inter-team .atz-six-access").count()!=1:
+                                    errors.append(f"{width} redundant interdisciplinary navigation {path}")
                             if await six_body.locator(".atz-six-urgent").count()!=(1 if key=="sos" else 0):
                                 errors.append(f"{width} SOS urgency information {path}")
                             if key=="sos" and await six_body.locator(".atz-six-jumps a").count()!=6:
