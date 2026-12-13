@@ -836,3 +836,23 @@ for(const startSidebar of document.querySelectorAll('.atz-start-sidebar,.atz-con
     if(startHeader)observer.observe(startHeader);
   }
 }
+
+// SOS progressive enhancement. With no script all clinical advice stays visible.
+for(const guide of document.querySelectorAll('[data-sos-cases]')){
+ const cases=[...guide.querySelectorAll('.atz-sos-case')];
+ const buttons=cases.map(x=>x.querySelector('.atz-sos-select'));
+ const panels=cases.map(x=>x.querySelector('.atz-sos-panel'));
+ if(cases.length!==6||buttons.some(x=>!x)||panels.some(x=>!x))continue;
+ const desktop=matchMedia('(min-width:901px)');
+ let active=0;
+ function select(index,scroll=false){
+  active=index;
+  buttons.forEach((b,j)=>{b.hidden=false;b.setAttribute('aria-expanded',String(j===index));panels[j].hidden=j!==index;});
+  if(scroll)requestAnimationFrame(()=>buttons[index]?.scrollIntoView({block:'nearest',behavior:'instant'}));
+ }
+ function fromHash(){return cases.findIndex(x=>'#'+x.id===location.hash);}
+ buttons.forEach((b,j)=>b.addEventListener('click',()=>select(j,!desktop.matches)));
+ guide.classList.add('is-enhanced');
+ const initial=fromHash();select(initial>=0?initial:0,initial>=0);
+ addEventListener('hashchange',()=>{const j=fromHash();if(j>=0)select(j,true);});
+}

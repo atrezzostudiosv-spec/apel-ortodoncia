@@ -279,3 +279,6 @@ Composición aprobada antes de implementar. Se conserva hero de los doctores y l
 
 ## Galería de Ortodoncia — refinamiento fotográfico 13/12/2026
 Se preservan las ocho fotografías y su orden, alt, rutas, anclas y CTA. Se sustituye el mosaico desigual por dos columnas de bienvenida y tres de atención clínica; móvil en una columna con miniatura de espera vertical. Ampliación accesible, contador, enlaces de salto y visor oscuro con descripción sincronizada y navegación nativa existente. Recortes solo en miniaturas, imagen completa en visor. CSS y JS fuente/publicado sincronizados; plantilla pública reproducible y QA ampliado. ES/EN/DE; no se modifica galería Dental ni otras páginas. Pendiente revisión visual.
+
+## SOS Ortodoncia — ayuda interactiva 13/12/2026
+Composición visual aprobada condicionada a móvil. Se preservan íntegramente los seis consejos, advertencia urgente y prevención, cuatro ilustraciones, anclas y teléfono. Selector de seis incidencias con panel lateral desktop; acordeón vertical móvil con respuesta inmediatamente debajo. Sin JS todos los consejos permanecen visibles. Iconos lineales decorativos, accesos a FAQ e inicio, CTA telefónico. Se conserva hero real existente en lugar de la imagen conceptual. ES/EN/DE; CSS, JS y generador sincronizados. QA ampliado para interacción y geometría; aprobación visual móvil pendiente.

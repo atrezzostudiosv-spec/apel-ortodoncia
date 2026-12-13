@@ -384,8 +384,23 @@ async def run():
                                     errors.append(f"{width} redundant interdisciplinary navigation {path}")
                             if await six_body.locator(".atz-six-urgent").count()!=(1 if key=="sos" else 0):
                                 errors.append(f"{width} SOS urgency information {path}")
-                            if key=="sos" and await six_body.locator(".atz-six-jumps a").count()!=6:
-                                errors.append(f"{width} SOS quick navigation {path}")
+                            if key=="sos":
+                                selectors=six_body.locator(".atz-sos-select")
+                                panels=six_body.locator(".atz-sos-panel")
+                                if await selectors.count()!=6 or await panels.count()!=6 or await six_body.locator(".atz-six-jumps,.atz-six-related").count()!=0:
+                                    errors.append(f"{width} SOS selector inventory {path}")
+                                else:
+                                    for j in range(6):
+                                        await selectors.nth(j).click()
+                                        if await panels.nth(j).is_visible() is False or await six_body.locator(".atz-sos-panel:visible").count()!=1 or await selectors.nth(j).get_attribute("aria-expanded")!="true":
+                                            errors.append(f"{width} SOS active panel {j} {path}")
+                                        b=await selectors.nth(j).bounding_box()
+                                        p=await panels.nth(j).bounding_box()
+                                        if b is None or p is None or (width<=900 and (p["y"]<b["y"]+b["height"]-1 or p["y"]-b["y"]-b["height"]>24)) or (width>900 and p["x"]<b["x"]+b["width"]-1):
+                                            errors.append(f"{width} SOS responsive panel placement {j} {path}")
+                                    await selectors.first.click()
+                                if not await six_body.locator(".atz-six-urgent").is_visible():
+                                    errors.append(f"{width} urgent warning hidden {path}")
                             if key=="doctors" and await six_body.locator(".atz-six-group-0 .atz-six-access").count()!=2:
                                 errors.append(f"{width} doctor profile links {path}")
                             hero_img=page.locator(".atz-clinic-hero .atz-hero-visual img")
