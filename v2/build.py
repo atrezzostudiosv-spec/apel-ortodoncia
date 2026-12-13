@@ -545,6 +545,8 @@ class Site:
                 f'<aside>{overview}{self.link_list(related, lang)}</aside><article class="reader">{notice}{blocks}</article></div>'
             )
         if family == "contact":
+            if page_id == "o-contacto" and self.public_review:
+                return read_json(CODE / "contact-editorial.json")[lang]
             if page_id == "o-contacto":
                 soup = BeautifulSoup(blocks, "html.parser")
                 address = soup.find(attrs={"data-apel-block": "ortodoncia/contact#0042"})

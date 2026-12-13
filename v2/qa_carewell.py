@@ -578,6 +578,11 @@ async def run():
                     if result["enabledFields"]: errors.append(f"{width} enabled preview form {path}")
                     if browser_errors: errors.append(f"{width} JS {path}: {browser_errors}")
                     if path in ("ortodoncia/contacto/index.html","en/orthodontics/contact/index.html","de/kieferorthopaedie/kontakt/index.html"):
+                        request=page.locator(".atz-contact-request")
+                        if await request.count()!=1 or not await request.is_visible() or await request.locator("input:disabled,textarea:disabled").count()!=4 or await request.locator("button:disabled").count()!=1 or await request.locator('a[href="tel:+50322439979"]').count()!=1:
+                            errors.append(f"{width} appointment request layout or form safety {path}")
+                        if await page.locator(".cw-contact-cards,.contact-layout").count():
+                            errors.append(f"{width} duplicate legacy contact layout {path}")
                         contact_map=page.locator(".atz-contact-map iframe")
                         if await contact_map.count()!=1 or "mid=1TqW2blKYsZxTPWCrVBunQ0Uk4zs" not in (await contact_map.get_attribute("src") or ""):
                             errors.append(f"{width} missing original orthodontics map {path}")
