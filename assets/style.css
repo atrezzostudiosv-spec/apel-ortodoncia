@@ -1594,3 +1594,30 @@ body:has(.unit-header) .atz-six--facilities .atz-fac-comfort>h3{font-size:clamp(
  .atz-six--facilities .atz-fac-resources .atz-six-copy p{text-align:justify;hyphens:auto}
  .atz-fac-link img,.atz-fac-navicon{width:84px}
 }
+
+/* Clinic features — patient experience, distinct from the facilities directory. */
+.atz-six--features{--feature-gap:clamp(1.5rem,3.8vw,3.4rem)}
+.atz-six--features .atz-feature-visit{margin-bottom:var(--six-space)}
+body:has(.unit-header) .atz-six--features .atz-feature-visit>h2,body:has(.unit-header) .atz-six--features .atz-feature-care-heading>h2{font-size:clamp(1.85rem,3.6vw,3.45rem);font-weight:500;line-height:1.13;letter-spacing:-.04em;margin:0 0 clamp(1.3rem,2.7vw,2.2rem)}
+.atz-feature-visit>h2 span,.atz-feature-care-heading>h2 span{color:var(--apel-green-primary)}
+.atz-feature-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--feature-gap)}
+.atz-six--features .atz-feature-photos .atz-feature-photo-card.has-photo{display:grid;grid-template-rows:auto 1fr;gap:1.2rem;padding:0;border:0}
+.atz-six--features .atz-feature-photos .atz-feature-photo-card .atz-six-photo{aspect-ratio:16/10;position:relative}
+.atz-six--features .atz-feature-photos .atz-feature-photo-card .atz-six-photo img{position:absolute;inset:0;object-fit:cover;object-position:center}
+.atz-six--features .atz-feature-photos .atz-feature-photo-card .atz-six-copy{padding:.1rem 0 1.25rem;border-bottom:1px solid var(--line)}
+body:has(.unit-header) .atz-six--features .atz-feature-photos .atz-six-copy h3{font-size:clamp(1.35rem,2.3vw,2rem);font-weight:500;line-height:1.2;margin:0 0 .65rem}
+.atz-feature-care{background:var(--cw-pale);border-radius:16px;padding:clamp(1.7rem,4vw,3.8rem);margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.atz-feature-care-heading .atz-six-kicker{margin:0 0 .6rem}
+.atz-feature-care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,3vw,2.7rem) var(--feature-gap)}
+.atz-six--features .atz-feature-care-grid .atz-feature-detail{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:1.15rem;border:0;border-top:1px solid var(--apel-green-primary);border-radius:0;background:transparent;padding:1.2rem 0 0}
+.atz-six--features .atz-feature-detail .atz-six-copy{gap:.4rem}
+body:has(.unit-header) .atz-six--features .atz-feature-detail h3{font-size:clamp(1.15rem,1.9vw,1.6rem);font-weight:600;line-height:1.25;margin:0}
+.atz-six--features .atz-feature-detail p{font-size:.96rem;line-height:1.72;margin:0}
+.atz-six--features .atz-feature-cta .button{background:var(--apel-green-primary);color:var(--brown);border-color:transparent}
+.atz-six--features .atz-feature-cta .button:hover{background:var(--apel-green-secondary)}
+@media(max-width:680px){
+ .atz-feature-photos,.atz-feature-care-grid{grid-template-columns:minmax(0,1fr);gap:1.35rem}
+ .atz-feature-care{padding:1.25rem}
+ .atz-six--features .atz-feature-care-grid .atz-feature-detail{gap:.85rem}
+ .atz-six--features .atz-feature-photos .atz-six-copy p,.atz-six--features .atz-feature-detail p{text-align:justify;hyphens:auto}
+}

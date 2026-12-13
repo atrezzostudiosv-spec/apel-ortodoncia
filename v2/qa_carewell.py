@@ -399,6 +399,14 @@ async def run():
                                 errors.append(f"{width} incorrect editorial photo count {path}")
                             if await six_body.locator(".atz-six-accent").evaluate("(e)=>getComputedStyle(e).color")!="rgb(192, 215, 43)":
                                 errors.append(f"{width} incorrect APEL accent {path}")
+                            if key=="features":
+                                if await six_body.locator(".atz-feature-photos .atz-feature-photo-card").count()!=2 or await six_body.locator(".atz-feature-care-grid .atz-feature-detail").count()!=4 or await six_body.locator(".atz-feature-related a").count()!=2 or await six_body.locator(".atz-six-related").count()!=0:
+                                    errors.append(f"{width} incorrect features editorial grouping {path}")
+                                feature_boxes=[await p.bounding_box() for p in await six_body.locator(".atz-feature-photos .atz-six-photo").all()]
+                                if len(feature_boxes)!=2 or any(b is None for b in feature_boxes):
+                                    errors.append(f"{width} missing features photo boxes {path}")
+                                elif any(abs(b["width"]/b["height"]-1.6)>.035 for b in feature_boxes) or abs(feature_boxes[0]["width"]-feature_boxes[1]["width"])>2:
+                                    errors.append(f"{width} nonuniform features photo proportions {path}")
                             if key=="facilities":
                                 if await six_body.locator(".atz-fac-clinical .atz-fac-resource").count()!=3 or await six_body.locator(".atz-fac-comfort-grid .atz-fac-resource").count()!=2 or await six_body.locator(".atz-fac-related a").count()!=2 or await six_body.locator(".atz-six-related").count()!=0:
                                     errors.append(f"{width} incorrect facilities resource grouping {path}")
