@@ -522,6 +522,8 @@ class Site:
                     f'{notice}{blocks}</article><aside>{related}{contact_link}</aside></div>'
                     f'<div class="wrap clinic-extra">{details}</div>')
         if family == "gallery":
+            if page_id == "o-galeria" and self.public_review:
+                return read_json(CODE / "gallery-editorial.json")[lang].replace("__APEL_BASE__", self.prefix)
             return heading + f'<section class="wrap reading-section">{notice}{self.gallery(photos, lang, page_id=page_id)}<div class="reader">{blocks}</div></section>'
         if family == "catalog":
             return (f'<div class="soft">{heading}</div><section class="wrap section">'

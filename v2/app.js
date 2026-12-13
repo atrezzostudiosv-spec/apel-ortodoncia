@@ -63,6 +63,7 @@ if (gallery) {
     active=(index+items.length)%items.length;
     const link=items[active];photo.src=link.href;photo.alt=link.querySelector('img').alt;
     counter.textContent=(active+1)+' / '+items.length;
+    const caption=dialog.querySelector('.ag-view-caption');if(caption)caption.textContent=photo.alt;
   }
   const controls=document.createElement('div');controls.className='cw-gallery-controls';
   const prev=document.createElement('button');prev.type='button';prev.className='button secondary';prev.textContent=labels[0];prev.setAttribute('aria-label',labels[0]);

@@ -562,6 +562,13 @@ async def run():
                     if result["blogLinks"]: errors.append(f"{width} blog still linked {path}")
                     if result["enabledFields"]: errors.append(f"{width} enabled preview form {path}")
                     if browser_errors: errors.append(f"{width} JS {path}: {browser_errors}")
+                    if await page.locator(".atz-gallery").count():
+                        photos=page.locator(".atz-gallery [data-gallery-photo]")
+                        hrefs=await photos.evaluate_all("(a)=>a.map(e=>e.getAttribute('href'))")
+                        if len(hrefs)!=8 or len(set(hrefs))!=8 or await page.locator(".atz-gallery .ag-zoom").count()!=8:
+                            errors.append(f"{width} incorrect orthodontic gallery inventory {path}")
+                        if await page.locator(".atz-gallery .ag-welcome figure").count()!=4 or await page.locator(".atz-gallery .ag-clinical figure").count()!=3:
+                            errors.append(f"{width} incorrect gallery groups {path}")
                     if await page.locator("[data-gallery-photo]").count():
                         trigger = page.locator("[data-gallery-photo]").first
                         await trigger.click()
@@ -572,6 +579,9 @@ async def run():
                             await page.keyboard.press("ArrowRight")
                             await page.locator("dialog[open] img").evaluate("(i)=>i.decode()")
                             if await page.locator("dialog[open] img").get_attribute("src")==old_src: errors.append(f"{width} gallery next {path}")
+                        if await page.locator(".atz-gallery").count():
+                            if await page.locator(".ag-view-caption").inner_text()!=await page.locator("dialog[open] img").get_attribute("alt"):
+                                errors.append(f"{width} gallery caption mismatch {path}")
                         await page.keyboard.press("Escape")
                         if await page.locator("dialog[open]").count(): errors.append(f"{width} gallery close {path}")
                     if path in ("index.html","dental/index.html","ortodoncia/index.html","dental/especialistas/andre-apel/index.html","ortodoncia/tratamientos/concepto/index.html","dental/especialistas/veronica-de-apel/index.html","ortodoncia/clinica/instalaciones/index.html","ortodoncia/contacto/index.html"):
