@@ -399,6 +399,19 @@ async def run():
                                 errors.append(f"{width} incorrect editorial photo count {path}")
                             if await six_body.locator(".atz-six-accent").evaluate("(e)=>getComputedStyle(e).color")!="rgb(192, 215, 43)":
                                 errors.append(f"{width} incorrect APEL accent {path}")
+                            if key=="philosophy":
+                                if await six_body.locator(".atz-phil-values .atz-phil-photo").count()!=2 or await six_body.locator(".atz-phil-pair .atz-phil-value").count()!=2 or await six_body.locator(".atz-phil-passion").count()!=1 or await six_body.locator(".atz-phil-related a").count()!=2 or await six_body.locator(".atz-six-related").count()!=0:
+                                    errors.append(f"{width} incorrect philosophy editorial grouping {path}")
+                                for selector in (".atz-phil-ambient",".atz-phil-trust"):
+                                    article=six_body.locator(selector)
+                                    photo_box=await article.locator(".atz-six-photo").bounding_box()
+                                    copy_box=await article.locator(".atz-six-copy").bounding_box()
+                                    if photo_box is None or copy_box is None:
+                                        errors.append(f"{width} missing philosophy photo or copy {path}")
+                                    elif abs(photo_box["width"]/photo_box["height"]-4/3)>.035 or (width<=680 and copy_box["y"]<photo_box["y"]+photo_box["height"]-1):
+                                        errors.append(f"{width} philosophy photo layout {path}")
+                                    elif width>680 and ((selector==".atz-phil-ambient" and copy_box["x"]<photo_box["x"]+photo_box["width"]-1) or (selector==".atz-phil-trust" and photo_box["x"]<copy_box["x"]+copy_box["width"]-1)):
+                                        errors.append(f"{width} philosophy desktop alignment {path}")
                             if key=="features":
                                 if await six_body.locator(".atz-feature-photos .atz-feature-photo-card").count()!=2 or await six_body.locator(".atz-feature-care-grid .atz-feature-detail").count()!=4 or await six_body.locator(".atz-feature-related a").count()!=2 or await six_body.locator(".atz-six-related").count()!=0:
                                     errors.append(f"{width} incorrect features editorial grouping {path}")

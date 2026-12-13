@@ -1621,3 +1621,37 @@ body:has(.unit-header) .atz-six--features .atz-feature-detail h3{font-size:clamp
  .atz-six--features .atz-feature-care-grid .atz-feature-detail{gap:.85rem}
  .atz-six--features .atz-feature-photos .atz-six-copy p,.atz-six--features .atz-feature-detail p{text-align:justify;hyphens:auto}
 }
+
+/* Clinic philosophy — a connected editorial narrative, five original values. */
+.atz-six--philosophy{--phil-gap:clamp(1.4rem,3.8vw,3.5rem)}
+.atz-six--philosophy .atz-phil-values{background:var(--cw-pale);border-radius:16px;padding:clamp(1.7rem,4vw,3.8rem);margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.atz-phil-heading{max-width:780px;margin-bottom:clamp(1.6rem,3.2vw,2.8rem)}
+.atz-phil-heading .atz-six-kicker{margin:0 0 .65rem}
+body:has(.unit-header) .atz-six--philosophy .atz-phil-heading h2{font-size:clamp(1.85rem,3.5vw,3.4rem);font-weight:500;line-height:1.13;letter-spacing:-.04em;margin:0}
+.atz-phil-heading h2 span,.atz-phil-values .atz-six-copy h3 span{color:var(--apel-green-primary)}
+.atz-six--philosophy .atz-phil-values .atz-phil-photo.has-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--phil-gap);align-items:center;padding:0;border:0;background:transparent}
+.atz-six--philosophy .atz-phil-values .atz-phil-photo .atz-six-photo{aspect-ratio:4/3;min-height:0;position:relative;max-height:none}
+.atz-six--philosophy .atz-phil-values .atz-phil-photo .atz-six-photo img{position:absolute;inset:0;object-fit:cover;object-position:center}
+.atz-six--philosophy .atz-phil-values .atz-phil-trust .atz-six-photo{grid-column:2;grid-row:1}
+.atz-six--philosophy .atz-phil-values .atz-phil-trust .atz-six-copy{grid-column:1;grid-row:1}
+.atz-six--philosophy .atz-phil-values .atz-six-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+body:has(.unit-header) .atz-six--philosophy .atz-phil-photo .atz-six-copy h3{font-size:clamp(1.85rem,3.2vw,3rem);font-weight:500;line-height:1.15;letter-spacing:-.035em;margin:0}
+.atz-six--philosophy .atz-phil-values .atz-six-copy p{font-size:1rem;line-height:1.8;margin:0;max-width:58ch}
+.atz-phil-ambient .atz-six-copy h3::after{content:"";display:block;width:40px;height:2px;background:var(--apel-green-primary);margin-top:.7rem}
+.atz-phil-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--phil-gap);border-block:1px solid var(--line);padding:clamp(1.4rem,3vw,2.5rem) 0;margin:var(--phil-gap) 0}
+.atz-six--philosophy .atz-phil-values .atz-phil-value:not(.has-photo){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:1.1rem;background:transparent;border:0;border-radius:0;padding:0}
+body:has(.unit-header) .atz-six--philosophy .atz-phil-value .atz-six-copy h3{font-size:clamp(1.35rem,2.1vw,1.8rem);font-weight:600;line-height:1.2;letter-spacing:-.025em;margin:0}
+.atz-six--philosophy .atz-phil-values .atz-phil-passion:not(.has-photo){display:flex;flex-direction:column;align-items:center;gap:1rem;border-top:1px solid var(--line);margin-top:var(--phil-gap);padding:clamp(1.5rem,3vw,2.7rem) 0 0}
+.atz-six--philosophy .atz-phil-passion .atz-six-copy{align-items:center;text-align:center}
+.atz-six--philosophy .atz-phil-passion .atz-six-copy p{text-align:center;max-width:65ch}
+.atz-six--philosophy .atz-phil-cta .button{background:var(--apel-green-primary);color:var(--brown);border-color:transparent}
+.atz-six--philosophy .atz-phil-cta .button:hover{background:var(--apel-green-secondary)}
+@media(max-width:680px){
+ .atz-six--philosophy .atz-phil-values{padding:1.25rem}
+ .atz-six--philosophy .atz-phil-values .atz-phil-photo.has-photo,.atz-phil-pair{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+ .atz-six--philosophy .atz-phil-values .atz-phil-trust .atz-six-photo{grid-column:1;grid-row:1}
+ .atz-six--philosophy .atz-phil-values .atz-phil-trust .atz-six-copy{grid-column:1;grid-row:2}
+ .atz-six--philosophy .atz-phil-values .atz-phil-value:not(.has-photo){gap:.85rem}
+ .atz-six--philosophy .atz-phil-values .atz-six-copy p{text-align:justify;hyphens:auto}
+ .atz-six--philosophy .atz-phil-passion .atz-six-copy p{text-align:center}
+}
