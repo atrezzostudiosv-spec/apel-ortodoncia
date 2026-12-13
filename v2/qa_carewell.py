@@ -399,6 +399,19 @@ async def run():
                                 errors.append(f"{width} incorrect editorial photo count {path}")
                             if await six_body.locator(".atz-six-accent").evaluate("(e)=>getComputedStyle(e).color")!="rgb(192, 215, 43)":
                                 errors.append(f"{width} incorrect APEL accent {path}")
+                            if key=="facilities":
+                                photos=six_body.locator(".atz-six-group-0 .atz-six-photo")
+                                boxes=[await photo.bounding_box() for photo in await photos.all()]
+                                if len(boxes)!=3 or any(b is None for b in boxes):
+                                    errors.append(f"{width} missing facilities photo boxes {path}")
+                                else:
+                                    if max(b["x"] for b in boxes)-min(b["x"] for b in boxes)>2 or max(b["width"] for b in boxes)-min(b["width"] for b in boxes)>2 or any(abs(b["width"]/b["height"]-1.6)>.035 for b in boxes):
+                                        errors.append(f"{width} nonuniform facilities gallery {path}")
+                                    if any(boxes[j]["y"]+boxes[j]["height"]>boxes[j+1]["y"] for j in range(len(boxes)-1)):
+                                        errors.append(f"{width} overlapping facilities rows {path}")
+                                    copy_boxes=[await c.bounding_box() for c in await six_body.locator(".atz-six-group-0 .atz-six-copy").all()]
+                                    if any(c is None for c in copy_boxes) or (width>680 and any(c["x"]<b["x"]+b["width"] for b,c in zip(boxes,copy_boxes))) or (width<=680 and any(c["y"]<b["y"]+b["height"] for b,c in zip(boxes,copy_boxes))):
+                                        errors.append(f"{width} facilities copy alignment {path}")
                             for photo in await six_body.locator(".atz-six-photo img").all():
                                 await photo.evaluate("(i)=>i.decode()")
                         if await page.locator("meta[name=robots]").get_attribute("content")!="noindex,nofollow":

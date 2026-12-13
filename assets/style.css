@@ -1530,3 +1530,31 @@ body:has(.unit-header) .atz-inter-heading h2,body:has(.unit-header) .atz-inter-s
 @media(min-width:681px){.atz-six-hero--interdisciplinary .atz-hero-copy h1.atz-six-title{font-size:clamp(1.9rem,3.55vw,3.9rem);max-width:100%;overflow-wrap:normal}.atz-six-hero--interdisciplinary .atz-hero-copy h1.atz-six-title>span{overflow-wrap:anywhere}}
 @media(max-width:1100px){.atz-inter-families{grid-template-columns:1fr}.atz-inter-heading h2 span{display:inline}.atz-inter-special{grid-template-columns:1fr 1fr}.atz-inter-special>div{grid-column:1/-1}.atz-inter-special>p{border:0;padding:0}}
 @media(max-width:680px){.atz-inter-intro-copy{border:0;padding:0}.atz-inter-grid,.atz-inter-special,.atz-inter .atz-inter-team{grid-template-columns:1fr;gap:1.2rem}.atz-inter-special>div{grid-column:auto}.atz-inter .atz-six-accent{font-size:1em}.atz-inter-family-top{margin-bottom:.8rem}.atz-inter-special ul{margin-top:.2rem}.atz-inter .atz-inter-team{align-items:start}.atz-inter .atz-six-intro{gap:1.25rem}.atz-inter .atz-inter-family{padding:1.3rem}.atz-inter .atz-inter-cta{align-items:flex-start}.atz-six-hero--interdisciplinary .atz-six-title{font-size:clamp(1.6rem,6.4vw,2.4rem);overflow-wrap:anywhere}}
+
+/* Facilities — consistent two-column editorial rhythm, scoped to this page. */
+.atz-six--facilities{--facility-gap:clamp(1.5rem,4vw,4rem);--six-space:clamp(2.5rem,5vw,4.5rem)}
+.atz-six--facilities .atz-six-intro{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:var(--facility-gap);align-items:center}
+body:has(.unit-header) .atz-six--facilities .atz-six-intro h2{font-size:clamp(2rem,3.8vw,3.65rem);line-height:1.13}
+.atz-six--facilities .atz-six-intro h2::after{display:none}
+.atz-six--facilities .atz-six-group-heading{grid-template-columns:minmax(0,1fr);gap:0}
+.atz-six--facilities .atz-six-group-heading>span,.atz-six--facilities .atz-six-number{display:none}
+.atz-six--facilities .atz-six-group-heading h2{margin:0}
+.atz-six--facilities .atz-six-group-0 .atz-six-grid,.atz-six--facilities .atz-six-group-1 .atz-six-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.atz-six--facilities .atz-six-group-0 .atz-six-item:first-child,.atz-six--facilities .atz-six-group-0 .atz-six-item:not(:first-child){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-row:auto;grid-template-rows:auto;align-items:center;justify-content:normal;gap:var(--facility-gap);padding:clamp(1.2rem,2.4vw,2rem) 0;border-bottom:1px solid var(--line)}
+.atz-six--facilities .atz-six-group-0 .atz-six-item:first-child{padding-top:0}
+.atz-six--facilities .atz-six-group-0 .atz-six-item:first-child .atz-six-photo,.atz-six--facilities .atz-six-group-0 .atz-six-item:not(:first-child) .atz-six-photo{aspect-ratio:16/10;min-height:0;min-width:0;position:relative;flex:none;margin:0}
+.atz-six--facilities .atz-six-group-0 .atz-six-photo img{position:absolute;inset:0;object-fit:cover;object-position:center}
+.atz-six--facilities .atz-six-group-0 .atz-six-copy{gap:.35rem;align-self:center}
+body:has(.unit-header) .atz-six--facilities .atz-six-group-0 .atz-six-copy h3{font-size:clamp(1.45rem,2.5vw,2.15rem);font-weight:500;line-height:1.2}
+.atz-six--facilities .atz-six-group-0 .atz-six-copy p{max-width:57ch}
+.atz-six--facilities .atz-six-group-1 .atz-six-item,.atz-six--facilities .atz-six-group-1 .atz-six-item:nth-child(3){display:block;grid-column:auto;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:clamp(1rem,2vw,1.7rem) 0}
+.atz-six--facilities .atz-six-group-1 .atz-six-copy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--facility-gap);align-items:start}
+.atz-six--facilities .atz-six-group-1 .atz-six-copy h3,.atz-six--facilities .atz-six-group-1 .atz-six-copy p{margin:0;max-width:none}
+.atz-six--facilities .atz-six-related{padding-top:0;border-top:0}
+@media(max-width:680px){
+ .atz-six--facilities .atz-six-intro,.atz-six--facilities .atz-six-group-0 .atz-six-item:first-child,.atz-six--facilities .atz-six-group-0 .atz-six-item:not(:first-child),.atz-six--facilities .atz-six-group-1 .atz-six-copy{grid-template-columns:minmax(0,1fr);gap:1rem}
+ .atz-six--facilities .atz-six-intro>p{padding:0;border:0}
+ .atz-six--facilities .atz-six-group-0 .atz-six-item:first-child,.atz-six--facilities .atz-six-group-0 .atz-six-item:not(:first-child){padding:1.35rem 0}
+ .atz-six--facilities .atz-six-group-0 .atz-six-item:first-child{padding-top:0}
+ .atz-six--facilities .atz-six-group-1 .atz-six-copy{gap:.45rem}
+}
