@@ -1956,3 +1956,14 @@ body:has(.unit-header) .atz-home-second-opinion h3{color:var(--brown);font-size:
 @media(max-width:900px){.atz-home-patient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.atz-home-patient-grid a{padding:.85rem;gap:.55rem}.atz-home-patient-icon{width:42px;height:42px;margin-bottom:0}.atz-home-patient-grid .atz-home-patient-icon svg{width:23px;height:23px}.atz-home-patient-grid p{font-size:.85rem;line-height:1.45}.atz-home-patient-access{font-size:.8rem}.atz-home-second-opinion{align-items:stretch;flex-direction:column;gap:1rem}.atz-home-second-opinion .button{width:100%}.atz-home-patient-heading .atz-six-kicker{font-size:.75rem}}
 @media(max-width:360px){.atz-home-patient-grid a{padding:.7rem}.atz-home-patient-grid{gap:.55rem}}
+
+/* Home treatment footer — one unified action area, no isolated cards. */
+.atz-home-treatment-footer{display:flex;align-items:center;justify-content:space-between;gap:clamp(1rem,3vw,2.5rem);border-top:1px solid var(--line);margin-top:clamp(1.6rem,3vw,2.5rem);padding-top:clamp(1rem,2vw,1.5rem)}
+.atz-home-treatment-footer .atz-home-treatment-cta{margin:0;text-align:left;flex:none}
+.atz-home-treatment-footer .atz-home-more{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;border:0;padding:0;min-width:0}
+.atz-home-more-label{font-size:.77rem;letter-spacing:.06em;font-weight:600;text-transform:uppercase;color:var(--brown)}
+.atz-home-more-links{display:flex;flex-wrap:wrap;column-gap:1.2rem;row-gap:0;align-items:center}
+.atz-home-treatment-footer .atz-home-extra{display:inline-flex;align-items:center;min-height:44px;padding:.25rem 0;background:transparent;border-radius:0;font-size:.94rem;line-height:1.45;font-weight:500;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.atz-home-treatment-footer .atz-home-extra:hover{background:transparent;color:var(--ink)}
+@media(max-width:900px){.atz-home-treatment-footer{flex-direction:column;align-items:center;gap:1rem}.atz-home-treatment-footer .atz-home-more{align-items:center}.atz-home-more-links{justify-content:center;text-align:center}}
+@media(max-width:680px){.atz-home-treatment-footer{align-items:stretch}.atz-home-treatment-footer .atz-home-treatment-cta{width:100%}.atz-home-treatment-footer .atz-home-more{align-items:flex-start}.atz-home-more-links{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.atz-home-treatment-footer .atz-home-extra{font-size:.9rem}}

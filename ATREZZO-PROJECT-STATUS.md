@@ -300,3 +300,6 @@ Usuario aprueba composición simétrica y ubicación tras Tu tratamiento, paso a
 
 ## Home Ortodoncia — recursos del paciente V2
 Se implementa el bloque aprobado: fondo suave, título centrado, cuatro tarjetas completas con icono, descripción y acción, franja independiente de segunda opinión con CTA a contacto. Cuatro columnas desktop y dos móvil; sin nuevas fotos ni destinos. Se reduce separación desde tratamientos. ES/EN/DE y generador sincronizados. QA visual en navegador pendiente.
+
+## Home Ortodoncia — cierre de tratamientos V3
+Se eliminan las dos tarjetas secundarias aisladas. Los mismos enlaces se integran en una única franja de cierre junto al CTA principal, como otras áreas de atención. En móvil CTA y enlaces apilados, área táctil de 44px. ES/EN/DE y generador sincronizados. Sin cambios en destinos ni otras secciones. Validación estática realizada; revisión visual pendiente.
