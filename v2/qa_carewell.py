@@ -400,6 +400,8 @@ async def run():
                             if await six_body.locator(".atz-six-accent").evaluate("(e)=>getComputedStyle(e).color")!="rgb(192, 215, 43)":
                                 errors.append(f"{width} incorrect APEL accent {path}")
                             if key=="facilities":
+                                if await six_body.locator(".atz-fac-clinical .atz-fac-resource").count()!=3 or await six_body.locator(".atz-fac-comfort-grid .atz-fac-resource").count()!=2 or await six_body.locator(".atz-fac-related a").count()!=2 or await six_body.locator(".atz-six-related").count()!=0:
+                                    errors.append(f"{width} incorrect facilities resource grouping {path}")
                                 photos=six_body.locator(".atz-six-group-0 .atz-six-photo")
                                 boxes=[await photo.bounding_box() for photo in await photos.all()]
                                 if len(boxes)!=3 or any(b is None for b in boxes):

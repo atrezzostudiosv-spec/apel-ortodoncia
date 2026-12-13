@@ -1558,3 +1558,39 @@ body:has(.unit-header) .atz-six--facilities .atz-six-group-0 .atz-six-copy h3{fo
  .atz-six--facilities .atz-six-group-0 .atz-six-item:first-child{padding-top:0}
  .atz-six--facilities .atz-six-group-1 .atz-six-copy{gap:.45rem}
 }
+
+/* Facilities — grouped clinical resources and visual navigation. */
+.atz-six--facilities .atz-fac-resources{border:0;padding:clamp(1.7rem,4vw,3.8rem);background:var(--cw-pale);border-radius:16px;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.atz-six--facilities .atz-fac-heading{max-width:760px;margin:0 0 clamp(1.6rem,3vw,2.8rem)}
+.atz-fac-heading .atz-six-kicker{margin:0 0 .65rem}
+body:has(.unit-header) .atz-six--facilities .atz-fac-heading h2{font-size:clamp(1.85rem,3.4vw,3.35rem);font-weight:500;line-height:1.13;letter-spacing:-.04em;margin:0}
+.atz-fac-heading h2 span,.atz-fac-comfort>h3 span{color:var(--apel-green-primary)}
+.atz-fac-clinical{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.6vw,2.5rem)}
+.atz-six--facilities .atz-fac-resources .atz-fac-resource,.atz-six--facilities .atz-fac-resources .atz-fac-resource:nth-child(3){display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem;padding:1.25rem 0 0;border:0;border-top:2px solid var(--apel-green-primary);background:transparent;border-radius:0;min-width:0}
+.atz-fac-icon{width:48px;height:48px;display:grid;place-items:center;color:var(--brown);border:1px solid var(--apel-green-primary);border-radius:50%;flex:none}
+.atz-fac-icon svg{width:26px;height:26px}
+.atz-six--facilities .atz-fac-resources .atz-six-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.65rem}
+body:has(.unit-header) .atz-six--facilities .atz-fac-resources .atz-six-copy h3{font-size:clamp(1.12rem,1.65vw,1.55rem);font-weight:600;line-height:1.25;letter-spacing:-.025em;margin:0}
+.atz-six--facilities .atz-fac-resources .atz-six-copy p{font-size:.96rem;line-height:1.72;margin:0}
+.atz-fac-comfort{margin-top:clamp(1.8rem,4vw,3.5rem);padding-top:clamp(1.4rem,3vw,2.1rem);border-top:1px solid var(--line)}
+body:has(.unit-header) .atz-six--facilities .atz-fac-comfort>h3{font-size:clamp(1.35rem,2.2vw,2rem);font-weight:500;margin:0 0 1.3rem;letter-spacing:-.025em}
+.atz-fac-comfort-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,3vw,3rem)}
+.atz-six--facilities .atz-fac-resources .atz-fac-comfort-grid .atz-fac-resource{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:1rem;border:0;padding:0}
+.atz-fac-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 clamp(2.5rem,5vw,4.5rem)}
+.atz-fac-link{display:flex;align-items:center;gap:1.2rem;padding:1.15rem;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;min-width:0}
+.atz-fac-link:hover,.atz-fac-link:focus-visible{border-color:var(--apel-green-primary);color:var(--brown);text-decoration:none;background:var(--cw-pale)}
+.atz-fac-link img,.atz-fac-navicon{width:clamp(76px,10vw,128px);aspect-ratio:4/3;flex:none;border-radius:8px;object-fit:cover}
+.atz-fac-navicon{display:grid;place-items:center;background:var(--cw-pale);color:var(--brown)}
+.atz-fac-navicon svg{width:32px;height:32px}
+.atz-fac-link>div:last-child{min-width:0;display:grid;gap:.4rem}
+.atz-fac-link span{font-size:.72rem;color:var(--brown);letter-spacing:.045em}
+.atz-fac-link strong{font-size:clamp(1rem,1.6vw,1.35rem);font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:900px){.atz-fac-clinical{gap:1.2rem}.atz-fac-link{padding:.85rem;gap:.85rem}}
+@media(max-width:680px){
+ .atz-six--facilities .atz-fac-resources{padding:1.25rem}
+ .atz-fac-clinical,.atz-fac-comfort-grid,.atz-fac-related{grid-template-columns:minmax(0,1fr)}
+ .atz-six--facilities .atz-fac-resources .atz-fac-clinical .atz-fac-resource,.atz-six--facilities .atz-fac-resources .atz-fac-clinical .atz-fac-resource:nth-child(3){display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;padding:1.15rem 0 0}
+ .atz-fac-icon{width:40px;height:40px}.atz-fac-icon svg{width:22px;height:22px}
+ .atz-six--facilities .atz-fac-resources .atz-six-copy p{text-align:justify;hyphens:auto}
+ .atz-fac-link img,.atz-fac-navicon{width:84px}
+}

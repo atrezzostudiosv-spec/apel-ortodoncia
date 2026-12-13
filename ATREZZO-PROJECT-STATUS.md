@@ -267,3 +267,6 @@ Tres familias clínicas agrupan las ocho áreas de colaboración, cinco situacio
 
 ## Instalaciones — orden editorial 13/12/2026
 Tras rechazo de la retícula asimétrica, se sustituyen los tamaños y alineaciones variables por tres filas de fotografía uniforme 16:10 y texto alineado, con una sola columna en móvil. Los cinco recursos clínicos pasan a filas editoriales sin tarjetas ni destacado arbitrario; se reducen títulos y se eliminan numeraciones decorativas. Se conservan las ocho áreas, textos, fotos reales, anclas, hero, enlaces, CTA, ES/EN/DE y noindex. CSS de assets/v2 idéntico; QA ampliado para proporciones, alineación y solapamientos. Se incorpora a main por petición de preview directo. Validación visual de navegador pendiente; no se declara aprobación clínica ni cierre integral.
+
+## Instalaciones — recursos clínicos y navegación visual 13/12/2026
+Se sustituye el listado plano rechazado por tres columnas clínicas (diagnóstico, laboratorio, esterilización) y una franja de higiene y accesibilidad. Iconografía SVG decorativa, verde oficial y fondo neutro del sistema. Dos accesos visuales a galería y características, sin encabezado genérico ni flechas; fotografía histórica de espera. Se conservan textos, anclas, destinos, hero, recorrido y CTA. ES/EN/DE; generador y CSS sincronizados. QA estructural ampliado, revisión visual pendiente.
