@@ -577,6 +577,14 @@ async def run():
                     if result["blogLinks"]: errors.append(f"{width} blog still linked {path}")
                     if result["enabledFields"]: errors.append(f"{width} enabled preview form {path}")
                     if browser_errors: errors.append(f"{width} JS {path}: {browser_errors}")
+                    if path in ("ortodoncia/contacto/index.html","en/orthodontics/contact/index.html","de/kieferorthopaedie/kontakt/index.html"):
+                        contact_map=page.locator(".atz-contact-map iframe")
+                        if await contact_map.count()!=1 or "mid=1TqW2blKYsZxTPWCrVBunQ0Uk4zs" not in (await contact_map.get_attribute("src") or ""):
+                            errors.append(f"{width} missing original orthodontics map {path}")
+                        else:
+                            box=await contact_map.bounding_box()
+                            if box is None or box["width"]>width or box["height"]<300:
+                                errors.append(f"{width} invalid contact map geometry {path}")
                     if await page.locator(".atz-gallery").count():
                         photos=page.locator(".atz-gallery [data-gallery-photo]")
                         hrefs=await photos.evaluate_all("(a)=>a.map(e=>e.getAttribute('href'))")

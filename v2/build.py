@@ -485,6 +485,12 @@ class Site:
             f'<button class="button" type="button" disabled>{send}</button></fieldset></div>'
         )
 
+    def ortho_contact_map(self, lang):
+        labels = {"es":["PLANIFICA TU VISITA","Cómo llegar a APEL Ortodoncia","Mapa original de APEL Ortodoncia en Google Maps","Abrir mapa en Google"],"en":["PLAN YOUR VISIT","How to get to APEL Ortodoncia","Original APEL Ortodoncia map in Google Maps","Open map in Google"],"de":["PLANEN SIE IHREN BESUCH","So finden Sie APEL Ortodoncia","Originale Karte von APEL Ortodoncia in Google Maps","Karte in Google öffnen"]}[lang]
+        kicker, heading, title, action = map(markup, labels)
+        src = "https://www.google.com/maps/d/embed?hl=es&amp;mid=1TqW2blKYsZxTPWCrVBunQ0Uk4zs"
+        return (f'<section class="wrap atz-contact-map" aria-labelledby="apel-contact-map-title"><div class="atz-contact-map-heading"><div><p class="atz-six-kicker">{kicker}</p><h2 id="apel-contact-map-title">{heading}</h2></div><a class="button" href="{src}" target="_blank" rel="noopener noreferrer">{action}</a></div><iframe title="{title}" src="{src}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></section>')
+
     def interior(self, page_id, lang, unit):
         family = self.pages[page_id]["family"]
         photos = self.plan["pages"][page_id]["scenes"][0]["photos"]
@@ -539,10 +545,17 @@ class Site:
                 f'<aside>{overview}{self.link_list(related, lang)}</aside><article class="reader">{notice}{blocks}</article></div>'
             )
         if family == "contact":
+            if page_id == "o-contacto":
+                soup = BeautifulSoup(blocks, "html.parser")
+                address = soup.find(attrs={"data-apel-block": "ortodoncia/contact#0042"})
+                if address:
+                    address.string = "Av. La Capilla N. 317, Col. San Benito, San Salvador, El Salvador."
+                blocks = str(soup)
             return (
                 f'<div class="soft">{heading}</div><section class="wrap reading-section contact-layout"><div>'
                 f'{call}<p class="call-note">{self.text("phone_review", lang)}</p>{self.contact_form_preview(lang)}</div>'
                 f'<article class="reader">{notice}{blocks}</article></section>'
+                + (self.ortho_contact_map(lang) if page_id == "o-contacto" else "")
             )
 
         tools = self.studio(lang) if family == "studio" else (
