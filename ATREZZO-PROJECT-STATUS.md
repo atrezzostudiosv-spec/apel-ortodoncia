@@ -294,3 +294,6 @@ Se sustituye la composición antigua y las tarjetas duplicadas por hero con acce
 
 ## Home Ortodoncia — composición editorial ATREZZO 13/12/2026
 Cinco actos en ES/EN/DE. Se retiran InfoBar, tarjetas CareWell redundantes, secuencia sticky antigua y afirmaciones comerciales no confirmadas; se mantienen enlaces reales, anclas, segunda opinión, header/footer/Split y Dental intactos. Recursos de Drive BANNERS/DOCTORES inspeccionados: consulta desktop, retrato móvil y foto conjunta. Nueva foto móvil WebP original; resto reutilizado. Motion opcional en desktop, sin ocultar contenido, reducido respetado. CSS y JS fuente/publicado sincronizados, generador y QA ampliados. Pruebas estáticas de recursos/rutas; navegador final y despliegue pendientes. No se toca Color Studio ni formulario.
+
+## Home Ortodoncia — tratamientos V2
+Usuario aprueba composición simétrica y ubicación tras Tu tratamiento, paso a paso. Título centrado, tres fotos de igual relación de aspecto, fondo blanco, tarjetas enlazadas, CTA verde centrado y dos accesos secundarios con iconografía. En móvil una columna sin carrusel. ES/EN/DE y generador sincronizados. Sin cambios en otras secciones. Verificación estática; QA visual pendiente.
