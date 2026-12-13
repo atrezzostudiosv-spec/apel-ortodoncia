@@ -571,9 +571,16 @@ async def run():
                     for link in set(result["links"]):
                         if not (ROOT / (urllib.parse.unquote(link[len(PREFIX):])+"index.html")).is_file():
                             errors.append(f"{width} dynamic link missing {path}: {link}")
-                    if path in ("dental/index.html","ortodoncia/index.html","en/dental/index.html","en/orthodontics/index.html","de/dental/index.html","de/kieferorthopaedie/index.html"):
+                    if path in ("dental/index.html","en/dental/index.html","de/dental/index.html"):
                         for component in (".cw-home-hero",".cw-hero-highlights",".cw-info",".cw-services-home",".cw-why",".cw-cta"):
                             if await page.locator(component).count() != 1: errors.append(f"{width} missing or duplicate component {path}: {component}")
+                    if path in ("ortodoncia/index.html","en/orthodontics/index.html","de/kieferorthopaedie/index.html"):
+                        for component in (".atz-home-hero",".atz-home-treatments",".atz-home-doctors",".atz-home-process",".atz-home-patient",".atz-home-clinic",".atz-home-close"):
+                            if await page.locator(component).count()!=1: errors.append(f"{width} missing or duplicate editorial Home component {path}: {component}")
+                        if await page.locator(".cw-hero-highlights,.cw-info,.cw-services-home,.ss03,.cw-cta").count():
+                            errors.append(f"{width} duplicate legacy Home layout {path}")
+                        if await page.locator(".atz-home-treatment-card").count()!=3 or await page.locator(".atz-home-steps li").count()!=3 or await page.locator(".atz-home-patient-grid a").count()!=4:
+                            errors.append(f"{width} incorrect editorial Home inventory {path}")
                     if result["blogLinks"]: errors.append(f"{width} blog still linked {path}")
                     if result["enabledFields"]: errors.append(f"{width} enabled preview form {path}")
                     if browser_errors: errors.append(f"{width} JS {path}: {browser_errors}")

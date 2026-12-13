@@ -856,3 +856,5 @@ for(const guide of document.querySelectorAll('[data-sos-cases]')){
  const initial=fromHash();select(initial>=0?initial:0,initial>=0);
  addEventListener('hashchange',()=>{const j=fromHash();if(j>=0)select(j,true);});
 }
+// Orthodontics editorial Home: optional one-shot motion, no hidden content or scroll locking.
+if(document.querySelector('.atz-home-editorial')&&typeof IntersectionObserver==='function'&&matchMedia('(min-width:901px) and (prefers-reduced-motion:no-preference)').matches){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('home-entered');observer.unobserve(entry.target);}}},{threshold:.18});for(const node of document.querySelectorAll('.atz-home-editorial [data-home-reveal],.atz-home-editorial [data-home-step]'))observer.observe(node);}

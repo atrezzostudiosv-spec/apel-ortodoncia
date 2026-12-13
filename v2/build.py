@@ -358,6 +358,8 @@ class Site:
         return "".join(cards)
 
     def ortho_home(self, lang):
+        if self.public_review:
+            return read_json(CODE / "ortho-home-editorial.json")[lang].replace("/apel-ortodoncia/", self.prefix)
         page = "o-home"
         sections = self.pages[page]["sections"]
         outline = 'class="button secondary"'
