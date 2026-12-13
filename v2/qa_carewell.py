@@ -579,6 +579,8 @@ async def run():
                             if await page.locator(component).count()!=1: errors.append(f"{width} missing or duplicate editorial Home component {path}: {component}")
                         if await page.locator(".cw-hero-highlights,.cw-info,.cw-services-home,.ss03,.cw-cta").count():
                             errors.append(f"{width} duplicate legacy Home layout {path}")
+                        if await page.locator(".atz-home-patient-grid a h3").count()!=4 or await page.locator(".atz-home-patient-grid a .atz-home-patient-access").count()!=4 or await page.locator(".atz-home-second-opinion a.button").count()!=1:
+                            errors.append(f"{width} incorrect patient resource layout {path}")
                         if await page.locator(".atz-home-treatment-card").count()!=3 or await page.locator(".atz-home-steps li").count()!=3 or await page.locator(".atz-home-patient-grid a").count()!=4:
                             errors.append(f"{width} incorrect editorial Home inventory {path}")
                     if result["blogLinks"]: errors.append(f"{width} blog still linked {path}")

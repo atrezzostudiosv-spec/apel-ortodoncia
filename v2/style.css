@@ -1933,3 +1933,26 @@ body:has(.unit-header) .atz-home-treatment-card h3{color:var(--brown);font-size:
 .atz-home-extra:hover{background:#eef1df}
 .atz-home-extra:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
 @media(max-width:680px){.atz-home-treatment-grid{grid-template-columns:minmax(0,1fr);gap:1.75rem}.atz-home-treatment-grid .atz-home-treatment-card figure{aspect-ratio:16/10;min-height:0}.atz-home-treatment-grid .atz-home-treatment-card>div{padding:.8rem 0 0}.atz-home-treatment-intro .atz-six-kicker{font-size:.75rem}.atz-home-more{grid-template-columns:1fr;gap:.75rem}.atz-home-treatment-cta .button{width:100%}.atz-home-extra{padding:1rem;min-height:76px}}
+
+/* Home patient resources V2 — compact support hub. */
+.atz-home-editorial .atz-home-treatments{padding-bottom:clamp(1.75rem,3vw,3rem)}
+.atz-home-editorial .atz-home-patient{background:var(--cw-pale);padding-block:clamp(2rem,4vw,4rem)}
+.atz-home-patient-heading{display:block;max-width:770px;margin:0 auto clamp(1.5rem,3vw,2.4rem);text-align:center}
+.atz-home-patient-heading .atz-six-kicker{display:flex;justify-content:center;align-items:center;gap:.7rem;margin:0 0 .75rem}
+body:has(.unit-header) .atz-home-patient-heading h2{font-size:clamp(1.85rem,3.2vw,3rem);line-height:1.13;margin:0!important}
+.atz-home-patient-heading>p:last-child{max-width:62ch;margin:.8rem auto 0}
+.atz-home-patient-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.65rem,1.5vw,1.15rem);align-items:stretch}
+.atz-home-patient-grid a{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;min-height:0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,2vw,1.5rem);text-align:left;overflow-wrap:anywhere;transition:box-shadow .2s ease,border-color .2s ease}
+.atz-home-patient-icon{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;background:var(--cw-pale);color:var(--brown);margin-bottom:.2rem}
+.atz-home-patient-grid .atz-home-patient-icon svg{width:26px;height:26px}
+body:has(.unit-header) .atz-home-patient-grid h3{font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:500;line-height:1.25;color:var(--brown);margin:0}
+.atz-home-patient-grid p{margin:0;color:var(--ink);font-weight:400;font-size:.92rem;line-height:1.55}
+.atz-home-patient-access{display:block;margin-top:auto;padding-top:.45rem;color:var(--brown);font-size:.87rem;font-weight:500;text-decoration:underline;text-underline-offset:.2em;line-height:1.4}
+.atz-home-patient-grid a:hover{background:#fff;border-color:var(--apel-green-primary);box-shadow:0 6px 20px #0000000a}
+.atz-home-second-opinion{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;border-top:1px solid var(--line);margin-top:clamp(1.3rem,3vw,2.3rem);padding-top:clamp(1.2rem,2.6vw,2rem)}
+body:has(.unit-header) .atz-home-second-opinion h3{color:var(--brown);font-size:clamp(1.25rem,2vw,1.65rem);font-weight:500;margin:0 0 .3rem}
+.atz-home-second-opinion p{margin:0}
+.atz-home-second-opinion .button{flex:none;min-height:44px;background:var(--apel-green-primary);color:var(--brown)}
+@media(max-width:900px){.atz-home-patient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.atz-home-patient-grid a{padding:.85rem;gap:.55rem}.atz-home-patient-icon{width:42px;height:42px;margin-bottom:0}.atz-home-patient-grid .atz-home-patient-icon svg{width:23px;height:23px}.atz-home-patient-grid p{font-size:.85rem;line-height:1.45}.atz-home-patient-access{font-size:.8rem}.atz-home-second-opinion{align-items:stretch;flex-direction:column;gap:1rem}.atz-home-second-opinion .button{width:100%}.atz-home-patient-heading .atz-six-kicker{font-size:.75rem}}
+@media(max-width:360px){.atz-home-patient-grid a{padding:.7rem}.atz-home-patient-grid{gap:.55rem}}

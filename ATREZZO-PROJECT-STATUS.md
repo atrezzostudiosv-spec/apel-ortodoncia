@@ -297,3 +297,6 @@ Cinco actos en ES/EN/DE. Se retiran InfoBar, tarjetas CareWell redundantes, secu
 
 ## Home Ortodoncia — tratamientos V2
 Usuario aprueba composición simétrica y ubicación tras Tu tratamiento, paso a paso. Título centrado, tres fotos de igual relación de aspecto, fondo blanco, tarjetas enlazadas, CTA verde centrado y dos accesos secundarios con iconografía. En móvil una columna sin carrusel. ES/EN/DE y generador sincronizados. Sin cambios en otras secciones. Verificación estática; QA visual pendiente.
+
+## Home Ortodoncia — recursos del paciente V2
+Se implementa el bloque aprobado: fondo suave, título centrado, cuatro tarjetas completas con icono, descripción y acción, franja independiente de segunda opinión con CTA a contacto. Cuatro columnas desktop y dos móvil; sin nuevas fotos ni destinos. Se reduce separación desde tratamientos. ES/EN/DE y generador sincronizados. QA visual en navegador pendiente.
