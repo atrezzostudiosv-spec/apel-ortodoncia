@@ -1,0 +1,74 @@
+"""Browser regression checks for all APEL doctor profile routes."""
+import json
+import sys
+import tempfile
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+WIDTH=int(sys.argv[1])
+PREFIX="/apel-ortodoncia/"
+DOCTORS=("andre-apel","david-arguello","jaime-fuentes","minerva-quevedo","mirna-arevalo","veronica-de-apel")
+ROUTES=[root+name+"/index.html" for root in ("dental/especialistas/","en/dental/specialists/","de/dental/spezialisten/") for name in DOCTORS]
+ROUTES += [root+"andre-apel/index.html" for root in ("ortodoncia/doctores/","en/orthodontics/doctors/","de/kieferorthopaedie/aerzte/")]
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+
+def main():
+    report={"width":WIDTH,"routes":len(ROUTES),"passed":[],"errors":[]}
+    output=ROOT/"qa-doctor-profiles-output"
+    output.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as temp:
+        (Path(temp)/"apel-ortodoncia").symlink_to(ROOT,target_is_directory=True)
+        server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=temp))
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        origin=f"http://127.0.0.1:{server.server_port}"
+        try:
+            with sync_playwright() as pw:
+                browser=pw.chromium.launch()
+                context=browser.new_context(viewport={"width":WIDTH,"height":900},reduced_motion="reduce")
+                context.route("**/*",lambda route:route.continue_() if route.request.url.startswith(origin+"/") else route.abort())
+                page=context.new_page()
+                for path in ROUTES:
+                    try:
+                        response=page.goto(origin+PREFIX+path.removesuffix("index.html"),wait_until="domcontentloaded",timeout=20000)
+                        assert response and response.status==200,"HTTP failure"
+                        hero=page.locator(".atz-doctor-hero")
+                        assert hero.count()==1,"missing shared hero"
+                        hero.locator("img").evaluate("(i)=>i.decode()")
+                        assert hero.evaluate("""h=>{const r=h.getBoundingClientRect(),v=h.querySelector('.atz-hero-visual').getBoundingClientRect(),i=h.querySelector('img');return Math.abs(r.width-v.width)<2 && getComputedStyle(i).objectFit==='cover' && (innerWidth<=680 || Math.abs(r.height-v.height)<2)}"""),"hero coverage"
+                        nav=page.locator(".atz-andre-nav")
+                        groups=page.locator(".atz-andre-group")
+                        count=groups.count()
+                        assert 2<=count<=6,"invalid section count"
+                        assert page.locator(".atz-andre-next").count()==count-1 and page.locator(".atz-andre-previous").count()==count-1,"navigation continuity"
+                        page.locator(".atz-andre-reading.is-enhanced").wait_for(timeout=5000)
+                        last=groups.last.get_attribute("id")
+                        if WIDTH<=900:
+                            page.locator("#andre-chapter-select").select_option(last)
+                        else:
+                            nav.locator("a[href='#"+last+"']").click()
+                        page.wait_for_function("(id)=>location.hash==='#'+id",arg=last)
+                        page.wait_for_function("""()=>{const n=document.querySelector('.atz-andre-nav');const h=document.querySelector('.unit-header');const r=n.getBoundingClientRect();return r.top>=h.getBoundingClientRect().bottom-3 && r.bottom<=innerHeight+3}""",timeout=5000)
+                        page.wait_for_function("(id)=>document.querySelector('.atz-andre-nav-links a[aria-current=location]')?.hash==='#'+id",arg=last,timeout=5000)
+                        groups.last.locator(".atz-andre-previous").click()
+                        previous=groups.nth(count-2).get_attribute("id")
+                        page.wait_for_function("(id)=>location.hash==='#'+id",arg=previous)
+                        if path in ("ortodoncia/doctores/andre-apel/index.html","dental/especialistas/veronica-de-apel/index.html","dental/especialistas/minerva-quevedo/index.html"):
+                            page.screenshot(path=str(output/(path.replace("/","_")+".png")),animations="disabled")
+                        report["passed"].append(path)
+                    except Exception as exc:
+                        report["errors"].append(f"{path}: {exc}")
+                browser.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+    (output/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
+    print(json.dumps(report,indent=2,ensure_ascii=False))
+    return 1 if report["errors"] else 0
+
+if __name__=="__main__":
+    sys.exit(main())

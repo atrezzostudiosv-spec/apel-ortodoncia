@@ -177,6 +177,11 @@ class Site:
                 raise ValueError(f"Invalid restored asset: {name}")
             shutil.copy2(derivative, media / name)
 
+        # Exact reviewed profile photographs used by the shared editorial templates.
+        for name in ("apel-doctor-andre-retrato.webp", "apel-doctora-veronica-retrato.webp",
+                     "apel-hero-dr-apel-consulta-ortodoncia.webp"):
+            shutil.copy2(CODE.parent / "assets" / "media" / name, media / name)
+
     def portal(self, lang):
         items = []
         for unit, photo, label in (("d", "d-veronica", "unit_d"), ("o", "o-pair", "unit_o")):

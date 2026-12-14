@@ -324,3 +324,6 @@ Se sustituye la retícula de seis cajas por una lectura vertical y cronológica 
 
 ## Plantilla común de doctores — 14/12/2026
 Se elimina «capítulo» y numeración de navegación. Andrés ES/EN/DE en ambas unidades comparten plantilla, contenido original y navegación persistente, con CTA y enlaces de Dental propios. Sistema CSS y JS preparado para número variable de apartados. Generador de perfiles común doctor-profiles-editorial.json; quedan por incorporar los otros cinco perfiles en la misma intervención. Verificación estática de 53 trazas por ruta.
+
+## Plantilla común de doctores — completada en código
+Se incorporan los cinco perfiles Dental restantes (David Argüello, Jaime Fuentes, Minerva Quevedo, Mirna Arévalo y Verónica de Apel) en ES/EN/DE. Junto con las dos rutas de André por idioma: 21 perfiles, seis personas. Se preserva el multiconjunto de trazas por ruta, fotografías reales disponibles y CTA de la unidad. Se corrigen traducciones a partir del contenido ES y fechas abiertas sin declarar vigencia; navegación variable de 2 a 6 apartados, sin numeración ni palabra capítulo. Se añade prueba funcional específica para perfiles a 390 y 1440 px. La validación clínica y visual de encuadres permanece pendiente.
