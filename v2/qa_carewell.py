@@ -589,6 +589,17 @@ async def run():
                             errors.append(f"{width} incorrect patient resource layout {path}")
                         if await page.locator(".atz-home-treatment-card").count()!=3 or await page.locator(".atz-home-steps li").count()!=3 or await page.locator(".atz-home-patient-grid a").count()!=4:
                             errors.append(f"{width} incorrect editorial Home inventory {path}")
+                    if path in ("ortodoncia/doctores/andre-apel/index.html","en/orthodontics/doctors/andre-apel/index.html","de/kieferorthopaedie/aerzte/andre-apel/index.html"):
+                        if await page.locator(".atz-andre-group").count()!=6 or await page.locator(".atz-andre-hero").count()!=1:
+                            errors.append(f"{width} incorrect Andre profile layout {path}")
+                        courses=page.locator(".atz-andre-courses")
+                        if await courses.count()!=1 or await courses.locator(".atz-andre-entries p").count()!=15:
+                            errors.append(f"{width} incorrect Andre course inventory {path}")
+                        else:
+                            await courses.locator("summary").click()
+                            if not await courses.locator(".atz-andre-entries p").first.is_visible():
+                                errors.append(f"{width} Andre course expansion failed {path}")
+                            await courses.locator("summary").click()
                     if path in staff_trace:
                         if await page.locator(".atz-team-area").count()!=3 or await page.locator(".atz-team-doctors").count()!=1:
                             errors.append(f"{width} incorrect team support directory {path}")

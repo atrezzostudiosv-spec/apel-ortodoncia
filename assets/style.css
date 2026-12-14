@@ -2050,3 +2050,48 @@ body:has(.unit-header-o) main .atz-clinic-hero > .atz-hero-visual img {
     object-position:var(--mobile-focus,center top);
   }
 }
+
+/* Dr. André Apel — editorial professional profile, orthodoncia only. */
+.atz-andre-hero .atz-hero-copy{max-width:620px}
+.atz-andre-hero .atz-hero-copy h1{max-width:13ch}
+.atz-andre-hero-role{color:#fff;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.55;margin:.9rem 0 1.4rem;max-width:35ch}
+body:has(.unit-header-o) main .atz-andre-hero>.atz-hero-visual img{object-position:center center}
+.atz-andre-editorial{padding-block:clamp(2rem,4vw,4rem)}
+.atz-andre-intro{display:grid;grid-template-columns:minmax(0,.64fr) minmax(0,1.36fr);gap:clamp(1.6rem,5vw,4.5rem);align-items:center;margin-bottom:clamp(1.5rem,3vw,2.7rem)}
+.atz-andre-intro figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:12px;background:var(--cw-pale)}
+.atz-andre-intro img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+body:has(.unit-header) .atz-andre-editorial h2{color:var(--brown);font-size:clamp(1.7rem,3vw,2.8rem);font-weight:500;line-height:1.18;letter-spacing:-.03em;margin:0 0 .85rem}
+.atz-andre-editorial p{line-height:1.7;margin:0}
+.atz-andre-intro .atz-six-kicker{margin:0 0 .65rem}
+.atz-andre-credentials{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.98rem}
+.atz-andre-credentials .atz-andre-entries{display:grid;gap:.45rem}
+.atz-andre-credentials p{font-weight:500;color:var(--brown)}
+.atz-andre-nav{border-block:1px solid var(--line);padding:1rem 0;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.atz-andre-nav>p{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--brown)}
+.atz-andre-nav>div{display:flex;flex-wrap:wrap;gap:.25rem 1.15rem}
+.atz-andre-nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--brown);font-size:.9rem;text-underline-offset:.2em}
+.atz-andre-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.7vw,2rem);align-items:start}
+.atz-andre-group{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(1.1rem,2.5vw,2rem);scroll-margin-top:calc(var(--atz-context-header,112px) + 24px)}
+body:has(.unit-header) .atz-andre-group>h2{font-size:clamp(1.35rem,2.1vw,1.85rem);margin-bottom:1.25rem}
+.atz-andre-block{min-width:0;scroll-margin-top:calc(var(--atz-context-header,112px) + 24px)}
+.atz-andre-group .atz-andre-block+.atz-andre-block{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+body:has(.unit-header) .atz-andre-block h3{color:var(--brown);font-weight:600;font-size:1rem;line-height:1.4;margin:0 0 .8rem}
+.atz-andre-block p{font-size:.92rem;overflow-wrap:anywhere}
+.atz-andre-timeline .atz-andre-entries{display:grid;gap:.85rem;border-left:1px solid var(--line);padding-left:1rem;margin-left:.25rem}
+.atz-andre-timeline .atz-andre-entries>p{position:relative;display:grid;gap:.15rem}
+.atz-andre-timeline .atz-andre-entries>p:before{content:"";position:absolute;left:calc(-1rem - 4px);top:.6rem;width:7px;height:7px;border-radius:50%;background:var(--apel-green-primary)}
+.atz-andre-date{font-size:.83rem;font-weight:600;color:var(--brown)}
+.atz-andre-societies .atz-andre-entries{display:grid;gap:.55rem;margin-top:.7rem}
+.atz-andre-note{font-size:.85rem!important;color:var(--muted)}
+.atz-andre-courses{margin-top:1.25rem;border-top:1px solid var(--line);padding-top:.8rem}
+.atz-andre-courses summary{min-height:44px;cursor:pointer;color:var(--brown);font-weight:500;padding:.65rem 0}
+.atz-andre-courses[open] summary{margin-bottom:1rem}
+.atz-andre-languages .atz-andre-entries{display:flex;flex-wrap:wrap;gap:.55rem}
+.atz-andre-languages .atz-andre-entries p{padding:.45rem .8rem;background:var(--cw-pale);border-radius:6px;color:var(--brown);font-weight:500}
+.atz-andre-related{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:clamp(1.5rem,3vw,2.7rem);padding-top:1.3rem}
+body:has(.unit-header) .atz-andre-related h2{font-size:clamp(1.25rem,2vw,1.65rem);margin:0}
+.atz-andre-related>div{display:flex;flex-wrap:wrap;gap:.6rem}
+.atz-andre-editorial .button{min-height:44px;white-space:normal;text-align:center}
+.atz-andre-editorial .atz-six-cta{margin-top:clamp(1.5rem,3vw,2.7rem)}
+@media(max-width:900px){.atz-andre-grid{grid-template-columns:1fr}.atz-andre-intro{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.atz-andre-related{align-items:flex-start;flex-direction:column}}
+@media(max-width:680px){.atz-andre-hero.atz-hero--profile{--atz-mobile-photo:clamp(330px,110vw,470px)}body:has(.unit-header-o) main .atz-andre-hero>.atz-hero-visual img{object-position:center 20%}.atz-andre-hero-role{color:var(--brown);margin:.7rem 0 1rem}.atz-andre-intro{grid-template-columns:1fr}.atz-andre-intro figure{display:none}.atz-andre-nav>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .75rem}.atz-andre-nav a{font-size:.85rem}.atz-andre-related>div{width:100%}.atz-andre-related .button{flex:1 1 auto}.atz-andre-editorial .atz-six-cta .button{width:100%}}
