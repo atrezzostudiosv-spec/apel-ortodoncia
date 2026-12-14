@@ -1,0 +1,1364 @@
+{
+  "version": "APEL Dental treatment editorial v1",
+  "source": "Archived historical content in existing public Dental pages, not clinical or production approval",
+  "clinicalReferences": [
+    "https://www.nhs.uk/live-well/healthy-teeth-and-gums/dental-treatments/",
+    "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+    "https://www.nhs.uk/tests-and-treatments/dentures/",
+    "https://www.nhs.uk/tests-and-treatments/root-canal-treatment/",
+    "https://pre-prod.aapd.org/research/oral-health-policies--recommendations/periodicity-of-examination-preventive-dental-services-anticipatory-guidance-counseling-and-oral-treatment-for-infants-children-and-adolescents/"
+  ],
+  "items": [
+    {
+      "id": "d-resina",
+      "slugs": [
+        "obturaciones-de-resina",
+        "composite-fillings",
+        "kompositfuellungen"
+      ],
+      "titles": [
+        "Obturaciones de resina",
+        "Composite fillings",
+        "Kompositfüllungen"
+      ],
+      "related": [
+        "d-coronas",
+        "d-limpieza",
+        "d-carillas"
+      ],
+      "doctor": "veronica-de-apel",
+      "hero": "d-room.webp",
+      "es": [
+        "Las obturaciones de resina compuesta permiten restaurar dientes afectados por caries, desgaste o pequeñas fracturas. El material se selecciona para armonizar con el color de la dentición natural y recuperar la forma y función del diente.",
+        [
+          "¿Qué es una obturación de resina?",
+          "El composite combina una matriz de resina y partículas de relleno, como sílice o cuarzo. Sus diferentes tonalidades permiten adaptar la restauración al diente. Se utiliza tanto en dientes anteriores como posteriores, cuando las condiciones clínicas lo permiten."
+        ],
+        [
+          "¿Cuándo puede estar indicada?",
+          "Puede emplearse para reparar cavidades producidas por caries o pequeños defectos de la estructura dental. El tamaño de la lesión, la cantidad de tejido sano y las fuerzas de masticación ayudan a decidir si una obturación es suficiente o se necesita otra restauración."
+        ],
+        [
+          "Conservar la estructura dental",
+          "La adhesión del material permite realizar restauraciones que buscan preservar el tejido sano. No todas las lesiones pueden tratarse del mismo modo: la valoración de cada diente orienta la preparación y la selección del material."
+        ],
+        [
+          "Cuidados y revisiones",
+          "El cepillado, la higiene interdental y las revisiones ayudan a mantener la restauración y detectar desgaste, fracturas o caries nuevas. Las obturaciones no tienen una duración idéntica en todos los pacientes."
+        ],
+        [
+          "¿La resina se nota?",
+          "La selección de la tonalidad busca integrarla con el diente, aunque el resultado depende de las características de cada caso."
+        ],
+        [
+          "¿Sirve para todos los dientes?",
+          "Puede utilizarse en dientes anteriores y posteriores; la indicación depende del daño y la función del diente."
+        ]
+      ],
+      "en": [
+        "Composite fillings restore teeth affected by decay, wear or small fractures. The material is selected to blend with natural tooth colour and restore shape and function.",
+        [
+          "What is a composite filling?",
+          "Composite combines a resin matrix with filler particles such as silica or quartz. Available shades allow the restoration to be matched to the tooth. It can be used in front and back teeth when clinically appropriate."
+        ],
+        [
+          "When is it an option?",
+          "Composite can repair cavities and small structural defects. The size of the lesion, remaining healthy tissue and chewing forces help determine whether a filling is sufficient or another restoration is needed."
+        ],
+        [
+          "Preserving tooth structure",
+          "Adhesion makes it possible to preserve healthy tissue where appropriate. Assessment of the individual tooth guides preparation and material selection."
+        ],
+        [
+          "Care and follow-up",
+          "Brushing, interdental cleaning and reviews help detect wear, fractures and new decay. Fillings do not have the same lifespan for everyone."
+        ],
+        [
+          "Will the filling be visible?",
+          "Shade selection aims to blend with the tooth, but the result depends on each case."
+        ],
+        [
+          "Can it be used on all teeth?",
+          "It can be used on front and back teeth; suitability depends on damage and function."
+        ]
+      ],
+      "de": [
+        "Kompositfüllungen dienen der Versorgung von Zähnen mit Karies, Abrieb oder kleineren Frakturen. Die Materialfarbe wird an die natürlichen Zähne angepasst, um Form und Funktion wiederherzustellen.",
+        [
+          "Was ist eine Kompositfüllung?",
+          "Komposit besteht aus einer Kunststoffmatrix mit Füllpartikeln wie Siliziumdioxid oder Quarz. Verschiedene Farbtöne ermöglichen eine Anpassung an den Zahn. Je nach Befund eignet es sich für Front- und Seitenzähne."
+        ],
+        [
+          "Wann kommt sie infrage?",
+          "Komposit kann kariöse Defekte und kleinere Schäden versorgen. Ausmaß, verbleibende gesunde Zahnsubstanz und Kaubelastung bestimmen, ob eine Füllung ausreicht oder eine andere Versorgung erforderlich ist."
+        ],
+        [
+          "Erhalt der Zahnsubstanz",
+          "Die adhäsive Befestigung ermöglicht bei geeigneten Befunden eine zahnschonende Versorgung. Untersuchung und Materialwahl richten sich nach dem einzelnen Zahn."
+        ],
+        [
+          "Pflege und Kontrolle",
+          "Zähneputzen, Zwischenraumreinigung und Kontrollen helfen, Verschleiß, Brüche oder neue Karies zu erkennen. Die Haltbarkeit variiert individuell."
+        ],
+        [
+          "Ist die Füllung sichtbar?",
+          "Die Farbe wird möglichst harmonisch angepasst; das Ergebnis hängt vom Einzelfall ab."
+        ],
+        [
+          "Ist sie für alle Zähne geeignet?",
+          "Sie kann an Front- und Seitenzähnen eingesetzt werden; entscheidend sind Defekt und Funktion."
+        ]
+      ],
+      "sections": 4
+    },
+    {
+      "id": "d-protesis",
+      "slugs": [
+        "protesis-removibles",
+        "removable-dentures",
+        "herausnehmbarer-zahnersatz"
+      ],
+      "titles": [
+        "Prótesis removibles",
+        "Removable dentures",
+        "Herausnehmbarer Zahnersatz"
+      ],
+      "related": [
+        "d-valplast",
+        "d-implantes",
+        "d-coronas"
+      ],
+      "doctor": "mirna-arevalo",
+      "hero": "o-room.webp",
+      "es": [
+        "Las prótesis dentales removibles sustituyen dientes ausentes y pueden ayudar a recuperar la masticación, el habla y la apariencia de la sonrisa. El diseño depende de los dientes que permanecen, los tejidos de soporte y las necesidades del paciente.",
+        [
+          "Prótesis completa removible",
+          "Cuando faltan todos los dientes de una arcada, la prótesis completa se apoya en los tejidos de la boca. Se confecciona a partir de registros de la anatomía del paciente; el ajuste y la estabilidad se valoran durante las revisiones."
+        ],
+        [
+          "Prótesis parcial de resina",
+          "Si permanecen algunos dientes, una prótesis parcial puede apoyarse en la encía y en los dientes restantes mediante elementos de retención. La resina y el diseño de los ganchos se seleccionan según la situación clínica y estética."
+        ],
+        [
+          "Prótesis parcial esquelética",
+          "Su estructura metálica aporta rigidez y permite distribuir las fuerzas de masticación. Los retenedores y, en casos seleccionados, los ataches deben planificarse considerando los dientes de soporte."
+        ],
+        [
+          "Prótesis flexibles y adaptación",
+          "El material flexible es otra alternativa descrita en APEL. Puede ser útil en determinados casos, pero no sustituye todas las indicaciones de una prótesis convencional. El periodo de adaptación, la limpieza y los controles son importantes."
+        ],
+        [
+          "¿Es una alternativa a los implantes?",
+          "En algunos casos sí. La elección depende del estado de la boca, el soporte disponible y las preferencias del paciente."
+        ],
+        [
+          "¿Necesita ajustes?",
+          "Los tejidos y el ajuste pueden cambiar con el tiempo. Consulta si notas molestias, movilidad o dificultad al masticar."
+        ]
+      ],
+      "en": [
+        "Removable dentures replace missing teeth and may help restore chewing, speech and the appearance of a smile. Their design depends on remaining teeth, supporting tissues and patient needs.",
+        [
+          "Complete removable dentures",
+          "When all teeth in an arch are missing, a complete denture rests on oral tissues. It is made from records of the patient's anatomy; fit and stability are assessed during reviews."
+        ],
+        [
+          "Partial acrylic dentures",
+          "If some teeth remain, a partial denture can use the gums and remaining teeth for support with retaining elements. Acrylic and clasp design are chosen according to clinical and aesthetic needs."
+        ],
+        [
+          "Metal-framework partial dentures",
+          "A metal framework provides rigidity and helps distribute chewing forces. Clasps and, in selected cases, attachments must be planned with the supporting teeth in mind."
+        ],
+        [
+          "Flexible dentures and adaptation",
+          "Flexible materials are another option described by APEL. They suit certain cases but cannot replace every conventional denture indication. Adaptation, cleaning and reviews matter."
+        ],
+        [
+          "Are dentures an alternative to implants?",
+          "In some cases, yes. Choice depends on oral health, available support and patient preferences."
+        ],
+        [
+          "Will adjustments be needed?",
+          "Tissues and fit can change. Ask for a review if there is discomfort, movement or difficulty chewing."
+        ]
+      ],
+      "de": [
+        "Herausnehmbarer Zahnersatz ersetzt fehlende Zähne und kann Kauvermögen, Sprache und Aussehen verbessern. Die Gestaltung richtet sich nach Restbezahnung, Stützgewebe und individuellen Bedürfnissen.",
+        [
+          "Herausnehmbare Vollprothese",
+          "Fehlen alle Zähne eines Kiefers, stützt sich die Vollprothese auf das Mundgewebe. Sie wird anhand anatomischer Abformungen hergestellt; Sitz und Stabilität werden kontrolliert."
+        ],
+        [
+          "Teilprothese aus Kunststoff",
+          "Sind Zähne vorhanden, kann sich eine Teilprothese über Halteelemente an Zahnfleisch und Restzähnen abstützen. Kunststoff und Klammern werden nach klinischen und ästhetischen Kriterien gewählt."
+        ],
+        [
+          "Modellgussprothese",
+          "Das Metallgerüst gibt Stabilität und verteilt Kaukräfte. Klammern und in ausgewählten Fällen Geschiebe müssen unter Berücksichtigung der Pfeilerzähne geplant werden."
+        ],
+        [
+          "Flexible Prothesen und Eingewöhnung",
+          "Flexible Materialien sind eine weitere von APEL beschriebene Möglichkeit. Sie eignen sich für bestimmte Fälle, ersetzen aber nicht jede konventionelle Versorgung. Eingewöhnung, Reinigung und Kontrollen sind wichtig."
+        ],
+        [
+          "Eine Alternative zu Implantaten?",
+          "In manchen Fällen ja. Mundgesundheit, vorhandene Abstützung und persönliche Wünsche bestimmen die Wahl."
+        ],
+        [
+          "Sind Anpassungen nötig?",
+          "Gewebe und Sitz können sich verändern. Bei Beschwerden, Lockerung oder Kauproblemen sollte die Prothese kontrolliert werden."
+        ]
+      ],
+      "sections": 4
+    },
+    {
+      "id": "d-valplast",
+      "slugs": [
+        "valplast",
+        "valplast",
+        "valplast"
+      ],
+      "titles": [
+        "Valplast®",
+        "Valplast®",
+        "Valplast®"
+      ],
+      "related": [
+        "d-protesis",
+        "d-implantes",
+        "d-coronas"
+      ],
+      "doctor": "mirna-arevalo",
+      "hero": "o-room.webp",
+      "es": [
+        "Valplast® es una alternativa de prótesis removible elaborada con un material flexible. Su diseño busca sustituir dientes ausentes con elementos de retención poco visibles. La conveniencia de utilizarlo depende de la valoración protésica de cada paciente.",
+        [
+          "Características del material",
+          "La flexibilidad, ligereza y tonalidad de la base son características descritas en el material original de APEL. Los retenedores pueden integrarse visualmente con la encía. Estas propiedades no garantizan la ausencia de roturas, reacciones o molestias."
+        ],
+        [
+          "¿Cuándo valorar una prótesis flexible?",
+          "Puede considerarse en determinadas rehabilitaciones removibles cuando se busca una alternativa a los materiales y ganchos convencionales. La distribución de los dientes remanentes, la mucosa y el soporte disponible son decisivos."
+        ],
+        [
+          "Diseño y limitaciones",
+          "El diseño parte de registros de la boca y la mordida. El material requiere procedimientos de laboratorio específicos y puede presentar dificultades para determinados ajustes o reparaciones. No es adecuado para todos los casos ni reemplaza automáticamente una prótesis fija."
+        ],
+        [
+          "¿Es mejor que una prótesis convencional?",
+          "No de forma general. Cada diseño tiene ventajas y limitaciones; conviene comparar las opciones tras la valoración."
+        ],
+        [
+          "¿Qué ocurre si necesito un ajuste?",
+          "El profesional debe valorar el ajuste y el procedimiento compatible con el material."
+        ]
+      ],
+      "en": [
+        "Valplast® is a removable denture option made from a flexible material. Its design aims to replace missing teeth with discreet retaining elements. Suitability depends on an individual prosthetic assessment.",
+        [
+          "Material characteristics",
+          "Flexibility, lightness and base colour are features described in APEL's original material. Retainers can blend visually with the gums. These properties do not guarantee freedom from breakage, reactions or discomfort."
+        ],
+        [
+          "When might a flexible denture be considered?",
+          "It may be considered for certain removable restorations when an alternative to conventional materials and clasps is desired. Remaining teeth, mucosa and available support are key."
+        ],
+        [
+          "Design and limitations",
+          "Design begins with records of the mouth and bite. The material needs specific laboratory procedures and some adjustments or repairs may be difficult. It is not suitable for every case or an automatic replacement for fixed prostheses."
+        ],
+        [
+          "Is it better than a conventional denture?",
+          "Not in every case. Each design has benefits and limitations; compare options after assessment."
+        ],
+        [
+          "What if it needs adjustment?",
+          "The clinician should assess fit and the procedure compatible with the material."
+        ]
+      ],
+      "de": [
+        "Valplast® ist eine Möglichkeit für herausnehmbaren Zahnersatz aus flexiblem Material. Die Gestaltung soll fehlende Zähne mit unauffälligen Halteelementen ersetzen. Die Eignung hängt von der individuellen prothetischen Beurteilung ab.",
+        [
+          "Materialeigenschaften",
+          "Flexibilität, geringes Gewicht und Farbe der Basis werden in den ursprünglichen Informationen von APEL beschrieben. Halteelemente können sich optisch dem Zahnfleisch anpassen. Brüche, Reaktionen oder Beschwerden sind dadurch nicht ausgeschlossen."
+        ],
+        [
+          "Wann kommt eine flexible Prothese infrage?",
+          "Sie kann bei bestimmten herausnehmbaren Versorgungen eine Alternative zu herkömmlichen Werkstoffen und Klammern sein. Restzähne, Schleimhaut und vorhandene Abstützung sind entscheidend."
+        ],
+        [
+          "Gestaltung und Grenzen",
+          "Grundlage sind Abformungen und Bissregistrate. Das Material erfordert spezielle Laborverfahren; manche Anpassungen und Reparaturen können schwierig sein. Es eignet sich nicht für jeden Fall und ersetzt nicht automatisch festsitzenden Zahnersatz."
+        ],
+        [
+          "Ist sie besser als eine herkömmliche Prothese?",
+          "Nicht generell. Jede Gestaltung hat Vor- und Nachteile; ein Vergleich nach der Untersuchung ist sinnvoll."
+        ],
+        [
+          "Was ist bei Anpassungsbedarf zu tun?",
+          "Die Fachperson beurteilt den Sitz und ein mit dem Material verträgliches Verfahren."
+        ]
+      ],
+      "sections": 3
+    },
+    {
+      "id": "d-carillas",
+      "slugs": [
+        "carillas",
+        "veneers",
+        "veneers"
+      ],
+      "titles": [
+        "Carillas dentales",
+        "Dental veneers",
+        "Veneers"
+      ],
+      "related": [
+        "d-blanqueamiento",
+        "d-resina",
+        "d-coronas"
+      ],
+      "doctor": "mirna-arevalo",
+      "hero": "d-room.webp",
+      "es": [
+        "Las carillas dentales son láminas finas que recubren la superficie visible de determinados dientes. En APEL, la información original describe carillas de porcelana con diseño personalizado para abordar necesidades estéticas.",
+        [
+          "¿Qué pueden corregir las carillas?",
+          "Pueden considerarse ante cambios de color, alteraciones de forma, pequeñas fracturas o espacios entre dientes. La elección depende del estado de los dientes, las encías y la mordida; no toda alteración estética requiere carillas."
+        ],
+        [
+          "Diseño y preparación",
+          "El objetivo es armonizar forma, tamaño y tonalidad con los dientes vecinos. La cantidad de preparación dental y el tipo de adhesión dependen del caso. Antes de decidir, conviene conocer si se necesita retirar esmalte y qué alternativas existen."
+        ],
+        [
+          "Durabilidad y cuidados",
+          "La porcelana puede ofrecer estabilidad estética y resistencia, pero una carilla puede fracturarse, desprenderse o requerir sustitución. La higiene, la mordida y los controles influyen en su mantenimiento."
+        ],
+        [
+          "¿Una carilla es lo mismo que una corona?",
+          "No. Una carilla cubre principalmente la superficie visible; una corona recubre una mayor parte del diente."
+        ],
+        [
+          "¿Se puede elegir el color?",
+          "La tonalidad se planifica considerando la sonrisa y la dentición, sin prometer un resultado exacto."
+        ]
+      ],
+      "en": [
+        "Dental veneers are thin facings applied to the visible surface of selected teeth. APEL's original information describes individually designed porcelain veneers for aesthetic needs.",
+        [
+          "What can veneers address?",
+          "They may be considered for colour changes, shape irregularities, minor fractures or spaces. Choice depends on teeth, gums and bite; not every aesthetic concern requires veneers."
+        ],
+        [
+          "Design and preparation",
+          "The aim is to harmonize shape, size and shade with neighbouring teeth. Preparation and bonding depend on the case. Before deciding, discuss enamel removal and available alternatives."
+        ],
+        [
+          "Durability and care",
+          "Porcelain can provide aesthetic stability and strength, but veneers can fracture, debond or need replacement. Hygiene, bite and reviews influence maintenance."
+        ],
+        [
+          "Is a veneer the same as a crown?",
+          "No. A veneer mainly covers the visible surface; a crown covers more of the tooth."
+        ],
+        [
+          "Can I choose the colour?",
+          "Shade is planned in relation to the smile and dentition, without promising an exact result."
+        ]
+      ],
+      "de": [
+        "Veneers sind dünne Verblendschalen auf der sichtbaren Zahnfläche. APEL beschreibt in seinen ursprünglichen Informationen individuell gestaltete Keramikveneers für ästhetische Bedürfnisse.",
+        [
+          "Was können Veneers verändern?",
+          "Sie kommen bei Verfärbungen, Formabweichungen, kleineren Frakturen oder Lücken infrage. Zähne, Zahnfleisch und Biss bestimmen die Wahl; nicht jede ästhetische Veränderung erfordert Veneers."
+        ],
+        [
+          "Gestaltung und Vorbereitung",
+          "Form, Größe und Farbe sollen mit den Nachbarzähnen harmonieren. Präparation und Verklebung richten sich nach dem Befund. Vor der Entscheidung sollten Schmelzabtrag und Alternativen besprochen werden."
+        ],
+        [
+          "Haltbarkeit und Pflege",
+          "Keramik kann farbstabil und widerstandsfähig sein, doch Veneers können brechen, sich lösen oder erneuert werden müssen. Hygiene, Biss und Kontrollen beeinflussen die Haltbarkeit."
+        ],
+        [
+          "Sind Veneers dasselbe wie Kronen?",
+          "Nein. Veneers bedecken vor allem die sichtbare Oberfläche; eine Krone umfasst einen größeren Teil des Zahns."
+        ],
+        [
+          "Kann ich die Farbe wählen?",
+          "Die Farbe wird im Zusammenhang mit Lächeln und Bezahnung geplant, ohne ein exaktes Ergebnis zu versprechen."
+        ]
+      ],
+      "sections": 3
+    },
+    {
+      "id": "d-coronas",
+      "slugs": [
+        "coronas",
+        "crowns",
+        "kronen"
+      ],
+      "titles": [
+        "Coronas dentales",
+        "Dental crowns",
+        "Zahnkronen"
+      ],
+      "related": [
+        "d-resina",
+        "d-endo",
+        "d-implantes"
+      ],
+      "doctor": "mirna-arevalo",
+      "hero": "o-room.webp",
+      "es": [
+        "Las coronas dentales son restauraciones fijas destinadas a devolver forma, función y protección a dientes que han perdido parte de su estructura. También pueden formar parte de una rehabilitación sobre implantes.",
+        [
+          "¿Cuándo se indica una corona?",
+          "Puede considerarse en dientes debilitados por caries extensa, fracturas o restauraciones previas, y en algunos dientes tratados mediante endodoncia. La cantidad de tejido sano y el pronóstico orientan la decisión."
+        ],
+        [
+          "Coronas metálicas y metal-porcelana",
+          "Las metálicas ofrecen resistencia, aunque su apariencia es menos similar al diente. Las de metal-porcelana combinan un núcleo metálico y un recubrimiento cerámico para equilibrar función y estética."
+        ],
+        [
+          "Coronas de porcelana y zirconio",
+          "Las opciones cerámicas sin metal incluyen distintas composiciones. La porcelana y el zirconio tienen indicaciones, propiedades ópticas y resistencias diferentes. No existe un material universalmente superior."
+        ],
+        [
+          "Planificación y mantenimiento",
+          "La preparación y el ajuste de una corona se determinan tras examinar el diente y la mordida. Las revisiones y la higiene de los bordes ayudan a cuidar el diente y los tejidos que lo rodean."
+        ],
+        [
+          "¿Todas las endodoncias necesitan corona?",
+          "No necesariamente. Depende de la pérdida de tejido, la localización del diente y las cargas que soporta."
+        ],
+        [
+          "¿Qué material debo elegir?",
+          "Se compara la situación clínica, el espacio disponible, la estética y la función antes de recomendar un material."
+        ]
+      ],
+      "en": [
+        "Dental crowns are fixed restorations intended to restore shape, function and protection to structurally damaged teeth. They may also form part of an implant-supported restoration.",
+        [
+          "When is a crown indicated?",
+          "It may be considered for teeth weakened by extensive decay, fractures or prior restorations, and some root-treated teeth. Remaining healthy tissue and prognosis guide the decision."
+        ],
+        [
+          "Metal and porcelain-fused-to-metal crowns",
+          "Metal crowns offer strength but are less tooth-like in appearance. Porcelain-fused-to-metal crowns combine a metal core and ceramic covering to balance function and aesthetics."
+        ],
+        [
+          "Porcelain and zirconia crowns",
+          "Metal-free ceramics include different compositions. Porcelain and zirconia have different indications, optical properties and strengths. No material is universally superior."
+        ],
+        [
+          "Planning and maintenance",
+          "Preparation and fit are determined after examining the tooth and bite. Reviews and cleaning around the margins help protect the tooth and surrounding tissues."
+        ],
+        [
+          "Does every root-treated tooth need a crown?",
+          "Not necessarily. It depends on tissue loss, tooth position and load."
+        ],
+        [
+          "Which material should I choose?",
+          "Clinical condition, available space, aesthetics and function are compared before a material is recommended."
+        ]
+      ],
+      "de": [
+        "Zahnkronen sind festsitzende Restaurationen, die geschädigten Zähnen Form, Funktion und Schutz zurückgeben sollen. Sie können auch Teil einer implantatgetragenen Versorgung sein.",
+        [
+          "Wann ist eine Krone angezeigt?",
+          "Sie kommt bei durch ausgedehnte Karies, Frakturen oder frühere Versorgungen geschwächten Zähnen sowie manchen wurzelbehandelten Zähnen infrage. Restsubstanz und Prognose bestimmen die Entscheidung."
+        ],
+        [
+          "Metall- und Metallkeramikkronen",
+          "Metallkronen sind widerstandsfähig, wirken aber weniger zahnähnlich. Metallkeramikkronen verbinden einen Metallkern mit einer Keramikverblendung."
+        ],
+        [
+          "Porzellan- und Zirkonoxidkronen",
+          "Metallfreie Keramiken haben unterschiedliche Zusammensetzungen. Porzellan und Zirkonoxid unterscheiden sich in Indikationen, optischen Eigenschaften und Festigkeit. Kein Material ist grundsätzlich überlegen."
+        ],
+        [
+          "Planung und Pflege",
+          "Präparation und Passung richten sich nach Untersuchung von Zahn und Biss. Kontrollen und Reinigung der Ränder helfen, Zahn und umliegendes Gewebe zu schützen."
+        ],
+        [
+          "Braucht jeder wurzelbehandelte Zahn eine Krone?",
+          "Nicht zwingend. Substanzverlust, Zahnposition und Belastung sind entscheidend."
+        ],
+        [
+          "Welches Material sollte ich wählen?",
+          "Befund, Platzangebot, Ästhetik und Funktion werden vor der Empfehlung verglichen."
+        ]
+      ],
+      "sections": 4
+    },
+    {
+      "id": "d-limpieza",
+      "slugs": [
+        "limpieza-dental",
+        "dental-cleaning",
+        "zahnreinigung"
+      ],
+      "titles": [
+        "Limpieza dental",
+        "Dental cleaning",
+        "Professionelle Zahnreinigung"
+      ],
+      "related": [
+        "d-blanqueamiento",
+        "d-infantil",
+        "d-resina"
+      ],
+      "hero": "o-chair.webp",
+      "es": [
+        "La limpieza dental profesional ayuda a retirar la placa y el sarro acumulados alrededor de los dientes y encías. Forma parte del cuidado preventivo de la salud bucal y complementa la higiene diaria.",
+        [
+          "¿Qué son la placa y el sarro?",
+          "La placa es una película que contiene bacterias y se acumula sobre las superficies dentales. Cuando se mineraliza puede formar cálculo o sarro, que no se elimina por completo con el cepillado habitual."
+        ],
+        [
+          "¿En qué consiste la limpieza profesional?",
+          "El profesional valora los depósitos y el estado de las encías para retirarlos cuando corresponde. También puede abordar determinadas manchas superficiales; la limpieza no equivale a un blanqueamiento dental."
+        ],
+        [
+          "Prevención y cuidado de las encías",
+          "La acumulación de placa puede favorecer inflamación gingival y problemas periodontales. Una evaluación permite distinguir las necesidades de limpieza de las que requieren tratamiento adicional. La higiene interdental y la técnica de cepillado complementan la atención profesional."
+        ],
+        [
+          "Frecuencia de las visitas",
+          "No todos los pacientes necesitan la misma periodicidad. El estado periodontal, la acumulación de cálculo y los antecedentes ayudan a definir los controles."
+        ],
+        [
+          "¿La limpieza aclara los dientes?",
+          "Puede retirar depósitos y manchas externas, pero no modifica el color interno como un tratamiento de blanqueamiento."
+        ],
+        [
+          "¿Conviene antes del blanqueamiento?",
+          "La valoración de dientes y encías orienta si es necesario realizar una limpieza antes del procedimiento estético."
+        ]
+      ],
+      "en": [
+        "Professional dental cleaning helps remove accumulated plaque and calculus around teeth and gums. It forms part of preventive oral care and complements daily hygiene.",
+        [
+          "What are plaque and calculus?",
+          "Plaque is a film containing bacteria that builds up on teeth. When it mineralizes it can form calculus, which ordinary brushing cannot fully remove."
+        ],
+        [
+          "What does professional cleaning involve?",
+          "The clinician assesses deposits and gum condition to remove them where appropriate. Some surface stains can also be addressed; cleaning is not the same as whitening."
+        ],
+        [
+          "Prevention and gum care",
+          "Plaque accumulation can contribute to gum inflammation and periodontal problems. Assessment distinguishes cleaning needs from those requiring further treatment. Interdental hygiene and brushing technique complement professional care."
+        ],
+        [
+          "How often should I visit?",
+          "Intervals vary. Periodontal health, calculus accumulation and history help determine review frequency."
+        ],
+        [
+          "Does cleaning whiten teeth?",
+          "It may remove deposits and external stains, but does not change internal colour like whitening."
+        ],
+        [
+          "Should I have cleaning before whitening?",
+          "Assessment of teeth and gums determines whether cleaning is needed before cosmetic treatment."
+        ]
+      ],
+      "de": [
+        "Die professionelle Zahnreinigung hilft, Zahnbelag und Zahnstein an Zähnen und Zahnfleisch zu entfernen. Sie gehört zur Vorbeugung und ergänzt die tägliche Mundhygiene.",
+        [
+          "Was sind Plaque und Zahnstein?",
+          "Plaque ist ein bakterienhaltiger Belag auf Zahnoberflächen. Durch Mineralisierung kann Zahnstein entstehen, der mit gewöhnlichem Zähneputzen nicht vollständig entfernt wird."
+        ],
+        [
+          "Was umfasst die professionelle Reinigung?",
+          "Die Fachperson beurteilt Ablagerungen und Zahnfleisch und entfernt sie entsprechend dem Befund. Auch manche oberflächliche Verfärbungen lassen sich behandeln; die Reinigung ist kein Bleaching."
+        ],
+        [
+          "Vorbeugung und Zahnfleischpflege",
+          "Plaque kann Entzündungen des Zahnfleischs und parodontale Probleme begünstigen. Eine Untersuchung unterscheidet Reinigungsbedarf von weiterem Behandlungsbedarf. Zwischenraumreinigung und Putztechnik ergänzen die professionelle Pflege."
+        ],
+        [
+          "Wie oft sind Kontrollen sinnvoll?",
+          "Die Abstände variieren. Parodontaler Befund, Zahnsteinbildung und Vorgeschichte bestimmen die Intervalle."
+        ],
+        [
+          "Macht die Reinigung die Zähne weißer?",
+          "Äußere Beläge und Flecken können entfernt werden; die innere Zahnfarbe wird nicht wie beim Bleaching verändert."
+        ],
+        [
+          "Ist eine Reinigung vor dem Bleaching sinnvoll?",
+          "Der Befund von Zähnen und Zahnfleisch entscheidet, ob sie zuvor erforderlich ist."
+        ]
+      ],
+      "sections": 4
+    },
+    {
+      "id": "d-blanqueamiento",
+      "slugs": [
+        "blanqueamiento",
+        "whitening",
+        "bleaching"
+      ],
+      "titles": [
+        "Blanqueamiento dental",
+        "Teeth whitening",
+        "Zahnaufhellung"
+      ],
+      "related": [
+        "d-limpieza",
+        "d-carillas",
+        "d-resina"
+      ],
+      "hero": "apel-com-001-hero-blanqueamiento-dental.webp",
+      "mobile": "apel-com-001-hero-blanqueamiento-dental-movil.webp",
+      "detail": "apel-com-001-blanqueamiento-dental.webp",
+      "es": [
+        "El blanqueamiento dental busca aclarar la tonalidad de los dientes naturales. Antes de realizarlo, es importante valorar el origen de las manchas y el estado de los dientes y encías para establecer expectativas realistas.",
+        [
+          "¿Qué cambios de color puede abordar?",
+          "El tono dental puede variar con el tiempo, el consumo de determinados alimentos y bebidas o el tabaco. También existen cambios de color de origen interno que requieren una valoración específica. Las restauraciones, coronas y carillas no aclaran de la misma manera que el diente natural."
+        ],
+        [
+          "¿Cómo se realiza?",
+          "La técnica descrita en el contenido histórico de APEL utiliza un gel blanqueador y una lámpara LED. El profesional debe confirmar el protocolo disponible, la protección de los tejidos y la indicación individual. No se puede garantizar un número concreto de tonos."
+        ],
+        [
+          "Antes y después del tratamiento",
+          "La higiene oral y el estado de las encías deben revisarse. Puede aparecer sensibilidad dental o irritación temporal. Las recomendaciones posteriores, incluida la moderación de productos que manchan, deben adaptarse al protocolo indicado."
+        ],
+        [
+          "¿Es permanente el resultado?",
+          "No. La evolución del color varía según los hábitos, las características del diente y el tratamiento realizado."
+        ],
+        [
+          "¿Aclara coronas o resinas?",
+          "No del mismo modo que los dientes naturales. Por eso es importante valorar las restauraciones existentes antes de empezar."
+        ]
+      ],
+      "en": [
+        "Teeth whitening aims to lighten natural tooth colour. Assessment of the cause of discoloration and the condition of teeth and gums helps set realistic expectations.",
+        [
+          "What colour changes can it address?",
+          "Tooth colour can change over time, with certain foods and drinks, or smoking. Internal discoloration also occurs and needs specific assessment. Restorations, crowns and veneers do not lighten in the same way as natural teeth."
+        ],
+        [
+          "How is it performed?",
+          "APEL's historical information describes whitening gel and an LED lamp. The clinician should confirm the available protocol, tissue protection and suitability. A specific number of shades cannot be guaranteed."
+        ],
+        [
+          "Before and after treatment",
+          "Oral hygiene and gum health should be assessed. Temporary sensitivity or irritation may occur. Aftercare, including moderation of staining products, should follow the individual protocol."
+        ],
+        [
+          "Is the result permanent?",
+          "No. Colour changes over time depending on habits, tooth characteristics and treatment."
+        ],
+        [
+          "Will crowns or fillings lighten?",
+          "Not like natural teeth. Existing restorations should be assessed before treatment."
+        ]
+      ],
+      "de": [
+        "Eine Zahnaufhellung soll die Farbe natürlicher Zähne aufhellen. Ursache der Verfärbung sowie Zustand von Zähnen und Zahnfleisch sollten untersucht werden, um realistische Erwartungen zu klären.",
+        [
+          "Welche Verfärbungen kommen infrage?",
+          "Die Zahnfarbe kann sich im Lauf der Zeit durch bestimmte Speisen, Getränke oder Rauchen verändern. Innere Verfärbungen erfordern eine gezielte Untersuchung. Füllungen, Kronen und Veneers hellen nicht wie natürliche Zähne auf."
+        ],
+        [
+          "Wie erfolgt die Behandlung?",
+          "Die ursprünglichen Informationen von APEL beschreiben Aufhellungsgel und LED-Lampe. Die Fachperson bestätigt das verfügbare Verfahren, Gewebeschutz und Eignung. Eine bestimmte Anzahl von Farbstufen kann nicht garantiert werden."
+        ],
+        [
+          "Vor und nach der Behandlung",
+          "Mundhygiene und Zahnfleischzustand werden beurteilt. Vorübergehende Empfindlichkeit oder Reizung ist möglich. Nachsorge und Umgang mit färbenden Produkten richten sich nach dem individuellen Verfahren."
+        ],
+        [
+          "Ist das Ergebnis dauerhaft?",
+          "Nein. Die Farbe kann sich je nach Gewohnheiten, Zahneigenschaften und Behandlung wieder verändern."
+        ],
+        [
+          "Werden Kronen und Füllungen heller?",
+          "Nicht wie natürliche Zähne. Vorhandene Restaurationen sollten vorab beurteilt werden."
+        ]
+      ],
+      "sections": 3
+    },
+    {
+      "id": "d-cirugia",
+      "slugs": [
+        "cirugias-extracciones",
+        "surgery-extractions",
+        "chirurgie-extraktionen"
+      ],
+      "titles": [
+        "Cirugías y extracciones",
+        "Oral surgery and extractions",
+        "Oralchirurgie und Extraktionen"
+      ],
+      "related": [
+        "d-implantes",
+        "d-endo",
+        "d-sedacion"
+      ],
+      "doctor": "david-arguello",
+      "hero": "d-room.webp",
+      "es": [
+        "La cirugía bucal comprende procedimientos que pueden ser necesarios para tratar determinados problemas de los dientes y tejidos de soporte. En APEL se describen extracciones dentales, muelas del juicio, implantes e injertos óseos.",
+        [
+          "Extracción de dientes",
+          "Una extracción puede valorarse cuando un diente presenta daño importante, infección, traumatismo o una indicación relacionada con otro tratamiento. Siempre que sea posible, conviene evaluar las opciones de conservación del diente."
+        ],
+        [
+          "Muelas del juicio",
+          "Las muelas del juicio pueden erupcionar en posiciones que dificultan la higiene o causan problemas. No todas necesitan extraerse. La exploración y las imágenes justificadas por el profesional permiten valorar su posición y los riesgos."
+        ],
+        [
+          "Implantes e injertos óseos",
+          "Los implantes pueden servir de soporte a una rehabilitación. Si el volumen de hueso es insuficiente, en determinados casos puede considerarse un injerto óseo. La indicación, la secuencia y el tiempo de recuperación se establecen individualmente."
+        ],
+        [
+          "Preparación y recuperación",
+          "El profesional debe explicar el procedimiento, la anestesia prevista, las alternativas y los cuidados posteriores. Las necesidades de cada cirugía varían; no debe prometerse una recuperación sin dolor o sin complicaciones."
+        ],
+        [
+          "¿Todas las extracciones son iguales?",
+          "No. La posición dental, las raíces, la anatomía y la salud general pueden influir en la complejidad."
+        ],
+        [
+          "¿Se puede colocar un implante el mismo día?",
+          "Es posible en casos seleccionados, pero no es apropiado para todos. Debe decidirse tras la valoración."
+        ]
+      ],
+      "en": [
+        "Oral surgery includes procedures that may be needed for certain problems of teeth and supporting tissues. APEL describes extractions, wisdom teeth, implants and bone grafts.",
+        [
+          "Tooth extraction",
+          "Extraction may be considered for serious damage, infection, trauma or an indication related to another treatment. Where possible, options to preserve the tooth should be assessed."
+        ],
+        [
+          "Wisdom teeth",
+          "Wisdom teeth may erupt in positions that make cleaning difficult or cause problems. Not all need removal. Examination and clinically justified imaging help assess their position and risks."
+        ],
+        [
+          "Implants and bone grafts",
+          "Implants may support a restoration. When bone volume is insufficient, grafting can be considered in selected cases. Indication, sequence and recovery time are individual."
+        ],
+        [
+          "Preparation and recovery",
+          "The clinician should explain the procedure, planned anesthesia, alternatives and aftercare. Surgical needs vary; pain-free or complication-free recovery cannot be promised."
+        ],
+        [
+          "Are all extractions the same?",
+          "No. Position, roots, anatomy and general health can affect complexity."
+        ],
+        [
+          "Can an implant be placed on the same day?",
+          "It can be possible in selected cases, but is not appropriate for everyone. Assessment is necessary."
+        ]
+      ],
+      "de": [
+        "Die Oralchirurgie umfasst Eingriffe, die bei bestimmten Erkrankungen von Zähnen und Stützgewebe erforderlich sein können. APEL beschreibt Extraktionen, Weisheitszähne, Implantate und Knochenaufbau.",
+        [
+          "Zahnentfernung",
+          "Eine Entfernung kann bei erheblicher Schädigung, Infektion, Trauma oder im Zusammenhang mit einer anderen Behandlung infrage kommen. Wenn möglich, sollten zahnerhaltende Optionen geprüft werden."
+        ],
+        [
+          "Weisheitszähne",
+          "Weisheitszähne können in ungünstiger Position durchbrechen und Reinigung oder Gesundheit beeinträchtigen. Nicht alle müssen entfernt werden. Untersuchung und begründete Bildgebung helfen, Lage und Risiken zu beurteilen."
+        ],
+        [
+          "Implantate und Knochenaufbau",
+          "Implantate können Zahnersatz tragen. Bei unzureichendem Knochenangebot kommt in ausgewählten Fällen ein Knochenaufbau infrage. Indikation, Ablauf und Heilungszeit sind individuell."
+        ],
+        [
+          "Vorbereitung und Heilung",
+          "Die Fachperson erläutert Eingriff, geplante Anästhesie, Alternativen und Nachsorge. Die Anforderungen unterscheiden sich; eine schmerz- oder komplikationsfreie Heilung lässt sich nicht versprechen."
+        ],
+        [
+          "Sind alle Extraktionen gleich?",
+          "Nein. Zahnposition, Wurzeln, Anatomie und Allgemeingesundheit beeinflussen die Komplexität."
+        ],
+        [
+          "Kann ein Implantat am selben Tag gesetzt werden?",
+          "In ausgewählten Fällen ist das möglich, aber nicht für alle geeignet. Eine Untersuchung ist erforderlich."
+        ]
+      ],
+      "sections": 4
+    },
+    {
+      "id": "d-endo",
+      "slugs": [
+        "endodoncia",
+        "endodontics",
+        "endodontie"
+      ],
+      "titles": [
+        "Endodoncia",
+        "Root canal treatment",
+        "Endodontie (Wurzelkanalbehandlung)"
+      ],
+      "related": [
+        "d-coronas",
+        "d-resina",
+        "d-cirugia"
+      ],
+      "doctor": "minerva-quevedo",
+      "hero": "o-room.webp",
+      "es": [
+        "La endodoncia es el tratamiento de los conductos radiculares de un diente cuando su pulpa está dañada o infectada. Su finalidad es conservar el diente cuando resulta clínicamente posible.",
+        [
+          "¿Por qué puede ser necesaria?",
+          "La pulpa contiene vasos sanguíneos y nervios. Una caries profunda, una fractura o un traumatismo pueden afectarla. El dolor, la sensibilidad persistente o la inflamación requieren valoración; también puede haber lesiones sin síntomas evidentes."
+        ],
+        [
+          "¿En qué consiste el tratamiento?",
+          "Se limpia el interior del sistema de conductos y se prepara para su sellado. La gutapercha es un material de obturación descrito por APEL. La anatomía del diente y el estado de la infección condicionan la planificación."
+        ],
+        [
+          "Restauración después de la endodoncia",
+          "El diente necesita una restauración que proteja la estructura remanente. Según el caso, puede ser una obturación u otra restauración, como una corona. El seguimiento permite valorar la evolución."
+        ],
+        [
+          "¿Una endodoncia evita siempre la extracción?",
+          "No. Su finalidad es conservar el diente, pero el pronóstico depende del daño y de la respuesta al tratamiento."
+        ],
+        [
+          "¿Cuántas visitas necesito?",
+          "La duración y el número de citas dependen de la complejidad de los conductos y del diagnóstico."
+        ]
+      ],
+      "en": [
+        "Root canal treatment addresses the inside of a tooth when its pulp is damaged or infected. Its aim is to retain the tooth where clinically possible.",
+        [
+          "Why might it be necessary?",
+          "The pulp contains blood vessels and nerves. Deep decay, fractures or trauma may affect it. Pain, persistent sensitivity or swelling should be assessed; some lesions have no obvious symptoms."
+        ],
+        [
+          "What does treatment involve?",
+          "The root canal system is cleaned and prepared for sealing. Gutta-percha is a filling material described by APEL. Tooth anatomy and infection status influence planning."
+        ],
+        [
+          "Restoration after treatment",
+          "The tooth needs a restoration to protect remaining structure. Depending on the case, this may be a filling or another restoration such as a crown. Follow-up allows progress to be assessed."
+        ],
+        [
+          "Does treatment always prevent extraction?",
+          "No. It aims to retain the tooth, but prognosis depends on damage and response."
+        ],
+        [
+          "How many visits will I need?",
+          "Timing and number of appointments depend on canal complexity and diagnosis."
+        ]
+      ],
+      "de": [
+        "Eine Wurzelkanalbehandlung behandelt das Zahninnere bei geschädigter oder infizierter Pulpa. Ziel ist der Zahnerhalt, sofern klinisch möglich.",
+        [
+          "Warum kann sie erforderlich sein?",
+          "Die Pulpa enthält Blutgefäße und Nerven. Tiefe Karies, Frakturen oder Traumata können sie schädigen. Schmerzen, anhaltende Empfindlichkeit oder Schwellung sollten untersucht werden; manche Läsionen bleiben zunächst symptomlos."
+        ],
+        [
+          "Wie erfolgt die Behandlung?",
+          "Das Wurzelkanalsystem wird gereinigt und für den Verschluss vorbereitet. Guttapercha ist ein von APEL beschriebenes Füllmaterial. Anatomie und Infektionszustand beeinflussen die Planung."
+        ],
+        [
+          "Versorgung nach der Endodontie",
+          "Eine Restauration schützt die verbleibende Zahnsubstanz. Je nach Befund kommen eine Füllung oder eine andere Versorgung wie eine Krone infrage. Kontrollen beurteilen den Verlauf."
+        ],
+        [
+          "Verhindert sie immer eine Extraktion?",
+          "Nein. Ziel ist der Erhalt, doch die Prognose hängt von Schädigung und Heilungsverlauf ab."
+        ],
+        [
+          "Wie viele Termine benötige ich?",
+          "Dauer und Anzahl richten sich nach Kanalanatomie und Diagnose."
+        ]
+      ],
+      "sections": 3
+    },
+    {
+      "id": "d-implantes",
+      "slugs": [
+        "implantes",
+        "implants",
+        "implantate"
+      ],
+      "titles": [
+        "Implantes dentales",
+        "Dental implants",
+        "Zahnimplantate"
+      ],
+      "related": [
+        "d-cirugia",
+        "d-coronas",
+        "d-protesis"
+      ],
+      "doctor": "jaime-fuentes",
+      "hero": "o-room.webp",
+      "es": [
+        "Los implantes dentales actúan como raíces artificiales colocadas en el hueso para sostener una restauración que sustituye dientes perdidos. La rehabilitación busca recuperar función y estética a partir de una planificación individual.",
+        [
+          "Estudio y planificación",
+          "La valoración incluye la salud oral, el hueso disponible y las condiciones generales. El contenido original de APEL menciona radiografía panorámica y tomografía para estudiar el caso; el equipo debe confirmar las pruebas indicadas y su disponibilidad actual."
+        ],
+        [
+          "Colocación y osteointegración",
+          "La secuencia puede incluir regeneración ósea cuando es necesaria, colocación del implante y un periodo de integración con el hueso. Según la situación, puede requerirse una fase posterior para preparar la encía y elaborar la restauración."
+        ],
+        [
+          "La restauración definitiva",
+          "La prótesis se diseña según la posición de los implantes, el espacio y la mordida. El tratamiento puede variar desde la sustitución de un diente hasta rehabilitaciones de varios dientes, según valoración."
+        ],
+        [
+          "Mantenimiento y revisiones",
+          "La higiene alrededor de los implantes y las revisiones periódicas permiten detectar problemas de los tejidos o de la prótesis. Un implante no está libre de complicaciones ni tiene una duración garantizada."
+        ],
+        [
+          "¿Cuánto tarda la osteointegración?",
+          "El proceso suele requerir meses, pero varía con el caso y la evolución. El profesional determina cuándo es adecuado continuar."
+        ],
+        [
+          "¿Qué cuidados necesito después?",
+          "Sigue las indicaciones específicas de tu cirujano y consulta ante síntomas preocupantes. La higiene y el seguimiento son esenciales."
+        ],
+        [
+          "¿Qué ocurre si se pierde un implante?",
+          "Debe evaluarse la causa, el hueso y las alternativas antes de plantear otra intervención. Las condiciones comerciales se consultan directamente con la clínica."
+        ],
+        [
+          "¿Qué información debo conocer?",
+          "Pregunta por el sistema de implantes, el plan, los riesgos, los costes y el seguimiento previsto."
+        ]
+      ],
+      "en": [
+        "Dental implants act as artificial roots placed in bone to support a restoration replacing missing teeth. Rehabilitation aims to restore function and appearance through individualized planning.",
+        [
+          "Assessment and planning",
+          "Assessment includes oral health, available bone and general health. APEL's original information mentions panoramic imaging and tomography for case planning; the team should confirm indicated tests and current availability."
+        ],
+        [
+          "Placement and osseointegration",
+          "The sequence may include bone regeneration when needed, implant placement and a period of integration with bone. Depending on the situation, a later stage may be needed to prepare the gum and make the restoration."
+        ],
+        [
+          "The final restoration",
+          "The prosthesis is designed according to implant position, space and bite. Treatment can range from replacing one tooth to restoring several, depending on assessment."
+        ],
+        [
+          "Maintenance and reviews",
+          "Cleaning around implants and regular reviews help detect tissue or prosthetic problems. Implants are not free of complications and have no guaranteed lifespan."
+        ],
+        [
+          "How long does integration take?",
+          "It usually takes months but varies with the case and healing. The clinician determines when to proceed."
+        ],
+        [
+          "What aftercare is needed?",
+          "Follow your surgeon's specific instructions and seek advice about concerning symptoms. Hygiene and follow-up are essential."
+        ],
+        [
+          "What if an implant is lost?",
+          "The cause, bone and alternatives must be assessed before considering another procedure. Ask the clinic directly about commercial terms."
+        ],
+        [
+          "What information should I ask for?",
+          "Ask about the implant system, plan, risks, costs and expected follow-up."
+        ]
+      ],
+      "de": [
+        "Zahnimplantate dienen als künstliche Wurzeln im Knochen, die eine Versorgung fehlender Zähne tragen. Ziel ist eine individuell geplante Wiederherstellung von Funktion und Ästhetik.",
+        [
+          "Untersuchung und Planung",
+          "Beurteilt werden Mundgesundheit, Knochenangebot und Allgemeingesundheit. APEL nennt ursprünglich Panoramaaufnahme und Tomographie zur Planung; das Team bestätigt notwendige Untersuchungen und aktuelle Verfügbarkeit."
+        ],
+        [
+          "Einsetzen und Osseointegration",
+          "Der Ablauf kann bei Bedarf Knochenaufbau, Implantation und eine Einheilphase umfassen. Je nach Befund kann eine weitere Phase zur Vorbereitung des Zahnfleischs und Herstellung des Zahnersatzes nötig sein."
+        ],
+        [
+          "Endgültiger Zahnersatz",
+          "Die Versorgung richtet sich nach Implantatposition, Platz und Biss. Je nach Untersuchung können ein oder mehrere Zähne ersetzt werden."
+        ],
+        [
+          "Pflege und Kontrollen",
+          "Reinigung am Implantat und regelmäßige Kontrollen helfen, Gewebe- oder Prothesenprobleme zu erkennen. Implantate sind nicht frei von Komplikationen; eine Haltbarkeit lässt sich nicht garantieren."
+        ],
+        [
+          "Wie lange dauert die Einheilung?",
+          "Meist mehrere Monate, abhängig von Befund und Heilung. Die Fachperson entscheidet über den weiteren Ablauf."
+        ],
+        [
+          "Welche Nachsorge ist nötig?",
+          "Befolgen Sie die individuellen Anweisungen und holen Sie bei auffälligen Symptomen Rat ein. Hygiene und Kontrollen sind wesentlich."
+        ],
+        [
+          "Was passiert bei Implantatverlust?",
+          "Ursache, Knochen und Alternativen müssen vor einem weiteren Eingriff beurteilt werden. Konditionen sind direkt mit der Praxis zu klären."
+        ],
+        [
+          "Welche Informationen sollte ich erfragen?",
+          "Fragen Sie nach Implantatsystem, Planung, Risiken, Kosten und vorgesehenen Kontrollen."
+        ]
+      ],
+      "sections": 4
+    },
+    {
+      "id": "d-infantil",
+      "slugs": [
+        "odontologia-infantil",
+        "pediatric-dentistry",
+        "kinderzahnheilkunde"
+      ],
+      "titles": [
+        "Odontología infantil",
+        "Children’s dentistry",
+        "Kinderzahnheilkunde"
+      ],
+      "related": [
+        "d-limpieza",
+        "d-resina",
+        "d-ortodoncia"
+      ],
+      "doctor": "veronica-de-apel",
+      "hero": "recovered-gallery-play.webp",
+      "detail": "d-veronica-model.webp",
+      "es": [
+        "La odontología infantil u odontopediatría se ocupa de la prevención y el tratamiento de problemas bucodentales durante la infancia. El cuidado de los dientes temporales y el seguimiento del crecimiento ayudan a acompañar el desarrollo de la dentición.",
+        [
+          "La primera visita y los controles",
+          "La atención puede comenzar con la erupción de los primeros dientes, durante el primer año de vida. Las revisiones permiten conocer el desarrollo, orientar la higiene y valorar las necesidades de cada niño, también durante el recambio dentario."
+        ],
+        [
+          "Prevención y tratamientos descritos en APEL",
+          "El contenido original recoge control de erupción, selladores de fisuras, fluorizaciones, obturaciones, pulpotomías y extracciones. La indicación se establece tras valorar cada caso; no todos los niños necesitan los mismos procedimientos."
+        ],
+        [
+          "Crecimiento, mordida y hábitos",
+          "El control de hábitos y la ortodoncia interceptiva forman parte de los temas descritos por la clínica. El uso prolongado del chupete o la succión digital puede influir en el desarrollo dental. La valoración ayuda a orientar a la familia sin culpabilizar al niño."
+        ],
+        [
+          "¿Cuándo salen y se caen los dientes de leche?",
+          "Los primeros suelen aparecer alrededor de los seis meses y el recambio comienza aproximadamente a los seis años. Hay variaciones individuales."
+        ],
+        [
+          "¿Se deben tratar los dientes de leche?",
+          "Sí, cuando existe una necesidad clínica. Participan en la masticación y el desarrollo de la dentición permanente."
+        ],
+        [
+          "¿Cómo cuidar los dientes desde el principio?",
+          "El profesional orienta a la familia sobre cepillado supervisado y dentífrico fluorado adecuado a la edad y riesgo de caries."
+        ],
+        [
+          "¿Qué ocurre con lactancia y biberón?",
+          "Las prácticas de alimentación y la higiene deben revisarse según la edad, el riesgo de caries y las recomendaciones del pediatra y odontólogo."
+        ],
+        [
+          "¿Qué hacer con chupete o succión digital?",
+          "La duración y frecuencia del hábito importan. Consulta para establecer una estrategia gradual ajustada al desarrollo."
+        ],
+        [
+          "¿Cómo aliviar las molestias de erupción?",
+          "Consulta al pediatra o dentista si hay molestias importantes, fiebre u otros síntomas. No atribuyas automáticamente todos los síntomas a la dentición."
+        ],
+        [
+          "¿Qué son los selladores y cuándo se usa flúor?",
+          "Los selladores protegen surcos de determinados dientes. El flúor y los suplementos se valoran individualmente según el riesgo y las fuentes de exposición."
+        ],
+        [
+          "¿Qué hacer ante un golpe en un diente temporal?",
+          "Solicita valoración dental cuanto antes. No intentes reinsertar un diente de leche que se ha salido."
+        ],
+        [
+          "¿Y si mi hijo rechina los dientes?",
+          "El bruxismo infantil debe valorarse si es persistente, produce desgaste o molestias. El abordaje depende de la causa y la edad."
+        ]
+      ],
+      "en": [
+        "Children’s dentistry focuses on prevention and treatment of oral problems during childhood. Caring for primary teeth and monitoring growth supports dental development.",
+        [
+          "The first visit and reviews",
+          "Care can begin when the first teeth erupt, during the first year of life. Reviews help assess development, guide hygiene and identify individual needs, including during tooth replacement."
+        ],
+        [
+          "Prevention and treatments described by APEL",
+          "The original content lists eruption monitoring, fissure sealants, fluoride applications, fillings, pulpotomies and extractions. Indications follow individual assessment; not every child needs the same procedures."
+        ],
+        [
+          "Growth, bite and habits",
+          "Habit management and interceptive orthodontics are topics described by the clinic. Prolonged pacifier use or thumb sucking may influence dental development. Assessment helps guide families without blaming the child."
+        ],
+        [
+          "When do baby teeth erupt and fall out?",
+          "The first often appear around six months and replacement begins around six years. Individual variation is normal."
+        ],
+        [
+          "Do baby teeth need treatment?",
+          "Yes, when clinically indicated. They support chewing and development of the permanent dentition."
+        ],
+        [
+          "How should I care for teeth from the start?",
+          "A clinician can guide families on supervised brushing and age- and risk-appropriate fluoride toothpaste."
+        ],
+        [
+          "What about breastfeeding and bottles?",
+          "Feeding and hygiene practices should be reviewed in relation to age, decay risk and pediatric and dental advice."
+        ],
+        [
+          "What about pacifiers or thumb sucking?",
+          "Duration and frequency matter. Seek advice for a gradual strategy suited to development."
+        ],
+        [
+          "How can teething discomfort be managed?",
+          "Consult a pediatrician or dentist for significant discomfort, fever or other symptoms. Do not automatically attribute all symptoms to teething."
+        ],
+        [
+          "What are sealants and when is fluoride used?",
+          "Sealants protect grooves in certain teeth. Fluoride and supplements are assessed individually according to risk and exposure."
+        ],
+        [
+          "What if a baby tooth is injured?",
+          "Seek dental assessment promptly. Do not try to reinsert a knocked-out primary tooth."
+        ],
+        [
+          "What if my child grinds their teeth?",
+          "Persistent grinding, wear or discomfort warrants assessment. Management depends on cause and age."
+        ]
+      ],
+      "de": [
+        "Die Kinderzahnheilkunde befasst sich mit Vorbeugung und Behandlung von Mund- und Zahnerkrankungen im Kindesalter. Pflege der Milchzähne und Wachstumskontrollen begleiten die Gebissentwicklung.",
+        [
+          "Erster Besuch und Kontrollen",
+          "Die Betreuung kann mit Durchbruch der ersten Zähne im ersten Lebensjahr beginnen. Kontrollen erfassen Entwicklung, Hygiene und individuelle Bedürfnisse, auch beim Zahnwechsel."
+        ],
+        [
+          "Vorbeugung und von APEL beschriebene Behandlungen",
+          "Die ursprünglichen Informationen nennen Durchbruchskontrolle, Fissurenversiegelung, Fluoridierung, Füllungen, Pulpotomien und Extraktionen. Die Indikation wird individuell gestellt; nicht jedes Kind benötigt dieselben Maßnahmen."
+        ],
+        [
+          "Wachstum, Biss und Gewohnheiten",
+          "Habitkontrolle und interceptive Kieferorthopädie gehören zu den beschriebenen Themen. Längerer Schnullergebrauch oder Daumenlutschen kann die Entwicklung beeinflussen. Beratung unterstützt Familien ohne Schuldzuweisungen."
+        ],
+        [
+          "Wann kommen und wechseln Milchzähne?",
+          "Die ersten erscheinen häufig um den sechsten Lebensmonat, der Wechsel beginnt etwa mit sechs Jahren. Individuelle Unterschiede sind normal."
+        ],
+        [
+          "Müssen Milchzähne behandelt werden?",
+          "Ja, bei klinischer Notwendigkeit. Sie dienen dem Kauen und der Entwicklung des bleibenden Gebisses."
+        ],
+        [
+          "Wie pflegt man Zähne von Anfang an?",
+          "Die Fachperson berät zu beaufsichtigtem Putzen und alters- sowie risikogerechter fluoridhaltiger Zahnpasta."
+        ],
+        [
+          "Was ist mit Stillen und Flaschenernährung?",
+          "Ernährung und Mundhygiene sollten nach Alter, Kariesrisiko und kinderärztlicher sowie zahnärztlicher Empfehlung beurteilt werden."
+        ],
+        [
+          "Was tun bei Schnuller oder Daumenlutschen?",
+          "Dauer und Häufigkeit spielen eine Rolle. Beratung hilft bei einer schrittweisen, entwicklungsgerechten Strategie."
+        ],
+        [
+          "Was hilft bei Zahndurchbruchsbeschwerden?",
+          "Bei erheblichen Beschwerden, Fieber oder anderen Symptomen ärztlichen Rat einholen. Nicht alle Symptome sind auf das Zahnen zurückzuführen."
+        ],
+        [
+          "Was sind Versiegelungen und wann wird Fluorid eingesetzt?",
+          "Versiegelungen schützen Fissuren bestimmter Zähne. Fluorid und Ergänzungsmittel werden nach Risiko und Exposition individuell beurteilt."
+        ],
+        [
+          "Was tun bei einem Milchzahntrauma?",
+          "Zeitnah zahnärztlich untersuchen lassen. Einen ausgeschlagenen Milchzahn nicht wieder einsetzen."
+        ],
+        [
+          "Was tun bei Zähneknirschen?",
+          "Anhaltendes Knirschen, Abrieb oder Beschwerden sollten abgeklärt werden. Die Behandlung richtet sich nach Ursache und Alter."
+        ]
+      ],
+      "sections": 3
+    },
+    {
+      "id": "d-sedacion",
+      "slugs": [
+        "sedacion-consciente",
+        "conscious-sedation",
+        "bewusste-sedierung"
+      ],
+      "titles": [
+        "Sedación consciente",
+        "Conscious sedation",
+        "Wachsedierung"
+      ],
+      "related": [
+        "d-cirugia",
+        "d-implantes",
+        "d-infantil"
+      ],
+      "hero": "d-room.webp",
+      "es": [
+        "La sedación consciente es una opción de apoyo para determinados tratamientos dentales cuando la ansiedad o la dificultad para tolerar la consulta requieren una valoración adicional. No sustituye el diagnóstico ni elimina todos los riesgos.",
+        [
+          "¿Qué significa sedación consciente?",
+          "Busca reducir la ansiedad mediante un estado de sedación controlado en el que se mantiene la capacidad de responder de acuerdo con la profundidad prevista. La experiencia y el recuerdo del procedimiento pueden variar."
+        ],
+        [
+          "¿En qué situaciones se puede valorar?",
+          "El material original de APEL menciona miedo intenso al dentista, tratamientos prolongados y pacientes que tienen dificultades para adaptarse a la consulta. La indicación se determina individualmente, respetando las necesidades y preferencias de cada persona."
+        ],
+        [
+          "Valoración y supervisión",
+          "La información histórica describe participación de un médico anestesiólogo y supervisión durante el procedimiento. Antes de reservar, consulta con el equipo el protocolo y la disponibilidad actuales. Los antecedentes médicos, la medicación, los riesgos y las instrucciones de preparación y recuperación deben revisarse con el profesional responsable."
+        ],
+        [
+          "¿Es lo mismo que anestesia general?",
+          "No. La sedación consciente y la anestesia general implican diferentes niveles de respuesta y supervisión; el equipo explica la opción indicada."
+        ],
+        [
+          "¿Es adecuada para cualquier paciente?",
+          "No. La salud general, el tratamiento y la valoración del profesional determinan su idoneidad."
+        ]
+      ],
+      "en": [
+        "Conscious sedation is a support option for certain dental treatments when anxiety or difficulty tolerating a visit calls for further assessment. It does not replace diagnosis or remove every risk.",
+        [
+          "What does conscious sedation mean?",
+          "It aims to reduce anxiety through controlled sedation, with responsiveness appropriate to the planned depth. Experience and recall of the procedure can vary."
+        ],
+        [
+          "When might it be considered?",
+          "APEL's original material mentions intense dental fear, lengthy treatments and patients who have difficulty adapting to visits. Suitability is determined individually, respecting needs and preferences."
+        ],
+        [
+          "Assessment and supervision",
+          "The historical information describes an anesthesiologist's involvement and supervision during treatment. Ask the team about current protocols and availability before booking. Medical history, medication, risks, preparation and recovery instructions must be discussed with the responsible clinician."
+        ],
+        [
+          "Is it the same as general anesthesia?",
+          "No. Conscious sedation and general anesthesia involve different levels of responsiveness and supervision; the team explains the appropriate option."
+        ],
+        [
+          "Is it suitable for every patient?",
+          "No. General health, treatment and professional assessment determine suitability."
+        ]
+      ],
+      "de": [
+        "Wachsedierung kann bestimmte Zahnbehandlungen unterstützen, wenn Angst oder Schwierigkeiten bei der Behandlung eine zusätzliche Beurteilung erfordern. Sie ersetzt keine Diagnostik und beseitigt nicht alle Risiken.",
+        [
+          "Was bedeutet Wachsedierung?",
+          "Sie soll Angst durch eine kontrollierte Sedierung reduzieren, bei der eine dem geplanten Sedierungsgrad entsprechende Ansprechbarkeit erhalten bleibt. Erleben und Erinnerung können variieren."
+        ],
+        [
+          "Wann kommt sie infrage?",
+          "APEL nennt ursprünglich ausgeprägte Zahnarztangst, längere Eingriffe und Schwierigkeiten bei der Anpassung an die Behandlung. Die Eignung wird individuell unter Berücksichtigung von Bedürfnissen und Wünschen beurteilt."
+        ],
+        [
+          "Untersuchung und Überwachung",
+          "Die ursprünglichen Informationen beschreiben die Mitwirkung einer anästhesiologischen Fachperson und Überwachung während des Eingriffs. Fragen Sie vor Terminvereinbarung nach aktuellem Verfahren und Verfügbarkeit. Anamnese, Medikamente, Risiken, Vorbereitung und Nachsorge sind mit der verantwortlichen Fachperson zu besprechen."
+        ],
+        [
+          "Ist sie dasselbe wie eine Vollnarkose?",
+          "Nein. Wachsedierung und Vollnarkose unterscheiden sich in Ansprechbarkeit und Überwachung; das Team erläutert das geeignete Verfahren."
+        ],
+        [
+          "Ist sie für alle geeignet?",
+          "Nein. Allgemeingesundheit, Eingriff und fachliche Beurteilung entscheiden über die Eignung."
+        ]
+      ],
+      "sections": 3
+    },
+    {
+      "id": "d-ortodoncia",
+      "slugs": [
+        "ortodoncia",
+        "orthodontics",
+        "kieferorthopaedie"
+      ],
+      "titles": [
+        "Ortodoncia",
+        "Orthodontics",
+        "Kieferorthopädie"
+      ],
+      "related": [
+        "d-infantil",
+        "d-limpieza",
+        "d-cirugia"
+      ],
+      "doctor": "andre-apel",
+      "hero": "tratamiento-ortodoncia-apel-hero.webp",
+      "detail": "apel-ort-004-brackets-convencionales-metalicos.webp",
+      "es": [
+        "La ortodoncia se dedica a la valoración y el tratamiento de la posición dental y la mordida. APEL Ortodoncia es el área especializada de nuestra misma clínica; allí encontrarás información detallada sobre diagnóstico, aparatología y seguimiento.",
+        [
+          "¿Cuándo puede estar indicada?",
+          "El apiñamiento, los espacios y determinadas alteraciones de la mordida pueden requerir una valoración. La edad por sí sola no determina la indicación: importan el crecimiento, la salud dental y los objetivos del tratamiento."
+        ],
+        [
+          "Opciones de tratamiento",
+          "El contenido Dental original describe brackets metálicos convencionales, estéticos y linguales. En el portal APEL Ortodoncia puedes explorar estas opciones y las demás alternativas allí documentadas. La selección depende del diagnóstico."
+        ],
+        [
+          "Diagnóstico y seguimiento",
+          "La valoración permite explicar objetivos, alternativas y cuidados. La duración varía según las necesidades y la evolución, y no puede fijarse de forma universal."
+        ],
+        [
+          "¿Es la misma clínica?",
+          "Sí. APEL Dental y APEL Ortodoncia comparten clínica e identidad. El portal de Ortodoncia está dedicado a esta área de atención."
+        ],
+        [
+          "¿Puedo elegir el aparato antes de la consulta?",
+          "Puedes plantear tus preferencias, pero la indicación debe establecerse tras el diagnóstico."
+        ]
+      ],
+      "en": [
+        "Orthodontics assesses and treats tooth position and bite. APEL Orthodontics is the specialized area of our same clinic; its portal provides detailed information on diagnosis, appliances and follow-up.",
+        [
+          "When might treatment be indicated?",
+          "Crowding, spaces and certain bite problems may warrant assessment. Age alone does not determine suitability: growth, oral health and treatment goals matter."
+        ],
+        [
+          "Treatment options",
+          "The original Dental content describes conventional metal, aesthetic and lingual braces. The APEL Orthodontics portal explains these and the other documented options. Selection depends on diagnosis."
+        ],
+        [
+          "Diagnosis and follow-up",
+          "Assessment allows goals, options and care to be explained. Duration varies according to needs and progress and cannot be fixed universally."
+        ],
+        [
+          "Is it the same clinic?",
+          "Yes. APEL Dental and APEL Orthodontics share the clinic and identity. The Orthodontics portal focuses on this area of care."
+        ],
+        [
+          "Can I choose the appliance before consultation?",
+          "You can express your preferences, but suitability should be established after diagnosis."
+        ]
+      ],
+      "de": [
+        "Die Kieferorthopädie befasst sich mit Untersuchung und Behandlung von Zahnstellung und Biss. APEL Kieferorthopädie ist der spezialisierte Bereich derselben Praxis; dort finden Sie ausführliche Informationen zu Diagnostik, Apparaturen und Nachsorge.",
+        [
+          "Wann kommt eine Behandlung infrage?",
+          "Engstand, Lücken und bestimmte Bissabweichungen können eine Untersuchung erfordern. Nicht das Alter allein, sondern Wachstum, Mundgesundheit und Behandlungsziele sind entscheidend."
+        ],
+        [
+          "Behandlungsmöglichkeiten",
+          "Die ursprünglichen Dental-Informationen beschreiben konventionelle Metallbrackets, ästhetische und linguale Brackets. Das Portal APEL Kieferorthopädie erläutert diese und weitere dokumentierte Optionen. Die Auswahl richtet sich nach der Diagnose."
+        ],
+        [
+          "Diagnostik und Verlauf",
+          "Die Untersuchung ermöglicht es, Ziele, Alternativen und Pflege zu erläutern. Die Dauer hängt von Bedarf und Verlauf ab und lässt sich nicht allgemein festlegen."
+        ],
+        [
+          "Ist es dieselbe Praxis?",
+          "Ja. APEL Dental und APEL Kieferorthopädie teilen Praxis und Identität. Das Kieferorthopädie-Portal ist diesem Fachbereich gewidmet."
+        ],
+        [
+          "Kann ich die Apparatur vor der Beratung wählen?",
+          "Wünsche können geäußert werden; die Eignung wird nach der Diagnose festgestellt."
+        ]
+      ],
+      "sections": 3
+    }
+  ]
+}
