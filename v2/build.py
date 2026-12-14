@@ -1,7 +1,7 @@
 """Build the APEL V2 private static preview from the verified handoff."""
 import argparse
 from hashlib import sha256
-from html import escape
+from html import escape, unescape
 import json
 from pathlib import Path
 import shutil
@@ -669,6 +669,27 @@ class Site:
 </body></html>
 '''
 
+    def render_shared_dental_treatment(self, entry, lang):
+        # Keep the canonical source for duplicate clinical information, while
+        # rendering a Dental shell and localized Dental navigation.
+        doc = BeautifulSoup(self.render("d-tratamientos", lang), "html.parser")
+        def scoped(value):
+            return value.replace("/apel-ortodoncia/", self.prefix.rstrip("/") + "/")
+        doc.title.string = unescape(entry["title"])
+        doc.select_one('meta[name="description"]')["content"] = unescape(entry["description"])
+        doc.select_one('link[rel="canonical"]')["href"] = scoped(entry["canonical"])
+        for node in doc.select("link[hreflang]"):
+            node["href"] = scoped(next(a["href"] for a in entry["alternates"] if a["lang"] == node["hreflang"]))
+        for node in doc.select(".locale a[hreflang]"):
+            node["href"] = scoped(next(a["href"] for a in entry["locale"] if a["lang"] == node["hreflang"]))
+        for node in doc.select(".primary-navigation [aria-current]"):
+            del node["aria-current"]
+        doc.main.clear()
+        fragment = BeautifulSoup(scoped(entry["main"]), "html.parser")
+        for child in list(fragment.contents):
+            doc.main.append(child)
+        return str(doc)
+
     def build(self, pilot):
         self.prepare_assets()
         for page_id in PILOT if pilot else self.pages:
@@ -677,6 +698,20 @@ class Site:
                 output = self.root / relative_url / "index.html"
                 output.parent.mkdir(parents=True, exist_ok=True)
                 output.write_text(self.render(page_id, lang), encoding="utf-8")
+        if self.public_review and not pilot:
+            for lang in LANGUAGES:
+                shared = read_json(CODE / f"dental-shared-treatment-{lang}.json")["entries"]
+                for entry in shared.values():
+                    output = self.root / entry["path"]
+                    output.parent.mkdir(parents=True, exist_ok=True)
+                    output.write_text(self.render_shared_dental_treatment(entry, lang), encoding="utf-8")
+                    fragment = BeautifulSoup(entry["main"], "html.parser")
+                    for node in fragment.select("img[src],source[srcset]"):
+                        ref = node.get("src", node.get("srcset"))
+                        if ref.startswith("/apel-ortodoncia/assets/media/"):
+                            name = ref.rsplit("/", 1)[-1]
+                            src = CODE.parent / "assets/media" / name
+                            shutil.copy2(src, self.root / "assets/media" / name)
         for lang in LANGUAGES:
             parent = self.root if lang == "es" else self.root / lang
             parent.mkdir(exist_ok=True)
@@ -710,7 +745,7 @@ def main():
         site = Site(package, Path(staging), args.fonts, args.prefix, args.public_review)
         site.build(args.pilot)
         Path(staging).rename(output)
-    print(f"{9 if args.pilot else 144} routes built at {output}")
+    print(f"{sum(1 for _ in output.rglob('index.html'))} routes built at {output}")
 
 if __name__ == "__main__":
     main()

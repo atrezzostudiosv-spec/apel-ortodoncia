@@ -1,4 +1,4 @@
-"""Verify the approved Dental header across 81 routes and responsive widths."""
+"""Verify the approved Dental header across 108 routes and responsive widths."""
 import argparse, json, tempfile, threading
 from collections import Counter
 from pathlib import Path
@@ -17,8 +17,9 @@ def static():
     for lang,root in ROOTS.items():
         clinic,team,treatment,contact,booking,other=SECTIONS[lang]
         paths=sorted((ROOT/root).rglob("index.html"))
-        need(len(paths)==27,lang+": 27 routes")
-        expected_treatments={P+str(x.relative_to(ROOT)).removesuffix("index.html") for x in (ROOT/root/treatment).glob("*/index.html")}
+        need(len(paths)==36,lang+": 36 routes")
+        original=json.loads((ROOT/"v2"/f"dental-treatment-{lang}.json").read_text())["entries"]
+        expected_treatments={P+e["path"].removesuffix("index.html") for k,e in original.items() if k!="d-tratamientos"}
         for path in paths:
             total+=1
             rel=path.relative_to(ROOT).as_posix()
@@ -47,7 +48,7 @@ def static():
                     if f.is_dir(): f=f/"index.html"
                     need(f.is_file(),rel+": missing "+href)
     print(json.dumps({"routes":total,"errors":errors},ensure_ascii=False))
-    return bool(errors) or total!=81
+    return bool(errors) or total!=108
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 def browser(width):

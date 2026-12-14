@@ -26,7 +26,7 @@ pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("index.html")
                or p == ROOT / "index.html")
 route_counts = collections.Counter("en" if p.startswith("en/") else
                                    "de" if p.startswith("de/") else "es" for p in pages)
-if route_counts != {"es":55,"en":55,"de":55}:
+if route_counts != {"es":64,"en":64,"de":64}:
     errors.append(f"Route count mismatch: {route_counts}")
 
 class Parse(html.parser.HTMLParser):

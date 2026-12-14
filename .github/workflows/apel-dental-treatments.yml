@@ -8,6 +8,7 @@ on:
       - 'de/dental/behandlungen/**'
       - 'assets/**'
       - 'v2/dental-treatment-*.json'
+      - 'v2/dental-shared-treatment-*.json'
       - 'v2/qa_dental_treatments.py'
       - '.github/workflows/apel-dental-treatments.yml'
   workflow_dispatch:

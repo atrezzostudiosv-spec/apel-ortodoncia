@@ -1,4 +1,4 @@
-"""Read-only QA of the 42 localized Dental treatment pages and original archive."""
+"""Read-only QA of the 69 localized Dental treatment pages and original archive."""
 import argparse
 from collections import Counter
 import json
@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 PREFIX="/apel-ortodoncia/"
 LANGS=("es","en","de")
 DATA={l:json.loads((ROOT/"v2"/f"dental-treatment-{l}.json").read_text()) for l in LANGS}
+SHARED={l:json.loads((ROOT/"v2"/f"dental-shared-treatment-{l}.json").read_text())["entries"] for l in LANGS}
 def check():
     errors=[]; total=0; original_blocks=0
     def need(ok,msg):
@@ -43,6 +44,9 @@ def check():
                 links=[a["href"] for a in m.select(".atz-treatment-card>a")]
                 need(len(links)==7 and len(set(links))==7,f"{p}: seven original appliance topics")
                 need(len(m.select(".atz-complementary-card"))==3,f"{p}: three original complementary topics")
+                catalog_links={a["href"] for a in m.select(".atz-treatment-card>a,.atz-complementary-card a.atz-complementary-access")}
+                expected={PREFIX+v["path"].removesuffix("index.html") for v in SHARED[lang].values()}|{PREFIX+entries["d-blanqueamiento"]["path"].removesuffix("index.html")}
+                need(catalog_links==expected,f"{p}: all ten catalogue destinations stay in Dental")
                 need(len(m.select(".atz-treatment-card-visual img,.atz-complementary-photo img"))==10,f"{p}: ten illustrations")
                 nav=doc.select_one(".primary-navigation")
                 need(nav is not None,f"{p}: primary navigation")
@@ -65,6 +69,39 @@ def check():
                 if f.is_dir(): f=f/"index.html"
                 need(f.is_file(),f"{p}: missing {ref}")
                 if u.fragment and u.path==route: need(u.fragment in ids,f"{p}: broken anchor {ref}")
+    for lang in LANGS:
+        entries=SHARED[lang]
+        need(len(entries)==9,f"{lang}: nine adapted topics")
+        catalog=PREFIX+DATA[lang]["entries"]["d-tratamientos"]["path"].removesuffix("index.html")
+        for key,e in entries.items():
+            total+=1
+            p=e["path"]
+            route=PREFIX+p.removesuffix("index.html")
+            doc=BeautifulSoup((ROOT/p).read_text(),"html.parser")
+            m=doc.select_one("main")
+            need(doc.html.get("lang")==lang and len(doc.select("h1"))==1,f"{p}: localized title")
+            need(doc.select_one(".unit-header-d") is not None,f"{p}: Dental header")
+            need(len(doc.select(".atz-dental-treatment-hero"))==1,f"{p}: Dental hero")
+            need(doc.select_one('link[rel=canonical]')["href"]==e["canonical"],f"{p}: canonical")
+            need({a["hreflang"]:a["href"] for a in doc.select("link[hreflang]")}=={a["lang"]:a["href"] for a in e["alternates"]},f"{p}: canonical hreflang")
+            need({a["hreflang"]:a["href"] for a in doc.select(".locale a[hreflang]")}=={a["lang"]:a["href"] for a in e["locale"]},f"{p}: Dental locale switch")
+            need("noindex" in doc.select_one('meta[name=robots]')["content"],f"{p}: preview noindex")
+            ids=Counter(n["id"] for n in doc.select("[id]"))
+            need(all(v==1 for v in ids.values()),f"{p}: duplicate IDs")
+            need(len(m.select(".atz-dental-treatment-sidebar a[href]"))==10,f"{p}: nine related topics and return")
+            need(catalog in [a["href"] for a in m.select("a[href]")],f"{p}: return to catalogue")
+            book=doc.select_one(".header-book-cta")["href"]
+            need(all(a["href"]==book for a in m.select(".atz-hero-content .button,.atz-editorial-cta .button")),f"{p}: Dental booking")
+            for n in m.select("a[href],img[src],source[srcset]"):
+                ref=n.get("href",n.get("src",n.get("srcset")))
+                u=urlsplit(urljoin("https://preview.invalid"+route,ref))
+                need(u.netloc=="preview.invalid" and u.path.startswith(PREFIX),f"{p}: unexpected link {ref}")
+                if n.name=="a":
+                    need(u.path.startswith(catalog) or u.path==book,f"{p}: escaped Dental treatments {ref}")
+                f=ROOT/unquote(u.path.removeprefix(PREFIX))
+                if f.is_dir(): f=f/"index.html"
+                need(f.is_file(),f"{p}: missing {ref}")
+    need(total==69,"69 Dental treatment pages")
     print(json.dumps({"routes":total,"historical_source_ids":original_blocks,"errors":errors},ensure_ascii=False,indent=2))
     return bool(errors)
 class Quiet(SimpleHTTPRequestHandler):
@@ -85,7 +122,7 @@ def browser(width):
                 ctx.route("**/*",lambda route:route.continue_() if route.request.url.startswith(origin+"/") else route.abort())
                 page=ctx.new_page()
                 for lang in LANGS:
-                    for key,e in DATA[lang]["entries"].items():
+                    for key,e in {**DATA[lang]["entries"],**SHARED[lang]}.items():
                         p=e["path"]
                         try:
                             res=page.goto(origin+PREFIX+p.removesuffix("index.html"),wait_until="domcontentloaded",timeout=20000)
@@ -99,6 +136,14 @@ def browser(width):
                                 assert page.locator(".atz-treatment-card>a").count()==7
                                 assert page.locator(".atz-complementary-card").count()==3
                                 assert page.locator(".atz-treatment-card-visual img,.atz-complementary-photo img").count()==10
+                            elif key in SHARED[lang]:
+                                assert page.locator(".unit-header-d").count()==1
+                                assert page.locator(".atz-dental-treatment-sidebar a[href]").count()==10
+                                faq=page.locator(".atz-treatment-question").first
+                                if faq.count():
+                                    faq.locator("summary").click()
+                                    assert faq.evaluate("(d)=>d.open"),"Shared FAQ toggle"
+                                    faq.locator("summary").click()
                             else:
                                 faq=page.locator(".atz-treatment-question").first
                                 faq.locator("summary").click()
@@ -115,10 +160,10 @@ def browser(width):
                         except Exception as exc: errors.append(f"{p}: {exc}")
                 br.close()
         finally: srv.shutdown(); srv.server_close()
-    report={"width":width,"passed":passed,"expected":42,"errors":errors}
+    report={"width":width,"passed":passed,"expected":69,"errors":errors}
     (out/f"report-{width}.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print(json.dumps(report,ensure_ascii=False,indent=2))
-    return bool(errors) or passed!=42
+    return bool(errors) or passed!=69
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--browser",type=int)
