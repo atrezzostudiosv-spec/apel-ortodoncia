@@ -2385,3 +2385,18 @@ body:has(.unit-header-d) .atz-home-extra:hover{background:#f3f3f3}
 .atz-dental-home .atz-dental-close .button:hover{background:var(--ink);color:white;border-color:var(--ink)}
 .atz-dental-home .atz-dental-family a::after{content:none}
 @media(max-width:680px){.atz-dental-home .atz-dental-ortho-inline{flex-direction:column;align-items:flex-start;gap:.45rem}.atz-dental-home .atz-dental-families{gap:1.65rem}}
+
+/* Dental Home — match the specialist directory's six uniform cards.
+   First two profiles retain editorial priority by DOM order, not size. */
+.atz-dental-home .atz-dental-people{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;gap:clamp(1rem,2.4vw,1.5rem)}
+.atz-dental-home .atz-dental-people .atz-dental-person{grid-column:auto;display:flex;min-width:0;min-height:0}
+.atz-dental-home .atz-dental-people .atz-dental-person>a{width:100%;height:auto;flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;padding:0;transition:box-shadow .25s ease}
+.atz-dental-home .atz-dental-people .atz-dental-person figure{flex:none;width:100%;aspect-ratio:4/3;border-radius:0;background:var(--soft)}
+.atz-dental-home .atz-dental-people .atz-dental-person figure img{width:100%;height:100%;object-fit:contain;object-position:center}
+.atz-dental-home .atz-dental-people .atz-dental-person>a>div{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(.85rem,2vw,1.2rem);min-width:0}
+body:has(.unit-header-d) .atz-dental-home .atz-dental-people .atz-dental-person h3{font-size:clamp(1rem,1.5vw,1.2rem);font-weight:600;line-height:1.35;color:var(--ink);margin:0 0 .45rem}
+.atz-dental-home .atz-dental-people .atz-dental-person p{font-size:.95rem;line-height:1.5;text-align:center;margin:0 0 .7rem;overflow-wrap:anywhere}
+.atz-dental-home .atz-dental-people .atz-dental-person .atz-home-treatment-access{align-self:center;margin-top:auto;padding:.55rem 0 0;text-align:center}
+.atz-dental-home .atz-dental-people .atz-dental-person>a:hover{box-shadow:0 12px 30px -18px rgb(34 34 34 / .25)}
+@media(max-width:900px){.atz-dental-home .atz-dental-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.atz-dental-home .atz-dental-people{grid-template-columns:minmax(0,1fr);gap:1rem}}

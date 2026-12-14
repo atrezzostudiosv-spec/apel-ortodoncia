@@ -73,6 +73,15 @@ def main():
                         assert "/andre-apel/" in page.locator(".atz-dental-person>a").nth(0).get_attribute("href")
                         assert "/veronica-de-apel/" in page.locator(".atz-dental-person>a").nth(1).get_attribute("href")
                         assert page.locator(".atz-dental-person>a").count()==6
+                        expected_order = ["andre-apel","veronica-de-apel","jaime-fuentes","minerva-quevedo","david-arguello","mirna-arevalo"]
+                        assert page.locator(".atz-dental-person>a").evaluate_all("(els)=>els.map(e=>e.getAttribute('href').split('/').filter(Boolean).pop())") == expected_order
+                        cards = page.locator(".atz-dental-person>a").evaluate_all("(els)=>els.map(e=>{const r=e.getBoundingClientRect();const f=e.querySelector('figure').getBoundingClientRect();const t=e.querySelector('.atz-home-treatment-access').getBoundingClientRect();return {w:r.width,h:r.height,y:r.y,fw:f.width,fh:f.height,cta:r.bottom-t.bottom}})")
+                        assert max(c["w"] for c in cards)-min(c["w"] for c in cards)<=2, "Unequal card widths"
+                        assert max(c["h"] for c in cards)-min(c["h"] for c in cards)<=2, "Unequal card heights"
+                        assert max(c["fh"] for c in cards)-min(c["fh"] for c in cards)<=2, "Unequal image heights"
+                        assert max(c["cta"] for c in cards)-min(c["cta"] for c in cards)<=2, "Unequal CTA alignment"
+                        columns = 3 if WIDTH>900 else 2 if WIDTH>480 else 1
+                        assert sum(near(c["y"],cards[0]["y"]) for c in cards)==columns, "Incorrect grid columns"
                         assert page.locator(".atz-dental-family").count()==4
                         assert page.locator(".atz-dental-family-photo img").count()==4
                         assert page.locator(".atz-dental-family-photo img").evaluate_all("(imgs)=>Promise.all(imgs.map(i=>i.decode())).then(()=>imgs.every(i=>i.naturalWidth>0))"), "Treatment visual missing"
