@@ -1,0 +1,45 @@
+name: APEL Dental — navegación
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dental/**'
+      - 'en/dental/**'
+      - 'de/dental/**'
+      - 'assets/app.js'
+      - 'assets/style.css'
+      - 'v2/qa_dental_header.py'
+      - '.github/workflows/apel-dental-header.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - run: python v2/qa_dental_header.py
+  responsive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 390, 768, 1024, 1280, 1440, 1920]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4 playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python v2/qa_dental_header.py --browser ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dental-header-${{ matrix.width }}
+          path: qa-dental-header-output/
