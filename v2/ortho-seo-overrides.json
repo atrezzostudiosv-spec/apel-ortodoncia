@@ -1,0 +1,41 @@
+{
+  "ortodoncia/clinica/caracteristicas/index.html": {
+    "description": "Conoce la experiencia del paciente en APEL Ortodoncia: acceso, recepción, espacios de espera, higiene clínica y apoyo durante el tratamiento."
+  },
+  "ortodoncia/clinica/filosofia/index.html": {
+    "description": "Descubre la filosofía de APEL Ortodoncia, basada en ambiente, integridad, responsabilidad, confianza y el compromiso con la calidad."
+  },
+  "en/orthodontics/clinic/features/index.html": {
+    "description": "Explore the patient experience at APEL Ortodoncia: access, reception, waiting areas, clinical hygiene and support during orthodontic treatment."
+  },
+  "en/orthodontics/clinic/philosophy/index.html": {
+    "description": "Discover APEL Ortodoncia’s philosophy of care, centred on atmosphere, integrity, responsibility, trust and commitment to quality."
+  },
+  "de/kieferorthopaedie/praxis/merkmale/index.html": {
+    "description": "Erfahren Sie mehr über Ihren Besuch bei APEL Ortodoncia: Anreise, Empfang, Wartebereiche, Praxishygiene und Begleitung während der Behandlung."
+  },
+  "de/kieferorthopaedie/praxis/philosophie/index.html": {
+    "description": "Entdecken Sie die Philosophie von APEL Ortodoncia: Atmosphäre, Integrität, Verantwortung, Vertrauen und Qualität in der kieferorthopädischen Betreuung."
+  },
+  "ortodoncia/tratamientos/aparatos/aparatologia-funcional/index.html": {
+    "description": "Conoce la aparatología funcional y su uso en determinadas alteraciones de la mordida durante el crecimiento. APEL Ortodoncia, El Salvador."
+  },
+  "ortodoncia/tratamientos/aparatos/brackets-autoligables/index.html": {
+    "description": "Conoce cómo funcionan los brackets autoligables, sus variantes metálicas y estéticas y las características que se valoran al elegir un aparato."
+  },
+  "de/kieferorthopaedie/behandlungen/apparaturen/selbstligierende-brackets/index.html": {
+    "description": "Erfahren Sie, wie selbstligierende Brackets mit integriertem Verschluss funktionieren und welche metallischen oder ästhetischen Varianten es gibt."
+  },
+  "ortodoncia/tratamientos/interdisciplinarios/index.html": {
+    "description": "Conoce cómo APEL Ortodoncia coordina la atención con diferentes especialistas para necesidades dentales, funcionales y casos interdisciplinarios."
+  },
+  "ortodoncia/contacto/index.html": {
+    "title": "Contacto y citas | APEL Ortodoncia"
+  },
+  "en/orthodontics/contact/index.html": {
+    "title": "Contact and appointments | APEL Ortodoncia"
+  },
+  "de/kieferorthopaedie/kontakt/index.html": {
+    "title": "Kontakt und Termine | APEL Ortodoncia"
+  }
+}

@@ -595,6 +595,11 @@ class Site:
         page_description = markup(patient_editorial["metadata"][page_id][lang]) if patient_meta else (markup(doctor_metadata[page_id]["metadata"][lang]) if page_id in doctor_metadata else self.title(page_id, lang))
         if self.public_review and page_id == "o-doctores":
             page_description = markup({"es":"Conoce al Dr. André Apel y a la Dra. María Verónica Girón de Apel, su formación, trayectoria profesional y enfoque de atención en APEL Ortodoncia.","en":"Meet Dr André Apel and Dr María Verónica Girón de Apel and learn about their training, professional backgrounds and approach to care at APEL Ortodoncia.","de":"Lernen Sie Dr. André Apel und Dr. María Verónica Girón de Apel, ihre Ausbildung, berufliche Laufbahn und Arbeitsweise bei APEL Ortodoncia kennen."}[lang])
+        if self.public_review and page_id.startswith("o-"):
+            seo_path = self.path(page_id, lang).removeprefix(self.prefix).lstrip("/") + "index.html"
+            seo = read_json(CODE / "ortho-seo-overrides.json").get(seo_path, {})
+            page_title = markup(seo["title"]) if "title" in seo else page_title
+            page_description = markup(seo["description"]) if "description" in seo else page_description
         portal = page_id == "portal"
         unit = page_id[0]
         styles = ["page-transitions/atrezzo-transitions.css"]
