@@ -593,6 +593,8 @@ class Site:
         patient_meta = page_id in patient_editorial["metadata"] and self.public_review
         page_title = markup(patient_editorial["titles"][page_id][lang]) if patient_meta else self.title(page_id, lang)
         page_description = markup(patient_editorial["metadata"][page_id][lang]) if patient_meta else (markup(doctor_metadata[page_id]["metadata"][lang]) if page_id in doctor_metadata else self.title(page_id, lang))
+        if self.public_review and page_id == "o-doctores":
+            page_description = markup({"es":"Conoce al Dr. André Apel y a la Dra. María Verónica Girón de Apel, su formación, trayectoria profesional y enfoque de atención en APEL Ortodoncia.","en":"Meet Dr André Apel and Dr María Verónica Girón de Apel and learn about their training, professional backgrounds and approach to care at APEL Ortodoncia.","de":"Lernen Sie Dr. André Apel und Dr. María Verónica Girón de Apel, ihre Ausbildung, berufliche Laufbahn und Arbeitsweise bei APEL Ortodoncia kennen."}[lang])
         portal = page_id == "portal"
         unit = page_id[0]
         styles = ["page-transitions/atrezzo-transitions.css"]
