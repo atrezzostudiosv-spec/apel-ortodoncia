@@ -494,8 +494,11 @@ class Site:
         return (f'<section class="wrap atz-contact-map" aria-labelledby="apel-contact-map-title"><div class="atz-contact-map-heading"><div><p class="atz-six-kicker">{kicker}</p><h2 id="apel-contact-map-title">{heading}</h2></div><a class="button" href="{src}" target="_blank" rel="noopener noreferrer">{action}</a></div><iframe title="{title}" src="{src}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></section>')
 
     def interior(self, page_id, lang, unit):
+        doctor_profiles = read_json(CODE / "doctor-profiles-editorial.json")
+        if page_id in doctor_profiles:
+            return doctor_profiles[page_id]["templates"][lang].replace("/apel-ortodoncia/", self.prefix + "/")
         if page_id == "o-andre":
-            return read_json(CODE / "andre-editorial.json")["templates"][lang].replace("/apel-ortodoncia/", self.prefix)
+            return read_json(CODE / "andre-editorial.json")["templates"][lang].replace("/apel-ortodoncia/", self.prefix + "/")
         if page_id == "o-staff":
             return read_json(CODE / "staff-editorial.json")["templates"][lang].replace("/apel-ortodoncia/", self.prefix)
         family = self.pages[page_id]["family"]
@@ -577,6 +580,8 @@ class Site:
 
     def render(self, page_id, lang):
         self.active_page = page_id
+        doctor_metadata = read_json(CODE / "doctor-profiles-editorial.json")
+        doctor_metadata["o-andre"] = read_json(CODE / "andre-editorial.json")
         portal = page_id == "portal"
         unit = page_id[0]
         styles = ["page-transitions/atrezzo-transitions.css"]
@@ -597,7 +602,7 @@ class Site:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>{self.title(page_id, lang)}</title>
-<meta name="description" content="{markup(read_json(CODE / 'andre-editorial.json')['metadata'][lang]) if page_id == 'o-andre' else self.title(page_id, lang)}">
+<meta name="description" content="{markup(doctor_metadata[page_id]["metadata"][lang]) if page_id in doctor_metadata else self.title(page_id, lang)}">
 <link rel="canonical" href="{self.path(page_id, lang)}">
 {hreflang}
 {css}

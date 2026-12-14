@@ -859,10 +859,10 @@ for(const guide of document.querySelectorAll('[data-sos-cases]')){
 // Orthodontics editorial Home: optional one-shot motion, no hidden content or scroll locking.
 if(document.querySelector('.atz-home-editorial')&&typeof IntersectionObserver==='function'&&matchMedia('(min-width:901px) and (prefers-reduced-motion:no-preference)').matches){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('home-entered');observer.unobserve(entry.target);}}},{threshold:.18});for(const node of document.querySelectorAll('.atz-home-editorial [data-home-reveal],.atz-home-editorial [data-home-step]'))observer.observe(node);}
 
-/* André profile — chapter continuity; native anchors remain usable without JS. */
+/* APEL doctor profiles — section continuity; native anchors remain usable without JS. */
 for(const reading of document.querySelectorAll('.atz-andre-reading')){
  const outer=reading.closest('.atz-andre-editorial'),nav=reading.querySelector('.atz-andre-nav'),select=reading.querySelector('#andre-chapter-select'),mobile=reading.querySelector('.atz-andre-mobile-nav'),header=document.querySelector('.unit-header'),groups=[...reading.querySelectorAll('.atz-andre-group')],links=[...reading.querySelectorAll('.atz-andre-nav-links a')],mq=matchMedia('(max-width:900px)');
- if(!outer||!nav||!select||!mobile||groups.length!==6)continue;
+ if(!outer||!nav||!select||!mobile||groups.length<2)continue;
  mobile.hidden=false;reading.classList.add('is-enhanced');
  let scheduled=false;
  function refresh(){

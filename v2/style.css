@@ -2153,3 +2153,26 @@ body:has(.unit-header) .atz-andre-reading .atz-andre-block h3{font-size:1.08rem;
  .atz-andre-reading .atz-andre-group{padding-bottom:1.6rem;margin-bottom:1.8rem}
  .atz-andre-chapter-links a{padding:.75rem;min-height:68px}
 }
+
+/* Shared doctor profile system — no chapter numbering or book terminology. */
+body:has(.unit-header) main .atz-doctor-hero>.atz-hero-visual{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;min-width:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
+body:has(.unit-header) main .atz-doctor-hero>.atz-hero-visual picture,
+body:has(.unit-header) main .atz-doctor-hero>.atz-hero-visual img{display:block;width:100%;height:100%;min-height:0;max-height:none;min-width:0;max-width:none;object-fit:cover;mask-image:none}
+body:has(.unit-header) main .atz-doctor-hero>.atz-hero-visual img{object-position:var(--desktop-focus,center 25%)}
+.atz-andre-nav-links a{padding:.85rem .75rem}
+.atz-andre-reading .atz-andre-group{padding-top:.2rem}
+.atz-andre-chapter-links a span{font-size:.77rem}
+.atz-doctor-hero .atz-hero-copy h1{max-width:16ch}
+.atz-doctor-hero .atz-hero-copy .atz-andre-hero-role{max-width:34ch}
+.atz-doctor-intro-credentials .atz-andre-entries{gap:.65rem}
+.atz-doctor-source-title{font-size:1.02rem;font-weight:600;color:var(--brown);line-height:1.4;margin:0 0 .7rem}
+.atz-andre-reading .atz-doctor-record+.atz-doctor-record{margin-top:1.6rem}
+.atz-doctor-record .atz-andre-entries>p{font-size:1rem;line-height:1.65;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.atz-doctor-record .atz-andre-entries>p:last-child{border-bottom:0}
+.atz-doctor-record .atz-doctor-date{color:var(--brown);font-weight:600;padding:0;border:0}
+.atz-doctor-record .atz-doctor-date+p{padding-top:.35rem}
+.atz-doctor-record .atz-andre-entries>p:has(+.atz-doctor-date){margin-bottom:.75rem}
+@media(max-width:680px){
+ body:has(.unit-header) main .atz-doctor-hero>.atz-hero-visual{inset:0 0 auto;height:var(--atz-mobile-photo);width:100%}
+ body:has(.unit-header) main .atz-doctor-hero>.atz-hero-visual img{object-position:var(--mobile-focus,center top)}
+}

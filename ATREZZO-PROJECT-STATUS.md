@@ -321,3 +321,6 @@ Se sustituye la presentación de CV por hero full-bleed (consulta desktop, retra
 
 ## Perfil Dr. André Apel — continuidad editorial V2
 Se sustituye la retícula de seis cajas por una lectura vertical y cronológica por capítulos, índice lateral sticky con sección activa y selector compacto sticky en móvil, enlaces anterior/siguiente. Se preservan las 53 referencias y los 12 anclajes históricos, se ordenan los 15 cursos por fechas y se elimina duplicación visible del encabezado de experiencia. Sin modificar hero, fotografías, credenciales ni páginas ajenas. Pruebas estáticas completadas; pendiente verificación de navegador.
+
+## Plantilla común de doctores — 14/12/2026
+Se elimina «capítulo» y numeración de navegación. Andrés ES/EN/DE en ambas unidades comparten plantilla, contenido original y navegación persistente, con CTA y enlaces de Dental propios. Sistema CSS y JS preparado para número variable de apartados. Generador de perfiles común doctor-profiles-editorial.json; quedan por incorporar los otros cinco perfiles en la misma intervención. Verificación estática de 53 trazas por ruta.
