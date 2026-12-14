@@ -1,0 +1,172 @@
+{
+  "d-resina": {
+    "slug": "resina",
+    "file": "Composite_material.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Composite_material.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Composite_material.jpg",
+    "author": "Shaimaa Abdellatif",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "label": "CC BY-SA 4.0",
+    "alt": [
+      "Material de resina compuesta",
+      "Composite resin material",
+      "Kompositmaterial"
+    ],
+    "local": "apel-ref-resina.webp",
+    "hero": "apel-ref-resina-hero.webp",
+    "mobile": "apel-ref-resina-movil.webp"
+  },
+  "d-protesis": {
+    "slug": "protesis-removibles",
+    "file": "Dental_prosthesis.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Dental_prosthesis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dental_prosthesis.jpg",
+    "author": "Trohimenko YS",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "label": "CC BY-SA 4.0",
+    "alt": [
+      "Prótesis parciales y completas",
+      "Partial and complete dentures",
+      "Teil- und Vollprothesen"
+    ],
+    "local": "apel-ref-protesis-removibles.webp",
+    "hero": "apel-ref-protesis-removibles-hero.webp",
+    "mobile": "apel-ref-protesis-removibles-movil.webp"
+  },
+  "d-valplast": {
+    "slug": "valplast",
+    "file": "Valplast_removable_partial_denture.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Valplast_removable_partial_denture.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Valplast_removable_partial_denture.jpg",
+    "author": "Matthew Ferguson 57",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "label": "CC BY-SA 4.0",
+    "alt": [
+      "Prótesis parcial flexible Valplast",
+      "Valplast flexible partial denture",
+      "Flexible Valplast-Teilprothese"
+    ],
+    "local": "apel-ref-valplast.webp",
+    "hero": "apel-ref-valplast-hero.webp",
+    "mobile": "apel-ref-valplast-movil.webp"
+  },
+  "d-carillas": {
+    "slug": "carillas",
+    "file": "Dental_veneer.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Dental_veneer.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dental_veneer.jpg",
+    "author": "Clausgast",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "label": "CC BY-SA 3.0",
+    "alt": [
+      "Ejemplo de carilla dental",
+      "Example of a dental veneer",
+      "Beispiel eines Veneers"
+    ],
+    "local": "apel-ref-carillas.webp",
+    "hero": "apel-ref-carillas-hero.webp",
+    "mobile": "apel-ref-carillas-movil.webp"
+  },
+  "d-coronas": {
+    "slug": "coronas",
+    "file": "Single_Unit_Zirconia_Anterior_Dental_Crown.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Single_Unit_Zirconia_Anterior_Dental_Crown.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Single_Unit_Zirconia_Anterior_Dental_Crown.jpg",
+    "author": "James Roback / UticaDentalLab",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "label": "CC BY-SA 4.0",
+    "alt": [
+      "Corona dental de zirconio",
+      "Zirconia dental crown",
+      "Zirkonoxidkrone"
+    ],
+    "local": "apel-ref-coronas.webp",
+    "hero": "apel-ref-coronas-hero.webp",
+    "mobile": "apel-ref-coronas-movil.webp"
+  },
+  "d-limpieza": {
+    "slug": "limpieza-dental",
+    "file": "Tooth_scaling_9301.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Tooth_scaling_9301.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Tooth_scaling_9301.JPG",
+    "author": "Walter Siegmund",
+    "license": "https://creativecommons.org/licenses/by/2.5/",
+    "label": "CC BY 2.5",
+    "alt": [
+      "Limpieza dental profesional",
+      "Professional dental cleaning",
+      "Professionelle Zahnreinigung"
+    ],
+    "local": "apel-ref-limpieza-dental.webp",
+    "hero": "apel-ref-limpieza-dental-hero.webp",
+    "mobile": "apel-ref-limpieza-dental-movil.webp"
+  },
+  "d-cirugia": {
+    "slug": "cirugias-extracciones",
+    "file": "Preparing_Dental_Tools_for_Patient_Treatment.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Preparing_Dental_Tools_for_Patient_Treatment.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Preparing_Dental_Tools_for_Patient_Treatment.jpg",
+    "author": "Jameswasswa",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "label": "CC BY-SA 4.0",
+    "alt": [
+      "Preparación de instrumental dental",
+      "Preparation of dental instruments",
+      "Vorbereitung zahnärztlicher Instrumente"
+    ],
+    "local": "apel-ref-cirugias-extracciones.webp",
+    "hero": "apel-ref-cirugias-extracciones-hero.webp",
+    "mobile": "apel-ref-cirugias-extracciones-movil.webp"
+  },
+  "d-endo": {
+    "slug": "endodoncia",
+    "file": "Dental_root_canal_treatment_process.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Dental_root_canal_treatment_process.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dental_root_canal_treatment_process.jpg",
+    "author": "Suyash.dwivedi",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "label": "CC BY-SA 4.0",
+    "alt": [
+      "Atención endodóntica ilustrativa",
+      "Illustrative endodontic care",
+      "Illustrative endodontische Behandlung"
+    ],
+    "local": "apel-ref-endodoncia.webp",
+    "hero": "apel-ref-endodoncia-hero.webp",
+    "mobile": "apel-ref-endodoncia-movil.webp"
+  },
+  "d-implantes": {
+    "slug": "implantes",
+    "file": "Dental_implant.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Dental_implant.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dental_implant.jpg",
+    "author": "Emailshankar",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "label": "CC BY 3.0",
+    "alt": [
+      "Ejemplo de implante dental",
+      "Example of a dental implant",
+      "Beispiel eines Zahnimplantats"
+    ],
+    "local": "apel-ref-implantes.webp",
+    "hero": "apel-ref-implantes-hero.webp",
+    "mobile": "apel-ref-implantes-movil.webp"
+  },
+  "d-sedacion": {
+    "slug": "sedacion-consciente",
+    "file": "Visita_odontoiatrica.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Visita_odontoiatrica.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Visita_odontoiatrica.jpg",
+    "author": "Conor Lawless",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "label": "CC BY 2.0",
+    "alt": [
+      "Consulta dental; no muestra sedación",
+      "Dental consultation; not a depiction of sedation",
+      "Zahnärztliche Untersuchung; keine Sedierung dargestellt"
+    ],
+    "local": "apel-ref-sedacion-consciente.webp",
+    "hero": "apel-ref-sedacion-consciente-hero.webp",
+    "mobile": "apel-ref-sedacion-consciente-movil.webp"
+  }
+}
