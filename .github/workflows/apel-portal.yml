@@ -1,0 +1,31 @@
+name: APEL — portal responsive y bienvenida
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'en/index.html'
+      - 'de/index.html'
+      - 'assets/style.css'
+      - 'v2/qa_portal.py'
+      - '.github/workflows/apel-portal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 390, 768, 1440, 1920]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m py_compile v2/build.py v2/qa_portal.py
+      - run: python v2/qa_portal.py ${{ matrix.width }}
