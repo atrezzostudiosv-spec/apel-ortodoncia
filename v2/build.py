@@ -198,9 +198,8 @@ class Site:
             items.append(self.link(unit + "-home", lang, picture + identity,
                                    f'data-atz-link data-atz-effect="split" class="portal-entry portal-entry-{kind}"'))
         return (
-            '<div class="apel-brand-reveal" aria-hidden="true"><div class="apel-reveal-panel apel-reveal-panel-a"></div><div class="apel-reveal-panel apel-reveal-panel-b"></div><div class="apel-reveal-identity">' 
-            f'<img src="{self.asset("media/d-logo.png")}" alt="" width="316" height="77" fetchpriority="high">'
-            f'<img src="{self.asset("media/o-logo.png")}" alt="" width="231" height="52" fetchpriority="high"></div></div>'
+            '<div class="apel-brand-reveal" aria-hidden="true"><div class="apel-reveal-panel apel-reveal-panel-a"></div><div class="apel-reveal-panel apel-reveal-panel-b"></div><div class="apel-reveal-identity"><span class="apel-reveal-apple">'
+            f'<img src="{self.asset("media/d-logo.png")}" alt="" width="316" height="77" fetchpriority="high"></span></div></div>'
             f'<header class="portal-top portal-editorial-top"><nav class="portal-social" aria-label="{copy["social"]}">{social}</nav>'
             f'<span class="portal-location">San Salvador</span>{self.locales("portal", lang)}</header>'
             f'<main id="content" class="portal-grid portal-editorial" aria-label="{self.title("portal", lang)}">{"".join(items)}</main>'
@@ -657,7 +656,7 @@ class Site:
             )
             body = (f'<a class="skip" href="#content">{self.text("skip", lang)}</a>'
                     f'{self.shell_header(page_id, lang, unit)}<main id="content" tabindex="-1">{main}</main>{self.footer(lang, unit)}')
-        welcome_boot = "<script>\n(function(){\n  var root=document.documentElement,key='apel.portal.welcome.v1';\n  try {\n    if(matchMedia('(prefers-reduced-motion: reduce)').matches ||\n       root.classList.contains('atz-arrival-pending') ||\n       sessionStorage.getItem(key)) return;\n    sessionStorage.setItem(key,'1');\n    root.classList.add('apel-welcome');\n    var done=function(){root.classList.remove('apel-welcome');};\n    document.addEventListener('DOMContentLoaded',function(){\n      var intro=document.querySelector('.apel-brand-reveal');\n      if(!intro){done();return;}\n      intro.addEventListener('animationend',function(e){if(e.target===intro)done();});\n      setTimeout(done,1700);\n    },{once:true});\n    document.addEventListener('focusin',done,{once:true});\n    document.addEventListener('pointerdown',done,{once:true});\n    document.addEventListener('keydown',function(e){if(e.key==='Escape')done();});\n    addEventListener('pageshow',function(e){if(e.persisted)done();});\n  }catch(e){root.classList.remove('apel-welcome');}\n})();\n</script>" if portal else ""
+        welcome_boot = "<script>\n(function(){\n  var root=document.documentElement,key='apel.portal.welcome.v2';\n  try {\n    if(matchMedia('(prefers-reduced-motion: reduce)').matches ||\n       root.classList.contains('atz-arrival-pending') ||\n       sessionStorage.getItem(key)) return;\n    sessionStorage.setItem(key,'1');\n    root.classList.add('apel-welcome');\n    var done=function(){root.classList.remove('apel-welcome');};\n    document.addEventListener('DOMContentLoaded',function(){\n      var intro=document.querySelector('.apel-brand-reveal');\n      if(!intro){done();return;}\n      intro.addEventListener('animationend',function(e){if(e.target===intro)done();});\n      setTimeout(done,2900);\n    },{once:true});\n    document.addEventListener('focusin',done,{once:true});\n    document.addEventListener('pointerdown',done,{once:true});\n    document.addEventListener('keydown',function(e){if(e.key==='Escape')done();});\n    addEventListener('pageshow',function(e){if(e.persisted)done();});\n  }catch(e){root.classList.remove('apel-welcome');}\n})();\n</script>" if portal else ""
         return f'''<!doctype html>
 <html lang="{lang}">
 <head>

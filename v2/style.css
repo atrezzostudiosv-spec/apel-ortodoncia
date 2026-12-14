@@ -2463,18 +2463,22 @@ body:has(.unit-header-d) .atz-dental-home .atz-dental-people .atz-dental-person 
 html.apel-welcome .apel-brand-reveal{
  display:grid;place-items:center;position:fixed;inset:0;isolation:isolate;
  z-index:2147483643;overflow:hidden;pointer-events:none;
- animation:apelRevealFinish 1.4s linear both;
+ animation:apelRevealFinish 2.4s linear both;
 }
 .apel-reveal-panel{position:absolute;background:var(--apel-green-primary,#c0d72b);will-change:transform}
-.apel-reveal-panel-a{inset:0 49.9% 0 0;animation:apelRevealLeft .8s cubic-bezier(.76,0,.24,1) .6s both}
-.apel-reveal-panel-b{inset:0 0 0 49.9%;animation:apelRevealRight .8s cubic-bezier(.76,0,.24,1) .6s both}
+.apel-reveal-panel-a{inset:0 49.9% 0 0;animation:apelRevealLeft 1s cubic-bezier(.76,0,.24,1) 1.4s both}
+.apel-reveal-panel-b{inset:0 0 0 49.9%;animation:apelRevealRight 1s cubic-bezier(.76,0,.24,1) 1.4s both}
 .apel-reveal-identity{
- position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
- gap:clamp(12px,3vw,34px);padding:clamp(16px,3vw,32px);width:min(86vw,540px);
- background:#fff;border-radius:4px;box-sizing:border-box;animation:apelRevealIdentity .65s ease both;
+ position:relative;display:grid;place-items:center;
+ width:clamp(150px,18vw,220px);aspect-ratio:1;
+ background:#fff;border-radius:50%;box-sizing:border-box;
+ animation:apelRevealIdentity 1.65s ease both;
 }
-.apel-reveal-identity img{display:block;width:100%;height:auto;max-height:64px;object-fit:contain}
-@keyframes apelRevealIdentity{0%{opacity:0;transform:translateY(5px)}30%,72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+/* Crop the actual 316×77 Dental logo to its existing 105×77 apple mark.
+   No recoloring, redrawing or change to the original logo file. */
+.apel-reveal-apple{display:block;width:73%;aspect-ratio:105/77;overflow:hidden}
+.apel-reveal-apple img{display:block;width:300.952381%;max-width:none;height:100%;max-height:none;object-fit:fill;object-position:left center}
+@keyframes apelRevealIdentity{0%{opacity:0;transform:scale(.96)}18%,76%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 @keyframes apelRevealLeft{from{transform:translateX(0)}to{transform:translateX(-101%)}}
 @keyframes apelRevealRight{from{transform:translateX(0)}to{transform:translateX(101%)}}
 @keyframes apelRevealUp{from{transform:translateY(0)}to{transform:translateY(-101%)}}
@@ -2485,6 +2489,6 @@ html.apel-welcome .apel-brand-reveal{
 @media(max-width:680px){
  .apel-reveal-panel-a{inset:0 0 49.9% 0;animation-name:apelRevealUp}
  .apel-reveal-panel-b{inset:49.9% 0 0 0;animation-name:apelRevealDown}
- .apel-reveal-identity{width:min(86vw,430px);gap:14px;padding:18px}
+ .apel-reveal-identity{width:clamp(144px,43vw,180px)}
 }
 @media(prefers-reduced-motion:reduce){html.apel-welcome .apel-brand-reveal{display:none!important}}

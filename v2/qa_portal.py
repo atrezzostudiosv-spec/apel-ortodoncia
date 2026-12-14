@@ -24,12 +24,14 @@ with tempfile.TemporaryDirectory() as temp:
                     page.goto(url, wait_until="domcontentloaded")
                     intro = page.locator(".apel-brand-reveal")
                     assert intro.count() == 1
+                    assert intro.locator("img").count() == 1
+                    assert intro.locator(".apel-reveal-apple img").count() == 1
                     assert page.locator(".portal-entry").count() == 2
                     assert page.locator(".portal-social a").count() == 3
                     if reduced == "no-preference":
                         # Check the boot marker even if the animation completed on a slow runner.
-                        assert page.evaluate("sessionStorage.getItem('apel.portal.welcome.v1')") == "1"
-                        page.wait_for_function("!document.documentElement.classList.contains('apel-welcome')", timeout=3500)
+                        assert page.evaluate("sessionStorage.getItem('apel.portal.welcome.v2')") == "1"
+                        page.wait_for_function("!document.documentElement.classList.contains('apel-welcome')", timeout=4500)
                         page.reload(wait_until="domcontentloaded")
                         assert not page.locator("html").evaluate("(e)=>e.classList.contains('apel-welcome')")
                     else:
