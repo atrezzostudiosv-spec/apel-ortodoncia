@@ -1,0 +1,106 @@
+{
+  "cirugias-extracciones": {
+    "page": "https://apeldental.apelortodoncia.net/Cirugias-y-Extracciones.html",
+    "file": "Cirugias-y-Extracciones.jpg",
+    "sha256": "ce76e73853a60fa7855ae9f35c2eac1dadad19db9a93595c18e89fc741a176b7",
+    "asset": "apel-dental-original-cirugias-extracciones.webp",
+    "width": 848,
+    "height": 518
+  },
+  "blanqueamiento": {
+    "page": "https://apeldental.apelortodoncia.net/Blanqueamientos.html",
+    "file": "Blanqueamiento-Dental.jpg",
+    "sha256": "e53dae362f32d2995cd637160f50626ccdbd02a384ed3aba476e9eb638f6a234",
+    "asset": "apel-dental-original-blanqueamiento.webp",
+    "width": 848,
+    "height": 518
+  },
+  "resina": {
+    "page": "https://apeldental.apelortodoncia.net/Obturaciones-de-Resina.html",
+    "file": "rellenos-dentales.jpg",
+    "sha256": "d028d7cceaf473da3b40e47915a8e539f866c85b30568ce92f00d3aaa81c0518",
+    "asset": "apel-dental-original-resina.webp",
+    "width": 848,
+    "height": 518
+  },
+  "limpieza-dental": {
+    "page": "https://apeldental.apelortodoncia.net/Limpieza-Dental.html",
+    "file": "Limpieza-Dental.jpg",
+    "sha256": "f7e83f7357292812d11c5d609db8fad6679d29c68c488052d2d1e93433c780db",
+    "asset": "apel-dental-original-limpieza-dental.webp",
+    "width": 848,
+    "height": 518
+  },
+  "implantes": {
+    "page": "https://apeldental.apelortodoncia.net/Implantes.html",
+    "file": "Implantes.jpg",
+    "sha256": "dbfdcfc9e57f7de0e8230cb526c6f5f32316c36df1b1d75e0f51727c7629a701",
+    "asset": "apel-dental-original-implantes.webp",
+    "width": 848,
+    "height": 518
+  },
+  "valplast": {
+    "page": "https://apeldental.apelortodoncia.net/Valplast.html",
+    "file": "Valplast.jpg",
+    "sha256": "5017d542347c612a1346657c16f12f2da378c09032f486bf03b2786c5eaa6a27",
+    "asset": "apel-dental-original-valplast.webp",
+    "width": 848,
+    "height": 518
+  },
+  "ortodoncia": {
+    "page": "https://apeldental.apelortodoncia.net/Ortodoncia.html",
+    "file": "ortodoncia-el-salvador.jpg",
+    "sha256": "0b92ec5a91fd35c561d34f952c7f9d6d9c280d9b3edd3e3d9de604b0d0cbeef8",
+    "asset": "apel-dental-original-ortodoncia.webp",
+    "width": 848,
+    "height": 518
+  },
+  "endodoncia": {
+    "page": "https://apeldental.apelortodoncia.net/Endodoncia.html",
+    "file": "Endodoncia.jpg",
+    "sha256": "e4133cb4d7f39a31f0913658922700d489e3336504f81a0e0c64791893c02202",
+    "asset": "apel-dental-original-endodoncia.webp",
+    "width": 848,
+    "height": 518
+  },
+  "carillas": {
+    "page": "https://apeldental.apelortodoncia.net/Carillas.html",
+    "file": "carilla-dental.jpg",
+    "sha256": "18f0f8c7d93ce4362dca91dd3b9c0b6f88a84612294aaa4554d632d75ed5c880",
+    "asset": "apel-dental-original-carillas.webp",
+    "width": 848,
+    "height": 518
+  },
+  "protesis-removibles": {
+    "page": "https://apeldental.apelortodoncia.net/Protesis-Removibles.html",
+    "file": "protesis-dental.jpg",
+    "sha256": "a5c1e74afa88215b91bd66781a11a75a62dbfcf36ba54c3d4e73bb78ae098957",
+    "asset": "apel-dental-original-protesis-removibles.webp",
+    "width": 848,
+    "height": 518
+  },
+  "odontologia-infantil": {
+    "page": "https://apeldental.apelortodoncia.net/Odontologia-infantil.html",
+    "file": "Odontologia-Infantil.jpg",
+    "sha256": "e5edb137f97001aa091c1139e88e28bd5bc436ddf0ec4ce38ef6c2a54ec1d21f",
+    "asset": "apel-dental-original-odontologia-infantil.webp",
+    "width": 848,
+    "height": 518
+  },
+  "coronas": {
+    "page": "https://apeldental.apelortodoncia.net/Coronas.html",
+    "file": "corona-dental.jpg",
+    "sha256": "b76da08bd5569e2fe63791627eaca9d419bb9d8945d83988c544ed1d4ffaf84d",
+    "asset": "apel-dental-original-coronas.webp",
+    "width": 848,
+    "height": 518
+  },
+  "sedacion-consciente": {
+    "page": "https://apeldental.apelortodoncia.net/Sedacion-Consciente.html",
+    "file": "Sedacion-Consciente.jpg",
+    "sha256": "ace46ab06b3bc0256b4c05d892115707f3e5d1ac2f390b4fc11a5e601893b45e",
+    "asset": "apel-dental-original-sedacion-consciente.webp",
+    "width": 848,
+    "height": 518
+  }
+}
