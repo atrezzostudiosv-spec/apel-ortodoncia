@@ -2095,3 +2095,61 @@ body:has(.unit-header) .atz-andre-related h2{font-size:clamp(1.25rem,2vw,1.65rem
 .atz-andre-editorial .atz-six-cta{margin-top:clamp(1.5rem,3vw,2.7rem)}
 @media(max-width:900px){.atz-andre-grid{grid-template-columns:1fr}.atz-andre-intro{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.atz-andre-related{align-items:flex-start;flex-direction:column}}
 @media(max-width:680px){.atz-andre-hero.atz-hero--profile{--atz-mobile-photo:clamp(330px,110vw,470px)}body:has(.unit-header-o) main .atz-andre-hero>.atz-hero-visual img{object-position:center 20%}.atz-andre-hero-role{color:var(--brown);margin:.7rem 0 1rem}.atz-andre-intro{grid-template-columns:1fr}.atz-andre-intro figure{display:none}.atz-andre-nav>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .75rem}.atz-andre-nav a{font-size:.85rem}.atz-andre-related>div{width:100%}.atz-andre-related .button{flex:1 1 auto}.atz-andre-editorial .atz-six-cta .button{width:100%}}
+
+/* André profile V2: continuous editorial reading with persistent chapter navigation. */
+.atz-andre-editorial{--andre-header:var(--atz-context-header,112px);--andre-nav-height:0px}
+.atz-andre-intro{grid-template-columns:minmax(0,280px) minmax(0,680px);justify-content:center;gap:clamp(1.5rem,5vw,4.5rem);margin-bottom:clamp(2rem,4vw,4rem)}
+.atz-andre-intro figure{aspect-ratio:4/5}
+.atz-andre-reading{display:grid;grid-template-columns:minmax(190px,255px) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.atz-andre-reading .atz-andre-nav{position:sticky;top:calc(var(--andre-header) + 22px);max-height:calc(100dvh - var(--andre-header) - 44px);overflow-y:auto;min-width:0;border:0;border-top:2px solid var(--apel-green-primary);padding:1.15rem 0 0;margin:0;background:#fff;z-index:5}
+.atz-andre-nav>p{margin:0 0 .75rem;line-height:1.5}
+.atz-andre-nav .atz-andre-nav-links{display:grid;grid-template-columns:1fr;gap:0}
+.atz-andre-nav-links a{display:flex;align-items:center;gap:.8rem;padding:.75rem .65rem;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.4;text-decoration:none;min-width:0}
+.atz-andre-nav-links a span{font-size:.75rem;color:var(--brown);flex:none}
+.atz-andre-nav-links a[aria-current="location"]{background:var(--cw-pale);box-shadow:inset 3px 0 var(--apel-green-primary);font-weight:600}
+.atz-andre-nav-links a:hover{background:var(--cw-pale)}
+.atz-andre-nav-links a:focus-visible,.atz-andre-chapter-links a:focus-visible,.atz-andre-mobile-nav select:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.atz-andre-mobile-nav[hidden]{display:none}
+.atz-andre-reading .atz-andre-grid{display:block;min-width:0;max-width:900px}
+.atz-andre-reading .atz-andre-group{background:transparent;border:0;border-radius:0;padding:0 0 clamp(2rem,4vw,3rem);margin:0 0 clamp(2rem,4vw,3rem);border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--andre-header) + var(--andre-nav-height) + 24px)}
+.atz-andre-reading .atz-andre-group:last-child{margin-bottom:0;border:0}
+.atz-andre-chapter-number{font-size:.78rem;color:var(--brown);font-weight:600;letter-spacing:.1em;margin:0 0 .7rem!important}
+body:has(.unit-header) .atz-andre-reading .atz-andre-group>h2{font-size:clamp(1.85rem,3vw,2.7rem);font-weight:500;line-height:1.16;margin:0 0 1.65rem;overflow-wrap:normal}
+.atz-andre-reading .atz-andre-block{scroll-margin-top:calc(var(--andre-header) + var(--andre-nav-height) + 24px)}
+.atz-andre-reading .atz-andre-block+.atz-andre-block{border:0;margin-top:1.8rem;padding-top:0}
+body:has(.unit-header) .atz-andre-reading .atz-andre-block h3{font-size:1.08rem;font-weight:600;margin:0 0 .75rem}
+.atz-andre-reading .atz-andre-redundant-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.atz-andre-reading .atz-andre-timeline .atz-andre-entries{border:0;margin:0;padding:0;gap:0}
+.atz-andre-reading .atz-andre-timeline .atz-andre-entries>p{display:block;padding:1rem 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.65}
+.atz-andre-reading .atz-andre-timeline .atz-andre-entries>p:before{display:none}
+.atz-andre-reading .atz-andre-timeline .atz-andre-entries>p:has(.atz-andre-date){display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:1.4rem;align-items:start}
+.atz-andre-reading .atz-andre-date{font-size:.89rem;font-weight:600;line-height:1.55}
+.atz-andre-reading .atz-andre-societies .atz-andre-entries{gap:.65rem}
+.atz-andre-reading .atz-andre-block p{font-size:1rem}
+.atz-andre-reading .atz-andre-courses{margin-top:1.4rem;padding:0;border:1px solid var(--line);border-radius:8px}
+.atz-andre-reading .atz-andre-courses summary{background:var(--cw-pale);padding:.9rem 1rem;border-radius:8px;line-height:1.5}
+.atz-andre-reading .atz-andre-courses[open]>section{padding:0 1rem 1rem}
+.atz-andre-chapter-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.8rem}
+.atz-andre-chapter-links a{display:grid;align-content:center;gap:.3rem;min-height:64px;border:1px solid var(--line);padding:.75rem 1rem;border-radius:8px;color:var(--brown);text-decoration:none}
+.atz-andre-chapter-links a span{font-size:.75rem;line-height:1.4}
+.atz-andre-chapter-links a strong{font-size:.96rem;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.atz-andre-chapter-links a:hover{background:var(--cw-pale)}
+.atz-andre-chapter-links .atz-andre-next{grid-column:2;background:var(--cw-pale)}
+@media(max-width:900px){
+ .atz-andre-reading{display:block}
+ .atz-andre-reading .atz-andre-nav{position:static;max-height:none;overflow:visible;margin:0 0 2rem;padding:.8rem 0;background:#fff}
+ .atz-andre-reading.is-enhanced .atz-andre-nav{position:sticky;top:var(--andre-header);z-index:10;margin:0 0 1.6rem;border-top:0;border-bottom:1px solid var(--line);padding:.55rem 0}
+ .atz-andre-reading.is-enhanced .atz-andre-nav>p,.atz-andre-reading.is-enhanced .atz-andre-nav-links{display:none}
+ .atz-andre-reading.is-enhanced .atz-andre-mobile-nav:not([hidden]){display:grid;gap:.3rem}
+ .atz-andre-mobile-nav label{font-size:.75rem;color:var(--brown);font-weight:600}
+ .atz-andre-mobile-nav select{width:100%;min-height:44px;background:white;border:1px solid var(--line);border-radius:6px;color:var(--brown);font:500 1rem/1.4 Raleway,Arial,sans-serif;padding:.5rem .75rem}
+ .atz-andre-nav .atz-andre-nav-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atz-andre-reading .atz-andre-grid{max-width:none}
+}
+@media(min-width:901px){.atz-andre-nav .atz-andre-mobile-nav{display:none!important}}
+@media(max-width:680px){
+ .atz-andre-intro{grid-template-columns:1fr}
+ .atz-andre-reading .atz-andre-timeline .atz-andre-entries>p:has(.atz-andre-date){grid-template-columns:1fr;gap:.35rem}
+ .atz-andre-reading .atz-andre-group{padding-bottom:1.6rem;margin-bottom:1.8rem}
+ .atz-andre-chapter-links a{padding:.75rem;min-height:68px}
+}
