@@ -1,0 +1,86 @@
+"""Geometry regression test for every localized orthodontic hero.
+Serves the checked-out website at its Pages prefix; no forms or external services.
+Run: python v2/qa_ortho_heroes.py 1440
+"""
+import json
+import sys
+import tempfile
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+WIDTH = int(sys.argv[1]) if len(sys.argv) > 1 else 1440
+PREFIX = "/apel-ortodoncia/"
+ROUTES = sorted(p.relative_to(ROOT).as_posix()
+                for folder in ("ortodoncia", "en/orthodontics", "de/kieferorthopaedie")
+                for p in (ROOT / folder).rglob("index.html"))
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+def near(a, b):
+    return abs(a-b) <= 2
+
+def main():
+    report = {"width": WIDTH, "expected": 81, "routes": len(ROUTES), "results": [], "errors": []}
+    if len(ROUTES) != 81:
+        report["errors"].append(f"Expected 81 routes, found {len(ROUTES)}")
+    output = ROOT / "qa-ortho-heroes-output"
+    output.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as temp:
+        (Path(temp) / "apel-ortodoncia").symlink_to(ROOT, target_is_directory=True)
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=temp))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        origin = f"http://127.0.0.1:{server.server_port}"
+        try:
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch()
+                context = browser.new_context(viewport={"width": WIDTH, "height": 900}, reduced_motion="reduce")
+                context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin+"/") else route.abort())
+                page = context.new_page()
+                for path in ROUTES:
+                    try:
+                        response = page.goto(origin+PREFIX+path.removesuffix("index.html"), wait_until="domcontentloaded", timeout=20000)
+                        if response is None or response.status != 200:
+                            raise RuntimeError("Page HTTP failure")
+                        hero = page.locator("main .atz-clinic-hero")
+                        hero.wait_for(state="visible", timeout=6000)
+                        if hero.count() != 1:
+                            raise RuntimeError(f"Expected one hero, found {hero.count()}")
+                        image = hero.locator(".atz-hero-visual img")
+                        image.evaluate("(img)=>img.decode()")
+                        geometry = hero.evaluate("""h=>{
+                            const v=h.querySelector(':scope > .atz-hero-visual');
+                            const i=v.querySelector('img');
+                            const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};
+                            return {hero:rect(h),visual:rect(v),image:rect(i),fit:getComputedStyle(i).objectFit,
+                                    photo:getComputedStyle(h).getPropertyValue('--atz-mobile-photo').trim(),
+                                    source:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight],
+                                    pageWidth:document.documentElement.clientWidth};
+                        }""")
+                        H,V,I = (geometry[k] for k in ("hero","visual","image"))
+                        ok = (near(H["w"],geometry["pageWidth"]) and near(V["w"],H["w"])
+                              and near(V["x"],H["x"]) and near(V["y"],H["y"])
+                              and all(near(V[k],I[k]) for k in ("x","y","w","h"))
+                              and geometry["fit"]=="cover" and min(geometry["natural"])>0
+                              and (near(V["h"],H["h"]) if WIDTH>680 else 0<V["h"]<=H["h"]+2))
+                        report["results"].append({"path":path,"pass":ok,**geometry})
+                        if not ok:
+                            report["errors"].append(f"{path}: geometry mismatch {geometry}")
+                        if path in ("ortodoncia/index.html","ortodoncia/doctores/andre-apel/index.html","ortodoncia/equipo/index.html") or not ok:
+                            hero.screenshot(path=str(output / (str(WIDTH)+"-"+path.replace("/","_")+".png")),animations="disabled",timeout=10000)
+                    except Exception as exc:
+                        report["errors"].append(f"{path}: {exc}")
+                browser.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+    (output / f"report-{WIDTH}.json").write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
+    print(json.dumps({"width":WIDTH,"routes":len(ROUTES),"passed":sum(r["pass"] for r in report["results"]),"errors":report["errors"]},ensure_ascii=False,indent=2))
+    return 1 if report["errors"] else 0
+
+if __name__=="__main__":
+    sys.exit(main())

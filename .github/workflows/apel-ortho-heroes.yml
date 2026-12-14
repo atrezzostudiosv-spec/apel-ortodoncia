@@ -1,0 +1,38 @@
+name: APEL Ortodoncia — heroes full width
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ortodoncia/**'
+      - 'en/orthodontics/**'
+      - 'de/kieferorthopaedie/**'
+      - 'assets/style.css'
+      - 'assets/app.js'
+      - 'assets/media/**'
+      - 'v2/qa_ortho_heroes.py'
+      - '.github/workflows/apel-ortho-heroes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hero-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 390, 768, 1440, 1920]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python v2/qa_ortho_heroes.py ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apel-ortho-heroes-${{ matrix.width }}
+          path: qa-ortho-heroes-output/
+          retention-days: 7
