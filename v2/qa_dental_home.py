@@ -69,8 +69,13 @@ def main():
                               and (near(V["h"],H["h"]) if WIDTH>680 else 0<V["h"]<=H["h"]+2))
                         assert page.locator("main h1").count()==1
                         assert page.locator(".atz-dental-person").count()==6
+                        assert page.locator(".atz-dental-person-lead").count()==2
+                        assert "/andre-apel/" in page.locator(".atz-dental-person>a").nth(0).get_attribute("href")
+                        assert "/veronica-de-apel/" in page.locator(".atz-dental-person>a").nth(1).get_attribute("href")
                         assert page.locator(".atz-dental-person>a").count()==6
                         assert page.locator(".atz-dental-family").count()==4
+                        assert page.locator(".atz-dental-family-photo img").count()==4
+                        assert page.locator(".atz-dental-family-photo img").evaluate_all("(imgs)=>Promise.all(imgs.map(i=>i.decode())).then(()=>imgs.every(i=>i.naturalWidth>0))"), "Treatment visual missing"
                         assert page.locator(".atz-dental-family li a").count()==12
                         assert page.locator(".atz-dental-ortho a").count()==1
                         assert page.locator('main [href="#dental-team"]').count()==1

@@ -2249,3 +2249,37 @@ body:has(.unit-header-d) .atz-dental-hero .atz-home-title{font-size:clamp(2rem,4
 @media(max-width:900px){.atz-dental-home .atz-dental-people{grid-template-columns:repeat(2,minmax(0,1fr))}.atz-dental-home .atz-dental-clinic{grid-template-columns:1fr}.atz-dental-home .atz-dental-close-grid{grid-template-columns:1fr 1fr}.atz-dental-home .atz-dental-close-grid>.button{grid-column:1/-1;justify-self:start}}
 @media(max-width:680px){.atz-dental-hero.atz-home-hero{--atz-mobile-photo:clamp(255px,72vw,390px);--atz-mobile-overlap:12px}.atz-dental-hero.atz-home-hero>.atz-hero-visual img{object-position:center center}.atz-dental-hero.atz-home-hero::after{background:linear-gradient(180deg,transparent 0,transparent calc(var(--atz-mobile-photo) - 100px),rgba(255,255,255,.82) calc(var(--atz-mobile-photo) - 40px),#fff calc(var(--atz-mobile-photo) - 8px),#fff 100%)}.atz-dental-hero .atz-hero-copy{width:100%;max-width:none}body:has(.unit-header-d) .atz-dental-hero .atz-home-title{font-size:clamp(2rem,8vw,2.9rem);max-width:none}.atz-dental-home .atz-dental-people{gap:1.1rem .75rem}.atz-dental-home .atz-dental-person figure{aspect-ratio:1/1}.atz-dental-home .atz-dental-person p{font-size:.875rem;text-align:start;hyphens:auto}.atz-dental-home .atz-dental-person h3{font-size:1rem}.atz-dental-home .atz-dental-person .atz-home-treatment-access{font-size:.82rem}.atz-dental-home .atz-dental-families,.atz-dental-home .atz-dental-close-grid{grid-template-columns:1fr}.atz-dental-home .atz-dental-family ul{grid-template-columns:1fr 1fr}.atz-dental-home .atz-dental-close-grid>.button{width:100%}.atz-dental-home .atz-dental-heading p{text-align:center}.atz-dental-home .atz-dental-center .button{width:100%}}
 @media(max-width:360px){.atz-dental-home .atz-dental-family ul{grid-template-columns:1fr}}
+
+
+/* Dental Home V2 — clinical editorial photography, leadership and rhythm. */
+.atz-dental-home .atz-dental-people{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.3rem,2.7vw,2.6rem)}
+.atz-dental-home .atz-dental-person{grid-column:span 3}
+.atz-dental-home .atz-dental-person-lead{grid-column:span 6}
+.atz-dental-home .atz-dental-person-lead figure{aspect-ratio:16/10}
+.atz-dental-home .atz-dental-person-lead figure img{object-position:center 22%}
+.atz-dental-home .atz-dental-person:not(.atz-dental-person-lead) figure{aspect-ratio:4/3}
+body:has(.unit-header-d) .atz-dental-home .atz-dental-person-lead h3{font-size:clamp(1.25rem,2vw,1.8rem);color:var(--brown)}
+.atz-dental-home .atz-dental-person>a{border:0;padding-bottom:0}
+.atz-dental-home .atz-dental-treatments{background:#fff;border-top:1px solid var(--line)}
+.atz-dental-home .atz-dental-treatments .atz-dental-heading{margin-bottom:clamp(2rem,4vw,3.8rem)}
+.atz-dental-home .atz-dental-families{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.1rem,2.2vw,2rem);align-items:stretch}
+.atz-dental-home .atz-dental-family{display:flex;flex-direction:column;border:0;padding:0;min-width:0;background:transparent}
+.atz-dental-home .atz-dental-family-photo{aspect-ratio:4/3;border-radius:12px;background:var(--cw-pale)}
+.atz-dental-home .atz-dental-family-photo img{object-fit:cover;object-position:center}
+.atz-dental-home .atz-dental-family:first-child .atz-dental-family-photo img{object-position:50% 32%}
+.atz-dental-home .atz-dental-family-copy{padding:1.15rem 0 0;display:flex;flex-direction:column;flex:1}
+body:has(.unit-header-d) .atz-dental-home .atz-dental-family h3{color:var(--brown);font-size:clamp(1.18rem,1.75vw,1.55rem);font-weight:500;line-height:1.25;margin:0 0 .65rem}
+.atz-dental-home .atz-dental-family p{font-size:.95rem;line-height:1.65;margin:0 0 1rem}
+.atz-dental-home .atz-dental-family ul{display:flex;flex-direction:column;align-items:flex-start;gap:0;border-top:1px solid var(--line);margin-top:auto;padding-top:.45rem}
+.atz-dental-home .atz-dental-family li{width:100%}
+.atz-dental-home .atz-dental-family a{display:flex;align-items:center;gap:.45rem;min-height:44px;border:0;padding:.3rem 0;font-size:.95rem;line-height:1.35}
+.atz-dental-home .atz-dental-family a::after{content:"+";font-size:1.1em;color:var(--brown);margin-left:auto;font-weight:400;border-bottom:1px solid #c0d72b;line-height:1.1}
+.atz-dental-home .atz-dental-center .button,.atz-dental-home .atz-dental-ortho .button{background:#c0d72b;color:var(--brown);border-color:#c0d72b}
+.atz-dental-home .atz-dental-center .button:hover,.atz-dental-home .atz-dental-ortho .button:hover{background:var(--brown);color:#fff;border-color:var(--brown)}
+.atz-dental-home .atz-dental-ortho{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.3fr) auto;align-items:center;gap:clamp(1rem,3vw,2.2rem);padding:clamp(1rem,2vw,1.6rem);border:0;border-radius:14px;background:var(--cw-pale);margin-top:clamp(2rem,4vw,3.6rem)}
+.atz-dental-home .atz-dental-ortho-photo{aspect-ratio:16/10;border-radius:8px;background:#fff}
+.atz-dental-home .atz-dental-ortho-photo img{object-fit:contain}
+.atz-dental-home .atz-dental-ortho h3{font-size:clamp(1.3rem,2vw,1.8rem)}
+@media(max-width:1100px){.atz-dental-home .atz-dental-families{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.5rem}.atz-dental-home .atz-dental-ortho{grid-template-columns:minmax(0,.65fr) minmax(0,1fr)}.atz-dental-home .atz-dental-ortho .button{grid-column:2;justify-self:start}}
+@media(max-width:900px){.atz-dental-home .atz-dental-person{grid-column:span 6}.atz-dental-home .atz-dental-person-lead figure{aspect-ratio:4/3}}
+@media(max-width:680px){.atz-dental-home .atz-dental-people{gap:1.4rem .8rem}.atz-dental-home .atz-dental-person-lead figure,.atz-dental-home .atz-dental-person:not(.atz-dental-person-lead) figure{aspect-ratio:1/1}body:has(.unit-header-d) .atz-dental-home .atz-dental-person-lead h3{font-size:1.12rem}.atz-dental-home .atz-dental-families{grid-template-columns:minmax(0,1fr);gap:2.1rem}.atz-dental-home .atz-dental-family-photo{aspect-ratio:16/10}.atz-dental-home .atz-dental-family-copy{padding-top:.95rem}.atz-dental-home .atz-dental-family ul{margin-top:0}.atz-dental-home .atz-dental-ortho{grid-template-columns:minmax(0,1fr);gap:1rem}.atz-dental-home .atz-dental-ortho .button{grid-column:auto;width:100%}.atz-dental-home .atz-dental-ortho-photo{aspect-ratio:16/9}.atz-dental-home .atz-dental-family p{text-align:start}}
