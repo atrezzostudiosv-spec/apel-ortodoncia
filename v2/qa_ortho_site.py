@@ -167,6 +167,9 @@ def browser():
                             try:
                                 response = page.goto(origin + path, wait_until="domcontentloaded", timeout=20000)
                                 assert response and response.status == 200
+                                page.locator(".unit-header .site-utility .unit-social").wait_for(state="visible")
+                                assert page.locator(".unit-header .site-utility .unit-social a").count() == 3
+                                assert page.locator(".unit-header .site-utility .portal-back").count() == 0
                                 page.locator(".atz-clinic-hero").wait_for(state="visible", timeout=8000)
                                 if kind == "faq":
                                     questions = page.locator(".atz-patient-question")

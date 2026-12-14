@@ -74,6 +74,9 @@ def browser(width):
                         page.evaluate("document.fonts.ready")
                         toggle=header.locator(".carewell-menu-toggle")
                         nav=header.locator(".primary-navigation")
+                        assert header.locator(".site-utility .unit-social a").count()==3
+                        assert header.locator(".site-utility .portal-back").count()==0
+                        assert header.locator(".site-utility .unit-social").is_visible()
                         assert header.locator(".header-book-cta").count()==1
                         assert header.locator(".header-book-cta").is_visible()
                         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2"),"page overflow"

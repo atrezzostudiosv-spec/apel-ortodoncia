@@ -1,3 +1,14 @@
+// Shared unit utility bar: use the same social links as the entry portal.
+for (const utility of document.querySelectorAll('.unit-header .site-utility')) {
+  const legacy=utility.querySelector(':scope > .portal-back');
+  if (!legacy || utility.querySelector(':scope > .unit-social')) continue;
+  const social=document.createElement('nav');
+  social.className='portal-social unit-social';
+  social.setAttribute('aria-label',({es:'Redes sociales',en:'Social media',de:'Soziale Medien'})[document.documentElement.lang]||'Redes sociales');
+  social.innerHTML="<a href=\"https://www.facebook.com/ApelOrtodoncia\" aria-label=\"Facebook\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6H17V3.8c-.7-.1-1.4-.2-2.1-.2-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.7v8z\"/></svg></a><a href=\"https://www.instagram.com/apelortodoncia\" aria-label=\"Instagram\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"17.2\" cy=\"6.9\" r=\"1\" fill=\"currentColor\"/></svg></a><a href=\"https://twitter.com/apelortodoncia\" aria-label=\"X (Twitter)\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M5 4h4.5l4 5.3L18 4h2l-5.6 6.7L21 20h-4.5l-4.4-5.9L7 20H5l6.2-7.3zm2.8 1.5 9.5 13h1.9l-9.5-13z\"/></svg></a>";
+  legacy.replaceWith(social);
+}
+
 const modules = {
   'ATZ-SEC-004': './library/secciones/ATZ-SEC-004.js',
   'ATZ-SEC-007': './library/secciones/ATZ-SEC-007.js',

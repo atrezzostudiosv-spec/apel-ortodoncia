@@ -2492,3 +2492,17 @@ html.apel-welcome .apel-brand-reveal{
  .apel-reveal-identity{width:clamp(144px,43vw,180px)}
 }
 @media(prefers-reduced-motion:reduce){html.apel-welcome .apel-brand-reveal{display:none!important}}
+
+/* Shared clinic utility bar — social links replace the legacy portal link.
+   The footer retains the return-to-portal action. */
+.unit-header .site-utility .unit-social{margin-inline-end:auto;flex:0 0 auto;gap:2px;align-self:center}
+.unit-header .site-utility .unit-social a{width:32px;height:32px;min-height:32px;padding:0;display:grid;place-items:center;color:inherit;text-decoration:none}
+.unit-header .site-utility .unit-social svg{display:block;width:18px;height:18px}
+.unit-header .site-utility .unit-social a:hover{background:rgb(0 0 0 / .06);color:var(--ink)}
+.unit-header .site-utility .unit-social a:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+@media(max-width:680px){
+ .unit-header .site-utility{gap:.35rem .5rem}
+ .unit-header .site-utility .unit-social{gap:0}
+ .unit-header .site-utility .unit-social a{width:30px;height:32px}
+ .unit-header .site-utility .unit-social svg{width:17px;height:17px}
+}

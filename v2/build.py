@@ -257,6 +257,11 @@ class Site:
         return (f'<nav class="primary-navigation" aria-label="{self.text("nav", lang)}"><ul>'
                 + "".join(f"<li>{entry}</li>" for entry in navigation) + "</ul></nav>")
 
+    def unit_social(self, lang):
+        labels = {"es":"Redes sociales","en":"Social media","de":"Soziale Medien"}
+        links = "<a href=\"https://www.facebook.com/ApelOrtodoncia\" aria-label=\"Facebook\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6H17V3.8c-.7-.1-1.4-.2-2.1-.2-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.7v8z\"/></svg></a><a href=\"https://www.instagram.com/apelortodoncia\" aria-label=\"Instagram\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"17.2\" cy=\"6.9\" r=\"1\" fill=\"currentColor\"/></svg></a><a href=\"https://twitter.com/apelortodoncia\" aria-label=\"X (Twitter)\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M5 4h4.5l4 5.3L18 4h2l-5.6 6.7L21 20h-4.5l-4.4-5.9L7 20H5l6.2-7.3zm2.8 1.5 9.5 13h1.9l-9.5-13z\"/></svg></a>"
+        return f'<nav class="portal-social unit-social" aria-label="{labels[lang]}">{links}</nav>'
+
     def shell_header(self, page_id, lang, unit):
         review_link = "" if self.public_review and (unit == "o" or page_id == "d-home" or page_id in {"d-tratamientos", "d-resina", "d-protesis", "d-valplast", "d-carillas", "d-coronas", "d-limpieza", "d-blanqueamiento", "d-cirugia", "d-endo", "d-implantes", "d-infantil", "d-sedacion", "d-ortodoncia"}) else f'<a class="review-status" href="#review">{self.text("review_short", lang)}</a>'
         if unit == "d":
@@ -270,7 +275,7 @@ class Site:
                 booking_attrs += ' aria-current="page"'
             return (
                 '<header class="unit-header unit-header-d" data-atz-header=""><div class="site-utility">'
-                f'{self.link("portal", lang, self.text("portal", lang), "class=portal-back")}'
+                f'{self.unit_social(lang)}'
                 f'{review_link}{self.link("o-home", lang, attributes="class=cw-clinic-switch")}'
                 f'{self.locales(page_id, lang)}</div>'
                 f'<div class="header-row">{self.link("d-home", lang, self.img("d-logo", lang, eager=True), logo_attrs)}'
@@ -279,7 +284,7 @@ class Site:
             )
         return (
             f'<header class="unit-header unit-header-{unit}"><div class="site-utility">'
-            f'{self.link("portal", lang, self.text("portal", lang), "class=portal-back")}'
+            f'{self.unit_social(lang)}'
             f'{review_link}'
             f'{self.locales(page_id, lang)}</div>'
             f'<div class="header-row">{self.link(unit + "-home", lang, self.img(unit + "-logo", lang, eager=True), "class=header-logo")}'
