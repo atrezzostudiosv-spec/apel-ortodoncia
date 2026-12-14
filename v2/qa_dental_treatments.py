@@ -50,6 +50,7 @@ def check():
                     need({PREFIX+v["path"].removesuffix("index.html") for k,v in entries.items() if k!=key}.issubset(targets),f"{p}: original thirteen menu routes")
             else:
                 need(len(m.select(".atz-editorial-section"))>=4,f"{p}: sections")
+                need(len(m.select('img[src*="/apel-dental-original-"]'))==1,f"{p}: one original source photo")
                 need(len(m.select(".atz-treatment-question"))>=2,f"{p}: FAQ")
                 need(len(m.select(".atz-dental-full-menu li a"))==13,f"{p}: full treatment menu")
                 need(len(m.select(".atz-editorial-cta .button"))==1,f"{p}: CTA")
