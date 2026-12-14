@@ -41,6 +41,17 @@ def main():
                         hero.locator("img").evaluate("(i)=>i.decode()")
                         assert hero.evaluate("""h=>{const r=h.getBoundingClientRect(),v=h.querySelector('.atz-hero-visual').getBoundingClientRect(),i=h.querySelector('img');return Math.abs(r.width-v.width)<2 && getComputedStyle(i).objectFit==='cover' && (innerWidth<=680 || Math.abs(r.height-v.height)<2)}"""),"hero coverage"
                         nav=page.locator(".atz-andre-nav")
+                        if WIDTH>900:
+                            page.locator(".atz-andre-intro").evaluate("(e)=>document.fonts.ready")
+                            alignment=page.locator(".atz-andre-editorial").evaluate("""e=>{
+                                const rect=s=>e.querySelector(s).getBoundingClientRect();
+                                const photo=rect('.atz-andre-intro>figure'),intro=rect('.atz-andre-intro>div'),
+                                      nav=rect('.atz-andre-reading>.atz-andre-nav'),reading=rect('.atz-andre-reading>.atz-andre-grid');
+                                return {left:Math.abs(photo.left-nav.left),railWidth:Math.abs(photo.width-nav.width),
+                                        right:Math.abs(intro.left-reading.left),contentWidth:Math.abs(intro.width-reading.width)};
+                            }""")
+                            assert max(alignment.values())<=2, f"Profile column misalignment: {alignment}"
+
                         groups=page.locator(".atz-andre-group")
                         count=groups.count()
                         assert 2<=count<=6,"invalid section count"

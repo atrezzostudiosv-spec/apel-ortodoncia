@@ -2400,3 +2400,21 @@ body:has(.unit-header-d) .atz-dental-home .atz-dental-people .atz-dental-person 
 .atz-dental-home .atz-dental-people .atz-dental-person>a:hover{box-shadow:0 12px 30px -18px rgb(34 34 34 / .25)}
 @media(max-width:900px){.atz-dental-home .atz-dental-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.atz-dental-home .atz-dental-people{grid-template-columns:minmax(0,1fr);gap:1rem}}
+
+/* APEL — shared profile editorial grid (Dental and Orthodontics).
+   Align the portrait with the navigation rail and the introduction with
+   the reading column. Keep the existing stacked navigation on mobile. */
+@media(min-width:901px){
+ .atz-andre-editorial{
+  --atz-profile-columns:minmax(190px,255px) minmax(0,1fr);
+  --atz-profile-gap:clamp(2rem,5vw,5rem);
+ }
+ .atz-andre-editorial>.atz-andre-intro,
+ .atz-andre-editorial>.atz-andre-reading{
+  grid-template-columns:var(--atz-profile-columns);
+  column-gap:var(--atz-profile-gap);
+  justify-content:stretch;
+ }
+ .atz-andre-editorial>.atz-andre-intro>figure{width:100%;min-width:0;margin:0}
+ .atz-andre-editorial>.atz-andre-intro>div{min-width:0;width:100%;max-width:900px}
+}
