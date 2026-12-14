@@ -2324,3 +2324,49 @@ body:has(.unit-header-d) main .atz-dental-treatment-hero>.atz-hero-visual img{ob
 .unit-header-d[data-atz-header] .primary-navigation .header-submenu a:focus-visible,.unit-header-d[data-atz-header] .primary-navigation summary:focus-visible{outline:2px solid var(--brown);outline-offset:-2px}
 @media(min-width:1280px){.unit-header-d[data-atz-header] .primary-navigation > ul{gap:0 .35rem;flex-wrap:nowrap}.unit-header-d[data-atz-header] .header-row{gap:clamp(.65rem,1.3vw,1.1rem)}.unit-header-d[data-atz-header] .header-logo{flex:none}.unit-header-d[data-atz-header] .primary-navigation > ul > li > a,.unit-header-d[data-atz-header] .primary-navigation summary{font-size:.84rem;padding-inline:.55rem}}
 @media(max-width:1279px){.unit-header-d[data-atz-header] .primary-navigation .header-submenu,.unit-header-d[data-atz-header] .primary-navigation [data-dental-nav] .header-submenu{position:static;width:100%;min-width:0;max-width:none;padding:.25rem .4rem .4rem .85rem;border:0;border-left:2px solid var(--apel-green-primary);border-radius:0;box-shadow:none;background:transparent}.unit-header-d[data-atz-header] .primary-navigation .header-submenu a{font-size:.88rem}.unit-header-d[data-atz-header] .primary-navigation > ul{gap:.15rem}.unit-header-d[data-atz-header] .primary-navigation > ul > li > a,.unit-header-d[data-atz-header] .primary-navigation summary{font-size:.94rem}}
+
+/* APEL Dental — independent neutral palette, 14 Dec 2026.
+   The historical --brown token is a compatibility alias on Dental only.
+   Portal, Orthodontics, original logos/photos and layout remain unchanged. */
+body:has(.unit-header-d){
+ --apel-dental-dark:#222;
+ --apel-dental-gray:#555;
+ --apel-dental-utility:#e5e5e5;
+ --brown:var(--apel-dental-dark);
+ --ink:var(--apel-dental-dark);
+ --muted:var(--apel-dental-gray);
+ --line:#dedede;
+ --soft:#f7f7f7;
+ --cw-deep:var(--apel-dental-dark);
+ --cw-pale:#f3f3f3;
+}
+body:has(.unit-header-d) .unit-header-d{
+ --cw-pale:#f3f3f3;
+ --ink:var(--apel-dental-dark);
+ --muted:var(--apel-dental-gray);
+ --cw-deep:var(--apel-dental-dark);
+}
+.unit-header-d .site-utility{
+ background:var(--apel-dental-utility);
+ color:var(--apel-dental-dark);
+ border-bottom-color:#d4d4d4;
+}
+.unit-header-d .site-utility a{color:inherit}
+.unit-header-d .site-utility a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.unit-header-d .header-book-cta,
+.unit-header-d .primary-navigation>ul>li:last-child>a{color:var(--apel-dental-dark)}
+body:has(.unit-header-d) .cw-info{box-shadow:0 12px 30px -12px rgb(34 34 34 / .18)}
+body:has(.unit-header-d) .cw-info a+a{border-color:rgb(34 34 34 / .22)}
+body:has(.unit-header-d) :is(.care-columns,.method-links) .link-list li:hover,
+body:has(.unit-header-d) .patient-grid>.link-list li:hover{box-shadow:0 14px 30px -14px rgb(34 34 34 / .16)}
+body:has(.unit-header-d) .atz-treatment-card:is(:hover,:focus-within){box-shadow:0 12px 30px -20px rgb(34 34 34 / .3)}
+body:has(.unit-header-d) .ats2-handoff-pane::after{background:linear-gradient(90deg,rgba(16,16,16,.78),transparent 72%),linear-gradient(0deg,rgba(16,16,16,.55),transparent 58%)}
+body:has(.unit-header-d) .ss03 .ss03__chapter .ss03__veil{background:linear-gradient(90deg,rgba(16,16,16,.87),rgba(16,16,16,.52) 38%,rgba(16,16,16,.04) 90%),linear-gradient(0deg,rgba(16,16,16,.5),transparent 46%)}
+body:has(.unit-header-d) :is(.atz-six-urgent,.atz-contact-submit){background:#f3f3f3}
+body:has(.unit-header-d) .atz-home-process{background:#222}
+body:has(.unit-header-d) .atz-home-steps li>span{color:#222}
+body:has(.unit-header-d) .atz-six .atz-six-photo,
+body:has(.unit-header-d) .atz-clinic-hero .atz-hero-visual,
+body:has(.unit-header-d) .atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual),
+body:has(.unit-header-d) .atz-home-treatment-grid .atz-home-treatment-card figure{background:#f3f3f3}
+body:has(.unit-header-d) .atz-home-extra:hover{background:#f3f3f3}
