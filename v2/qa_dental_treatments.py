@@ -44,7 +44,8 @@ def check():
                 need(len(links)==7 and len(set(links))==7,f"{p}: seven original appliance topics")
                 need(len(m.select(".atz-complementary-card"))==3,f"{p}: three original complementary topics")
                 need(len(m.select(".atz-treatment-card-visual img,.atz-complementary-photo img"))==10,f"{p}: ten illustrations")
-                nav=doc.select_one(".primary-navigation .header-submenu-wide")
+                nav=doc.select_one(".primary-navigation")
+                need(nav is not None,f"{p}: primary navigation")
                 if nav:
                     targets={a["href"] for a in nav.select("a[href]")}
                     need({PREFIX+v["path"].removesuffix("index.html") for k,v in entries.items() if k!=key}.issubset(targets),f"{p}: original thirteen menu routes")

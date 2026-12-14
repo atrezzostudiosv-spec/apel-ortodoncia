@@ -247,10 +247,11 @@ if (main && nav) {
   const navItems=[...nav.querySelectorAll(':scope > ul > li')];
   const groupLinks=i=>[...(navItems[i]?.querySelectorAll('a[href]')||[])];
   const shortest=links=>links.reduce((a,b)=>!a||b.pathname.length<a.pathname.length?b:a,null);
-  const clinic=dental?groupLinks(1)[0]:shortest(groupLinks(3));
-  const team=dental?shortest(groupLinks(2)):shortest(groupLinks(2));
-  const services=dental?shortest(groupLinks(3)):shortest(groupLinks(1).filter(l=>l.pathname.startsWith(own)));
-  const booking=nav.querySelector(':scope > ul > li:last-child > a');
+  const dentalLinks=key=>[...nav.querySelectorAll(`[data-dental-nav="${key}"] a[href]`)];
+  const clinic=dental?dentalLinks('clinic')[0]:shortest(groupLinks(3));
+  const team=dental?shortest(dentalLinks('team')):shortest(groupLinks(2));
+  const services=dental?dentalLinks('treatments')[0]:shortest(groupLinks(1).filter(l=>l.pathname.startsWith(own)));
+  const booking=dental?header.querySelector('.header-book-cta'):nav.querySelector(':scope > ul > li:last-child > a');
   const destinations=[[clinic,'clinic','clinic'],[services,'grid','services'],[team,'user','team'],[booking,'calendar','booking']].filter(x=>x[0]);
   for(const list of main.querySelectorAll('.care-columns .link-list,.method-links .link-list,.patient-grid > .link-list')){
     for(const link of list.querySelectorAll(':scope > li > a')){
@@ -383,7 +384,7 @@ if (main && nav) {
   if(articleAside){
     const panel=el('div','cw-sidebar-card'),list=el('ul','cw-sidebar-links');
     panel.append(el('h3','',helpLabels.all));
-    const links=(dental?groupLinks(3):groupLinks(1)).filter(l=>l.pathname.startsWith(own));
+    const links=(dental?[...dentalLinks('treatments'),...dentalLinks('esthetics'),...dentalLinks('specialties')]:groupLinks(1)).filter(l=>l.pathname.startsWith(own));
     for(const source of links){
       const li=el('li',''),link=markedLink(source,'');
       if(link.pathname===location.pathname)link.setAttribute('aria-current','page');

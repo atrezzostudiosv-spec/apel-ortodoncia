@@ -217,19 +217,24 @@ class Site:
                     f'<ul class="{panel_class}"{section}>{menu_list(targets)}{extra}</ul></details>')
 
         if unit == "d":
-            esthetics = (
-                f'<li class="header-subgroup"><span>{self.text("nav_esthetics", lang)}</span>'
-                f'<ul>{menu_list(DENTAL_ESTHETICS)}</ul></li>'
+            labels = {
+                "es": ("Clínica", "Especialistas", "Tratamientos", "Estética dental", "Especialidades", "Contacto"),
+                "en": ("Clinic", "Specialists", "Treatments", "Cosmetic dentistry", "Specialties", "Contact"),
+                "de": ("Praxis", "Fachteam", "Behandlungen", "Zahnästhetik", "Fachbereiche", "Kontakt"),
+            }[lang]
+            def dental_group(name, targets):
+                return (f'<details name="primary-sections" class="header-disclosure"><summary>{name}</summary>'
+                        f'<ul class="header-submenu" aria-label="{name}">{menu_list(targets)}</ul></details>')
+            entries = (
+                ("clinic", item("d-clinica", labels[0])),
+                ("team", dental_group(labels[1], ("d-especialistas", *DENTAL_PEOPLE))),
+                ("treatments", item("d-tratamientos", labels[2])),
+                ("esthetics", dental_group(labels[3], DENTAL_ESTHETICS)),
+                ("specialties", dental_group(labels[4], ("d-ortodoncia", *DENTAL_DIRECT))),
+                ("contact", item("d-contacto", labels[5])),
             )
-            direct = f'<li>{item("d-ortodoncia")}</li>{esthetics}{menu_list(DENTAL_DIRECT)}'
-            navigation = (
-                labeled("d-home", "nav_home"),
-                labeled("d-clinica", "nav_dental_clinic"),
-                group("nav_specialists", ("d-especialistas", *DENTAL_PEOPLE)),
-                group("nav_dental_treatments", ("d-tratamientos",), direct, wide=True),
-                item("o-home"),
-                labeled("d-citas", "nav_appointments"),
-            )
+            return (f'<nav class="primary-navigation" aria-label="{self.text("nav", lang)}"><ul>'
+                    + "".join(f'<li data-dental-nav="{key}">{entry}</li>' for key, entry in entries) + "</ul></nav>")
         else:
             navigation = (
                 labeled("o-home", "nav_home"),
@@ -247,6 +252,24 @@ class Site:
 
     def shell_header(self, page_id, lang, unit):
         review_link = "" if self.public_review and (unit == "o" or page_id == "d-home" or page_id in {"d-tratamientos", "d-resina", "d-protesis", "d-valplast", "d-carillas", "d-coronas", "d-limpieza", "d-blanqueamiento", "d-cirugia", "d-endo", "d-implantes", "d-infantil", "d-sedacion", "d-ortodoncia"}) else f'<a class="review-status" href="#review">{self.text("review_short", lang)}</a>'
+        if unit == "d":
+            home_label = {"es": "Inicio", "en": "Home", "de": "Startseite"}[lang]
+            book_label = {"es": "Reserva tu cita", "en": "Book an appointment", "de": "Termin vereinbaren"}[lang]
+            logo_attrs = f'class="header-logo" aria-label="APEL Dental — {home_label}"'
+            if page_id == "d-home":
+                logo_attrs += ' aria-current="page"'
+            booking_attrs = 'class="header-book-cta"'
+            if page_id == "d-citas":
+                booking_attrs += ' aria-current="page"'
+            return (
+                '<header class="unit-header unit-header-d" data-atz-header=""><div class="site-utility">'
+                f'{self.link("portal", lang, self.text("portal", lang), "class=portal-back")}'
+                f'{review_link}{self.link("o-home", lang, attributes="class=cw-clinic-switch")}'
+                f'{self.locales(page_id, lang)}</div>'
+                f'<div class="header-row">{self.link("d-home", lang, self.img("d-logo", lang, eager=True), logo_attrs)}'
+                f'{self.primary_navigation(page_id, lang, unit)}'
+                f'{self.link("d-citas", lang, book_label, booking_attrs)}</div></header>'
+            )
         return (
             f'<header class="unit-header unit-header-{unit}"><div class="site-utility">'
             f'{self.link("portal", lang, self.text("portal", lang), "class=portal-back")}'
