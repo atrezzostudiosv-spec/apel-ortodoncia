@@ -1,13 +1,14 @@
 """Acquire licensed temporary dental references and normalize for editorial use."""
-import json, io, time, urllib.request
+import json, io, time, urllib.request, urllib.error
 from pathlib import Path
 from PIL import Image, ImageOps
 root=Path(__file__).resolve().parents[1]
 manifest=json.loads((root/"v2/dental-reference-images.json").read_text())
 dest=root/"assets/media"
 for k,m in manifest.items():
-    req=urllib.request.Request(m["url"],headers={"User-Agent":"ATREZZO-APEL-preview/1.0 (licensed image preparation; github.com/atrezzostudiosv-spec/apel-ortodoncia)"})
-    for i in range(3):
+    req=urllib.request.Request(m["download"],headers={"User-Agent":"ATREZZO-APEL-preview/1.0 (licensed image preparation; github.com/atrezzostudiosv-spec/apel-ortodoncia)"})
+    time.sleep(5)
+    for i in range(2):
         try:
             with urllib.request.urlopen(req,timeout=35) as res:
                 raw=res.read(20_000_001)
@@ -15,8 +16,13 @@ for k,m in manifest.items():
             im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
             break
         except Exception as exc:
-            if i==2: raise
-            print(k,exc,flush=True);time.sleep(3*(i+1))
+            if i==1: raise
+            wait=30
+            if isinstance(exc,urllib.error.HTTPError) and exc.code==429:
+                value=exc.headers.get("Retry-After","30")
+                if value.isdigit(): wait=max(30,int(value))
+                if wait>90: raise
+            print(k,exc,"retry after",wait,flush=True);time.sleep(wait)
     detail=im.copy();detail.thumbnail((1600,1200),Image.Resampling.LANCZOS)
     detail.save(dest/m["local"],"WEBP",quality=88,method=6)
     for name,size in [(m["hero"],(1920,960)),(m["mobile"],(900,1000))]:
