@@ -41,7 +41,13 @@ def check():
             need(len(m.select(".atz-dental-treatment-hero"))==1,f"{p}: hero")
             if key=="d-tratamientos":
                 links=[a["href"] for a in m.select(".atz-treatment-card>a")]
-                need(len(links)==13 and len(set(links))==13 and set(links)=={PREFIX+v["path"].removesuffix("index.html") for k,v in entries.items() if k!=key},f"{p}: catalogue links")
+                need(len(links)==7 and len(set(links))==7,f"{p}: seven original appliance topics")
+                need(len(m.select(".atz-complementary-card"))==3,f"{p}: three original complementary topics")
+                need(len(m.select(".atz-treatment-card-visual img,.atz-complementary-photo img"))==10,f"{p}: ten illustrations")
+                nav=doc.select_one(".primary-navigation .header-submenu-wide")
+                if nav:
+                    targets={a["href"] for a in nav.select("a[href]")}
+                    need({PREFIX+v["path"].removesuffix("index.html") for k,v in entries.items() if k!=key}.issubset(targets),f"{p}: original thirteen menu routes")
             else:
                 need(len(m.select(".atz-editorial-section"))>=4,f"{p}: sections")
                 need(len(m.select(".atz-treatment-question"))>=2,f"{p}: FAQ")
@@ -88,7 +94,9 @@ def browser(width):
                             assert hero.evaluate("""h=>{const v=h.querySelector(':scope > .atz-hero-visual'),i=v.querySelector('img'),r=e=>e.getBoundingClientRect(),a=r(h),b=r(v),c=r(i),near=(x,y)=>Math.abs(x-y)<=2;return near(a.width,document.documentElement.clientWidth)&&near(a.width,b.width)&&near(a.left,b.left)&&near(a.top,b.top)&&near(b.width,c.width)&&near(b.height,c.height)&&getComputedStyle(i).objectFit==='cover'&&i.naturalWidth>0&&(innerWidth<=680?b.height>0&&b.height<=a.height+2:near(a.height,b.height))}"""),"Hero geometry"
                             assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2"),"Horizontal overflow"
                             if key=="d-tratamientos":
-                                assert page.locator(".atz-treatment-card>a").count()==13
+                                assert page.locator(".atz-treatment-card>a").count()==7
+                                assert page.locator(".atz-complementary-card").count()==3
+                                assert page.locator(".atz-treatment-card-visual img,.atz-complementary-photo img").count()==10
                             else:
                                 faq=page.locator(".atz-treatment-question").first
                                 faq.locator("summary").click()
