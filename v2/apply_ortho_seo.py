@@ -1,6 +1,7 @@
 """Apply reviewed metadata after all public-preview enrichment steps.
 Usage: python v2/apply_ortho_seo.py PATH_TO_PUBLIC_BUILD
-Does not change Dental, noindex, robots, canonical, hreflang or page body.
+Does not change Dental, noindex, robots, canonical, hreflang or clinical content.
+Removes obsolete hidden review links with no matching anchor.
 """
 import argparse
 from html import escape
@@ -32,4 +33,13 @@ for relative, meta in mapping.items():
         text = re.sub(r'<a class="review-status" href="#review">[^<]*</a>', '', text)
     if text != original:
         page.write_text(text, encoding="utf-8")
-print(f"Applied {len(mapping)} orthodontic metadata overrides.")
+removed = 0
+for family in ("ortodoncia", "en/orthodontics", "de/kieferorthopaedie"):
+    for page in (output / family).rglob("index.html"):
+        original = page.read_text(encoding="utf-8")
+        if not re.search(r'\bid="review"', original):
+            text, count = re.subn(r'<a class="review-status" href="#review">[^<]*</a>', '', original)
+            if count:
+                page.write_text(text, encoding="utf-8")
+                removed += count
+print(f"Applied {len(mapping)} orthodontic metadata overrides; removed {removed} obsolete review links.")

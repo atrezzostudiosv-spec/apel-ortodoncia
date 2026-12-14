@@ -246,10 +246,11 @@ class Site:
                 + "".join(f"<li>{entry}</li>" for entry in navigation) + "</ul></nav>")
 
     def shell_header(self, page_id, lang, unit):
+        review_link = "" if unit == "o" and self.public_review else f'<a class="review-status" href="#review">{self.text("review_short", lang)}</a>'
         return (
             f'<header class="unit-header unit-header-{unit}"><div class="site-utility">'
             f'{self.link("portal", lang, self.text("portal", lang), "class=portal-back")}'
-            f'<a class="review-status" href="#review">{self.text("review_short", lang)}</a>'
+            f'{review_link}'
             f'{self.locales(page_id, lang)}</div>'
             f'<div class="header-row">{self.link(unit + "-home", lang, self.img(unit + "-logo", lang, eager=True), "class=header-logo")}'
             f'{self.primary_navigation(page_id, lang, unit)}</div></header>'
