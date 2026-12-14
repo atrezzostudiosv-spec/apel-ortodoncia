@@ -183,19 +183,24 @@ class Site:
             shutil.copy2(CODE.parent / "assets" / "media" / name, media / name)
 
     def portal(self, lang):
+        config = {"es":{"social":"Redes sociales","desc":["Odontología integral para toda la familia.","Ortodoncia y ortopedia maxilofacial."],"cta":["Conoce APEL Dental","Conoce APEL Ortodoncia"]},"en":{"social":"Social media","desc":["Comprehensive dental care for the whole family.","Orthodontics and maxillofacial orthopedics."],"cta":["Explore APEL Dental","Explore APEL Orthodontics"]},"de":{"social":"Soziale Medien","desc":["Ganzheitliche Zahnmedizin für die ganze Familie.","Kieferorthopädie und dentofaziale Orthopädie."],"cta":["APEL Dental entdecken","APEL Kieferorthopädie entdecken"]}}
+        copy = config[lang]
+        social = "<a href=\"https://www.facebook.com/ApelOrtodoncia\" aria-label=\"Facebook\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6H17V3.8c-.7-.1-1.4-.2-2.1-.2-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.7v8z\"/></svg></a><a href=\"https://www.instagram.com/apelortodoncia\" aria-label=\"Instagram\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"17.2\" cy=\"6.9\" r=\"1\" fill=\"currentColor\"/></svg></a><a href=\"https://twitter.com/apelortodoncia\" aria-label=\"X (Twitter)\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M5 4h4.5l4 5.3L18 4h2l-5.6 6.7L21 20h-4.5l-4.4-5.9L7 20H5l6.2-7.3zm2.8 1.5 9.5 13h1.9l-9.5-13z\"/></svg></a>"
         items = []
-        for unit, photo, label in (("d", "d-veronica", "unit_d"), ("o", "o-pair", "unit_o")):
+        for i, (unit, photo) in enumerate((("d", "d-veronica"), ("o", "o-pair"))):
+            kind = "dental" if i == 0 else "ortho"
             identity = (
-                f'<span class="portal-identity">{self.img(unit + "-logo", lang, eager=True)}'
-                f'<span class="portal-title">{self.text(label, lang)}</span>'
-                f'<span class="portal-action">{self.text("open", lang)} <span aria-hidden="true">↗</span></span></span>'
+                f'<span class="portal-identity"><span class="portal-brand">{self.img(unit + "-logo", lang, eager=True)}</span>'
+                f'<span class="portal-description">{copy["desc"][i]}</span>'
+                f'<span class="portal-action">{copy["cta"][i]}</span></span>'
             )
             picture = f'<span class="portal-photo">{self.img(photo, lang, eager=True)}</span>'
             items.append(self.link(unit + "-home", lang, picture + identity,
-                                   'data-atz-link data-atz-effect="split"'))
+                                   f'data-atz-link data-atz-effect="split" class="portal-entry portal-entry-{kind}"'))
         return (
-            f'<header class="portal-top">{self.locales("portal", lang)}</header>'
-            f'<main id="content" class="portal-grid" aria-label="{self.title("portal", lang)}">{"".join(items)}</main>'
+            f'<header class="portal-top portal-editorial-top"><nav class="portal-social" aria-label="{copy["social"]}">{social}</nav>'
+            f'<span class="portal-location">San Salvador</span>{self.locales("portal", lang)}</header>'
+            f'<main id="content" class="portal-grid portal-editorial" aria-label="{self.title("portal", lang)}">{"".join(items)}</main>'
         )
 
     def primary_navigation(self, page_id, lang, unit):
