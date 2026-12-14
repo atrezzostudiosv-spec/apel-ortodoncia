@@ -2370,3 +2370,18 @@ body:has(.unit-header-d) .atz-clinic-hero .atz-hero-visual,
 body:has(.unit-header-d) .atz-clinic-hero :is(.atz-removable-visual,.atz-functional-visual,.atz-habit-visual,.atz-conventional-visual,.atz-self-ligating-visual,.atz-aesthetic-visual,.atz-lingual-visual,.atz-aligner-visual),
 body:has(.unit-header-d) .atz-home-treatment-grid .atz-home-treatment-card figure{background:#f3f3f3}
 body:has(.unit-header-d) .atz-home-extra:hover{background:#f3f3f3}
+
+/* Dental Home — patient-first hierarchy; no other page affected. */
+.atz-dental-home{--home-space:clamp(2.5rem,5vw,4.8rem)}
+.atz-dental-home .atz-dental-treatments{border-top:0;background:#fff}
+.atz-dental-home .atz-dental-team{background:var(--cw-pale)}
+.atz-dental-home .atz-dental-team .atz-dental-person figure{background:#e5e5e5}
+.atz-dental-home .atz-dental-ortho-inline{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;border-top:1px solid var(--line);margin-top:clamp(1.6rem,3vw,2.4rem);padding-top:1.15rem}
+.atz-dental-home .atz-dental-ortho-inline h3{margin:0 0 .25rem}
+.atz-dental-home .atz-dental-ortho-inline p{margin:0;color:var(--muted)}
+.atz-dental-home .atz-dental-ortho-inline>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:.25em;text-decoration-color:var(--apel-green-primary)}
+.atz-dental-home .atz-dental-close{background:var(--apel-dental-utility)}
+.atz-dental-home .atz-dental-close .button{background:var(--apel-green-primary);color:var(--ink);border-color:var(--apel-green-primary)}
+.atz-dental-home .atz-dental-close .button:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.atz-dental-home .atz-dental-family a::after{content:none}
+@media(max-width:680px){.atz-dental-home .atz-dental-ortho-inline{flex-direction:column;align-items:flex-start;gap:.45rem}.atz-dental-home .atz-dental-families{gap:1.65rem}}

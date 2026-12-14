@@ -76,9 +76,14 @@ def main():
                         assert page.locator(".atz-dental-family").count()==4
                         assert page.locator(".atz-dental-family-photo img").count()==4
                         assert page.locator(".atz-dental-family-photo img").evaluate_all("(imgs)=>Promise.all(imgs.map(i=>i.decode())).then(()=>imgs.every(i=>i.naturalWidth>0))"), "Treatment visual missing"
-                        assert page.locator(".atz-dental-family li a").count()==12
-                        assert page.locator(".atz-dental-ortho a").count()==1
-                        assert page.locator('main [href="#dental-team"]').count()==1
+                        assert page.locator(".atz-dental-family li a").count()==8
+                        assert page.locator(".atz-dental-ortho-inline a").count()==1
+                        assert "/dental/" in page.locator(".atz-dental-ortho-inline a").get_attribute("href")
+                        assert page.locator(".atz-dental-team .atz-dental-center").count()==0
+                        assert page.locator(".atz-dental-clinic .action-row a").count()==1
+                        assert page.locator(".atz-dental-home > section").evaluate_all("(els)=>els.map(e=>e.id)") == ["d-home-02","dental-team","d-home-05","d-home-07"]
+                        assert page.locator(".unit-header-d .site-utility").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(229, 229, 229)"
+                        assert page.locator('main [href="#d-home-02"]').count()==1
                         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2"), "Horizontal overflow"
                         assert page.locator("main .atz-dental-person img").evaluate_all("(imgs)=>Promise.all(imgs.map(i=>i.decode())).then(()=>imgs.every(i=>i.naturalWidth>0))"), "Portrait image missing"
                         report["results"].append({"path":path,"pass":ok,**geometry})
