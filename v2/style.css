@@ -2283,3 +2283,34 @@ body:has(.unit-header-d) .atz-dental-home .atz-dental-family h3{color:var(--brow
 @media(max-width:1100px){.atz-dental-home .atz-dental-families{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.5rem}.atz-dental-home .atz-dental-ortho{grid-template-columns:minmax(0,.65fr) minmax(0,1fr)}.atz-dental-home .atz-dental-ortho .button{grid-column:2;justify-self:start}}
 @media(max-width:900px){.atz-dental-home .atz-dental-person{grid-column:span 6}.atz-dental-home .atz-dental-person-lead figure{aspect-ratio:4/3}}
 @media(max-width:680px){.atz-dental-home .atz-dental-people{gap:1.4rem .8rem}.atz-dental-home .atz-dental-person-lead figure,.atz-dental-home .atz-dental-person:not(.atz-dental-person-lead) figure{aspect-ratio:1/1}body:has(.unit-header-d) .atz-dental-home .atz-dental-person-lead h3{font-size:1.12rem}.atz-dental-home .atz-dental-families{grid-template-columns:minmax(0,1fr);gap:2.1rem}.atz-dental-home .atz-dental-family-photo{aspect-ratio:16/10}.atz-dental-home .atz-dental-family-copy{padding-top:.95rem}.atz-dental-home .atz-dental-family ul{margin-top:0}.atz-dental-home .atz-dental-ortho{grid-template-columns:minmax(0,1fr);gap:1rem}.atz-dental-home .atz-dental-ortho .button{grid-column:auto;width:100%}.atz-dental-home .atz-dental-ortho-photo{aspect-ratio:16/9}.atz-dental-home .atz-dental-family p{text-align:start}}
+
+
+/* APEL Dental treatment family — uses the approved concept/care catalogue system. */
+body:has(.unit-header-d) main .atz-dental-treatment-hero>.atz-hero-visual{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
+body:has(.unit-header-d) main .atz-dental-treatment-hero>.atz-hero-visual picture,body:has(.unit-header-d) main .atz-dental-treatment-hero>.atz-hero-visual img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0}
+body:has(.unit-header-d) main .atz-dental-treatment-hero>.atz-hero-visual img{object-fit:cover;mask-image:none;object-position:68% 50%}
+.atz-dental-treatment-hero .atz-concept-title{max-width:15ch}
+.atz-dental-treatment-reading .atz-concept-article .atz-concept-lead{font-size:clamp(1.03rem,1.5vw,1.15rem)}
+.atz-dental-treatment-reading .atz-concept-article .atz-editorial-section{padding:1.55rem 0;border-bottom:1px solid var(--line);margin:0}
+.atz-dental-treatment-reading .atz-concept-article .atz-editorial-section h2{color:var(--brown);font-weight:500;line-height:1.25}
+.atz-dental-treatment-reading .atz-editorial-section[id],.atz-dental-treatment-reading .atz-legacy-detail-anchor,.atz-dental-catalog [id]{scroll-margin-top:calc(var(--atz-context-header,112px) + 22px)}
+.atz-dental-treatment-reading .atz-concept-image-slot{margin:1.35rem 0 0;border-radius:10px;overflow:hidden}
+.atz-dental-treatment-reading .atz-concept-image-slot img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+.atz-dental-treatment-reading .atz-service-sidebar .cw-help-card{margin-top:1rem}
+.atz-dental-treatment-reading .atz-dental-full-menu{border-top:1px solid var(--line);margin-top:.7rem;padding-top:.45rem}
+.atz-dental-treatment-reading .atz-dental-full-menu summary{cursor:pointer;min-height:44px;padding:.65rem .85rem;color:var(--brown);font-weight:500;overflow-wrap:anywhere}
+.atz-dental-treatment-reading .atz-dental-full-menu[open] .cw-sidebar-links{margin-bottom:.55rem}
+.atz-dental-treatment-reading .cw-help-card a[href^="tel:"]{font-weight:500;color:var(--brown)}
+.atz-dental-treatment-reading .atz-editorial-cta .atz-education-note,.atz-dental-catalog .atz-editorial-cta .atz-education-note{font-size:.83rem;color:var(--muted);margin:1rem 0 0}
+.atz-dental-catalog .atz-catalog-intro{margin-bottom:clamp(2rem,4vw,4rem)}
+.atz-dental-catalog .atz-catalog-group-head{align-items:start}
+.atz-dental-catalog .atz-treatment-grid{grid-auto-rows:auto}
+.atz-dental-catalog .atz-catalog-text-card>a{height:100%;min-height:190px}
+.atz-dental-catalog .atz-catalog-text-card .atz-treatment-card-copy{padding:clamp(1.25rem,2.4vw,2rem);min-height:190px}
+.atz-dental-catalog .atz-treatment-card-visual img{object-fit:cover}
+.atz-dental-catalog .atz-catalog-feature{grid-column:1/-1}
+.atz-dental-catalog .atz-catalog-feature .atz-treatment-card-visual img{object-fit:contain}
+.atz-dental-catalog .atz-editorial-cta{padding:clamp(1.5rem,3vw,2.5rem);border-radius:12px;background:var(--cw-pale);margin-bottom:2rem}
+.atz-dental-catalog .atz-editorial-cta h2{font-weight:500;color:var(--brown);margin-top:0}
+@media(max-width:900px){.atz-dental-treatment-reading{grid-template-columns:1fr}.atz-dental-treatment-reading>article{grid-column:1;grid-row:1;max-width:none}.atz-dental-treatment-reading>aside{grid-column:1;grid-row:2}}
+@media(max-width:680px){body:has(.unit-header-d) main .atz-dental-treatment-hero>.atz-hero-visual{inset:0 0 auto;height:var(--atz-mobile-photo)}body:has(.unit-header-d) main .atz-dental-treatment-hero>.atz-hero-visual img{object-position:center center}.atz-dental-treatment-reading .atz-concept-article .atz-editorial-section{padding:1.25rem 0}.atz-dental-catalog .atz-treatment-grid{grid-template-columns:1fr;gap:1.4rem}.atz-dental-catalog .atz-catalog-text-card>a,.atz-dental-catalog .atz-catalog-text-card .atz-treatment-card-copy{min-height:0}.atz-dental-catalog .atz-catalog-text-card .atz-treatment-card-copy{padding:1.2rem}}

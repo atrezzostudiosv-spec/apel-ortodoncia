@@ -246,7 +246,7 @@ class Site:
                 + "".join(f"<li>{entry}</li>" for entry in navigation) + "</ul></nav>")
 
     def shell_header(self, page_id, lang, unit):
-        review_link = "" if self.public_review and (unit == "o" or page_id == "d-home") else f'<a class="review-status" href="#review">{self.text("review_short", lang)}</a>'
+        review_link = "" if self.public_review and (unit == "o" or page_id == "d-home" or page_id in {"d-tratamientos", "d-resina", "d-protesis", "d-valplast", "d-carillas", "d-coronas", "d-limpieza", "d-blanqueamiento", "d-cirugia", "d-endo", "d-implantes", "d-infantil", "d-sedacion", "d-ortodoncia"}) else f'<a class="review-status" href="#review">{self.text("review_short", lang)}</a>'
         return (
             f'<header class="unit-header unit-header-{unit}"><div class="site-utility">'
             f'{self.link("portal", lang, self.text("portal", lang), "class=portal-back")}'
@@ -502,6 +502,9 @@ class Site:
         return (f'<section class="wrap atz-contact-map" aria-labelledby="apel-contact-map-title"><div class="atz-contact-map-heading"><div><p class="atz-six-kicker">{kicker}</p><h2 id="apel-contact-map-title">{heading}</h2></div><a class="button" href="{src}" target="_blank" rel="noopener noreferrer">{action}</a></div><iframe title="{title}" src="{src}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></section>')
 
     def interior(self, page_id, lang, unit):
+        if self.public_review and page_id in {"d-tratamientos", "d-resina", "d-protesis", "d-valplast", "d-carillas", "d-coronas", "d-limpieza", "d-blanqueamiento", "d-cirugia", "d-endo", "d-implantes", "d-infantil", "d-sedacion", "d-ortodoncia"}:
+            entry = read_json(CODE / f"dental-treatment-{lang}.json")["entries"][page_id]
+            return entry["main"].replace("/apel-ortodoncia/", self.prefix.rstrip("/") + "/")
         doctor_profiles = read_json(CODE / "doctor-profiles-editorial.json")
         if page_id in doctor_profiles:
             return doctor_profiles[page_id]["templates"][lang].replace("/apel-ortodoncia/", self.prefix + "/")
@@ -606,6 +609,9 @@ class Site:
         if self.public_review and page_id == "d-home":
             home_meta = read_json(CODE / "dental-home-editorial.json")["metadata"][lang]
             page_title, page_description = markup(home_meta["title"]), markup(home_meta["description"])
+        if self.public_review and page_id in {"d-tratamientos", "d-resina", "d-protesis", "d-valplast", "d-carillas", "d-coronas", "d-limpieza", "d-blanqueamiento", "d-cirugia", "d-endo", "d-implantes", "d-infantil", "d-sedacion", "d-ortodoncia"}:
+            dental_meta = read_json(CODE / f"dental-treatment-{lang}.json")["entries"][page_id]
+            page_title, page_description = markup(dental_meta["title"]), markup(dental_meta["description"])
         portal = page_id == "portal"
         unit = page_id[0]
         styles = ["page-transitions/atrezzo-transitions.css"]

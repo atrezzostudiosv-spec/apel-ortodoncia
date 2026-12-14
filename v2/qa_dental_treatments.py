@@ -1,0 +1,116 @@
+"""Read-only QA of the 42 localized Dental treatment pages and original archive."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import tempfile
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urljoin, urlsplit, unquote
+from bs4 import BeautifulSoup
+ROOT=Path(__file__).resolve().parents[1]
+PREFIX="/apel-ortodoncia/"
+LANGS=("es","en","de")
+DATA={l:json.loads((ROOT/"v2"/f"dental-treatment-{l}.json").read_text()) for l in LANGS}
+def check():
+    errors=[]; total=0; original_blocks=0
+    def need(ok,msg):
+        if not ok: errors.append(msg)
+    def traces(s): return Counter(b for n in s.select("[data-apel-block]") for b in n["data-apel-block"].split())
+    for lang in LANGS:
+        entries=DATA[lang]["entries"]; need(len(entries)==14,f"{lang}: entry count")
+        for key,e in entries.items():
+            total+=1; path=ROOT/e["path"]; p=e["path"]
+            doc=BeautifulSoup(path.read_text(),"html.parser")
+            m=doc.select_one("main"); hist=BeautifulSoup(DATA[lang]["archive"][key]["original"],"html.parser")
+            archive=doc.select_one("[data-atz-archive-ref]")
+            need(archive is not None and archive.has_attr("hidden"),f"{p}: archive")
+            need(traces(hist)==traces(m),f"{p}: historical trace mismatch")
+            original_blocks+=sum(traces(hist).values())
+            need(doc.html.get("lang")==lang and len(doc.select("h1"))==1,f"{p}: language/h1")
+            need(doc.title.get_text()==e["title"],f"{p}: title")
+            need(doc.select_one('meta[name=description]')["content"]==e["description"],f"{p}: description")
+            need("noindex" in doc.select_one('meta[name=robots]')["content"],f"{p}: noindex")
+            route=PREFIX+p.removesuffix("index.html")
+            need(doc.select_one('link[rel=canonical]')["href"]==route,f"{p}: canonical")
+            need({a["hreflang"]:a["href"] for a in doc.select("link[hreflang]")}=={l:PREFIX+DATA[l]["entries"][key]["path"].removesuffix("index.html") for l in LANGS},f"{p}: hreflang")
+            ids=Counter(n["id"] for n in doc.select("[id]"))
+            need(all(v==1 for v in ids.values()),f"{p}: duplicate IDs")
+            need(all(a["id"] in ids for a in hist.select('[id^="d-"]')),f"{p}: historical anchors")
+            need(len(m.select(".atz-dental-treatment-hero"))==1,f"{p}: hero")
+            if key=="d-tratamientos":
+                links=[a["href"] for a in m.select(".atz-treatment-card>a")]
+                need(len(links)==13 and len(set(links))==13 and set(links)=={PREFIX+v["path"].removesuffix("index.html") for k,v in entries.items() if k!=key},f"{p}: catalogue links")
+            else:
+                need(len(m.select(".atz-editorial-section"))>=4,f"{p}: sections")
+                need(len(m.select(".atz-treatment-question"))>=2,f"{p}: FAQ")
+                need(len(m.select(".atz-dental-full-menu li a"))==13,f"{p}: full treatment menu")
+                need(len(m.select(".atz-editorial-cta .button"))==1,f"{p}: CTA")
+            need(not m.select("form"),f"{p}: unexpected form")
+            for n in m.select("a[href],img[src],source[srcset]"):
+                ref=n.get("href",n.get("src",n.get("srcset")))
+                u=urlsplit(urljoin("https://preview.invalid"+route,ref))
+                if u.netloc!="preview.invalid" or u.scheme!="https": continue
+                need(u.path.startswith(PREFIX),f"{p}: escaped prefix {ref}")
+                f=ROOT/unquote(u.path.removeprefix(PREFIX))
+                if f.is_dir(): f=f/"index.html"
+                need(f.is_file(),f"{p}: missing {ref}")
+                if u.fragment and u.path==route: need(u.fragment in ids,f"{p}: broken anchor {ref}")
+    print(json.dumps({"routes":total,"historical_source_ids":original_blocks,"errors":errors},ensure_ascii=False,indent=2))
+    return bool(errors)
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+def browser(width):
+    from playwright.sync_api import sync_playwright
+    errors=[]; passed=0
+    out=ROOT/"qa-dental-treatment-output"; out.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as temp:
+        (Path(temp)/"apel-ortodoncia").symlink_to(ROOT,target_is_directory=True)
+        srv=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=temp))
+        threading.Thread(target=srv.serve_forever,daemon=True).start()
+        origin=f"http://127.0.0.1:{srv.server_port}"
+        try:
+            with sync_playwright() as pw:
+                br=pw.chromium.launch()
+                ctx=br.new_context(viewport={"width":width,"height":900},reduced_motion="reduce")
+                ctx.route("**/*",lambda route:route.continue_() if route.request.url.startswith(origin+"/") else route.abort())
+                page=ctx.new_page()
+                for lang in LANGS:
+                    for key,e in DATA[lang]["entries"].items():
+                        p=e["path"]
+                        try:
+                            res=page.goto(origin+PREFIX+p.removesuffix("index.html"),wait_until="domcontentloaded",timeout=20000)
+                            assert res and res.status==200,"HTTP"
+                            hero=page.locator("main .atz-dental-treatment-hero")
+                            hero.wait_for(state="visible",timeout=6000)
+                            hero.locator("img").evaluate("(i)=>i.decode()")
+                            assert hero.evaluate("""h=>{const v=h.querySelector(':scope > .atz-hero-visual'),i=v.querySelector('img'),r=e=>e.getBoundingClientRect(),a=r(h),b=r(v),c=r(i),near=(x,y)=>Math.abs(x-y)<=2;return near(a.width,document.documentElement.clientWidth)&&near(a.width,b.width)&&near(a.left,b.left)&&near(a.top,b.top)&&near(b.width,c.width)&&near(b.height,c.height)&&getComputedStyle(i).objectFit==='cover'&&i.naturalWidth>0&&(innerWidth<=680?b.height>0&&b.height<=a.height+2:near(a.height,b.height))}"""),"Hero geometry"
+                            assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2"),"Horizontal overflow"
+                            if key=="d-tratamientos":
+                                assert page.locator(".atz-treatment-card>a").count()==13
+                            else:
+                                faq=page.locator(".atz-treatment-question").first
+                                faq.locator("summary").click()
+                                assert faq.evaluate("(d)=>d.open"),"FAQ toggle"
+                                faq.locator("summary").click()
+                                menu=page.locator(".atz-dental-full-menu")
+                                menu.locator("summary").click()
+                                assert menu.evaluate("(d)=>d.open"),"Treatment directory toggle"
+                                assert menu.locator("li a").count()==13
+                                menu.locator("summary").click()
+                            if key in ("d-tratamientos","d-implantes","d-infantil","d-blanqueamiento"):
+                                page.screenshot(path=str(out/f"{width}-{lang}-{key}.png"),full_page=True,animations="disabled",timeout=15000)
+                            passed+=1
+                        except Exception as exc: errors.append(f"{p}: {exc}")
+                br.close()
+        finally: srv.shutdown(); srv.server_close()
+    report={"width":width,"passed":passed,"expected":42,"errors":errors}
+    (out/f"report-{width}.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+    return bool(errors) or passed!=42
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--browser",type=int)
+    args=parser.parse_args()
+    raise SystemExit(browser(args.browser) if args.browser else check())

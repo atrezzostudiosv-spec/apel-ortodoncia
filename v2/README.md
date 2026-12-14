@@ -39,3 +39,6 @@ La Home Dental incorpora los seis perfiles dentro de su escena de equipo. Las p�
 
 ## Verificaciones de Ortodoncia — WEB APEL 004
 Después de los enriquecimientos del build público, ejecutar `python v2/apply_ortho_seo.py PATH_TO_PUBLIC_BUILD` para conservar las metadescripciones revisadas y eliminar los enlaces internos obsoletos. Desde el checkout de la publicación, `python v2/qa_ortho_site.py` valida las 81 rutas; `python v2/qa_ortho_site.py --browser` prueba FAQ, Pacientes y Galería (Playwright Chromium). No ejecutar envíos de formularios. El sitemap, canonical absoluto y redirecciones de producción requieren confirmar dominio y matriz de migración; no publicar el sitemap de revisión ni modificar robots/noindex.
+
+## Dental — 42 páginas de tratamientos
+`dental-treatment-copy.json` registra el contenido editorial ES/EN/DE y referencias generales. Los tres archivos `dental-treatment-{es,en,de}.json` contienen los fragmentos finales, metadatos y archivo del HTML histórico público para preservar trazabilidad, incluso de afirmaciones retiradas. El generador los usa con --public-review; la verificación nueva valida contenido y archivo por separado. El verificador histórico de igualdad textual no certifica este enriquecimiento editorial. No se ha ejecutado el rebuild integral sin el paquete privado. 
