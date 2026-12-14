@@ -246,7 +246,7 @@ class Site:
                 + "".join(f"<li>{entry}</li>" for entry in navigation) + "</ul></nav>")
 
     def shell_header(self, page_id, lang, unit):
-        review_link = "" if unit == "o" and self.public_review else f'<a class="review-status" href="#review">{self.text("review_short", lang)}</a>'
+        review_link = "" if self.public_review and (unit == "o" or page_id == "d-home") else f'<a class="review-status" href="#review">{self.text("review_short", lang)}</a>'
         return (
             f'<header class="unit-header unit-header-{unit}"><div class="site-utility">'
             f'{self.link("portal", lang, self.text("portal", lang), "class=portal-back")}'
@@ -390,6 +390,8 @@ class Site:
         )
 
     def dental_home(self, lang):
+        if self.public_review:
+            return read_json(CODE / "dental-home-editorial.json")["main"][lang].replace("/apel-ortodoncia/", self.prefix)
         page = "d-home"
         team_note = {"es": "Especialidades según los perfiles profesionales originales; vigencia pendiente de confirmación.",
                      "en": "Specialties are shown according to the original professional profiles; current status is pending confirmation.",
@@ -601,6 +603,9 @@ class Site:
             seo = read_json(CODE / "ortho-seo-overrides.json").get(seo_path, {})
             page_title = markup(seo["title"]) if "title" in seo else page_title
             page_description = markup(seo["description"]) if "description" in seo else page_description
+        if self.public_review and page_id == "d-home":
+            home_meta = read_json(CODE / "dental-home-editorial.json")["metadata"][lang]
+            page_title, page_description = markup(home_meta["title"]), markup(home_meta["description"])
         portal = page_id == "portal"
         unit = page_id[0]
         styles = ["page-transitions/atrezzo-transitions.css"]

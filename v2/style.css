@@ -2212,3 +2212,40 @@ body:has(.unit-header-o) .atz-patient-related h2{font-size:clamp(1.2rem,1.8vw,1.
 .atz-gallery-full-hero+.atz-gallery .ag-hero{margin-bottom:clamp(2rem,4vw,3.5rem)}
 @media(max-width:900px){.atz-patient-editorial .atz-patient-reading{grid-template-columns:1fr}.atz-patient-editorial .atz-patient-related{position:static}}
 @media(max-width:680px){.atz-patient-editorial .atz-patient-grid,.atz-patient-editorial .atz-patient-more-links{grid-template-columns:1fr;gap:.8rem}.atz-patient-editorial .atz-patient-question p{text-align:justify;hyphens:auto;padding-right:0}.atz-patient-editorial .atz-patient-cta .action-row{width:100%}.atz-patient-editorial .atz-patient-cta .button{width:100%;white-space:normal;text-align:center}.atz-gallery-full-hero .atz-hero-copy h1 span:last-child{color:var(--brown)}}
+
+
+/* APEL Dental — editorial homepage. Scoped to this page only. */
+.atz-dental-hero.atz-home-hero>.atz-hero-visual img{object-position:68% 50%}
+.atz-dental-hero.atz-home-hero::after{background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.84) 24%,rgba(0,0,0,.6) 43%,rgba(0,0,0,.12) 68%,transparent 90%)}
+.atz-dental-hero .atz-hero-copy{width:min(52%,680px)}
+body:has(.unit-header-d) .atz-dental-hero .atz-home-title{font-size:clamp(2rem,4vw,4.2rem);max-width:18ch}
+.atz-dental-home .atz-dental-heading{max-width:790px;text-align:center;margin:0 auto clamp(1.7rem,3vw,2.7rem)}
+.atz-dental-home .atz-dental-heading p:last-child{margin:0 auto;max-width:690px}
+.atz-dental-home .atz-dental-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+.atz-dental-home .atz-dental-person{min-width:0}
+.atz-dental-home .atz-dental-person>a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;border-bottom:1px solid var(--line);padding-bottom:1rem}
+.atz-dental-home .atz-dental-person figure{aspect-ratio:4/3;border-radius:10px;background:var(--cw-pale)}
+.atz-dental-home .atz-dental-person figure img{object-position:center 25%}
+.atz-dental-home .atz-dental-person>a>div{display:flex;flex-direction:column;flex:1;padding-top:1rem}
+.atz-dental-home .atz-dental-person h3{margin:0 0 .35rem}
+.atz-dental-home .atz-dental-person p{margin:0 0 .9rem}
+.atz-dental-home .atz-dental-person .atz-home-treatment-access{margin-top:auto;align-self:flex-start}
+.atz-dental-home .atz-dental-person>a:focus-visible,.atz-dental-home .atz-dental-family a:focus-visible{outline:2px solid var(--brown);outline-offset:4px}
+.atz-dental-home .atz-dental-center{display:flex;justify-content:center;margin-top:clamp(1.4rem,3vw,2.5rem)}
+.atz-dental-home .atz-dental-treatments{background:var(--cw-pale)}
+.atz-dental-home .atz-dental-families{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.3rem,3vw,2.6rem)}
+.atz-dental-home .atz-dental-family{min-width:0;border-top:2px solid #c0d72b;padding:1.2rem 0 0}
+.atz-dental-home .atz-dental-family h3{font-size:clamp(1.15rem,1.8vw,1.45rem)}
+.atz-dental-home .atz-dental-family p{margin:0 0 .7rem}
+.atz-dental-home .atz-dental-family ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .8rem;list-style:none;padding:0;margin:0}
+.atz-dental-home .atz-dental-family li{min-width:0}
+.atz-dental-home .atz-dental-family a{display:flex;align-items:center;min-height:44px;padding:.45rem 0;border-bottom:1px solid var(--line);color:var(--brown);font-weight:500;overflow-wrap:anywhere;text-decoration:none}
+.atz-dental-home .atz-dental-family a:hover,.atz-dental-home .atz-dental-person>a:hover h3{text-decoration:underline;text-decoration-color:#c0d72b;text-underline-offset:.25em}
+.atz-dental-home .atz-dental-ortho{margin-top:clamp(1.6rem,4vw,3rem);background:white}
+.atz-dental-home .atz-dental-clinic{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,4rem)}
+.atz-dental-home .atz-dental-clinic figure{aspect-ratio:16/10;border-radius:10px}
+.atz-dental-home .atz-dental-close-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:1.4rem;align-items:center}
+.atz-dental-home .atz-dental-close-grid p{margin:.5rem 0 0}
+@media(max-width:900px){.atz-dental-home .atz-dental-people{grid-template-columns:repeat(2,minmax(0,1fr))}.atz-dental-home .atz-dental-clinic{grid-template-columns:1fr}.atz-dental-home .atz-dental-close-grid{grid-template-columns:1fr 1fr}.atz-dental-home .atz-dental-close-grid>.button{grid-column:1/-1;justify-self:start}}
+@media(max-width:680px){.atz-dental-hero.atz-home-hero{--atz-mobile-photo:clamp(255px,72vw,390px);--atz-mobile-overlap:12px}.atz-dental-hero.atz-home-hero>.atz-hero-visual img{object-position:center center}.atz-dental-hero.atz-home-hero::after{background:linear-gradient(180deg,transparent 0,transparent calc(var(--atz-mobile-photo) - 100px),rgba(255,255,255,.82) calc(var(--atz-mobile-photo) - 40px),#fff calc(var(--atz-mobile-photo) - 8px),#fff 100%)}.atz-dental-hero .atz-hero-copy{width:100%;max-width:none}body:has(.unit-header-d) .atz-dental-hero .atz-home-title{font-size:clamp(2rem,8vw,2.9rem);max-width:none}.atz-dental-home .atz-dental-people{gap:1.1rem .75rem}.atz-dental-home .atz-dental-person figure{aspect-ratio:1/1}.atz-dental-home .atz-dental-person p{font-size:.875rem;text-align:start;hyphens:auto}.atz-dental-home .atz-dental-person h3{font-size:1rem}.atz-dental-home .atz-dental-person .atz-home-treatment-access{font-size:.82rem}.atz-dental-home .atz-dental-families,.atz-dental-home .atz-dental-close-grid{grid-template-columns:1fr}.atz-dental-home .atz-dental-family ul{grid-template-columns:1fr 1fr}.atz-dental-home .atz-dental-close-grid>.button{width:100%}.atz-dental-home .atz-dental-heading p{text-align:center}.atz-dental-home .atz-dental-center .button{width:100%}}
+@media(max-width:360px){.atz-dental-home .atz-dental-family ul{grid-template-columns:1fr}}
