@@ -506,6 +506,8 @@ class Site:
             return read_json(CODE / "andre-editorial.json")["templates"][lang].replace("/apel-ortodoncia/", self.prefix + "/")
         if page_id == "o-staff":
             return read_json(CODE / "staff-editorial.json")["templates"][lang].replace("/apel-ortodoncia/", self.prefix)
+        if page_id in {"o-faq", "o-pacientes"} and self.public_review:
+            return read_json(CODE / "patient-editorial.json")["templates"][page_id][lang].replace("__APEL_BASE__", self.prefix)
         family = self.pages[page_id]["family"]
         photos = self.plan["pages"][page_id]["scenes"][0]["photos"]
         title = self.title(page_id, lang)
@@ -587,6 +589,10 @@ class Site:
         self.active_page = page_id
         doctor_metadata = read_json(CODE / "doctor-profiles-editorial.json")
         doctor_metadata["o-andre"] = read_json(CODE / "andre-editorial.json")
+        patient_editorial = read_json(CODE / "patient-editorial.json")
+        patient_meta = page_id in patient_editorial["metadata"] and self.public_review
+        page_title = markup(patient_editorial["titles"][page_id][lang]) if patient_meta else self.title(page_id, lang)
+        page_description = markup(patient_editorial["metadata"][page_id][lang]) if patient_meta else (markup(doctor_metadata[page_id]["metadata"][lang]) if page_id in doctor_metadata else self.title(page_id, lang))
         portal = page_id == "portal"
         unit = page_id[0]
         styles = ["page-transitions/atrezzo-transitions.css"]
@@ -606,8 +612,8 @@ class Site:
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>{self.title(page_id, lang)}</title>
-<meta name="description" content="{markup(doctor_metadata[page_id]["metadata"][lang]) if page_id in doctor_metadata else self.title(page_id, lang)}">
+<title>{page_title}</title>
+<meta name="description" content="{page_description}">
 <link rel="canonical" href="{self.path(page_id, lang)}">
 {hreflang}
 {css}

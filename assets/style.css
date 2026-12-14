@@ -2176,3 +2176,39 @@ body:has(.unit-header) main .atz-doctor-hero>.atz-hero-visual img{object-positio
  body:has(.unit-header) main .atz-doctor-hero>.atz-hero-visual{inset:0 0 auto;height:var(--atz-mobile-photo);width:100%}
  body:has(.unit-header) main .atz-doctor-hero>.atz-hero-visual img{object-position:var(--mobile-focus,center top)}
 }
+
+/* APEL Ortodoncia: patient resource hub and accessible FAQ; scoped to this unit. */
+.unit-header-o~main .atz-patient-editorial{padding-block:clamp(2rem,4vw,4.5rem)}
+.atz-patient-editorial .atz-patient-reading{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,.8fr);align-items:start;gap:clamp(1.75rem,5vw,4.5rem)}
+.atz-patient-editorial .atz-faq-group+.atz-faq-group{margin-top:clamp(1.8rem,4vw,3rem)}
+body:has(.unit-header-o) .atz-patient-editorial :is(.atz-faq-group,.atz-patient-stage,.atz-patient-more)>h2,body:has(.unit-header-o) .atz-patient-stage-head h2{font-size:clamp(1.5rem,2.7vw,2.2rem);color:var(--brown);line-height:1.2;letter-spacing:-.02em;margin:0 0 1rem;font-weight:500}
+.atz-patient-editorial .atz-patient-question{scroll-margin-top:calc(var(--atz-context-header,112px) + 24px);margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:white}
+.atz-patient-editorial .atz-patient-question:first-of-type{border-top:1px solid var(--line)}
+.atz-patient-editorial .atz-patient-question summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;padding:1rem .1rem;list-style:none;cursor:pointer;font-weight:600;line-height:1.4;color:var(--brown);font-size:1.03rem}
+.atz-patient-editorial .atz-patient-question summary::-webkit-details-marker{display:none}
+.atz-patient-editorial .atz-patient-question summary::after{content:"+";flex:none;font-size:1.4rem;line-height:1;color:var(--brown);font-weight:400;border-bottom:2px solid var(--apel-green-primary);padding-bottom:.2rem}
+.atz-patient-editorial .atz-patient-question[open] summary::after{content:"−"}
+.atz-patient-editorial .atz-patient-question p{line-height:1.75;margin:0;padding:0 1.8rem 1.25rem 0}
+.atz-patient-editorial .atz-patient-related{position:sticky;top:calc(var(--atz-context-header,112px) + 20px);padding:clamp(1.25rem,2vw,2rem);background:var(--cw-pale);border-top:3px solid var(--apel-green-primary);border-radius:0 0 8px 8px}
+body:has(.unit-header-o) .atz-patient-related h2{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.25;color:var(--brown);font-weight:600;margin:0 0 .8rem}
+.atz-patient-related p,.atz-patient-stage-head p{line-height:1.65;margin:0 0 .85rem}
+.atz-patient-related nav,.atz-patient-more-links{display:grid;gap:.1rem}
+.atz-patient-related nav a,.atz-patient-more-links a{display:flex;align-items:center;min-height:44px;color:var(--brown);border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.95rem;padding:.65rem 0;overflow-wrap:anywhere}
+.atz-patient-related nav a:hover,.atz-patient-more-links a:hover{border-bottom-color:var(--apel-green-primary)}
+.atz-patient-editorial :is(a,summary):focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.atz-patient-editorial .atz-education-note{margin:1.5rem 0 0}
+.atz-patient-editorial .atz-patient-stage{margin-bottom:clamp(2rem,4vw,3.5rem)}
+.atz-patient-stage-head h2{margin-bottom:.4rem!important}
+.atz-patient-editorial .atz-patient-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+.atz-patient-editorial .atz-patient-grid>a{min-width:0;height:100%;padding:clamp(1.2rem,2.8vw,2rem);border:1px solid var(--line);background:white;border-radius:10px;display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:var(--brown)}
+.atz-patient-editorial .atz-patient-grid>a h3{font-size:clamp(1.15rem,1.8vw,1.55rem);line-height:1.3;margin:.8rem 0 .5rem;color:var(--brown);font-weight:600}
+.atz-patient-editorial .atz-patient-grid>a p{line-height:1.65;color:var(--ink);margin:0 0 1rem}
+.atz-patient-editorial .atz-patient-grid>a .atz-home-patient-access{margin-top:auto;min-height:44px;display:flex;align-items:center}
+.atz-patient-editorial .atz-patient-more{border-block:1px solid var(--line);padding:1.5rem 0;margin-bottom:2rem}
+.atz-patient-editorial .atz-patient-more-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.atz-patient-editorial .atz-patient-cta{margin-top:clamp(2rem,5vw,4rem)}
+.atz-gallery-full-hero .atz-hero-copy h1 span{display:block}
+.atz-gallery-full-hero .atz-hero-copy h1 span:last-child{color:var(--apel-green-primary);font-weight:650}
+.atz-gallery-full-hero+.atz-gallery .ag-hero{margin-bottom:clamp(2rem,4vw,3.5rem)}
+@media(max-width:900px){.atz-patient-editorial .atz-patient-reading{grid-template-columns:1fr}.atz-patient-editorial .atz-patient-related{position:static}}
+@media(max-width:680px){.atz-patient-editorial .atz-patient-grid,.atz-patient-editorial .atz-patient-more-links{grid-template-columns:1fr;gap:.8rem}.atz-patient-editorial .atz-patient-question p{text-align:justify;hyphens:auto;padding-right:0}.atz-patient-editorial .atz-patient-cta .action-row{width:100%}.atz-patient-editorial .atz-patient-cta .button{width:100%;white-space:normal;text-align:center}.atz-gallery-full-hero .atz-hero-copy h1 span:last-child{color:var(--brown)}}
