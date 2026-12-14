@@ -592,6 +592,9 @@ async def run():
                     if path in staff_trace:
                         if await page.locator(".atz-team-area").count()!=3 or await page.locator(".atz-team-doctors").count()!=1:
                             errors.append(f"{width} incorrect team support directory {path}")
+                        for name in ("Maria Flores","Catherine Beltrán","Abigail Valladares"):
+                            if await page.locator(".atz-team-person h3").get_by_text(name,exact=True).count()!=1:
+                                errors.append(f"{width} missing staff profile {name}: {path}")
                         if await page.locator("main").get_by_text("Lynn Lambert",exact=True).count():
                             errors.append(f"{width} legacy template profile still exposed {path}")
                     if result["blogLinks"]: errors.append(f"{width} blog still linked {path}")
