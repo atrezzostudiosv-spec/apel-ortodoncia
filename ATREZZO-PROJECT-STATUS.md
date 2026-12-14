@@ -303,3 +303,6 @@ Se implementa el bloque aprobado: fondo suave, título centrado, cuatro tarjetas
 
 ## Home Ortodoncia — cierre de tratamientos V3
 Se eliminan las dos tarjetas secundarias aisladas. Los mismos enlaces se integran en una única franja de cierre junto al CTA principal, como otras áreas de atención. En móvil CTA y enlaces apilados, área táctil de 44px. ES/EN/DE y generador sincronizados. Sin cambios en destinos ni otras secciones. Validación estática realizada; revisión visual pendiente.
+
+## Home Ortodoncia — fotografías hero 14/12/2026
+Por indicación del usuario: apel-007-hero-proporcion-corregida.webp escritorio, doctores apel.webp móvil (verificado SHA idéntico a assets/media/apel-doctores-apel.webp). Originales de Drive sin modificaciones; encuadre y degradado específicos, copy y resto de páginas intactos. ES/EN/DE sincronizados. Pendiente revisión visual del despliegue.

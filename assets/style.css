@@ -1967,3 +1967,9 @@ body:has(.unit-header) .atz-home-second-opinion h3{color:var(--brown);font-size:
 .atz-home-treatment-footer .atz-home-extra:hover{background:transparent;color:var(--ink)}
 @media(max-width:900px){.atz-home-treatment-footer{flex-direction:column;align-items:center;gap:1rem}.atz-home-treatment-footer .atz-home-more{align-items:center}.atz-home-more-links{justify-content:center;text-align:center}}
 @media(max-width:680px){.atz-home-treatment-footer{align-items:stretch}.atz-home-treatment-footer .atz-home-treatment-cta{width:100%}.atz-home-treatment-footer .atz-home-more{align-items:flex-start}.atz-home-more-links{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.atz-home-treatment-footer .atz-home-extra{font-size:.9rem}}
+
+/* Home hero — user-selected clinical scene / mobile doctors portrait. */
+.atz-home-hero .atz-hero-visual img{object-position:70% 42%}
+.atz-home-hero::after{background:linear-gradient(90deg,rgba(0,0,0,.91),rgba(0,0,0,.83) 20%,rgba(0,0,0,.62) 35%,rgba(0,0,0,.16) 52%,transparent 69%)}
+@media(min-width:681px){.atz-home-hero .atz-hero-copy{width:min(43%,650px)}body:has(.unit-header) .atz-home-hero .atz-home-title{font-size:clamp(2rem,4vw,4.35rem)}}
+@media(max-width:680px){.atz-home-hero.atz-hero--home{--atz-mobile-photo:clamp(330px,100vw,520px);--atz-mobile-overlap:12px}.atz-home-hero .atz-hero-visual img{object-position:center top}.atz-home-hero::after{background:linear-gradient(180deg,transparent 0,transparent calc(var(--atz-mobile-photo) - 100px),rgba(255,255,255,.82) calc(var(--atz-mobile-photo) - 40px),#fff calc(var(--atz-mobile-photo) - 8px),#fff 100%)}}
