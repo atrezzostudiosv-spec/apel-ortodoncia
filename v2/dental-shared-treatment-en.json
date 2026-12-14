@@ -1,0 +1,328 @@
+{
+  "entries": {
+    "removable-appliances": {
+      "path": "en/dental/treatments/removable-appliances/index.html",
+      "title": "Removable appliances | APEL Dental",
+      "description": "Appliances that can be taken out of the mouth and used for selected simple tooth movements, particularly during mixed dentition.",
+      "canonical": "/apel-ortodoncia/en/orthodontics/treatments/appliances/removable-appliances/",
+      "alternates": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/ortodoncia/tratamientos/aparatos/aparatologia-removible/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/orthodontics/treatments/appliances/removable-appliances/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/kieferorthopaedie/behandlungen/apparaturen/herausnehmbare-apparaturen/"
+        }
+      ],
+      "locale": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/aparatologia-removible/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/removable-appliances/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/herausnehmbare-apparaturen/"
+        }
+      ],
+      "main": "<section class=\"atz-clinic-hero atz-hero--treatment atz-dental-treatment-hero\" data-atz-hero=\"treatment\" aria-labelledby=\"d-treatment-title\"><figure class=\"atz-hero-visual\" data-atz-image-status=\"reference\"><picture><source media=\"(max-width:680px)\" srcset=\"/apel-ortodoncia/assets/media/apel-ort-001-hero-aparatologia-removible-movil-bases.webp\" type=\"image/webp\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-001-hero-aparatologia-removible.webp\" alt=\"Removable appliances\" fetchpriority=\"high\" decoding=\"async\"></picture></figure><div class=\"atz-hero-content\"><div class=\"atz-hero-copy\"><p class=\"elabel\">APEL DENTAL</p><h1 id=\"d-treatment-title\" class=\"atz-concept-title\"><span class=\"atz-concept-title-line\">Removable appliances</span></h1><div class=\"action-row\"><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a></div></div></div></section><div class=\"wrap reading-section article-layout treatment-reading atz-treatment-detail atz-concept-reading atz-dental-treatment-reading\"><article class=\"reader atz-editorial-treatment atz-concept-article\"><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"atz-concept-related\" data-atz-link data-atz-effect=\"split\">Treatments</a><span id=\"o-aparatos-03\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><section class=\"atz-editorial-section\" data-editorial-section=\"0\"><h2>What is it?</h2><p>Removable orthodontic appliances fit the mouth and can be taken out when the orthodontist's instructions allow. Unlike fixed braces, their effect depends heavily on consistent wear. Their design reflects the tooth movements required.</p></section><figure class=\"atz-treatment-figure\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-001-aparatologia-removible.webp\" alt=\"Removable appliances\" width=\"1600\" height=\"800\" loading=\"lazy\"></figure><section class=\"atz-editorial-section\" data-editorial-section=\"1\"><h2>Who might benefit?</h2><p>They are particularly relevant to growing children who need limited tooth corrections. They may help guide selected teeth into position, but cannot replace fixed braces in every case.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"2\"><h2>How does treatment work?</h2><p>After examining the bite and dentition, the clinician selects an appropriate appliance. Active components apply controlled forces; follow-up visits assess progress and allow adjustments when necessary.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"3\"><h2>Benefits and limitations</h2><p>Removal can make certain cleaning tasks easier. Speech may initially change, and complex movements may require another approach. Wearing the appliance less than prescribed can compromise progress.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"4\"><h2>Care during treatment</h2><p>Follow the wear schedule, clean the teeth and appliance as instructed and use its protective case when appropriate. If it breaks, no longer fits or causes a sore, seek advice rather than altering it yourself.</p></section><section class=\"atz-editorial-section atz-treatment-faq\" data-editorial-section=\"5\"><h2>Frequently asked questions</h2><details class=\"atz-treatment-question\"><summary>Can I remove it for meals?</summary><p>That depends on the design and purpose. Your orthodontist will explain when removal is appropriate.</p></details><details class=\"atz-treatment-question\"><summary>Will fixed braces be needed later?</summary><p>Sometimes a second phase is necessary to complete movements a removable appliance cannot achieve.</p></details></section><section class=\"atz-editorial-cta\"><h2>Your treatment begins with an assessment</h2><p>Every smile needs an individual diagnosis. At consultation you can discuss suitable options and confirm availability.</p><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\">Book an appointment</a><p class=\"atz-education-note\" id=\"review\">General information: not a substitute for professional assessment.</p></section></article><aside class=\"atz-service-sidebar atz-dental-treatment-sidebar\"><div class=\"cw-sidebar-card\"><h3>Related treatments</h3><ul class=\"cw-sidebar-links\"><li><a href=\"/apel-ortodoncia/en/dental/treatments/functional-appliances/\" data-atz-link data-atz-effect=\"split\">Functional appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/conventional-braces/\" data-atz-link data-atz-effect=\"split\">Conventional braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/self-ligating-braces/\" data-atz-link data-atz-effect=\"split\">Self-ligating braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aesthetic-braces/\" data-atz-link data-atz-effect=\"split\">Aesthetic braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/lingual-braces/\" data-atz-link data-atz-effect=\"split\">Lingual braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aligners/\" data-atz-link data-atz-effect=\"split\">Treatment with orthodontic trays</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/tooth-jewellery/\" data-atz-link data-atz-effect=\"split\">Tooth jewellery</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/\" data-atz-link data-atz-effect=\"split\">Sleep apnoea and snoring</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/whitening/\" data-atz-link data-atz-effect=\"split\">Dental whitening</a></li></ul><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"button secondary\" data-atz-link data-atz-effect=\"split\">Treatments</a></div></aside></div>",
+      "source": "en/orthodontics/treatments/appliances/removable-appliances/index.html"
+    },
+    "functional-appliances": {
+      "path": "en/dental/treatments/functional-appliances/index.html",
+      "title": "Functional appliances | APEL Dental",
+      "description": "Functional appliances address selected bite relationships, especially prominent upper teeth in growing patients.",
+      "canonical": "/apel-ortodoncia/en/orthodontics/treatments/appliances/functional-appliances/",
+      "alternates": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/ortodoncia/tratamientos/aparatos/aparatologia-funcional/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/orthodontics/treatments/appliances/functional-appliances/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/kieferorthopaedie/behandlungen/apparaturen/funktionsapparaturen/"
+        }
+      ],
+      "locale": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/aparatologia-funcional/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/functional-appliances/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/funktionsapparaturen/"
+        }
+      ],
+      "main": "<section class=\"atz-clinic-hero atz-hero--treatment atz-dental-treatment-hero\" data-atz-hero=\"treatment\" aria-labelledby=\"d-treatment-title\"><figure class=\"atz-hero-visual\" data-atz-image-status=\"reference\"><picture><source media=\"(max-width:680px)\" srcset=\"/apel-ortodoncia/assets/media/apel-ort-002-hero-aparatologia-funcional-movil.webp\" type=\"image/webp\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-002-aparatologia-funcional-hero.webp\" alt=\"Functional appliances\" fetchpriority=\"high\" decoding=\"async\"></picture></figure><div class=\"atz-hero-content\"><div class=\"atz-hero-copy\"><p class=\"elabel\">APEL DENTAL</p><h1 id=\"d-treatment-title\" class=\"atz-concept-title\"><span class=\"atz-concept-title-line\">Functional appliances</span></h1><div class=\"action-row\"><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a></div></div></div></section><div class=\"wrap reading-section article-layout treatment-reading atz-treatment-detail atz-concept-reading atz-dental-treatment-reading\"><article class=\"reader atz-editorial-treatment atz-concept-article\"><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"atz-concept-related\" data-atz-link data-atz-effect=\"split\">Treatments</a><span id=\"o-aparatos-04\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><section class=\"atz-editorial-section\" data-editorial-section=\"0\"><h2>What is it?</h2><p>Functional appliances address the relationship between the upper and lower dental arches. Some designs guide the lower jaw forward while worn, promoting dental changes that help improve selected bite relationships.</p></section><figure class=\"atz-treatment-figure\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-002-aparatologia-funcional.webp\" alt=\"Functional appliances\" width=\"1600\" height=\"800\" loading=\"lazy\"></figure><section class=\"atz-editorial-section\" data-editorial-section=\"1\"><h2>Who might benefit?</h2><p>They are mainly considered for growing patients with Class II relationships, for example when upper teeth project noticeably ahead of lower teeth. Different jaw discrepancies require different approaches.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"2\"><h2>How does treatment work?</h2><p>Selection depends on the examination, growth stage and diagnosis. Wear aims to improve the bite progressively; follow-up allows the clinician to decide whether an additional fixed-brace phase is needed.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"3\"><h2>Benefits and limitations</h2><p>They may help improve the bite during development. Responses vary, and lasting skeletal changes cannot be guaranteed. They should not be presented as a reliable way to enlarge the lower jaw.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"4\"><h2>Care during treatment</h2><p>Consistent cooperation matters. Follow the prescribed wearing schedule, keep the appliance clean and attend reviews. Report poor fit or persistent discomfort to the treating team.</p></section><section class=\"atz-editorial-section atz-treatment-faq\" data-editorial-section=\"5\"><h2>Frequently asked questions</h2><details class=\"atz-treatment-question\"><summary>Can every child use a functional appliance?</summary><p>No. Growth stage and the specific bite problem determine whether it is appropriate.</p></details><details class=\"atz-treatment-question\"><summary>Will it completely correct the bite?</summary><p>It can improve a particular relationship, but some patients need another phase to finish alignment and refine the bite.</p></details></section><section class=\"atz-editorial-cta\"><h2>Your treatment begins with an assessment</h2><p>Every smile needs an individual diagnosis. At consultation you can discuss suitable options and confirm availability.</p><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\">Book an appointment</a><p class=\"atz-education-note\" id=\"review\">General information: not a substitute for professional assessment.</p></section></article><aside class=\"atz-service-sidebar atz-dental-treatment-sidebar\"><div class=\"cw-sidebar-card\"><h3>Related treatments</h3><ul class=\"cw-sidebar-links\"><li><a href=\"/apel-ortodoncia/en/dental/treatments/removable-appliances/\" data-atz-link data-atz-effect=\"split\">Removable appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/conventional-braces/\" data-atz-link data-atz-effect=\"split\">Conventional braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/self-ligating-braces/\" data-atz-link data-atz-effect=\"split\">Self-ligating braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aesthetic-braces/\" data-atz-link data-atz-effect=\"split\">Aesthetic braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/lingual-braces/\" data-atz-link data-atz-effect=\"split\">Lingual braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aligners/\" data-atz-link data-atz-effect=\"split\">Treatment with orthodontic trays</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/tooth-jewellery/\" data-atz-link data-atz-effect=\"split\">Tooth jewellery</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/\" data-atz-link data-atz-effect=\"split\">Sleep apnoea and snoring</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/whitening/\" data-atz-link data-atz-effect=\"split\">Dental whitening</a></li></ul><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"button secondary\" data-atz-link data-atz-effect=\"split\">Treatments</a></div></aside></div>",
+      "source": "en/orthodontics/treatments/appliances/functional-appliances/index.html"
+    },
+    "conventional-braces": {
+      "path": "en/dental/treatments/conventional-braces/index.html",
+      "title": "Conventional braces | APEL Dental",
+      "description": "Fixed braces use attachments bonded to teeth and wires to guide movement. They are not normally removed during treatment.",
+      "canonical": "/apel-ortodoncia/en/orthodontics/treatments/appliances/conventional-braces/",
+      "alternates": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/ortodoncia/tratamientos/aparatos/brackets-convencionales/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/orthodontics/treatments/appliances/conventional-braces/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/kieferorthopaedie/behandlungen/apparaturen/konventionelle-brackets/"
+        }
+      ],
+      "locale": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/brackets-convencionales/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/conventional-braces/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/konventionelle-brackets/"
+        }
+      ],
+      "main": "<section class=\"atz-clinic-hero atz-hero--treatment atz-dental-treatment-hero\" data-atz-hero=\"treatment\" aria-labelledby=\"d-treatment-title\"><figure class=\"atz-hero-visual\" data-atz-image-status=\"reference\"><picture><source media=\"(max-width:680px)\" srcset=\"/apel-ortodoncia/assets/media/apel-ort-004-hero-brackets-convencionales-metalicos-movil.webp\" type=\"image/webp\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-004-hero-brackets-convencionales-metalicos.webp\" alt=\"Dental model with conventional metal braces\" fetchpriority=\"high\" decoding=\"async\"></picture></figure><div class=\"atz-hero-content\"><div class=\"atz-hero-copy\"><p class=\"elabel\">APEL DENTAL</p><h1 id=\"d-treatment-title\" class=\"atz-concept-title\"><span class=\"atz-concept-title-line\">Conventional braces</span></h1><div class=\"action-row\"><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a></div></div></div></section><div class=\"wrap reading-section article-layout treatment-reading atz-treatment-detail atz-concept-reading atz-dental-treatment-reading\"><article class=\"reader atz-editorial-treatment atz-concept-article\"><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"atz-concept-related\" data-atz-link data-atz-effect=\"split\">Treatments</a><span id=\"o-aparatos-06\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><section class=\"atz-editorial-section\" data-editorial-section=\"0\"><h2>What is it?</h2><p>Conventional braces are fixed appliances made of small attachments bonded to teeth and a connecting archwire. Ligatures hold the wire in the brackets so planned forces can be applied.</p></section><figure class=\"atz-treatment-figure\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-004-brackets-convencionales-metalicos.webp\" alt=\"Dental model with conventional metal braces\" width=\"1600\" height=\"800\" loading=\"lazy\"></figure><section class=\"atz-editorial-section\" data-editorial-section=\"1\"><h2>Who might benefit?</h2><p>They may be considered for crowding, spacing, rotated teeth and selected bite problems. Suitability depends on dental and gum health and the movements required.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"2\"><h2>How does treatment work?</h2><p>The archwire and its adjustments guide gradual tooth movement. Reviews assess the response and allow changes to the mechanics where appropriate. Retention is usually required after active treatment to maintain the achieved position.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"3\"><h2>Benefits and limitations</h2><p>Fixed appliances allow varied movements without the patient having to insert them daily. They are visible, make cleaning more demanding and may initially cause soreness or irritation.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"4\"><h2>Care during treatment</h2><p>Clean carefully around brackets and gums, including between teeth. Avoid foods that can damage the appliance, keep regular dental check-ups and report loose brackets or irritating wires.</p></section><section class=\"atz-editorial-section atz-treatment-faq\" data-editorial-section=\"5\"><h2>Frequently asked questions</h2><details class=\"atz-treatment-question\"><summary>Can I choose the colour of the ligatures?</summary><p>Systems using elastic ligatures may offer different colours; confirm available choices at consultation.</p></details><details class=\"atz-treatment-question\"><summary>How long will I wear braces?</summary><p>There is no single duration. Complexity, biological response and treatment progress all matter.</p></details></section><section class=\"atz-editorial-cta\"><h2>Your treatment begins with an assessment</h2><p>Every smile needs an individual diagnosis. At consultation you can discuss suitable options and confirm availability.</p><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\">Book an appointment</a><p class=\"atz-education-note\" id=\"review\">General information: not a substitute for professional assessment.</p></section></article><aside class=\"atz-service-sidebar atz-dental-treatment-sidebar\"><div class=\"cw-sidebar-card\"><h3>Related treatments</h3><ul class=\"cw-sidebar-links\"><li><a href=\"/apel-ortodoncia/en/dental/treatments/removable-appliances/\" data-atz-link data-atz-effect=\"split\">Removable appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/functional-appliances/\" data-atz-link data-atz-effect=\"split\">Functional appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/self-ligating-braces/\" data-atz-link data-atz-effect=\"split\">Self-ligating braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aesthetic-braces/\" data-atz-link data-atz-effect=\"split\">Aesthetic braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/lingual-braces/\" data-atz-link data-atz-effect=\"split\">Lingual braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aligners/\" data-atz-link data-atz-effect=\"split\">Treatment with orthodontic trays</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/tooth-jewellery/\" data-atz-link data-atz-effect=\"split\">Tooth jewellery</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/\" data-atz-link data-atz-effect=\"split\">Sleep apnoea and snoring</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/whitening/\" data-atz-link data-atz-effect=\"split\">Dental whitening</a></li></ul><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"button secondary\" data-atz-link data-atz-effect=\"split\">Treatments</a></div></aside></div>",
+      "source": "en/orthodontics/treatments/appliances/conventional-braces/index.html"
+    },
+    "self-ligating-braces": {
+      "path": "en/dental/treatments/self-ligating-braces/index.html",
+      "title": "Self-ligating braces | APEL Dental",
+      "description": "An integrated mechanism holds the wire in the bracket. Metal and aesthetic variants exist; the image shows the aesthetic variant from APEL's original material.",
+      "canonical": "/apel-ortodoncia/en/orthodontics/treatments/appliances/self-ligating-braces/",
+      "alternates": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/ortodoncia/tratamientos/aparatos/brackets-autoligables/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/orthodontics/treatments/appliances/self-ligating-braces/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/kieferorthopaedie/behandlungen/apparaturen/selbstligierende-brackets/"
+        }
+      ],
+      "locale": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/brackets-autoligables/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/self-ligating-braces/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/selbstligierende-brackets/"
+        }
+      ],
+      "main": "<section class=\"atz-clinic-hero atz-hero--treatment atz-dental-treatment-hero\" data-atz-hero=\"treatment\" aria-labelledby=\"d-treatment-title\"><figure class=\"atz-hero-visual\" data-atz-image-status=\"reference\"><picture><source media=\"(max-width:680px)\" srcset=\"/apel-ortodoncia/assets/media/apel-ort-005-hero-brackets-autoligables-movil.webp\" type=\"image/webp\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-005-hero-brackets-autoligables.webp\" alt=\"Dental model with self-ligating metal braces\" fetchpriority=\"high\" decoding=\"async\"></picture></figure><div class=\"atz-hero-content\"><div class=\"atz-hero-copy\"><p class=\"elabel\">APEL DENTAL</p><h1 id=\"d-treatment-title\" class=\"atz-concept-title\"><span class=\"atz-concept-title-line\">Self-ligating braces</span></h1><div class=\"action-row\"><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a></div></div></div></section><div class=\"wrap reading-section article-layout treatment-reading atz-treatment-detail atz-concept-reading atz-dental-treatment-reading\"><article class=\"reader atz-editorial-treatment atz-concept-article\"><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"atz-concept-related\" data-atz-link data-atz-effect=\"split\">Treatments</a><span id=\"o-aparatos-07\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><span id=\"o-aparatos-08\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><section class=\"atz-editorial-section\" data-editorial-section=\"0\"><h2>What is it?</h2><p>Self-ligating brackets contain a built-in closure that holds the archwire in place. Metal and aesthetic designs exist; the main difference from conventional brackets is how the wire is secured.</p></section><figure class=\"atz-treatment-figure\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-005-brackets-autoligables-metalicos.webp\" alt=\"Dental model with self-ligating metal braces\" width=\"1600\" height=\"800\" loading=\"lazy\"></figure><section class=\"atz-editorial-section\" data-editorial-section=\"1\"><h2>Who might benefit?</h2><p>They may be considered in cases requiring fixed orthodontics, including selected alignment and bite problems. Choice depends on planned movements, oral health and individual characteristics rather than the closure alone.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"2\"><h2>How does treatment work?</h2><p>Archwires apply controlled forces to teeth and are adjusted at reviews. The built-in closure facilitates access to the wire, but planning, monitoring and retention remain necessary.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"3\"><h2>Benefits and limitations</h2><p>The mechanism can reduce the time required to change a wire. Comparative research does not establish a universal advantage in total treatment duration or outcome quality over conventional braces. It should not be chosen on a promise of speed.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"4\"><h2>Care during treatment</h2><p>Clean carefully around closures, wires and gums. Do not manipulate the mechanism, follow dietary guidance and report any opened or damaged components.</p></section><section class=\"atz-editorial-section atz-treatment-faq\" data-editorial-section=\"5\"><h2>Frequently asked questions</h2><details class=\"atz-treatment-question\"><summary>Are they always faster than conventional braces?</summary><p>No. Overall duration depends on diagnosis and response; the closure does not guarantee a shorter course.</p></details><details class=\"atz-treatment-question\"><summary>Are less visible versions available?</summary><p>Aesthetic designs exist. Materials and availability should be confirmed during consultation.</p></details></section><section class=\"atz-editorial-cta\"><h2>Your treatment begins with an assessment</h2><p>Every smile needs an individual diagnosis. At consultation you can discuss suitable options and confirm availability.</p><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\">Book an appointment</a><p class=\"atz-education-note\" id=\"review\">General information: not a substitute for professional assessment.</p></section></article><aside class=\"atz-service-sidebar atz-dental-treatment-sidebar\"><div class=\"cw-sidebar-card\"><h3>Related treatments</h3><ul class=\"cw-sidebar-links\"><li><a href=\"/apel-ortodoncia/en/dental/treatments/removable-appliances/\" data-atz-link data-atz-effect=\"split\">Removable appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/functional-appliances/\" data-atz-link data-atz-effect=\"split\">Functional appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/conventional-braces/\" data-atz-link data-atz-effect=\"split\">Conventional braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aesthetic-braces/\" data-atz-link data-atz-effect=\"split\">Aesthetic braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/lingual-braces/\" data-atz-link data-atz-effect=\"split\">Lingual braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aligners/\" data-atz-link data-atz-effect=\"split\">Treatment with orthodontic trays</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/tooth-jewellery/\" data-atz-link data-atz-effect=\"split\">Tooth jewellery</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/\" data-atz-link data-atz-effect=\"split\">Sleep apnoea and snoring</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/whitening/\" data-atz-link data-atz-effect=\"split\">Dental whitening</a></li></ul><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"button secondary\" data-atz-link data-atz-effect=\"split\">Treatments</a></div></aside></div>",
+      "source": "en/orthodontics/treatments/appliances/self-ligating-braces/index.html"
+    },
+    "aesthetic-braces": {
+      "path": "en/dental/treatments/aesthetic-braces/index.html",
+      "title": "Aesthetic braces | APEL Dental",
+      "description": "Fixed braces with tooth-coloured attachments, such as ceramic brackets, are less conspicuous than metal braces.",
+      "canonical": "/apel-ortodoncia/en/orthodontics/treatments/appliances/aesthetic-braces/",
+      "alternates": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/ortodoncia/tratamientos/aparatos/brackets-esteticos/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/orthodontics/treatments/appliances/aesthetic-braces/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/kieferorthopaedie/behandlungen/apparaturen/aesthetische-brackets/"
+        }
+      ],
+      "locale": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/brackets-esteticos/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/aesthetic-braces/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/aesthetische-brackets/"
+        }
+      ],
+      "main": "<section class=\"atz-clinic-hero atz-hero--treatment atz-dental-treatment-hero\" data-atz-hero=\"treatment\" aria-labelledby=\"d-treatment-title\"><figure class=\"atz-hero-visual\" data-atz-image-status=\"reference\"><picture><source media=\"(max-width:680px)\" srcset=\"/apel-ortodoncia/assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos-movil-centrado.webp\" type=\"image/webp\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-006-hero-brackets-esteticos-ceramicos.webp\" alt=\"Dental model with aesthetic ceramic braces\" fetchpriority=\"high\" decoding=\"async\"></picture></figure><div class=\"atz-hero-content\"><div class=\"atz-hero-copy\"><p class=\"elabel\">APEL DENTAL</p><h1 id=\"d-treatment-title\" class=\"atz-concept-title\"><span class=\"atz-concept-title-line\">Aesthetic braces</span></h1><div class=\"action-row\"><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a></div></div></div></section><div class=\"wrap reading-section article-layout treatment-reading atz-treatment-detail atz-concept-reading atz-dental-treatment-reading\"><article class=\"reader atz-editorial-treatment atz-concept-article\"><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"atz-concept-related\" data-atz-link data-atz-effect=\"split\">Treatments</a><span id=\"o-aparatos-09\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><section class=\"atz-editorial-section\" data-editorial-section=\"0\"><h2>What is it?</h2><p>Aesthetic brackets are fixed braces that may use tooth-coloured materials such as ceramic instead of entirely visible metal attachments. They still use wires to guide tooth movement.</p></section><figure class=\"atz-treatment-figure\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-006-brackets-esteticos-ceramicos.webp\" alt=\"Dental model with aesthetic ceramic braces\" width=\"1600\" height=\"800\" loading=\"lazy\"></figure><section class=\"atz-editorial-section\" data-editorial-section=\"1\"><h2>Who might benefit?</h2><p>They may be considered when fixed treatment is appropriate and a patient prefers a less conspicuous appearance. The bite, required movements and dental and gum health determine suitability.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"2\"><h2>How does treatment work?</h2><p>The bonded brackets remain in place while wires apply planned forces. Reviews allow changes to the mechanics and monitoring of progress, as with other fixed appliances. Retention is planned after active treatment.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"3\"><h2>Benefits and limitations</h2><p>Their main advantage is appearance: the attachments may contrast less with enamel. They are not invisible, and some components may change appearance with wear. Material and mechanical requirements also matter.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"4\"><h2>Care during treatment</h2><p>Clean between teeth and around brackets carefully. Follow instructions for protecting the attachments, and report a fractured or loose bracket or persistent irritation.</p></section><section class=\"atz-editorial-section atz-treatment-faq\" data-editorial-section=\"5\"><h2>Frequently asked questions</h2><details class=\"atz-treatment-question\"><summary>Are they completely invisible?</summary><p>No. Both the wire and attachments can still be noticed, although they may be less conspicuous.</p></details><details class=\"atz-treatment-question\"><summary>Are aesthetic brackets faster?</summary><p>Appearance alone does not determine treatment duration. Diagnosis and dental response guide the plan.</p></details></section><section class=\"atz-editorial-cta\"><h2>Your treatment begins with an assessment</h2><p>Every smile needs an individual diagnosis. At consultation you can discuss suitable options and confirm availability.</p><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\">Book an appointment</a><p class=\"atz-education-note\" id=\"review\">General information: not a substitute for professional assessment.</p></section></article><aside class=\"atz-service-sidebar atz-dental-treatment-sidebar\"><div class=\"cw-sidebar-card\"><h3>Related treatments</h3><ul class=\"cw-sidebar-links\"><li><a href=\"/apel-ortodoncia/en/dental/treatments/removable-appliances/\" data-atz-link data-atz-effect=\"split\">Removable appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/functional-appliances/\" data-atz-link data-atz-effect=\"split\">Functional appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/conventional-braces/\" data-atz-link data-atz-effect=\"split\">Conventional braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/self-ligating-braces/\" data-atz-link data-atz-effect=\"split\">Self-ligating braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/lingual-braces/\" data-atz-link data-atz-effect=\"split\">Lingual braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aligners/\" data-atz-link data-atz-effect=\"split\">Treatment with orthodontic trays</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/tooth-jewellery/\" data-atz-link data-atz-effect=\"split\">Tooth jewellery</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/\" data-atz-link data-atz-effect=\"split\">Sleep apnoea and snoring</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/whitening/\" data-atz-link data-atz-effect=\"split\">Dental whitening</a></li></ul><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"button secondary\" data-atz-link data-atz-effect=\"split\">Treatments</a></div></aside></div>",
+      "source": "en/orthodontics/treatments/appliances/aesthetic-braces/index.html"
+    },
+    "lingual-braces": {
+      "path": "en/dental/treatments/lingual-braces/index.html",
+      "title": "Lingual braces | APEL Dental",
+      "description": "Brackets are attached to the inner surfaces of teeth, making them less visible when smiling.",
+      "canonical": "/apel-ortodoncia/en/orthodontics/treatments/appliances/lingual-braces/",
+      "alternates": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/ortodoncia/tratamientos/aparatos/brackets-linguales/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/orthodontics/treatments/appliances/lingual-braces/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/kieferorthopaedie/behandlungen/apparaturen/linguale-brackets/"
+        }
+      ],
+      "locale": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/brackets-linguales/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/lingual-braces/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/linguale-brackets/"
+        }
+      ],
+      "main": "<section class=\"atz-clinic-hero atz-hero--treatment atz-dental-treatment-hero\" data-atz-hero=\"treatment\" aria-labelledby=\"d-treatment-title\"><figure class=\"atz-hero-visual\" data-atz-image-status=\"reference\"><picture><source media=\"(max-width:680px)\" srcset=\"/apel-ortodoncia/assets/media/apel-ort-007-hero-brackets-linguales-movil.webp\" type=\"image/webp\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-007-hero-brackets-linguales.webp\" alt=\"Dental model with braces on the inner surfaces of the teeth\" fetchpriority=\"high\" decoding=\"async\"></picture></figure><div class=\"atz-hero-content\"><div class=\"atz-hero-copy\"><p class=\"elabel\">APEL DENTAL</p><h1 id=\"d-treatment-title\" class=\"atz-concept-title\"><span class=\"atz-concept-title-line\">Lingual braces</span></h1><div class=\"action-row\"><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a></div></div></div></section><div class=\"wrap reading-section article-layout treatment-reading atz-treatment-detail atz-concept-reading atz-dental-treatment-reading\"><article class=\"reader atz-editorial-treatment atz-concept-article\"><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"atz-concept-related\" data-atz-link data-atz-effect=\"split\">Treatments</a><span id=\"o-aparatos-10\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><section class=\"atz-editorial-section\" data-editorial-section=\"0\"><h2>What is it?</h2><p>Lingual braces are bonded to the inner, tongue-facing surfaces of teeth. A connecting wire applies controlled forces from that side without placing brackets on the front surfaces.</p></section><figure class=\"atz-treatment-figure\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-007-brackets-linguales.webp\" alt=\"Dental model with braces on the inner surfaces of the teeth\" width=\"1600\" height=\"800\" loading=\"lazy\"></figure><section class=\"atz-editorial-section\" data-editorial-section=\"1\"><h2>Who might benefit?</h2><p>They may be considered when fixed orthodontics is needed and discretion is important. Tooth anatomy, bite and mechanical requirements determine suitability.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"2\"><h2>How does treatment work?</h2><p>After assessment, the position of the components and the movement sequence are planned. Adjustments and reviews track progress. Retention follows the active phase as indicated.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"3\"><h2>Benefits and limitations</h2><p>Their position substantially reduces visibility from the front. However, speech may need an adjustment period, tongue irritation can occur and cleaning may be more demanding. The system is not necessary or tolerable for everyone.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"4\"><h2>Care during treatment</h2><p>Pay special attention to inner tooth surfaces and interdental cleaning. Do not manipulate wires; seek advice if irritation, sores or adaptation difficulties persist.</p></section><section class=\"atz-editorial-section atz-treatment-faq\" data-editorial-section=\"5\"><h2>Frequently asked questions</h2><details class=\"atz-treatment-question\"><summary>Can they be seen when smiling?</summary><p>Their inner position usually makes them less visible from the front, although visibility varies with mouth position and opening.</p></details><details class=\"atz-treatment-question\"><summary>Is speech affected initially?</summary><p>It can be during adaptation. Persistent or significant difficulty should be discussed with the clinician.</p></details></section><section class=\"atz-editorial-cta\"><h2>Your treatment begins with an assessment</h2><p>Every smile needs an individual diagnosis. At consultation you can discuss suitable options and confirm availability.</p><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\">Book an appointment</a><p class=\"atz-education-note\" id=\"review\">General information: not a substitute for professional assessment.</p></section></article><aside class=\"atz-service-sidebar atz-dental-treatment-sidebar\"><div class=\"cw-sidebar-card\"><h3>Related treatments</h3><ul class=\"cw-sidebar-links\"><li><a href=\"/apel-ortodoncia/en/dental/treatments/removable-appliances/\" data-atz-link data-atz-effect=\"split\">Removable appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/functional-appliances/\" data-atz-link data-atz-effect=\"split\">Functional appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/conventional-braces/\" data-atz-link data-atz-effect=\"split\">Conventional braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/self-ligating-braces/\" data-atz-link data-atz-effect=\"split\">Self-ligating braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aesthetic-braces/\" data-atz-link data-atz-effect=\"split\">Aesthetic braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aligners/\" data-atz-link data-atz-effect=\"split\">Treatment with orthodontic trays</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/tooth-jewellery/\" data-atz-link data-atz-effect=\"split\">Tooth jewellery</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/\" data-atz-link data-atz-effect=\"split\">Sleep apnoea and snoring</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/whitening/\" data-atz-link data-atz-effect=\"split\">Dental whitening</a></li></ul><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"button secondary\" data-atz-link data-atz-effect=\"split\">Treatments</a></div></aside></div>",
+      "source": "en/orthodontics/treatments/appliances/lingual-braces/index.html"
+    },
+    "aligners": {
+      "path": "en/dental/treatments/aligners/index.html",
+      "title": "Treatment with orthodontic trays | APEL Dental",
+      "description": "Clear removable trays are used in a planned sequence to move teeth gradually.",
+      "canonical": "/apel-ortodoncia/en/orthodontics/treatments/aligners/",
+      "alternates": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/ortodoncia/tratamientos/alineadores/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/orthodontics/treatments/aligners/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/kieferorthopaedie/behandlungen/aligner/"
+        }
+      ],
+      "locale": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/alineadores/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/aligners/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/aligner/"
+        }
+      ],
+      "main": "<section class=\"atz-clinic-hero atz-hero--treatment atz-dental-treatment-hero\" data-atz-hero=\"treatment\" aria-labelledby=\"d-treatment-title\"><figure class=\"atz-hero-visual\" data-atz-image-status=\"reference\"><picture><source media=\"(max-width:680px)\" srcset=\"/apel-ortodoncia/assets/media/apel-ort-008-hero-alineadores-transparentes-movil.webp\" type=\"image/webp\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-008-hero-alineadores-transparentes.webp\" alt=\"Clear aligner and dental model wearing an aligner\" fetchpriority=\"high\" decoding=\"async\"></picture></figure><div class=\"atz-hero-content\"><div class=\"atz-hero-copy\"><p class=\"elabel\">APEL DENTAL</p><h1 id=\"d-treatment-title\" class=\"atz-concept-title\"><span class=\"atz-concept-title-line\">Treatment with orthodontic trays</span></h1><div class=\"action-row\"><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a></div></div></div></section><div class=\"wrap reading-section article-layout treatment-reading atz-treatment-detail atz-concept-reading atz-dental-treatment-reading\"><article class=\"reader atz-editorial-treatment atz-concept-article\"><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"atz-concept-related\" data-atz-link data-atz-effect=\"split\">Treatments</a><span id=\"o-aparatos-11\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><span id=\"o-alineadores-01\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><span id=\"o-alineadores-02\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><span id=\"o-alineadores-03\" class=\"atz-legacy-detail-anchor\" aria-hidden=\"true\"></span><section class=\"atz-editorial-section\" data-editorial-section=\"0\"><h2>What is it?</h2><p>Clear aligners are removable transparent trays that fit over teeth. Instead of a fixed wire, a sequence of trays applies small planned movements to change tooth position gradually.</p></section><figure class=\"atz-treatment-figure\"><img src=\"/apel-ortodoncia/assets/media/apel-ort-008-alineadores-transparentes.webp\" alt=\"Clear aligner and dental model wearing an aligner\" width=\"1600\" height=\"800\" loading=\"lazy\"></figure><section class=\"atz-editorial-section\" data-editorial-section=\"1\"><h2>Who might benefit?</h2><p>They may be considered for selected irregularities, crowding and spacing. Complex movements or substantial jaw discrepancies may need additional techniques or a different orthodontic approach.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"2\"><h2>How does treatment work?</h2><p>Assessment defines objectives and an individual sequence. Each tray represents a stage; reviews check the fit and determine when to progress. Appropriate retention is prescribed after active treatment.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"3\"><h2>Benefits and limitations</h2><p>Transparency makes them less conspicuous and removal facilitates meals and cleaning. Their effect depends on consistent wear; they are not suitable for every case and cannot guarantee a particular outcome or duration.</p></section><section class=\"atz-editorial-section\" data-editorial-section=\"4\"><h2>Care during treatment</h2><p>Follow the prescribed wear and change schedule. Remove them for meals as instructed and keep both teeth and trays clean. If a tray is lost, damaged or no longer fits, seek advice before progressing.</p></section><section class=\"atz-editorial-section atz-treatment-faq\" data-editorial-section=\"5\"><h2>Frequently asked questions</h2><details class=\"atz-treatment-question\"><summary>Are aligners an alternative to braces for everyone?</summary><p>No. Complex movements and bite problems may make fixed or combined treatment preferable.</p></details><details class=\"atz-treatment-question\"><summary>How often is each tray changed?</summary><p>The interval is part of the individual plan. Do not advance or delay it without guidance from the treating team.</p></details></section><section class=\"atz-editorial-cta\"><h2>Your treatment begins with an assessment</h2><p>Every smile needs an individual diagnosis. At consultation you can discuss suitable options and confirm availability.</p><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\">Book an appointment</a><p class=\"atz-education-note\" id=\"review\">General information: not a substitute for professional assessment.</p></section></article><aside class=\"atz-service-sidebar atz-dental-treatment-sidebar\"><div class=\"cw-sidebar-card\"><h3>Related treatments</h3><ul class=\"cw-sidebar-links\"><li><a href=\"/apel-ortodoncia/en/dental/treatments/removable-appliances/\" data-atz-link data-atz-effect=\"split\">Removable appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/functional-appliances/\" data-atz-link data-atz-effect=\"split\">Functional appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/conventional-braces/\" data-atz-link data-atz-effect=\"split\">Conventional braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/self-ligating-braces/\" data-atz-link data-atz-effect=\"split\">Self-ligating braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aesthetic-braces/\" data-atz-link data-atz-effect=\"split\">Aesthetic braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/lingual-braces/\" data-atz-link data-atz-effect=\"split\">Lingual braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/tooth-jewellery/\" data-atz-link data-atz-effect=\"split\">Tooth jewellery</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/\" data-atz-link data-atz-effect=\"split\">Sleep apnoea and snoring</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/whitening/\" data-atz-link data-atz-effect=\"split\">Dental whitening</a></li></ul><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"button secondary\" data-atz-link data-atz-effect=\"split\">Treatments</a></div></aside></div>",
+      "source": "en/orthodontics/treatments/aligners/index.html"
+    },
+    "tooth-jewellery": {
+      "path": "en/dental/treatments/tooth-jewellery/index.html",
+      "title": "Tooth jewellery | APEL Dental",
+      "description": "A small decorative jewel is placed on the surface of a tooth. Before deciding, it is worth considering dental health and the care required.",
+      "canonical": "/apel-ortodoncia/en/dental/treatments/tooth-jewellery/",
+      "alternates": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/piercing-dental/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/tooth-jewellery/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/zahnschmuck/"
+        }
+      ],
+      "locale": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/piercing-dental/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/tooth-jewellery/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/zahnschmuck/"
+        }
+      ],
+      "main": "<section class=\"atz-clinic-hero atz-hero--treatment atz-dental-treatment-hero\" data-atz-hero=\"treatment\" aria-labelledby=\"d-treatment-title\"><figure class=\"atz-hero-visual\" data-atz-image-status=\"reference\"><picture><source media=\"(max-width:680px)\" srcset=\"/apel-ortodoncia/assets/media/apel-com-002-hero-piercings-dentales-movil.webp\" type=\"image/webp\"><img src=\"/apel-ortodoncia/assets/media/apel-com-002-piercings-dentales.webp\" alt=\"Smile with a small tooth jewel\" fetchpriority=\"high\" decoding=\"async\"></picture></figure><div class=\"atz-hero-content\"><div class=\"atz-hero-copy\"><p class=\"elabel\">APEL DENTAL</p><h1 id=\"d-treatment-title\" class=\"atz-concept-title\"><span class=\"atz-concept-title-line\">Tooth jewellery</span></h1><div class=\"action-row\"><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a></div></div></div></section><div class=\"wrap reading-section article-layout treatment-reading atz-treatment-detail atz-concept-reading atz-dental-treatment-reading\"><article class=\"reader atz-editorial-treatment atz-concept-article\"><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"atz-concept-related\" data-atz-link data-atz-effect=\"split\">Treatments</a><section class=\"atz-editorial-section\" id=\"d-editorial-1\"><h2>What does it involve?</h2><p>A small decorative jewel is placed on the surface of a tooth. Before deciding, it is worth considering dental health and the care required.</p></section><section class=\"atz-editorial-section\" id=\"d-editorial-2\"><h2>Assessment and care</h2><p>Being able to remove the jewel does not mean the procedure is free of risk. Discuss placement and removal with a dental professional.</p></section><section class=\"atz-editorial-cta\"><h2>The first step is an assessment</h2><p>Discuss suitable options for your case with the APEL Dental team.</p><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a><p class=\"atz-education-note\">General information does not replace professional assessment.</p></section></article><aside class=\"atz-service-sidebar atz-dental-treatment-sidebar\"><div class=\"cw-sidebar-card\"><h3>Related treatments</h3><ul class=\"cw-sidebar-links\"><li><a href=\"/apel-ortodoncia/en/dental/treatments/removable-appliances/\" data-atz-link data-atz-effect=\"split\">Removable appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/functional-appliances/\" data-atz-link data-atz-effect=\"split\">Functional appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/conventional-braces/\" data-atz-link data-atz-effect=\"split\">Conventional braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/self-ligating-braces/\" data-atz-link data-atz-effect=\"split\">Self-ligating braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aesthetic-braces/\" data-atz-link data-atz-effect=\"split\">Aesthetic braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/lingual-braces/\" data-atz-link data-atz-effect=\"split\">Lingual braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aligners/\" data-atz-link data-atz-effect=\"split\">Treatment with orthodontic trays</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/\" data-atz-link data-atz-effect=\"split\">Sleep apnoea and snoring</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/whitening/\" data-atz-link data-atz-effect=\"split\">Dental whitening</a></li></ul><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"button secondary\" data-atz-link data-atz-effect=\"split\">Treatments</a></div></aside></div>",
+      "source": "en/dental/treatments/index.html#d-tratamientos-09"
+    },
+    "sleep-apnoea-snoring": {
+      "path": "en/dental/treatments/sleep-apnoea-snoring/index.html",
+      "title": "Sleep apnoea and snoring | APEL Dental",
+      "description": "Snoring and sleep disturbances can affect rest. An appropriate assessment helps distinguish these concerns and guide the next steps.",
+      "canonical": "/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/",
+      "alternates": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/apnea-y-ronquido/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/schlafapnoe-schnarchen/"
+        }
+      ],
+      "locale": [
+        {
+          "lang": "es",
+          "href": "/apel-ortodoncia/dental/tratamientos/apnea-y-ronquido/"
+        },
+        {
+          "lang": "en",
+          "href": "/apel-ortodoncia/en/dental/treatments/sleep-apnoea-snoring/"
+        },
+        {
+          "lang": "de",
+          "href": "/apel-ortodoncia/de/dental/behandlungen/schlafapnoe-schnarchen/"
+        }
+      ],
+      "main": "<section class=\"atz-clinic-hero atz-hero--treatment atz-dental-treatment-hero\" data-atz-hero=\"treatment\" aria-labelledby=\"d-treatment-title\"><figure class=\"atz-hero-visual\" data-atz-image-status=\"reference\"><picture><source media=\"(max-width:680px)\" srcset=\"/apel-ortodoncia/assets/media/apel-com-003-hero-apnea-sueno-ronquido-movil.webp\" type=\"image/webp\"><img src=\"/apel-ortodoncia/assets/media/apel-com-003-apnea-sueno-ronquido.webp\" alt=\"Two people resting in bed\" fetchpriority=\"high\" decoding=\"async\"></picture></figure><div class=\"atz-hero-content\"><div class=\"atz-hero-copy\"><p class=\"elabel\">APEL DENTAL</p><h1 id=\"d-treatment-title\" class=\"atz-concept-title\"><span class=\"atz-concept-title-line\">Sleep apnoea and snoring</span></h1><div class=\"action-row\"><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a></div></div></div></section><div class=\"wrap reading-section article-layout treatment-reading atz-treatment-detail atz-concept-reading atz-dental-treatment-reading\"><article class=\"reader atz-editorial-treatment atz-concept-article\"><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"atz-concept-related\" data-atz-link data-atz-effect=\"split\">Treatments</a><section class=\"atz-editorial-section\" id=\"d-editorial-1\"><h2>What does it involve?</h2><p>Snoring and sleep disturbances can affect rest. An appropriate assessment helps distinguish these concerns and guide the next steps.</p></section><section class=\"atz-editorial-section\" id=\"d-editorial-2\"><h2>Assessment and care</h2><p>Snoring alone does not establish a diagnosis of sleep apnoea. Suspected sleep apnoea calls for medical assessment before treatment is determined.</p></section><section class=\"atz-editorial-cta\"><h2>The first step is an assessment</h2><p>Discuss suitable options for your case with the APEL Dental team.</p><a href=\"/apel-ortodoncia/en/dental/appointments/\" class=\"button\" data-atz-link data-atz-effect=\"split\">Book an appointment</a><p class=\"atz-education-note\">General information does not replace professional assessment.</p></section></article><aside class=\"atz-service-sidebar atz-dental-treatment-sidebar\"><div class=\"cw-sidebar-card\"><h3>Related treatments</h3><ul class=\"cw-sidebar-links\"><li><a href=\"/apel-ortodoncia/en/dental/treatments/removable-appliances/\" data-atz-link data-atz-effect=\"split\">Removable appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/functional-appliances/\" data-atz-link data-atz-effect=\"split\">Functional appliances</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/conventional-braces/\" data-atz-link data-atz-effect=\"split\">Conventional braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/self-ligating-braces/\" data-atz-link data-atz-effect=\"split\">Self-ligating braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aesthetic-braces/\" data-atz-link data-atz-effect=\"split\">Aesthetic braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/lingual-braces/\" data-atz-link data-atz-effect=\"split\">Lingual braces</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/aligners/\" data-atz-link data-atz-effect=\"split\">Treatment with orthodontic trays</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/tooth-jewellery/\" data-atz-link data-atz-effect=\"split\">Tooth jewellery</a></li><li><a href=\"/apel-ortodoncia/en/dental/treatments/whitening/\" data-atz-link data-atz-effect=\"split\">Dental whitening</a></li></ul><a href=\"/apel-ortodoncia/en/dental/treatments/\" class=\"button secondary\" data-atz-link data-atz-effect=\"split\">Treatments</a></div></aside></div>",
+      "source": "en/dental/treatments/index.html#d-tratamientos-10"
+    }
+  }
+}
