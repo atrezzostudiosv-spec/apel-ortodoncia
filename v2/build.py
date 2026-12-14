@@ -494,6 +494,8 @@ class Site:
         return (f'<section class="wrap atz-contact-map" aria-labelledby="apel-contact-map-title"><div class="atz-contact-map-heading"><div><p class="atz-six-kicker">{kicker}</p><h2 id="apel-contact-map-title">{heading}</h2></div><a class="button" href="{src}" target="_blank" rel="noopener noreferrer">{action}</a></div><iframe title="{title}" src="{src}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></section>')
 
     def interior(self, page_id, lang, unit):
+        if page_id == "o-staff":
+            return read_json(CODE / "staff-editorial.json")["templates"][lang].replace("/apel-ortodoncia/", self.prefix)
         family = self.pages[page_id]["family"]
         photos = self.plan["pages"][page_id]["scenes"][0]["photos"]
         title = self.title(page_id, lang)

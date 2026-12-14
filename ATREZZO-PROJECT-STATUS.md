@@ -306,3 +306,6 @@ Se eliminan las dos tarjetas secundarias aisladas. Los mismos enlaces se integra
 
 ## Home Ortodoncia — fotografías hero 14/12/2026
 Por indicación del usuario: apel-007-hero-proporcion-corregida.webp escritorio, doctores apel.webp móvil (verificado SHA idéntico a assets/media/apel-doctores-apel.webp). Originales de Drive sin modificaciones; encuadre y degradado específicos, copy y resto de páginas intactos. ES/EN/DE sincronizados. Pendiente revisión visual del despliegue.
+
+## Equipo de Ortodoncia — directorio editorial 14/12/2026
+Se sustituye el directorio histórico duplicado y se elimina del HTML el perfil de plantilla ajeno a la clínica. No se publican nombres de asistentes como plantilla vigente hasta confirmación; no se localizaron retratos individuales en los recursos consultados. Se organizan tres áreas de apoyo a partir de las formaciones históricas (asistencia, higiene/bioseguridad, atención/organización), hero de recepción, acceso a doctores/filosofía y cita. Se conservan las diez anclas y la trazabilidad de los 44 bloques históricos por idioma en staff-editorial.json. Plantilla ES/EN/DE y QA actualizados. La versión nominal definitiva requiere confirmación del personal. No se modifican páginas Dental. Pruebas estáticas; validación visual pendiente.

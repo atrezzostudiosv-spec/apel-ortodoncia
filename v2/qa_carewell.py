@@ -98,6 +98,12 @@ for path,traces in six_trace.items():
     original = Parse(subprocess.check_output(["git","show",f"{six['historicalCommit']}:{path}"],text=True))
     if collections.Counter(original.blocks)!=collections.Counter(traces) or parsed[path].blocks:
         errors.append(f"Six editorial archive trace mismatch: {path}")
+staff = json.loads((ROOT / "v2/staff-editorial.json").read_text(encoding="utf-8"))
+staff_trace = staff["archiveTrace"]
+for path,traces in staff_trace.items():
+    original = Parse(subprocess.check_output(["git","show",f"{staff['historicalCommit']}:{path}"],text=True))
+    if collections.Counter(original.blocks)!=collections.Counter(traces) or parsed[path].blocks:
+        errors.append(f"Staff archive trace mismatch: {path}")
 restructured = set()
 for catalog, aligner in catalog_groups:
     group = [p for p in pages if p.startswith(catalog) or p==aligner]
@@ -117,7 +123,7 @@ for path, doc in parsed.items():
         old = doc
     else:
         old = Parse(subprocess.check_output(["git","show",f"{BASE}:{dental_aliases.get(path,path)}"],text=True))
-        if collections.Counter(doc.blocks + concept_trace.get(path, []) + start_trace.get(path, []) + complementary_trace.get(path, []) + six_trace.get(path, [])) != collections.Counter(old.blocks):
+        if collections.Counter(doc.blocks + concept_trace.get(path, []) + start_trace.get(path, []) + complementary_trace.get(path, []) + six_trace.get(path, []) + staff_trace.get(path, [])) != collections.Counter(old.blocks):
             errors.append(f"Content trace changed: {path}")
     if sorted(doc.alternates) != ["de","en","es"]:
         errors.append(f"Hreflang: {path}")
@@ -583,6 +589,11 @@ async def run():
                             errors.append(f"{width} incorrect patient resource layout {path}")
                         if await page.locator(".atz-home-treatment-card").count()!=3 or await page.locator(".atz-home-steps li").count()!=3 or await page.locator(".atz-home-patient-grid a").count()!=4:
                             errors.append(f"{width} incorrect editorial Home inventory {path}")
+                    if path in staff_trace:
+                        if await page.locator(".atz-team-area").count()!=3 or await page.locator(".atz-team-doctors").count()!=1:
+                            errors.append(f"{width} incorrect team support directory {path}")
+                        if await page.locator("main").get_by_text("Lynn Lambert",exact=True).count():
+                            errors.append(f"{width} legacy template profile still exposed {path}")
                     if result["blogLinks"]: errors.append(f"{width} blog still linked {path}")
                     if result["enabledFields"]: errors.append(f"{width} enabled preview form {path}")
                     if browser_errors: errors.append(f"{width} JS {path}: {browser_errors}")
