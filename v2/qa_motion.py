@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 WIDTH=int(sys.argv[1])
+ENGINE=sys.argv[2] if len(sys.argv)>2 else 'chromium'
 ROUTES=("", "dental/", "ortodoncia/", "dental/especialistas/veronica-de-apel/",
         "dental/tratamientos/endodoncia/", "ortodoncia/tratamientos/aparatos/brackets-convencionales/",
         "ortodoncia/clinica/galeria/", "ortodoncia/pacientes/ligas-de-colores/",
@@ -19,7 +20,7 @@ with tempfile.TemporaryDirectory() as temp:
     threading.Thread(target=server.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as pw:
-            browser=pw.chromium.launch()
+            browser=getattr(pw,ENGINE).launch()
             origin=f"http://127.0.0.1:{server.server_port}/apel-ortodoncia/"
             for mode in ("no-preference","reduce"):
                 ctx=browser.new_context(viewport={"width":WIDTH,"height":850},reduced_motion=mode)
@@ -27,7 +28,7 @@ with tempfile.TemporaryDirectory() as temp:
                 page=ctx.new_page()
                 errors=[]
                 page.on("pageerror",lambda e: errors.append(str(e)))
-                page.add_init_script("""window.motionEvents=[];document.addEventListener('animationstart',e=>{if(e.animationName.startsWith('apelMotion'))window.motionEvents.push({el:e.target,hero:!!e.target.closest('.atz-clinic-hero,.atz-hero-copy,.carewell-hero,.interior-title,.treatment-cover,.profile-cover,.patient-hero')})})""")
+                page.add_init_script("""window.motionEvents=[];document.addEventListener('animationstart',e=>{if(e.animationName.startsWith('apelMotion')){const r=e.target.getBoundingClientRect(),s=getComputedStyle(e.target);window.motionEvents.push({el:e.target,hero:!!e.target.closest('.atz-clinic-hero,.atz-hero-copy,.carewell-hero,.interior-title,.treatment-cover,.profile-cover,.patient-hero'),opacity:Number(s.opacity),duration:parseFloat(s.animationDuration),visible:r.bottom>0&&r.top<innerHeight})}})""")
                 for path in ROUTES:
                     print(f"Testing {WIDTH} {mode} /{path}",flush=True)
                     errors.clear()
@@ -38,6 +39,13 @@ with tempfile.TemporaryDirectory() as temp:
                         except Exception as exc:
                             raise AssertionError(f"{path}: motion initialization failed; page errors={errors}") from exc
                         eligible=int(page.locator("html").get_attribute("data-apel-motion-eligible") or 0)
+                        assert page.locator('html').get_attribute('data-apel-motion-version')=='3'
+                        if path in ('dental/','ortodoncia/'):
+                            assert eligible>=4,path+': too few below-fold candidates'
+                            target=page.locator('[data-apel-motion-pending]').first
+                            target.evaluate("e=>window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-innerHeight*.65,behavior:'instant'})")
+                            page.wait_for_function("window.motionEvents.some(e=>e.visible&&e.opacity<.65&&e.duration>=.8)",timeout=3000)
+                            page.wait_for_timeout(1100)
                         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                         assert page.evaluate("!window.motionEvents.some(e=>e.hero)"),path+": entry hero animated"
                         # Confirm the title is not running a reveal while the initial screen is visible.
@@ -46,6 +54,8 @@ with tempfile.TemporaryDirectory() as temp:
                         page.evaluate("""async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight*.35){window.scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,65))}window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})}""")
                         if eligible:
                             page.wait_for_function("window.motionEvents.length>0",timeout=3000)
+                        if path in ('dental/','ortodoncia/'):
+                            assert page.evaluate('window.motionEvents.filter(e=>e.visible&&e.opacity<.65&&e.duration>=.8).length>=3'),path+': insufficient visible reveals'
                         page.wait_for_function("!document.querySelector('[data-apel-motion]')",timeout=4000)
                         assert page.evaluate("window.motionEvents.length===new Set(window.motionEvents.map(e=>e.el)).size"),path+": repeated animation"
                         assert page.evaluate("!window.motionEvents.some(e=>e.hero)"),path+": hero animated on scroll"
@@ -53,7 +63,7 @@ with tempfile.TemporaryDirectory() as temp:
                         page.wait_for_timeout(150)
                         assert page.evaluate("window.motionEvents.length===new Set(window.motionEvents.map(e=>e.el)).size"),path
                     else:
-                        assert page.locator("[data-apel-motion]").count()==0,path
+                        assert page.locator("[data-apel-motion],[data-apel-motion-pending]").count()==0,path
                         assert page.evaluate("!document.documentElement.dataset.apelMotionReady"),path
                     assert page.locator("main").is_visible(),path
                     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2"),path+": overflow"
@@ -67,7 +77,7 @@ with tempfile.TemporaryDirectory() as temp:
             for path in ("","dental/","ortodoncia/"):
                 page.goto(origin+path)
                 assert page.locator("main").is_visible()
-                assert page.locator("[data-apel-motion]").count()==0
+                assert page.locator("[data-apel-motion],[data-apel-motion-pending]").count()==0
             ctx.close()
             browser.close()
     finally:

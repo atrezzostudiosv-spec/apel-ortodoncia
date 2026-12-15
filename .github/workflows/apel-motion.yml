@@ -18,6 +18,10 @@ jobs:
       fail-fast: false
       matrix:
         width: [320, 390, 768, 1440, 1920]
+        engine: [chromium]
+        include:
+          - width: 390
+            engine: webkit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,5 +29,5 @@ jobs:
           python-version: '3.12'
       - run: node --input-type=module --check < assets/app.js
       - run: python -m pip install playwright==1.51.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python v2/qa_motion.py ${{ matrix.width }}
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python v2/qa_motion.py ${{ matrix.width }} ${{ matrix.engine }}

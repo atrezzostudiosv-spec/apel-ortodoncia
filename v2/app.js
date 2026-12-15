@@ -1,6 +1,5 @@
-/* APEL Design in Motion v2 — stable entry, progressive scroll-only reveal.
-   Register independently before the other modules so an unrelated failure
-   cannot prevent motion from initializing. Never hide content at rest. */
+/* APEL Design in Motion v3 — perceptible reveals as content enters the viewport.
+   Only below-fold nodes are armed. All hero/initial content stays stable. */
 function initApelMotion(){
  const root=document.documentElement;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,26 +9,23 @@ function initApelMotion(){
  const hero='.atz-clinic-hero,.atz-hero-copy,.carewell-hero,.cw-page-hero,.interior-title,.treatment-cover,.profile-cover,.patient-hero';
  const skip='[hidden],[aria-hidden="true"],nav:not(.atz-home-patient-grid),aside,form,dialog,details,iframe,[data-atz-id],.atz-andre-nav,.atz-context-index,.atz-context-links,.studio-controls,.brace-studio,.atz-transition-layer,.apel-brand-reveal,.notice,.review-status';
  const cards='.atz-dental-person,.atz-dental-family,.atz-home-treatment-card,.atz-home-patient-grid>a,.atz-home-steps>li,.atz-treatment-card,.atz-team-person,.team-member,.cw-doctor-card,.atz-patient-grid>a,.atz-complementary-card,.atz-six-card,.atz-home-clinic-photos>figure,.picture-list>figure,.ag-welcome>figure,.ag-clinical>figure,.carewell-services-grid>li';
- const candidates=new Map(),seen=new WeakSet(),active=new Map();
- let observer,gate,stopped=false,started=false;
+ const candidates=new Map(),pending=new Set(),active=new Map(),seen=new WeakSet();
+ let observer,gate,stopped=false,started=false,frame=0;
  function add(el,kind,delay=0){
   if(!el||candidates.has(el)||el.closest(skip)||el.closest(hero)||!el.getClientRects().length)return;
-  // Do not transform containers with sticky descendants or interactive controls.
   const style=getComputedStyle(el);
   if(style.position==='sticky'||style.position==='fixed'||el.querySelector('form,iframe,dialog,canvas'))return;
   candidates.set(el,{kind,delay});
  }
  if(portal){
-  // The green curtains own the arrival. Only panels below the fold on small
-  // screens need further motion; never animate an already visible title.
   for(const entry of main.querySelectorAll('.portal-entry')){
-   for(const node of entry.querySelectorAll('.portal-brand,.portal-description,.portal-action'))add(node,'text');
+   for(const node of entry.querySelectorAll('.portal-photo,.portal-brand,.portal-description,.portal-action'))add(node,node.matches('.portal-photo')?'photo':'text');
   }
  }else{
   for(const el of main.querySelectorAll(cards)){
    if(el.parentElement?.closest(cards))continue;
    const siblings=[...el.parentElement.children].filter(x=>x.matches(cards));
-   add(el,'card',(Math.max(0,siblings.indexOf(el))%3)*55);
+   add(el,'card',(Math.max(0,siblings.indexOf(el))%3)*70);
   }
   const content='h2,h3,h4,p,figure,blockquote,.action-row,.atz-editorial-section>ul,.atz-editorial-section>ol,.atz-andre-entries>ul,.atz-andre-entries>ol,.reader>ul,.reader>ol';
   for(const el of main.querySelectorAll(content)){
@@ -37,55 +33,73 @@ function initApelMotion(){
    if(el.matches('p')&&(!el.textContent.trim()||el.closest('li,dd,dt')))continue;
    add(el,el.matches('figure')?'photo':'text');
   }
-  document.querySelectorAll('footer .apel-ortho-footer-grid>*,footer .foot-grid>*').forEach((el,i)=>add(el,'card',(i%4)*55));
+  document.querySelectorAll('footer .apel-ortho-footer-grid>*,footer .foot-grid>*').forEach((el,i)=>add(el,'card',(i%4)*70));
  }
  function clear(el){
   const cleanup=active.get(el);
   if(cleanup){clearTimeout(cleanup.timer);el.removeEventListener('animationend',cleanup.finish);el.removeEventListener('animationcancel',cleanup.finish);active.delete(el);}
-  delete el.dataset.apelMotion;el.style.removeProperty('--apel-motion-delay');
+  pending.delete(el);observer?.unobserve(el);
+  delete el.dataset.apelMotionPending;delete el.dataset.apelMotion;
+  el.style.removeProperty('--apel-motion-delay');
  }
  function reveal(el){
-  if(stopped||seen.has(el))return;
-  seen.add(el);observer?.unobserve(el);
-  const item=candidates.get(el);
-  if(!item||reduced.matches||el.contains(document.activeElement))return;
-  const r=el.getBoundingClientRect();
-  // Fast scroll or a layout shift can put the node fully on screen before the
-  // callback; leave it visible instead of restarting its appearance.
-  if(r.bottom<=0||r.top<innerHeight*.45)return;
-  el.style.setProperty('--apel-motion-delay',Math.min(item.delay,innerWidth<=680?55:165)+'ms');
+  if(stopped||seen.has(el)||!pending.has(el))return;
+  seen.add(el);
+  const item=candidates.get(el),r=el.getBoundingClientRect();
+  const fallbackFinished=Number(getComputedStyle(el).opacity)>.95;
+  clear(el);
+  if(!item||reduced.matches||el.contains(document.activeElement)||r.bottom<=0||r.top>=innerHeight||fallbackFinished)return;
+  el.style.setProperty('--apel-motion-delay',Math.min(item.delay,innerWidth<=680?70:210)+'ms');
   const finish=e=>{if(e.target===el&&e.animationName.startsWith('apelMotion'))clear(el);};
   el.addEventListener('animationend',finish);el.addEventListener('animationcancel',finish);
-  active.set(el,{finish,timer:setTimeout(()=>clear(el),1100)});
+  active.set(el,{finish,timer:setTimeout(()=>clear(el),1500)});
   el.dataset.apelMotion=item.kind;
  }
+ function checkVisible(){
+  frame=0;if(stopped)return;
+  for(const el of pending){
+   const r=el.getBoundingClientRect();
+   if(r.bottom<=0){seen.add(el);clear(el);}
+   else if(r.top<innerHeight-8)reveal(el);
+  }
+ }
+ function onScroll(){if(!frame)frame=requestAnimationFrame(checkVisible);}
  function start(){
   if(stopped||started||reduced.matches)return;
   started=true;gate?.disconnect();
-  // All first-screen content stays in its final position. Start just before
-  // below-fold content enters the viewport, not after it has appeared.
-  const margin=innerWidth<=680?44:64;
   observer=new IntersectionObserver(entries=>{
-   for(const entry of entries)if(entry.isIntersecting)reveal(entry.target);
-  },{threshold:0,rootMargin:'0px 0px '+margin+'px 0px'});
-  let eligible=0;
-  for(const el of candidates.keys()){
+   for(const entry of entries){
+    if(entry.isIntersecting)reveal(entry.target);
+    else if(entry.boundingClientRect.bottom<=0){seen.add(entry.target);clear(entry.target);}
+   }
+  },{threshold:0,rootMargin:'0px 0px -8px 0px'});
+  const margin=28;
+  for(const [el,item] of candidates){
    const r=el.getBoundingClientRect();
-   if(seen.has(el)||r.top<innerHeight+margin||r.height===0){seen.add(el);continue;}
-   observer.observe(el);eligible++;
+   // Never reset anything already visible, and do not animate nested blocks.
+   if(seen.has(el)||r.top<innerHeight+margin||r.height===0||
+     [...candidates.keys()].some(parent=>parent!==el&&parent.contains(el))){seen.add(el);continue;}
+   pending.add(el);el.dataset.apelMotionPending=item.kind;observer.observe(el);
   }
-  root.dataset.apelMotionEligible=String(eligible);
-  root.dataset.apelMotionReady='true';
+  root.dataset.apelMotionEligible=String(pending.size);
+  root.dataset.apelMotionReady='true';root.dataset.apelMotionVersion='3';
+  // Backup for quick swipes, visual viewport changes and observer timing.
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll,{passive:true});
+  window.visualViewport?.addEventListener('resize',onScroll,{passive:true});
  }
  function stop(){
   stopped=true;observer?.disconnect();gate?.disconnect();
+  if(frame)cancelAnimationFrame(frame);
+  removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);
+  window.visualViewport?.removeEventListener('resize',onScroll);
   delete root.dataset.apelMotionReady;delete root.dataset.apelMotionEligible;
-  for(const el of active.keys())clear(el);
+  for(const el of candidates.keys())clear(el);
  }
  function showTarget(target){
   if(!target||target===document.body||target===root)return;
   for(const el of candidates.keys())if(el===target||el.contains(target)||target.contains(el)){
-   seen.add(el);observer?.unobserve(el);clear(el);
+   seen.add(el);clear(el);
   }
  }
  document.addEventListener('focusin',e=>showTarget(e.target));
@@ -100,8 +114,6 @@ function initApelMotion(){
   setTimeout(start,3200);
  }else start();
 }
-// A module runs after HTML parsing; microtask runs after the other synchronous
-// layout enhancements, even if an unrelated enhancement throws.
 queueMicrotask(initApelMotion);
 
 // Shared unit utility bar: use the same social links as the entry portal.
