@@ -1,4 +1,4 @@
-/* APEL Design in Motion v4 — viewport-driven, stable first screen.
+/* APEL Design in Motion v5 — reveal within the viewing area, stable first screen.
    Discover after layout enhancement and refresh after fonts/images settle.
    Only below-screen content is prepared; never move reading anchors. */
 function initApelMotion(){
@@ -14,7 +14,17 @@ function initApelMotion(){
  const items=new Map(),pending=new Set(),active=new Map(),finished=new WeakSet();
  let observer,gate,stopped=false,started=false,frame=0;
  const height=()=>Math.min(window.innerHeight||Infinity,root.clientHeight||Infinity,window.visualViewport?.height||Infinity);
- const initialY=window.scrollY;
+ // Require meaningful exposure, not just a sliver at the bottom of the screen.
+ // Cap the requirement by viewport height for tall editorial cards/photos.
+ function inRevealZone(r,kind){
+  const viewport=height();
+  const header=document.querySelector('.unit-header');
+  const top=Math.max(0,Math.min(viewport*.25,header?.getBoundingClientRect().bottom||0));
+  const visible=Math.max(0,Math.min(r.bottom,viewport)-Math.max(r.top,top));
+  const tall=kind==='card'||kind==='photo';
+  const required=Math.min(r.height*(tall?.36:.68),viewport*(tall?.27:.16));
+  return r.top<=viewport*(tall?.83:.79)&&visible>=required;
+ }
  function firstHero(){
   const title=main.querySelector('h1');
   return title?.closest(heroSelector)||null;
@@ -79,15 +89,15 @@ function initApelMotion(){
  function show(el){
   if(stopped||finished.has(el)||!pending.has(el))return;
   const r=el.getBoundingClientRect(),item=items.get(el);
-  if(r.top>=height())return;
+  if(!item||!inRevealZone(r,item.kind))return;
   finished.add(el);
   const wasPrepared=Number(getComputedStyle(el).opacity)<.95;
   clear(el);
   if(!wasPrepared||!item||reduced.matches||el.contains(document.activeElement)||r.bottom<=0)return;
-  el.style.setProperty('--apel-motion-delay',Math.min(item.delay,innerWidth<=680?70:140)+'ms');
-  const finish=e=>{if(e.target===el&&e.animationName==='apelMotionRise')clear(el);};
+  el.style.setProperty('--apel-motion-delay',(innerWidth<=680?0:Math.min(item.delay,120))+'ms');
+  const finish=e=>{if(e.target===el&&e.animationName.startsWith('apelMotion'))clear(el);};
   el.addEventListener('animationend',finish);el.addEventListener('animationcancel',finish);
-  active.set(el,{finish,timer:setTimeout(()=>clear(el),1500)});
+  active.set(el,{finish,timer:setTimeout(()=>clear(el),1700)});
   el.dataset.apelMotion=item.kind;
  }
  function checkVisible(){
@@ -96,7 +106,7 @@ function initApelMotion(){
    if(!el.isConnected){clear(el);continue;}
    const r=el.getBoundingClientRect();
    if(r.bottom<=0){finished.add(el);clear(el);}
-   else if(r.top<height()-4)show(el);
+   else show(el);
   }
  }
  function onScroll(){if(!frame)frame=requestAnimationFrame(checkVisible);}
@@ -109,9 +119,9 @@ function initApelMotion(){
     if(entry.isIntersecting)show(entry.target);
     else if(entry.boundingClientRect.bottom<=0){finished.add(entry.target);clear(entry.target);}
    }
-  },{threshold:0,rootMargin:'0px 0px -4px 0px'});
+  },{threshold:[0,.15,.25,.36,.5,.68,.85,1],rootMargin:'0px'});
   discover();
-  root.dataset.apelMotionReady='true';root.dataset.apelMotionVersion='4';
+  root.dataset.apelMotionReady='true';root.dataset.apelMotionVersion='5';
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',refresh,{passive:true});
   window.visualViewport?.addEventListener('resize',onScroll,{passive:true});

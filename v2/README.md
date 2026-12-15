@@ -51,3 +51,5 @@ Motion v2: the first screen and hero stay stable; only content below the fold is
 Motion v3: viewport-entry reveals with measurable opacity and 860–980 ms duration, offscreen-only preparation, stable hero, keyboard/reduced-motion fallback, and Chromium plus mobile WebKit regression checks. Scroll backup releases skipped nodes; CSS releases pending content after 120 seconds as a final fail-safe.
 
 Motion v4: discover after synchronous layout adaptation in an animation frame; refresh after load/font metrics; narrow component exclusions; verify main content candidate counts, not footer-only reveals. Reading/profile anchors stay geometrically stable, with opacity-only entrance.
+
+Motion v5: cards/photos reveal after 36% of their height is exposed, capped at 27% of viewport height, and only inside the lower 83% of the screen. Text waits until 68% exposed, capped at 16% of viewport height, and inside the lower 79%. Cards use a dedicated one-second easing curve without scale, bounce or mobile stagger. Tests assert a card remains pending at an 18px peek and reveals when meaningfully visible.

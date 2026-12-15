@@ -2539,23 +2539,23 @@ body:has(.unit-header-o) .apel-ortho-footer h3{font-size:.91rem;margin:1.35rem 0
 @media(max-width:1050px){.apel-ortho-footer .apel-ortho-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}}
 @media(max-width:600px){.apel-ortho-footer .apel-ortho-footer-grid{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-block:2rem}.apel-ortho-footer .apel-ortho-footer-grid>section{border-top:1px solid #dedede;padding-top:1.25rem}.apel-ortho-footer .aof-book{width:100%}.apel-ortho-footer .aof-bottom-inner{align-items:flex-start;flex-direction:column}.apel-ortho-footer .aof-bottom nav{gap:.65rem 1.2rem}}
 
-/* APEL Design in Motion v4 — scroll reveals, no entry title motion or pending transforms. */
+/* APEL Design in Motion v5 — considered reveal inside the viewport. */
 @media(prefers-reduced-motion:no-preference){
- [data-apel-motion-pending],[data-apel-motion]{--apel-motion-distance:22px;--apel-motion-opacity:.10}
- [data-apel-motion-pending="photo"],[data-apel-motion="photo"]{--apel-motion-opacity:.12}
+ [data-apel-motion-pending],[data-apel-motion]{--apel-motion-distance:18px;--apel-motion-opacity:.10}
  [data-apel-motion-pending]{opacity:var(--apel-motion-opacity);animation:apelPendingSafety 1ms linear 120s forwards}
- [data-apel-motion]{animation:apelMotionRise 880ms cubic-bezier(.22,.65,.3,1) var(--apel-motion-delay,0ms) backwards}
- [data-apel-motion="card"]{animation-duration:940ms}
- [data-apel-motion="photo"]{animation-duration:980ms}
+ [data-apel-motion]{animation:apelMotionRise 880ms cubic-bezier(.33,.04,.22,1) var(--apel-motion-delay,0ms) backwards}
+ [data-apel-motion="card"]{--apel-motion-distance:18px;animation-name:apelMotionCard;animation-duration:1020ms;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
+ [data-apel-motion="photo"]{--apel-motion-distance:14px;animation-duration:980ms}
  [data-apel-motion="reading"]{--apel-motion-distance:0px;animation-duration:880ms}
  [data-apel-motion-pending]:focus-within,[data-apel-motion]:focus-within{animation:none;opacity:1;translate:none}
  @keyframes apelMotionRise{from{opacity:var(--apel-motion-opacity);translate:0 var(--apel-motion-distance)}to{opacity:1;translate:0 0}}
+ @keyframes apelMotionCard{0%{opacity:var(--apel-motion-opacity);translate:0 var(--apel-motion-distance)}38%{opacity:.48;translate:0 calc(var(--apel-motion-distance) * .46)}100%{opacity:1;translate:0 0}}
  @keyframes apelPendingSafety{to{opacity:1}}
  @media(max-width:680px){
-  [data-apel-motion-pending],[data-apel-motion]{--apel-motion-distance:18px}
-  [data-apel-motion]{animation-duration:860ms}
-  [data-apel-motion="card"]{animation-duration:920ms}
-  [data-apel-motion="photo"]{animation-duration:960ms}
+  [data-apel-motion-pending],[data-apel-motion]{--apel-motion-distance:14px}
+  [data-apel-motion]{animation-duration:850ms}
+  [data-apel-motion="card"]{animation-duration:1000ms}
+  [data-apel-motion="photo"]{animation-duration:940ms}
   [data-apel-motion="reading"]{--apel-motion-distance:0px}
  }
 }
