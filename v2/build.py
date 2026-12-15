@@ -292,6 +292,9 @@ class Site:
         )
 
     def footer(self, lang, unit):
+        if unit == "o":
+            templates = read_json(CODE / "ortho-footer.json")
+            return templates[lang].replace("/apel-ortodoncia/", self.prefix + "/")
         destinations = (("d-tratamientos", "d-especialistas", "d-clinica") if unit == "d"
                         else ("o-tratamientos", "o-doctores", "o-instalaciones"))
         legal = unit + "-privacidad"

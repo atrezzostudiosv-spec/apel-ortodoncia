@@ -170,6 +170,16 @@ def browser():
                                 page.locator(".unit-header .site-utility .unit-social").wait_for(state="visible")
                                 assert page.locator(".unit-header .site-utility .unit-social a").count() == 3
                                 assert page.locator(".unit-header .site-utility .portal-back").count() == 0
+                                footer = page.locator("footer.apel-ortho-footer")
+                                assert footer.count() == 1
+                                assert footer.locator(".apel-ortho-footer-grid > *").count() == 4
+                                assert footer.locator("a[href='tel:+50360061230']").count() == 1
+                                assert footer.locator("a[href='tel:+50322439979']").count() == 1
+                                assert footer.locator(".aof-social a").count() == 3
+                                assert footer.evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(245, 245, 245)"
+                                assert footer.locator(".aof-bottom").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(100, 54, 8)"
+                                assert footer.evaluate("(e)=>[...e.querySelectorAll('a[href]')].every(a=>{const r=a.getBoundingClientRect();return r.left>=-2&&r.right<=innerWidth+2})")
+
                                 page.locator(".atz-clinic-hero").wait_for(state="visible", timeout=8000)
                                 if kind == "faq":
                                     questions = page.locator(".atz-patient-question")
