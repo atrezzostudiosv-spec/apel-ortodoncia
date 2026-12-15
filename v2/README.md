@@ -45,3 +45,5 @@ Después de los enriquecimientos del build público, ejecutar `python v2/apply_o
 
 ## APEL Design in Motion
 One shared progressive-enhancement system in app.js and style.css, applied to portal identity content, both clinical units, editorial text, photos, cards, and footer columns. The observer starts each reveal only once; content remains visible by default. Existing portal curtains and cross-document transitions remain independent. Interactive controls, sticky navigation, dialogs, forms, and embedded components are excluded. Reduced motion, keyboard focus, hash targets and restored pages bypass the effect. Run `python v2/qa_motion.py WIDTH` for responsive regression checks.
+
+Motion v2: the first screen and hero stay stable; only content below the fold is observed, with early intersection and reduced mobile displacement. The initializer is registered independently of the remaining layout enhancements. The portal's approved curtains remain unchanged.

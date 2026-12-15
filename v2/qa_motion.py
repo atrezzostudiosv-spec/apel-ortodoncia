@@ -25,27 +25,41 @@ with tempfile.TemporaryDirectory() as temp:
                 ctx=browser.new_context(viewport={"width":WIDTH,"height":850},reduced_motion=mode)
                 ctx.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
                 page=ctx.new_page()
-                page.add_init_script("""window.motionEvents=[];document.addEventListener('animationstart',e=>{if(e.animationName.startsWith('apelMotion'))window.motionEvents.push(e.target)})""")
+                errors=[]
+                page.on("pageerror",lambda e: errors.append(str(e)))
+                page.add_init_script("""window.motionEvents=[];document.addEventListener('animationstart',e=>{if(e.animationName.startsWith('apelMotion'))window.motionEvents.push({el:e.target,hero:!!e.target.closest('.atz-clinic-hero,.atz-hero-copy,.carewell-hero,.interior-title,.treatment-cover,.profile-cover,.patient-hero')})})""")
                 for path in ROUTES:
+                    print(f"Testing {WIDTH} {mode} /{path}",flush=True)
+                    errors.clear()
                     page.goto(origin+path,wait_until="load")
                     if mode=="no-preference":
-                        page.wait_for_function("document.documentElement.dataset.apelMotionReady==='true'",timeout=6000)
-                        page.evaluate("window.scrollTo(0,0)")
-                        # Traverse the document at ordinary viewport increments.
-                        page.evaluate("""async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight*.8){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,60))}window.scrollTo(0,document.documentElement.scrollHeight)}""")
-                        page.wait_for_function("window.motionEvents.length>0",timeout=3000)
+                        try:
+                            page.wait_for_function("document.documentElement.dataset.apelMotionReady==='true'",timeout=6000)
+                        except Exception as exc:
+                            raise AssertionError(f"{path}: motion initialization failed; page errors={errors}") from exc
+                        eligible=int(page.locator("html").get_attribute("data-apel-motion-eligible") or 0)
+                        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                        assert page.evaluate("!window.motionEvents.some(e=>e.hero)"),path+": entry hero animated"
+                        # Confirm the title is not running a reveal while the initial screen is visible.
+                        assert page.locator("main h1[data-apel-motion],.atz-hero-copy [data-apel-motion]").count()==0,path
+                        # Use actual incremental scroll, bypassing global smooth-scroll CSS.
+                        page.evaluate("""async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight*.35){window.scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,65))}window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})}""")
+                        if eligible:
+                            page.wait_for_function("window.motionEvents.length>0",timeout=3000)
                         page.wait_for_function("!document.querySelector('[data-apel-motion]')",timeout=4000)
-                        assert page.evaluate("window.motionEvents.length===new Set(window.motionEvents).size"),path+": repeated animation"
-                        count=page.evaluate("window.motionEvents.length")
-                        page.evaluate("window.scrollTo(0,0)")
+                        assert page.evaluate("window.motionEvents.length===new Set(window.motionEvents.map(e=>e.el)).size"),path+": repeated animation"
+                        assert page.evaluate("!window.motionEvents.some(e=>e.hero)"),path+": hero animated on scroll"
+                        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                         page.wait_for_timeout(150)
-                        assert page.evaluate("window.motionEvents.length") == count or page.evaluate("window.motionEvents.length===new Set(window.motionEvents).size")
+                        assert page.evaluate("window.motionEvents.length===new Set(window.motionEvents.map(e=>e.el)).size"),path
                     else:
                         assert page.locator("[data-apel-motion]").count()==0,path
                         assert page.evaluate("!document.documentElement.dataset.apelMotionReady"),path
                     assert page.locator("main").is_visible(),path
                     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2"),path+": overflow"
                     assert page.locator("form[data-apel-motion],dialog[data-apel-motion],nav[data-apel-motion],.atz-andre-nav[data-apel-motion]").count()==0,path
+                    if errors:
+                        print(f"{path}: other page script errors: {errors}",flush=True)
                 ctx.close()
             # With JavaScript disabled, the original document stays readable.
             ctx=browser.new_context(viewport={"width":WIDTH,"height":850},java_script_enabled=False)
