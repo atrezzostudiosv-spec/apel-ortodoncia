@@ -2538,3 +2538,20 @@ body:has(.unit-header-o) .apel-ortho-footer h3{font-size:.91rem;margin:1.35rem 0
 .apel-ortho-footer .aof-bottom a:focus-visible{outline-color:#fff}
 @media(max-width:1050px){.apel-ortho-footer .apel-ortho-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}}
 @media(max-width:600px){.apel-ortho-footer .apel-ortho-footer-grid{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-block:2rem}.apel-ortho-footer .apel-ortho-footer-grid>section{border-top:1px solid #dedede;padding-top:1.25rem}.apel-ortho-footer .aof-book{width:100%}.apel-ortho-footer .aof-bottom-inner{align-items:flex-start;flex-direction:column}.apel-ortho-footer .aof-bottom nav{gap:.65rem 1.2rem}}
+
+/* APEL Design in Motion — subtle editorial reveals, independent of layout. */
+@media(prefers-reduced-motion:no-preference){
+ [data-apel-motion]{--apel-motion-distance:20px;animation-duration:740ms;animation-timing-function:cubic-bezier(.22,.65,.3,1);animation-delay:var(--apel-motion-delay,0ms);animation-fill-mode:backwards;animation-name:apelMotionRise}
+ [data-apel-motion="hero"]{animation-duration:820ms;--apel-motion-distance:18px}
+ [data-apel-motion="card"]{animation-duration:760ms}
+ [data-apel-motion="photo"]{animation-name:apelMotionPhoto;animation-duration:850ms}
+ [data-apel-motion]:focus-within{animation:none}
+ @keyframes apelMotionRise{from{opacity:.15;translate:0 var(--apel-motion-distance)}to{opacity:1;translate:0 0}}
+ @keyframes apelMotionPhoto{from{opacity:.35;translate:0 14px}to{opacity:1;translate:0 0}}
+ @media(max-width:680px){
+  [data-apel-motion]{--apel-motion-distance:12px;animation-duration:620ms}
+  [data-apel-motion="hero"]{--apel-motion-distance:10px;animation-duration:700ms}
+  [data-apel-motion="photo"]{animation-duration:680ms}
+ }
+}
+@media(prefers-reduced-motion:reduce){[data-apel-motion]{animation:none!important;opacity:1!important;translate:none!important}}

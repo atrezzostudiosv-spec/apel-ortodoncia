@@ -42,3 +42,6 @@ Después de los enriquecimientos del build público, ejecutar `python v2/apply_o
 
 ## Dental — 42 páginas de tratamientos
 `dental-treatment-copy.json` registra el contenido editorial ES/EN/DE y referencias generales. Los tres archivos `dental-treatment-{es,en,de}.json` contienen los fragmentos finales, metadatos y archivo del HTML histórico público para preservar trazabilidad, incluso de afirmaciones retiradas. El generador los usa con --public-review; la verificación nueva valida contenido y archivo por separado. El verificador histórico de igualdad textual no certifica este enriquecimiento editorial. No se ha ejecutado el rebuild integral sin el paquete privado. 
+
+## APEL Design in Motion
+One shared progressive-enhancement system in app.js and style.css, applied to portal identity content, both clinical units, editorial text, photos, cards, and footer columns. The observer starts each reveal only once; content remains visible by default. Existing portal curtains and cross-document transitions remain independent. Interactive controls, sticky navigation, dialogs, forms, and embedded components are excluded. Reduced motion, keyboard focus, hash targets and restored pages bypass the effect. Run `python v2/qa_motion.py WIDTH` for responsive regression checks.

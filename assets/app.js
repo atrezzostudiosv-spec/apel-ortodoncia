@@ -881,8 +881,6 @@ for(const guide of document.querySelectorAll('[data-sos-cases]')){
  const initial=fromHash();select(initial>=0?initial:0,initial>=0);
  addEventListener('hashchange',()=>{const j=fromHash();if(j>=0)select(j,true);});
 }
-// Orthodontics editorial Home: optional one-shot motion, no hidden content or scroll locking.
-if(document.querySelector('.atz-home-editorial')&&typeof IntersectionObserver==='function'&&matchMedia('(min-width:901px) and (prefers-reduced-motion:no-preference)').matches){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('home-entered');observer.unobserve(entry.target);}}},{threshold:.18});for(const node of document.querySelectorAll('.atz-home-editorial [data-home-reveal],.atz-home-editorial [data-home-step]'))observer.observe(node);}
 
 /* APEL doctor profiles — section continuity; native anchors remain usable without JS. */
 for(const reading of document.querySelectorAll('.atz-andre-reading')){
@@ -913,3 +911,104 @@ for(const reading of document.querySelectorAll('.atz-andre-reading')){
  if('ResizeObserver' in window){const ro=new ResizeObserver(queue);if(header)ro.observe(header);ro.observe(nav);}
  select.addEventListener('blur',queue);refresh();revealHash();
 }
+
+
+/* APEL Design in Motion — progressive enhancement, one pass per document.
+   No pre-hiding, scroll interception, geometry changes or external dependencies. */
+(function initApelMotion(){
+ const root=document.documentElement;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const main=document.querySelector('main');
+ if(!main||!('IntersectionObserver' in window)||reduced.matches)return;
+ const portal=main.classList.contains('portal-grid');
+ const skip='[hidden],[aria-hidden="true"],nav:not(.atz-home-patient-grid),aside,form,dialog,details,iframe,[data-atz-id],.atz-hero-visual,.atz-andre-nav,.atz-context-index,.atz-context-links,.studio-controls,.brace-studio,.atz-transition-layer,.apel-brand-reveal,.notice,.review-status';
+ const cards='.atz-dental-person,.atz-dental-family,.atz-home-treatment-card,.atz-home-patient-grid>a,.atz-home-steps>li,.atz-treatment-card,.atz-team-person,.team-member,.cw-doctor-card,.atz-patient-grid>a,.atz-complementary-card,.atz-six-card,.atz-home-clinic-photos>figure,.picture-list>figure,.ag-welcome>figure,.ag-clinical>figure';
+ const candidates=new Map();
+ function add(el,kind,delay=0){
+  if(!el||candidates.has(el)||el.closest(skip))return;
+  if(el.getClientRects().length===0)return;
+  // Never animate a sticky ancestor, a scroller, or a full article.
+  const style=getComputedStyle(el);
+  if(style.position==='sticky'||style.position==='fixed')return;
+  candidates.set(el,{kind,delay});
+ }
+ if(portal){
+  for(const entry of main.querySelectorAll('.portal-entry')){
+   [...entry.querySelectorAll('.portal-brand,.portal-description,.portal-action')].forEach((el,i)=>add(el,'hero',i*95));
+  }
+ }else{
+  // Cards reveal as a unit: no nested animation or changed reading order.
+  for(const el of main.querySelectorAll(cards)){
+   if(el.parentElement?.closest(cards))continue;
+   const siblings=[...el.parentElement.children].filter(x=>x.matches(cards));
+   add(el,'card',(siblings.indexOf(el)%3)*85);
+  }
+  for(const copy of main.querySelectorAll('.atz-hero-copy,.interior-title,.treatment-cover-inner,.profile-cover-inner')){
+   const elements=[...copy.children].filter(el=>el.matches('h1,h2,p,.elabel,.action-row,.button'));
+   elements.forEach((el,i)=>add(el,'hero',Math.min(i,3)*95));
+  }
+  const content='h1,h2,h3,h4,p,figure,blockquote,.action-row,.atz-editorial-section>ul,.atz-editorial-section>ol,.atz-andre-entries>ul,.atz-andre-entries>ol,.reader>ul,.reader>ol';
+  for(const el of main.querySelectorAll(content)){
+   if(el.closest(cards)||el.closest('.atz-hero-copy,.interior-title,.treatment-cover-inner,.profile-cover-inner'))continue;
+   if(el.parentElement?.closest('figure,blockquote,.action-row'))continue;
+   if(el.matches('p')&&(!el.textContent.trim()||el.closest('li,dd,dt')))continue;
+   add(el,el.matches('figure')?'photo':'text');
+  }
+  const columns=document.querySelectorAll('footer .apel-ortho-footer-grid>*,footer .foot-grid>*');
+  columns.forEach((el,i)=>add(el,'card',(i%4)*75));
+ }
+ if(!candidates.size)return;
+ let observer,stopped=false,gate;
+ const seen=new WeakSet();
+ function reveal(el){
+  if(stopped||seen.has(el))return;
+  seen.add(el);observer?.unobserve(el);
+  const item=candidates.get(el);
+  if(!item||reduced.matches||el.contains(document.activeElement))return;
+  // Animation exists only while playing. No opacity/transform persists afterward.
+  el.style.setProperty('--apel-motion-delay',Math.min(item.delay,innerWidth<=680?90:255)+'ms');
+  el.dataset.apelMotion=item.kind;
+  el.addEventListener('animationend',function finish(e){
+   if(e.target!==el||!e.animationName.startsWith('apelMotion'))return;
+   el.removeEventListener('animationend',finish);
+   delete el.dataset.apelMotion;
+   el.style.removeProperty('--apel-motion-delay');
+  });
+ }
+ function start(){
+  if(stopped||reduced.matches)return;
+  gate?.disconnect();
+  root.dataset.apelMotionReady='true';
+  observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting)reveal(entry.target);
+  },{threshold:0,rootMargin:'0px 0px 0px 0px'});
+  for(const el of candidates.keys())observer.observe(el);
+ }
+ function stop(){
+  stopped=true;observer?.disconnect();gate?.disconnect();
+  delete root.dataset.apelMotionReady;
+  for(const el of candidates.keys()){
+   delete el.dataset.apelMotion;el.style.removeProperty('--apel-motion-delay');
+  }
+ }
+ // Keyboard focus and hash navigation must never wait for animation.
+ function showTarget(target){
+  if(!target)return;
+  for(const el of candidates.keys())if(el===target||el.contains(target)||target.contains(el)){
+   seen.add(el);observer?.unobserve(el);delete el.dataset.apelMotion;el.style.removeProperty('--apel-motion-delay');
+  }
+ }
+ document.addEventListener('focusin',e=>showTarget(e.target));
+ function hashTarget(){try{showTarget(document.getElementById(decodeURIComponent(location.hash.slice(1))));}catch(_){}}
+ if(location.hash)hashTarget();
+ addEventListener('hashchange',hashTarget);
+ reduced.addEventListener?.('change',e=>{if(e.matches)stop();});
+ addEventListener('pageshow',e=>{if(e.persisted)stop();});
+ // On initial portal arrival wait for the already approved green curtains.
+ // No second overlay or delay for ordinary navigation.
+ if(portal&&root.classList.contains('apel-welcome')){
+  gate=new MutationObserver(()=>{if(!root.classList.contains('apel-welcome'))start();});
+  gate.observe(root,{attributes:true,attributeFilter:['class']});
+  setTimeout(()=>{if(!observer&&!stopped)start();},3200);
+ }else start();
+})();
