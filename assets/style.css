@@ -2560,3 +2560,6 @@ body:has(.unit-header-o) .apel-ortho-footer h3{font-size:.91rem;margin:1.35rem 0
  }
 }
 @media(prefers-reduced-motion:reduce){[data-apel-motion-pending],[data-apel-motion]{animation:none!important;opacity:1!important;translate:none!important}}
+
+/* Keep the profile index visible when a short final section is reached. */
+@media(min-width:901px){.atz-andre-reading.is-enhanced .atz-andre-group:last-child{min-block-size:var(--andre-rail-height,0px)}}

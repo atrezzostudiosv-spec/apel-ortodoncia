@@ -33,6 +33,7 @@ def main():
                 context.route("**/*",lambda route:route.continue_() if route.request.url.startswith(origin+"/") else route.abort())
                 page=context.new_page()
                 for path in ROUTES:
+                    stage='load'
                     try:
                         response=page.goto(origin+PREFIX+path.removesuffix("index.html"),wait_until="domcontentloaded",timeout=20000)
                         assert response and response.status==200,"HTTP failure"
@@ -62,9 +63,13 @@ def main():
                             page.locator("#andre-chapter-select").select_option(last)
                         else:
                             nav.locator("a[href='#"+last+"']").click()
+                        stage="last anchor"
                         page.wait_for_function("(id)=>location.hash==='#'+id",arg=last)
+                        stage="sticky rail geometry"
                         page.wait_for_function("""()=>{const n=document.querySelector('.atz-andre-nav');const h=document.querySelector('.unit-header');const r=n.getBoundingClientRect();return r.top>=h.getBoundingClientRect().bottom-3 && r.bottom<=innerHeight+3}""",timeout=5000)
+                        stage="active section"
                         page.wait_for_function("(id)=>document.querySelector('.atz-andre-nav-links a[aria-current=location]')?.hash==='#'+id",arg=last,timeout=5000)
+                        stage="previous section"
                         groups.last.locator(".atz-andre-previous").click()
                         previous=groups.nth(count-2).get_attribute("id")
                         page.wait_for_function("(id)=>location.hash==='#'+id",arg=previous)
@@ -72,7 +77,8 @@ def main():
                             page.screenshot(path=str(output/(path.replace("/","_")+".png")),animations="disabled")
                         report["passed"].append(path)
                     except Exception as exc:
-                        report["errors"].append(f"{path}: {exc}")
+                        diagnostics=page.evaluate("""()=>{const rect=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height}};return {hash:location.hash,active:document.querySelector('.atz-andre-nav-links a[aria-current=location]')?.hash,header:rect('.unit-header'),rail:rect('.atz-andre-nav'),reading:rect('.atz-andre-reading'),last:rect('.atz-andre-group:last-child'),viewport:innerHeight,scrollY:scrollY}}""")
+                        report["errors"].append(f"{path}: {stage}: {exc}; {diagnostics}")
                 browser.close()
         finally:
             server.shutdown()

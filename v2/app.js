@@ -1043,11 +1043,19 @@ for(const reading of document.querySelectorAll('.atz-andre-reading')){
   scheduled=false;
   const headerHeight=header?.getBoundingClientRect().height||0;
   outer.style.setProperty('--andre-header',headerHeight+'px');
-  const navHeight=mq.matches?nav.getBoundingClientRect().height:0;
+  const railHeight=nav.getBoundingClientRect().height;
+  const navHeight=mq.matches?railHeight:0;
   outer.style.setProperty('--andre-nav-height',navHeight+'px');
+  // A short final group (for example collapsed continuing-education records)
+  // must still provide enough sticky containing-block height for the index.
+  outer.style.setProperty('--andre-rail-height',mq.matches?'0px':Math.ceil(railHeight)+'px');
   const line=headerHeight+navHeight+40;
   let active=groups[0];
   for(const g of groups){if(g.getBoundingClientRect().top<=line)active=g;}
+  const last=groups[groups.length-1],lastRect=last.getBoundingClientRect();
+  // At the end of the reading column the last section may not reach the
+  // scroll-spy line, even though its complete contents are visible.
+  if(lastRect.top<innerHeight&&lastRect.bottom<=innerHeight+2&&reading.getBoundingClientRect().bottom<=innerHeight+2&&lastRect.bottom>line)active=last;
   links.forEach(a=>{if(a.hash==='#'+active.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
   if(document.activeElement!==select)select.value=active.id;
  }
