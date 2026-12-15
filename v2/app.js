@@ -1,56 +1,91 @@
-/* APEL Design in Motion v3 — perceptible reveals as content enters the viewport.
-   Only below-fold nodes are armed. All hero/initial content stays stable. */
+/* APEL Design in Motion v4 — viewport-driven, stable first screen.
+   Discover after layout enhancement and refresh after fonts/images settle.
+   Only below-screen content is prepared; never move reading anchors. */
 function initApelMotion(){
  const root=document.documentElement;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const main=document.querySelector('main');
  if(!main||!('IntersectionObserver' in window)||reduced.matches)return;
  const portal=main.classList.contains('portal-grid');
- const hero='.atz-clinic-hero,.atz-hero-copy,.carewell-hero,.cw-page-hero,.interior-title,.treatment-cover,.profile-cover,.patient-hero';
- const skip='[hidden],[aria-hidden="true"],nav:not(.atz-home-patient-grid),aside,form,dialog,details,iframe,[data-atz-id],.atz-andre-nav,.atz-context-index,.atz-context-links,.studio-controls,.brace-studio,.atz-transition-layer,.apel-brand-reveal,.notice,.review-status';
- const cards='.atz-dental-person,.atz-dental-family,.atz-home-treatment-card,.atz-home-patient-grid>a,.atz-home-steps>li,.atz-treatment-card,.atz-team-person,.team-member,.cw-doctor-card,.atz-patient-grid>a,.atz-complementary-card,.atz-six-card,.atz-home-clinic-photos>figure,.picture-list>figure,.ag-welcome>figure,.ag-clinical>figure,.carewell-services-grid>li';
- const candidates=new Map(),pending=new Set(),active=new Map(),seen=new WeakSet();
+ const protectedArea='[hidden],[aria-hidden="true"],aside,form,dialog,details,iframe,.ats2,.ss03,[data-atz-id="ATZ-SEC-004"],[data-atz-id="ATZ-SEC-007"],.atz-andre-nav,.atz-context-index,.atz-context-links,.studio-controls,.brace-studio,.atz-transition-layer,.apel-brand-reveal,.notice,.review-status,.aof-bottom';
+ const cardSelector='.atz-dental-person,.atz-dental-family,.atz-home-treatment-card,.atz-home-patient-grid>a,.atz-home-steps>li,.atz-treatment-card,.atz-team-person,.team-member,.cw-doctor-card,.atz-patient-grid>a,.atz-complementary-card,.atz-six-card,.atz-home-clinic-photos>figure,.picture-list>figure,.ag-welcome>figure,.ag-clinical>figure,.carewell-services-grid>li';
+ const textSelector='h2,h3,h4,p,figure,blockquote,.action-row,.atz-editorial-section>ul,.atz-editorial-section>ol,.atz-andre-entries>ul,.atz-andre-entries>ol,.reader>ul,.reader>ol';
+ const heroSelector='.atz-clinic-hero,.carewell-hero,.cw-page-hero,.interior-title,.treatment-cover,.profile-cover,.patient-hero';
+ const items=new Map(),pending=new Set(),active=new Map(),finished=new WeakSet();
  let observer,gate,stopped=false,started=false,frame=0;
- function add(el,kind,delay=0){
-  if(!el||candidates.has(el)||el.closest(skip)||el.closest(hero)||!el.getClientRects().length)return;
-  const style=getComputedStyle(el);
-  if(style.position==='sticky'||style.position==='fixed'||el.querySelector('form,iframe,dialog,canvas'))return;
-  candidates.set(el,{kind,delay});
+ const height=()=>Math.min(window.innerHeight||Infinity,root.clientHeight||Infinity,window.visualViewport?.height||Infinity);
+ const initialY=window.scrollY;
+ function firstHero(){
+  const title=main.querySelector('h1');
+  return title?.closest(heroSelector)||null;
  }
- if(portal){
-  for(const entry of main.querySelectorAll('.portal-entry')){
-   for(const node of entry.querySelectorAll('.portal-photo,.portal-brand,.portal-description,.portal-action'))add(node,node.matches('.portal-photo')?'photo':'text');
+ function discover(){
+  const hero=firstHero();
+  const found=new Map();
+  function add(el,kind,delay=0){
+   if(!el||!el.isConnected||found.has(el)||el.closest(protectedArea)||hero?.contains(el)||el.matches('h1'))return;
+   if(el.closest('nav')&&!el.closest('.atz-home-patient-grid'))return;
+   if(el.querySelector('form,iframe,dialog,canvas'))return;
+   if(!el.getClientRects().length)return;
+   const style=getComputedStyle(el);
+   if(style.position==='sticky'||style.position==='fixed'||style.visibility==='hidden')return;
+   found.set(el,{kind,delay});
   }
- }else{
-  for(const el of main.querySelectorAll(cards)){
-   if(el.parentElement?.closest(cards))continue;
-   const siblings=[...el.parentElement.children].filter(x=>x.matches(cards));
-   add(el,'card',(Math.max(0,siblings.indexOf(el))%3)*70);
+  if(portal){
+   for(const node of main.querySelectorAll('.portal-entry .portal-photo,.portal-entry .portal-brand,.portal-entry .portal-description,.portal-entry .portal-action'))add(node,node.matches('.portal-photo')?'photo':'text');
+  }else{
+   for(const node of main.querySelectorAll(cardSelector)){
+    if(node.parentElement?.closest(cardSelector))continue;
+    const siblings=[...node.parentElement.children].filter(e=>e.matches(cardSelector));
+    add(node,'card',Math.max(0,siblings.indexOf(node)%3)*70);
+   }
+   for(const node of main.querySelectorAll(textSelector)){
+    if(node.closest(cardSelector)||node.parentElement?.closest('figure,blockquote,.action-row'))continue;
+    if(node.matches('p')&&(!node.textContent.trim()||node.closest('li,dd,dt')))continue;
+    add(node,node.matches('figure')?'photo':'text');
+   }
+   document.querySelectorAll('footer .apel-ortho-footer-grid>*,footer .foot-grid>*').forEach((node,i)=>add(node,'card',(i%4)*70));
   }
-  const content='h2,h3,h4,p,figure,blockquote,.action-row,.atz-editorial-section>ul,.atz-editorial-section>ol,.atz-andre-entries>ul,.atz-andre-entries>ol,.reader>ul,.reader>ol';
-  for(const el of main.querySelectorAll(content)){
-   if(el.closest(cards)||el.closest(hero)||el.parentElement?.closest('figure,blockquote,.action-row'))continue;
-   if(el.matches('p')&&(!el.textContent.trim()||el.closest('li,dd,dt')))continue;
-   add(el,el.matches('figure')?'photo':'text');
+  // Profile continuity and treatment anchors use the unmodified layout
+  // rectangles. Fade in there, without any translate on the reading body.
+  const reading=!!main.querySelector('.atz-andre-editorial,.atz-context-layout,.atz-treatment-detail');
+  let count=0,mainCount=0;
+  const viewport=height();
+  for(const [el,item] of found){
+   if(items.has(el)||finished.has(el))continue;
+   if([...found.keys()].some(parent=>parent!==el&&parent.contains(el)))continue;
+   const r=el.getBoundingClientRect();
+   if(r.height<=0)continue;
+   items.set(el,{...item,kind:reading&&main.contains(el)?'reading':item.kind});
+   // Do not fade already visible nodes, even on a deep-linked entry.
+   if(r.top<viewport+12||r.bottom<=0){finished.add(el);continue;}
+   pending.add(el);el.dataset.apelMotionPending=items.get(el).kind;
+   observer.observe(el);
+   count++;if(main.contains(el))mainCount++;
   }
-  document.querySelectorAll('footer .apel-ortho-footer-grid>*,footer .foot-grid>*').forEach((el,i)=>add(el,'card',(i%4)*70));
+  root.dataset.apelMotionEligible=String(pending.size+active.size);
+  root.dataset.apelMotionCandidates=String(items.size);
+  root.dataset.apelMotionMainCandidates=String([...items.keys()].filter(e=>main.contains(e)).length);
+  root.dataset.apelMotionArmed=String(Number(root.dataset.apelMotionArmed||0)+count);
+  root.dataset.apelMotionMainArmed=String(Number(root.dataset.apelMotionMainArmed||0)+mainCount);
  }
  function clear(el){
-  const cleanup=active.get(el);
-  if(cleanup){clearTimeout(cleanup.timer);el.removeEventListener('animationend',cleanup.finish);el.removeEventListener('animationcancel',cleanup.finish);active.delete(el);}
+  const task=active.get(el);
+  if(task){clearTimeout(task.timer);el.removeEventListener('animationend',task.finish);el.removeEventListener('animationcancel',task.finish);active.delete(el);}
   pending.delete(el);observer?.unobserve(el);
   delete el.dataset.apelMotionPending;delete el.dataset.apelMotion;
   el.style.removeProperty('--apel-motion-delay');
  }
- function reveal(el){
-  if(stopped||seen.has(el)||!pending.has(el))return;
-  seen.add(el);
-  const item=candidates.get(el),r=el.getBoundingClientRect();
-  const fallbackFinished=Number(getComputedStyle(el).opacity)>.95;
+ function show(el){
+  if(stopped||finished.has(el)||!pending.has(el))return;
+  const r=el.getBoundingClientRect(),item=items.get(el);
+  if(r.top>=height())return;
+  finished.add(el);
+  const wasPrepared=Number(getComputedStyle(el).opacity)<.95;
   clear(el);
-  if(!item||reduced.matches||el.contains(document.activeElement)||r.bottom<=0||r.top>=innerHeight||fallbackFinished)return;
-  el.style.setProperty('--apel-motion-delay',Math.min(item.delay,innerWidth<=680?70:210)+'ms');
-  const finish=e=>{if(e.target===el&&e.animationName.startsWith('apelMotion'))clear(el);};
+  if(!wasPrepared||!item||reduced.matches||el.contains(document.activeElement)||r.bottom<=0)return;
+  el.style.setProperty('--apel-motion-delay',Math.min(item.delay,innerWidth<=680?70:140)+'ms');
+  const finish=e=>{if(e.target===el&&e.animationName==='apelMotionRise')clear(el);};
   el.addEventListener('animationend',finish);el.addEventListener('animationcancel',finish);
   active.set(el,{finish,timer:setTimeout(()=>clear(el),1500)});
   el.dataset.apelMotion=item.kind;
@@ -58,63 +93,61 @@ function initApelMotion(){
  function checkVisible(){
   frame=0;if(stopped)return;
   for(const el of pending){
+   if(!el.isConnected){clear(el);continue;}
    const r=el.getBoundingClientRect();
-   if(r.bottom<=0){seen.add(el);clear(el);}
-   else if(r.top<innerHeight-8)reveal(el);
+   if(r.bottom<=0){finished.add(el);clear(el);}
+   else if(r.top<height()-4)show(el);
   }
  }
  function onScroll(){if(!frame)frame=requestAnimationFrame(checkVisible);}
+ function refresh(){if(!stopped&&started){discover();onScroll();}}
  function start(){
   if(stopped||started||reduced.matches)return;
   started=true;gate?.disconnect();
   observer=new IntersectionObserver(entries=>{
    for(const entry of entries){
-    if(entry.isIntersecting)reveal(entry.target);
-    else if(entry.boundingClientRect.bottom<=0){seen.add(entry.target);clear(entry.target);}
+    if(entry.isIntersecting)show(entry.target);
+    else if(entry.boundingClientRect.bottom<=0){finished.add(entry.target);clear(entry.target);}
    }
-  },{threshold:0,rootMargin:'0px 0px -8px 0px'});
-  const margin=28;
-  for(const [el,item] of candidates){
-   const r=el.getBoundingClientRect();
-   // Never reset anything already visible, and do not animate nested blocks.
-   if(seen.has(el)||r.top<innerHeight+margin||r.height===0||
-     [...candidates.keys()].some(parent=>parent!==el&&parent.contains(el))){seen.add(el);continue;}
-   pending.add(el);el.dataset.apelMotionPending=item.kind;observer.observe(el);
-  }
-  root.dataset.apelMotionEligible=String(pending.size);
-  root.dataset.apelMotionReady='true';root.dataset.apelMotionVersion='3';
-  // Backup for quick swipes, visual viewport changes and observer timing.
+  },{threshold:0,rootMargin:'0px 0px -4px 0px'});
+  discover();
+  root.dataset.apelMotionReady='true';root.dataset.apelMotionVersion='4';
   addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',onScroll,{passive:true});
+  addEventListener('resize',refresh,{passive:true});
   window.visualViewport?.addEventListener('resize',onScroll,{passive:true});
+  if(document.readyState!=='complete')addEventListener('load',refresh,{once:true});
+  document.fonts?.ready.then(refresh).catch(()=>{});
  }
  function stop(){
   stopped=true;observer?.disconnect();gate?.disconnect();
   if(frame)cancelAnimationFrame(frame);
-  removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);
+  removeEventListener('scroll',onScroll);removeEventListener('resize',refresh);
   window.visualViewport?.removeEventListener('resize',onScroll);
-  delete root.dataset.apelMotionReady;delete root.dataset.apelMotionEligible;
-  for(const el of candidates.keys())clear(el);
+  delete root.dataset.apelMotionReady;
+  for(const el of items.keys())clear(el);
  }
  function showTarget(target){
   if(!target||target===document.body||target===root)return;
-  for(const el of candidates.keys())if(el===target||el.contains(target)||target.contains(el)){
-   seen.add(el);clear(el);
+  for(const el of items.keys())if(el===target||el.contains(target)||target.contains(el)){
+   finished.add(el);clear(el);
   }
  }
  document.addEventListener('focusin',e=>showTarget(e.target));
  function hashTarget(){try{if(location.hash)showTarget(document.getElementById(decodeURIComponent(location.hash.slice(1))));}catch(_){}}
- hashTarget();addEventListener('hashchange',hashTarget);
+ addEventListener('hashchange',hashTarget);
  const onReduced=e=>{if(e.matches)stop();};
  if(reduced.addEventListener)reduced.addEventListener('change',onReduced);else reduced.addListener?.(onReduced);
  addEventListener('pageshow',e=>{if(e.persisted)stop();});
+ const begin=()=>{start();hashTarget();};
  if(portal&&root.classList.contains('apel-welcome')){
-  gate=new MutationObserver(()=>{if(!root.classList.contains('apel-welcome'))start();});
+  gate=new MutationObserver(()=>{if(!root.classList.contains('apel-welcome'))begin();});
   gate.observe(root,{attributes:true,attributeFilter:['class']});
-  setTimeout(start,3200);
- }else start();
+  setTimeout(begin,3200);
+ }else begin();
 }
-queueMicrotask(initApelMotion);
+// Initialize after all synchronous DOM transformations, with layout available.
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(initApelMotion),{once:true});
+else requestAnimationFrame(initApelMotion);
 
 // Shared unit utility bar: use the same social links as the entry portal.
 for (const utility of document.querySelectorAll('.unit-header .site-utility')) {

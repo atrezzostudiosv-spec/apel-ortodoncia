@@ -2539,25 +2539,24 @@ body:has(.unit-header-o) .apel-ortho-footer h3{font-size:.91rem;margin:1.35rem 0
 @media(max-width:1050px){.apel-ortho-footer .apel-ortho-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}}
 @media(max-width:600px){.apel-ortho-footer .apel-ortho-footer-grid{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-block:2rem}.apel-ortho-footer .apel-ortho-footer-grid>section{border-top:1px solid #dedede;padding-top:1.25rem}.apel-ortho-footer .aof-book{width:100%}.apel-ortho-footer .aof-bottom-inner{align-items:flex-start;flex-direction:column}.apel-ortho-footer .aof-bottom nav{gap:.65rem 1.2rem}}
 
-/* APEL Design in Motion v3 — visible, measured reveals, no entry title motion. */
+/* APEL Design in Motion v4 — scroll reveals, no entry title motion or pending transforms. */
 @media(prefers-reduced-motion:no-preference){
- [data-apel-motion-pending],[data-apel-motion]{--apel-motion-distance:24px;--apel-motion-opacity:.10}
+ [data-apel-motion-pending],[data-apel-motion]{--apel-motion-distance:22px;--apel-motion-opacity:.10}
  [data-apel-motion-pending="photo"],[data-apel-motion="photo"]{--apel-motion-opacity:.12}
- /* The pending state only applies below the initial viewport, never in the
-    static HTML. Safety animation returns content to full visibility if a
-    callback fails or the user stays on a document for a long time. */
- [data-apel-motion-pending]{opacity:var(--apel-motion-opacity);translate:0 var(--apel-motion-distance);animation:apelPendingSafety 1ms linear 120s forwards}
+ [data-apel-motion-pending]{opacity:var(--apel-motion-opacity);animation:apelPendingSafety 1ms linear 120s forwards}
  [data-apel-motion]{animation:apelMotionRise 880ms cubic-bezier(.22,.65,.3,1) var(--apel-motion-delay,0ms) backwards}
  [data-apel-motion="card"]{animation-duration:940ms}
  [data-apel-motion="photo"]{animation-duration:980ms}
+ [data-apel-motion="reading"]{--apel-motion-distance:0px;animation-duration:880ms}
  [data-apel-motion-pending]:focus-within,[data-apel-motion]:focus-within{animation:none;opacity:1;translate:none}
  @keyframes apelMotionRise{from{opacity:var(--apel-motion-opacity);translate:0 var(--apel-motion-distance)}to{opacity:1;translate:0 0}}
- @keyframes apelPendingSafety{to{opacity:1;translate:0 0}}
+ @keyframes apelPendingSafety{to{opacity:1}}
  @media(max-width:680px){
-  [data-apel-motion-pending],[data-apel-motion]{--apel-motion-distance:20px}
+  [data-apel-motion-pending],[data-apel-motion]{--apel-motion-distance:18px}
   [data-apel-motion]{animation-duration:860ms}
   [data-apel-motion="card"]{animation-duration:920ms}
   [data-apel-motion="photo"]{animation-duration:960ms}
+  [data-apel-motion="reading"]{--apel-motion-distance:0px}
  }
 }
 @media(prefers-reduced-motion:reduce){[data-apel-motion-pending],[data-apel-motion]{animation:none!important;opacity:1!important;translate:none!important}}

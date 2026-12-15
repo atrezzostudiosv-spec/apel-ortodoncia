@@ -38,14 +38,17 @@ with tempfile.TemporaryDirectory() as temp:
                             page.wait_for_function("document.documentElement.dataset.apelMotionReady==='true'",timeout=6000)
                         except Exception as exc:
                             raise AssertionError(f"{path}: motion initialization failed; page errors={errors}") from exc
-                        eligible=int(page.locator("html").get_attribute("data-apel-motion-eligible") or 0)
-                        assert page.locator('html').get_attribute('data-apel-motion-version')=='3'
+                        eligible=int(page.locator("html").get_attribute("data-apel-motion-armed") or 0)
+                        diagnostics=page.evaluate("""()=>({candidates:document.documentElement.dataset.apelMotionCandidates,mainCandidates:document.documentElement.dataset.apelMotionMainCandidates,armed:document.documentElement.dataset.apelMotionArmed,mainArmed:document.documentElement.dataset.apelMotionMainArmed,scrollY:scrollY,height:innerHeight,documentHeight:document.documentElement.scrollHeight,pending:document.querySelectorAll('[data-apel-motion-pending]').length})""")
+                        print(f'{path}: {diagnostics}',flush=True)
+                        assert page.locator('html').get_attribute('data-apel-motion-version')=='4'
                         if path in ('dental/','ortodoncia/'):
-                            assert eligible>=4,path+': too few below-fold candidates'
-                            target=page.locator('[data-apel-motion-pending]').first
+                            assert int(diagnostics['mainArmed'] or 0)>=4,f'{path}: too few below-fold main candidates: {diagnostics}'
+                            target=page.locator('main [data-apel-motion-pending]').first
                             target.evaluate("e=>window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-innerHeight*.65,behavior:'instant'})")
                             page.wait_for_function("window.motionEvents.some(e=>e.visible&&e.opacity<.65&&e.duration>=.8)",timeout=3000)
                             page.wait_for_timeout(1100)
+                            assert target.count()==0 or page.evaluate('window.motionEvents.some(e=>e.visible&&e.opacity<.65)'),path
                         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                         assert page.evaluate("!window.motionEvents.some(e=>e.hero)"),path+": entry hero animated"
                         # Confirm the title is not running a reveal while the initial screen is visible.
@@ -55,7 +58,7 @@ with tempfile.TemporaryDirectory() as temp:
                         if eligible:
                             page.wait_for_function("window.motionEvents.length>0",timeout=3000)
                         if path in ('dental/','ortodoncia/'):
-                            assert page.evaluate('window.motionEvents.filter(e=>e.visible&&e.opacity<.65&&e.duration>=.8).length>=3'),path+': insufficient visible reveals'
+                            assert page.evaluate('window.motionEvents.filter(e=>e.visible&&e.opacity<.65&&e.duration>=.8).length>=3'),f'{path}: insufficient visible reveals: {diagnostics}'
                         page.wait_for_function("!document.querySelector('[data-apel-motion]')",timeout=4000)
                         assert page.evaluate("window.motionEvents.length===new Set(window.motionEvents.map(e=>e.el)).size"),path+": repeated animation"
                         assert page.evaluate("!window.motionEvents.some(e=>e.hero)"),path+": hero animated on scroll"

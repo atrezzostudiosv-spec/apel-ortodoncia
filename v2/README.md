@@ -49,3 +49,5 @@ One shared progressive-enhancement system in app.js and style.css, applied to po
 Motion v2: the first screen and hero stay stable; only content below the fold is observed, with early intersection and reduced mobile displacement. The initializer is registered independently of the remaining layout enhancements. The portal's approved curtains remain unchanged.
 
 Motion v3: viewport-entry reveals with measurable opacity and 860–980 ms duration, offscreen-only preparation, stable hero, keyboard/reduced-motion fallback, and Chromium plus mobile WebKit regression checks. Scroll backup releases skipped nodes; CSS releases pending content after 120 seconds as a final fail-safe.
+
+Motion v4: discover after synchronous layout adaptation in an animation frame; refresh after load/font metrics; narrow component exclusions; verify main content candidate counts, not footer-only reveals. Reading/profile anchors stay geometrically stable, with opacity-only entrance.
