@@ -23,6 +23,8 @@ Las horas 08:00–18:00 y los equipos O-1/O-2/D-1/D-2 son **ficticios**, no hora
 - `integrations/whatsapp.mjs`: adaptador de servidor para Cloud API con validación de plantillas, endpoint y webhooks firmados.
 - `integrations/README.md`: onboarding de Meta, secretos requeridos y controles antes de enviar.
 - `tests/whatsapp.test.mjs`: pruebas con HTTP simulado (sin enviar mensajes). Todas las pruebas siguen la regla de no activar comunicaciones reales.
+- `integrations/reminders.mjs`: planificación temporal de confirmación/recordatorio y control de caducidad, consentimiento y versión; no contiene un trabajador desplegado.
+- `tests/reminders.test.mjs`: verificación de cancelación, cambio de hora, no duplicación por versión y ausencia de consentimiento.
 
 No se ha utilizado ninguna instancia Supabase de otros proyectos ni se han solicitado gastos. Para dar el salto a citas reales faltan agenda autoritativa, hosting/backend aislado, acceso seguro de recepción, configuración y validación de la clínica. Para WhatsApp, además de un número autorizado, Meta requiere identificadores, cuenta, token y plantillas aprobadas.
 
