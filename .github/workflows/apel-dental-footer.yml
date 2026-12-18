@@ -1,0 +1,27 @@
+name: APEL Dental — institutional footer QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/app.js'
+      - 'assets/style.css'
+      - 'v2/app.js'
+      - 'v2/style.css'
+      - 'v2/dental-footer.json'
+      - 'v2/qa_dental_footer.py'
+      - '.github/workflows/apel-dental-footer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  footer-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python v2/qa_dental_footer.py
