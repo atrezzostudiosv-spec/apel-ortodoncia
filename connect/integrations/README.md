@@ -31,6 +31,12 @@ APEL_WA_LANGUAGE=es
 
 El nombre, orden y número de parámetros de cada plantilla deben coincidir con la versión aprobada por Meta. El adaptador no usa el campo `phone_number` como identificador de endpoint; requiere `phone_number_id` de Meta. Tampoco crea un canal para mensajes entrantes sin desplegar y autorizar el webhook.
 
+## Respuestas entrantes (todavía sin webhook desplegado)
+
+`incoming.mjs` interpreta respuestas de los botones de Meta sin almacenar texto libre ni modificar la base de datos. Acepta identificadores de acción `apel_confirm`, `apel_change` y `apel_cancel_request`. Exige que el servidor compare el número verificado y el ID del mensaje saliente con la cita vigente antes de cualquier acción. **Una solicitud de cancelación o cambio debe ser resuelta con un procedimiento autorizado**, no con una frase de texto libre que pudiera confundirse con otra cita.
+
+El procesamiento real requiere un webhook HTTPS con firma válida, detección de duplicados, correlación por mensaje y transacciones en la agenda autoritativa. Ningún mensaje recibido será procesado por el preview.
+
 ## Flujo operacional previsto
 
 `Reserva validada en agenda` → `Job único de confirmación` → `Verificación de consentimiento y cita vigente` → `Plantilla aprobada` → `Cloud API` → `Webhook de entrega`.
