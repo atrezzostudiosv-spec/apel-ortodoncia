@@ -2928,7 +2928,7 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
  body:has(.unit-header-o) .atz-home-hero{background:#dce3dd}
  body:has(.unit-header-o) .atz-home-hero::after{background:linear-gradient(90deg,#dce3dd 0%,rgba(220,227,221,.98) 25%,rgba(220,227,221,.94) 36%,rgba(220,227,221,.65) 42%,rgba(220,227,221,.12) 48%,transparent 53%)}
  body:has(.unit-header-o) .atz-home-hero .atz-home-title{color:#25332b}
- body:has(.unit-header-o) .atz-home-hero .atz-home-title>span{font-weight:700}
+ body:has(.unit-header-o) .atz-home-hero .atz-home-title>span{font-weight:700;color:#25332b}
  body:has(.unit-header-o) .atz-home-hero .atz-home-lead,
  body:has(.unit-header-o) .atz-home-hero .elabel{color:#25332b}
  body:has(.unit-header-o) .atz-home-hero .button.secondary{color:#25332b;border-color:rgba(37,51,43,.5)}
