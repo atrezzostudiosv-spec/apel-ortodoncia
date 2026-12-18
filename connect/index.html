@@ -22,7 +22,7 @@
 <button class="portal-card" id="selectO" aria-pressed="true"><strong>APEL Ortodoncia</strong><span>Ortodoncia y ortopedia maxilofacial</span></button>
 <button class="portal-card" id="selectD" aria-pressed="false"><strong>APEL Dental</strong><span>Odontología integral</span></button>
 </div>
-<div class="how"><strong>Tu cita, paso a paso</strong><p>Elige tu consulta, envía una solicitud y espera a que recepción confirme la fecha. La disponibilidad que ves en esta prueba es ficticia.</p></div>
+<div class="how"><strong>Tu cita, paso a paso</strong><p>Elige una fecha y una hora libre. Recepción registra también las citas que llegan por teléfono o WhatsApp en la misma agenda. Esta demostración es ficticia.</p></div>
 </section>
 <aside class="chat" aria-label="Asistente APEL">
 <div class="chat-head"><div class="avatar" aria-hidden="true">A</div><div><strong>Asistente APEL</strong><span id="chatUnit">APEL Ortodoncia · Atención al paciente</span></div><button id="chatHome" aria-label="Volver al inicio del asistente">Inicio</button></div>
@@ -32,12 +32,12 @@
 </div>
 </main>
 <main class="wrap hidden" id="staff">
-<div class="admin-head"><div><h1>Recepción</h1><p>Gestiona solicitudes y citas de ambas unidades · Hora local de El Salvador</p></div><div class="actions"><button class="btn secondary" id="resetDemo">Restablecer demo</button><button class="btn" id="newDemo">Nueva cita de prueba</button></div></div>
+<div class="admin-head"><div><h1>Recepción</h1><p>Gestiona solicitudes y citas de ambas unidades · Hora local de El Salvador</p></div><div class="actions"><button class="btn secondary" id="resetDemo">Restablecer demo</button><button class="btn" id="newDemo">Registrar cita</button></div></div>
 <div class="stats" id="stats"></div>
 <div class="admin-grid">
 <section class="panel">
 <div class="panel-head"><h2 id="panelTitle">Solicitudes y citas</h2><div class="filters"><select id="unitFilter" aria-label="Filtrar por unidad"><option value="">Todas las unidades</option><option>Ortodoncia</option><option>Dental</option></select><select id="statusFilter" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option value="pending">Pendiente</option><option value="scheduled">Programada</option><option value="confirmed">Confirmada</option><option value="reschedule">Reprogramar</option><option value="cancelled">Cancelada</option><option value="completed">Atendida</option><option value="noshow">No asistió</option></select></div></div>
-<nav class="admin-tabs" aria-label="Secciones recepción"><button data-tab="list" aria-pressed="true">Solicitudes y citas</button><button data-tab="calendar" aria-pressed="false">Agenda semanal</button><button data-tab="messages" aria-pressed="false">WhatsApp simulado</button></nav>
+<nav class="admin-tabs" aria-label="Secciones recepción"><button data-tab="list" aria-pressed="true">Solicitudes y citas</button><button data-tab="calendar" aria-pressed="false">Agenda semanal</button><button data-tab="messages" aria-pressed="false">WhatsApp simulado</button><button data-tab="new" aria-pressed="false">Registrar cita</button></nav>
 <div id="adminContent"></div>
 </section>
 <section class="panel" aria-label="Detalle de cita"><div class="panel-head"><h2>Detalle de cita</h2></div><div id="detail" class="detail"></div></section>
