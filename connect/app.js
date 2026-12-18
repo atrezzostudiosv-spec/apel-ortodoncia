@@ -1,4 +1,5 @@
 import {ACTIVE_STATES,TERMINAL_STATES,canTransition,isISODate,validateSchedule,availableSlots,createReceptionDemoBooking,messageFingerprint,messageEligibility} from "./core.mjs";
+import {WEEKDAYS,defaultAvailability,validateDayRule,getSelectableSlots,validateBlock} from "./availability.mjs";
 
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -17,12 +18,18 @@ const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function seed(){const d=addDays(today(),1);return {next:4,bookings:[
 {id:"AP-001",name:names[0],unit:"Ortodoncia",service:"Control de ortodoncia",preferred:d,period:"Mañana",date:d,time:"09:00",duration:30,staff:"Equipo O-1",status:"confirmed",consent:true},
 {id:"AP-002",name:names[1],unit:"Dental",service:"Primera valoración",preferred:d,period:"Tarde",date:"",time:"",duration:30,staff:"",status:"pending",consent:true},
-{id:"AP-003",name:names[2],unit:"Dental",service:"Limpieza dental",preferred:d,period:"Mañana",date:d,time:"10:00",duration:45,staff:"Equipo D-1",status:"scheduled",consent:false}],messages:[]}}
+{id:"AP-003",name:names[2],unit:"Dental",service:"Limpieza dental",preferred:d,period:"Mañana",date:d,time:"10:00",duration:45,staff:"Equipo D-1",status:"scheduled",consent:false}],messages:[],availability:defaultAvailability(),blocks:[],nextBlock:1}}
 let state;
 try{state=JSON.parse(localStorage.getItem(key));if(!state||!Array.isArray(state.bookings)||!Array.isArray(state.messages)||!Number.isInteger(state.next))state=seed()}catch{state=seed()}
+if(!state.availability||!Array.isArray(state.availability.Ortodoncia)||!Array.isArray(state.availability.Dental)){
+ state.availability=defaultAvailability();
+}
+if(!Array.isArray(state.blocks))state.blocks=[];
+if(!Number.isInteger(state.nextBlock)||state.nextBlock<1)state.nextBlock=1;
 let unit="Ortodoncia", mode="patient", view="home", tab="list",selected=null,week=weekStart(today()),timer;
 let selectedDemoPatient=names[0];
 let rescheduleId=null;
+let availabilityUnit="Ortodoncia",availabilityDay=1;
 const demoDuration=30;
 function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(timer);timer=setTimeout(()=>t.classList.add("hidden"),4200)}
@@ -63,8 +70,9 @@ if(v==="book"||v==="reschedule")paintSlots($("#chatBody").querySelector("form"))
 function slotsFor(form, exceptId=null) {
  const date=form.elements.preferred.value;
  if(!isISODate(date)||date<addDays(today(),1)||date>addDays(today(),90))return [];
- return availableSlots({bookings:state.bookings,date,staffOptions:units[unit].staff,
-   duration:demoDuration,open:"08:00",close:"18:00",step:30,excludeId:exceptId});
+ return getSelectableSlots({bookings:state.bookings,blocks:state.blocks,
+   unit,date,staffOptions:units[unit].staff,weekly:state.availability[unit],
+   duration:demoDuration,step:30,excludeId:exceptId});
 }
 function paintSlots(form){
  const picker=form.querySelector("#slotPicker"), selected=form.elements.time.value;
@@ -106,8 +114,9 @@ function syncReceptionServices(form){
 function receptionSlots(form){
  const area=form.elements.unit.value,date=form.elements.date.value;
  if(!units[area]||!isISODate(date)||date<today()||date>addDays(today(),90))return [];
- return availableSlots({bookings:state.bookings,date,staffOptions:units[area].staff,duration:30,
-  open:"08:00",close:"18:00",step:30});
+ return getSelectableSlots({bookings:state.bookings,blocks:state.blocks,
+  unit:area,date,staffOptions:units[area].staff,weekly:state.availability[area],
+  duration:30,step:30});
 }
 function paintReceptionSlots(form){
  const valid=receptionSlots(form);
@@ -122,16 +131,60 @@ function receptionError(form,message){
  notice.textContent=message;
  notice.classList.toggle("hidden",!message);
 }
+
+function renderAvailabilityAdmin(){
+ const u=availabilityUnit,rule=state.availability[u][availabilityDay];
+ const all=state.blocks.filter(b=>b.unit===u).sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
+ $("#adminContent").innerHTML=
+ '<div class="availability-workspace">'+
+ '<div class="subtle">Horarios y bloqueos ficticios editables. No son los horarios oficiales de APEL. Los cambios se guardan solo en este navegador.</div>'+
+ '<section class="availability-panel"><h3>1. Horario habitual</h3>'+
+ '<div class="pair"><label>Portal<select id="availabilityUnit">'+Object.keys(units).map(x=>'<option '+(x===u?'selected':'')+'>'+x+'</option>').join("")+'</select></label>'+
+ '<label>Día<select id="availabilityDay">'+WEEKDAYS.map((x,i)=>'<option value="'+i+'" '+(i===availabilityDay?'selected':'')+'>'+x+'</option>').join("")+'</select></label></div>'+
+ '<form class="form" id="weeklyRuleForm">'+
+ '<label class="check"><input type="checkbox" name="enabled" '+(rule.enabled?'checked':'')+'>Permitir citas este día</label>'+
+ '<div class="pair"><label>Abre<input type="time" name="open" step="900" value="'+esc(rule.open)+'"></label>'+
+ '<label>Cierra<input type="time" name="close" step="900" value="'+esc(rule.close)+'"></label></div>'+
+ '<div class="pair"><label>Inicio de pausa<input type="time" name="pauseStart" step="900" value="'+esc(rule.pauseStart)+'"></label>'+
+ '<label>Fin de pausa<input type="time" name="pauseEnd" step="900" value="'+esc(rule.pauseEnd)+'"></label></div>'+
+ '<div class="notice hidden" id="weeklyRuleError" role="alert"></div>'+
+ '<button class="btn" type="submit">Guardar horario de prueba</button></form>'+
+ '<div class="schedule-summary">'+WEEKDAYS.map((day,i)=>'<div><strong>'+esc(day)+'</strong><span>'+
+ (state.availability[u][i].enabled?
+  esc(state.availability[u][i].open+'–'+state.availability[u][i].close+
+   (state.availability[u][i].pauseStart?' · Pausa '+state.availability[u][i].pauseStart+'–'+state.availability[u][i].pauseEnd:'')):
+  'Cerrado')+'</span></div>').join("")+'</div></section>'+
+ '<section class="availability-panel"><h3>2. Bloquear horas o un equipo</h3>'+
+ '<form class="form" id="blockForm">'+
+ '<div class="pair"><label>Fecha<input type="date" name="date" min="'+today()+'" max="'+addDays(today(),90)+'" value="'+addDays(today(),1)+'" required></label>'+
+ '<label>Equipo<select name="staff"><option value="">Toda la unidad</option>'+
+ units[u].staff.map(x=>'<option>'+esc(x)+'</option>').join("")+'</select></label></div>'+
+ '<div class="pair"><label>Desde<input type="time" name="start" step="900" value="12:00" required></label>'+
+ '<label>Hasta<input type="time" name="end" step="900" value="13:00" required></label></div>'+
+ '<label>Motivo<select name="reason">'+["Pausa","Día no laborable","No disponible","Otro"].map(x=>'<option>'+x+'</option>').join("")+'</select></label>'+
+ '<div class="notice hidden" id="blockError" role="alert"></div>'+
+ '<button class="btn secondary" type="submit">Bloquear horario</button></form>'+
+ '<h3>Bloqueos de '+esc(u)+'</h3>'+
+ (all.length?'<div class="block-list">'+all.map(b=>
+  '<div class="block-item"><div><strong>'+esc(fmtDate(b.date))+' · '+esc(b.start)+'–'+esc(b.end)+'</strong>'+
+  '<small>'+esc(b.staff||'Todos los equipos')+' · '+esc(b.reason)+'</small></div>'+
+  '<button class="btn secondary" type="button" data-unblock="'+esc(b.id)+'">Eliminar bloqueo</button></div>').join("")+'</div>':
+  '<div class="subtle">No hay bloqueos registrados en esta unidad.</div>')+
+ '</section></div>';
+}
 function renderAdmin(){
-$(".admin-grid").classList.toggle("registration-mode",tab==="new");
+$(".admin-grid").classList.toggle("registration-mode",tab==="new"||tab==="availability");
 const all=state.bookings, cards=[["Solicitudes pendientes",all.filter(b=>b.status==="pending"||b.status==="reschedule").length],["Citas programadas",all.filter(b=>b.status==="scheduled").length],["Asistencias confirmadas",all.filter(b=>b.status==="confirmed").length],["Mensajes simulados",state.messages.length]];
 $("#stats").innerHTML=cards.map(([l,n])=>'<div class="stat"><span>'+l+'</span><strong>'+n+'</strong></div>').join("");
-$$("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));$("#panelTitle").textContent={list:"Solicitudes y citas",calendar:"Agenda semanal",messages:"WhatsApp simulado",new:"Registrar cita"}[tab];
-$("#statusFilter").hidden=tab==="messages"||tab==="new";$("#unitFilter").hidden=tab==="messages"||tab==="new";
+$$("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));$("#panelTitle").textContent={list:"Solicitudes y citas",calendar:"Agenda semanal",messages:"WhatsApp simulado",new:"Registrar cita",availability:"Disponibilidad"}[tab];
+$("#statusFilter").hidden=tab==="messages"||tab==="new"||tab==="availability";$("#unitFilter").hidden=tab==="messages"||tab==="new"||tab==="availability";
 const list=filtered();
 if(tab==="list")$("#adminContent").innerHTML=list.length?'<div class="table-scroll"><table><thead><tr><th>Paciente</th><th>Unidad</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr></thead><tbody>'+list.map(b=>'<tr><td><strong>'+esc(b.name)+'</strong><small>'+esc(b.id+' · '+b.service+' · '+(b.source||'Web'))+'</small></td><td>'+esc(b.unit)+'</td><td>'+(b.date?esc(shortDate(b.date)+' · '+b.time):'<small>Por asignar</small>')+'</td><td>'+pill(b.status)+'</td><td><button class="btn secondary" data-open="'+b.id+'">Abrir</button></td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No hay citas con estos filtros.</div>';
-if(tab==="calendar")$("#adminContent").innerHTML='<div class="panel-head"><div class="weeknav"><button class="btn secondary" data-week="-7" aria-label="Semana anterior">‹</button><strong>'+esc(shortDate(week)+' – '+shortDate(addDays(week,6)))+'</strong><button class="btn secondary" data-week="7" aria-label="Semana siguiente">›</button></div><button class="btn secondary" data-week="today">Hoy</button></div><div class="table-scroll"><div class="week">'+Array.from({length:7},(_,i)=>{let d=addDays(week,i);return '<div class="day"><div class="day-title">'+esc(new Intl.DateTimeFormat("es-SV",{weekday:"short",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z")))+'<strong>'+Number(d.slice(-2))+'</strong></div>'+list.filter(b=>b.date===d&&active.includes(b.status)).sort((a,b)=>a.time.localeCompare(b.time)).map(b=>'<button class="event" data-open="'+b.id+'"><strong>'+esc(b.time)+'</strong>'+esc(b.name)+'<br>'+esc(b.unit)+'</button>').join("")+'</div>'}).join("")+'</div></div><div class="subtle">Solo se muestran citas programadas y confirmadas. La agenda y los equipos son ficticios.</div>';
+if(tab==="calendar")$("#adminContent").innerHTML='<div class="panel-head"><div class="weeknav"><button class="btn secondary" data-week="-7" aria-label="Semana anterior">‹</button><strong>'+esc(shortDate(week)+' – '+shortDate(addDays(week,6)))+'</strong><button class="btn secondary" data-week="7" aria-label="Semana siguiente">›</button></div><button class="btn secondary" data-week="today">Hoy</button></div><div class="table-scroll"><div class="week">'+Array.from({length:7},(_,i)=>{let d=addDays(week,i);return '<div class="day"><div class="day-title">'+esc(new Intl.DateTimeFormat("es-SV",{weekday:"short",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z")))+'<strong>'+Number(d.slice(-2))+'</strong></div>'+list.filter(b=>b.date===d&&active.includes(b.status)).sort((a,b)=>a.time.localeCompare(b.time)).map(b=>'<button class="event" data-open="'+b.id+'"><strong>'+esc(b.time)+'</strong>'+esc(b.name)+'<br>'+esc(b.unit)+'</button>').join("")+
+ state.blocks.filter(b=>b.date===d&&(!$("#unitFilter").value||b.unit===$("#unitFilter").value)).map(b=>
+ '<div class="event calendar-block" aria-label="Horario bloqueado"><strong>'+esc(b.start+'–'+b.end)+'</strong>Bloqueo · '+esc(b.unit)+'<br>'+esc(b.staff||'Todos')+'</div>').join("")+'</div>'}).join("")+'</div></div><div class="subtle">Solo se muestran citas programadas y confirmadas. La agenda y los equipos son ficticios.</div>';
 
+if(tab==="availability")renderAvailabilityAdmin();
 if(tab==="new"){
  $("#adminContent").innerHTML='<div class="detail"><div class="subtle">Registra en la agenda común las citas recibidas por teléfono, WhatsApp o presencialmente. Esta versión solo admite pacientes ficticios.</div>'+
  '<form class="form" id="receptionForm">'+
@@ -140,7 +193,7 @@ if(tab==="new"){
  '<label>Paciente de prueba<select name="name">'+names.map(x=>'<option>'+x+'</option>').join("")+'</select></label>'+
  '<label>Motivo de cita<select name="service" id="newService"></select></label>'+
  '<label>Fecha<input type="date" name="date" min="'+today()+'" max="'+addDays(today(),90)+'" value="'+addDays(today(),1)+'" required></label>'+
- '<strong>Horas libres</strong><small>La hora se bloqueará en esta misma agenda de demostración.</small><div class="slot-grid" id="receptionSlots" role="group" aria-label="Horas disponibles para recepción"></div>'+
+ '<strong>Horas libres</strong><small>La hora quedará ocupada en la agenda ficticia; se respetarán pausas, cierres y bloqueos.</small><div class="slot-grid" id="receptionSlots" role="group" aria-label="Horas disponibles para recepción"></div>'+
  '<input name="time" type="hidden" value="">'+
  '<label class="check"><input type="checkbox" name="consent">Simular autorización explícita para WhatsApp. No marcar automáticamente.</label>'+
  '<div class="notice hidden" role="alert" id="receptionError"></div><button type="submit" class="btn full">Registrar cita en la agenda</button></form></div>';
@@ -163,6 +216,10 @@ function schedule(values){
    today:today(),maxDate:addDays(today(),90)
  });
  if(error)return error;
+ const validSlots=getSelectableSlots({bookings:state.bookings,blocks:state.blocks,unit:b.unit,date:values.date,
+  staffOptions:[values.staff],duration:Number(values.duration),step:15,
+  weekly:state.availability[b.unit],excludeId:b.id});
+ if(!validSlots.some(slot=>slot.time===values.time))return "Horario cerrado, bloqueado o no disponible. Revisa la agenda.";
  if(!canTransition(b.status,"scheduled"))return "No se puede programar desde este estado.";
  const {date,time,staff}=values,duration=Number(values.duration);
  const changed=b.date!==date||b.time!==time||b.staff!==staff||b.duration!==duration;
@@ -224,6 +281,14 @@ $$("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderAdmin()});
 $("#adminContent").addEventListener("click",e=>{const o=e.target.closest("[data-open]"),w=e.target.closest("[data-week]");if(o){selected=o.dataset.open;renderDetail();if(innerWidth<1050)$("#detail").scrollIntoView({block:"start",behavior:"auto"})}if(w){week=w.dataset.week==="today"?weekStart(today()):addDays(week,Number(w.dataset.week));renderAdmin()}});
 
 $("#adminContent").addEventListener("change",e=>{
+ if(e.target.id==="availabilityUnit"&&units[e.target.value]){
+  availabilityUnit=e.target.value;renderAdmin();return;
+ }
+ if(e.target.id==="availabilityDay"){
+  const day=Number(e.target.value);
+  if(Number.isInteger(day)&&day>=0&&day<7){availabilityDay=day;renderAdmin()}
+  return;
+ }
  const form=e.target.closest("#receptionForm");if(!form)return;
  if(e.target.name==="unit")syncReceptionServices(form);
  if(e.target.name==="unit"||e.target.name==="date"){
@@ -231,12 +296,40 @@ $("#adminContent").addEventListener("change",e=>{
  }
 });
 $("#adminContent").addEventListener("click",e=>{
+ const remove=e.target.closest("[data-unblock]");
+ if(remove){
+  const block=state.blocks.find(x=>x.id===remove.dataset.unblock&&x.unit===availabilityUnit);
+  if(!block)return;
+  if(!confirm("¿Eliminar este bloqueo de prueba?"))return;
+  state.blocks=state.blocks.filter(x=>x.id!==block.id);persist();renderAdmin();
+  toast("Bloqueo eliminado.");return;
+ }
  const b=e.target.closest("[data-reception-slot]");if(!b)return;
  const form=b.closest("form");if(!form)return;
  form.elements.time.value=b.dataset.receptionSlot;
  paintReceptionSlots(form);receptionError(form,"");
 });
 $("#adminContent").addEventListener("submit",e=>{
+ if(e.target.id==="weeklyRuleForm"){
+  e.preventDefault();
+  const values=Object.fromEntries(new FormData(e.target));
+  const rule={enabled:values.enabled==="on",open:values.open,close:values.close,
+   pauseStart:values.pauseStart||"",pauseEnd:values.pauseEnd||""};
+  const err=validateDayRule(rule);
+  if(err){const n=$("#weeklyRuleError");n.textContent=err;n.classList.remove("hidden");return}
+  state.availability[availabilityUnit][availabilityDay]=rule;persist();renderAdmin();
+  toast("Horario de prueba actualizado.");return;
+ }
+ if(e.target.id==="blockForm"){
+  e.preventDefault();
+  const values=Object.fromEntries(new FormData(e.target));
+  const block={...values,unit:availabilityUnit,staff:values.staff||""};
+  const err=validateBlock(block,{bookings:state.bookings,
+   staffOptions:units[availabilityUnit].staff,today:today(),maxDate:addDays(today(),90)});
+  if(err){const n=$("#blockError");n.textContent=err;n.classList.remove("hidden");return}
+  block.id="BL-"+String(state.nextBlock++).padStart(3,"0");
+  state.blocks.push(block);persist();renderAdmin();toast("Bloqueo de prueba guardado.");return;
+ }
  if(e.target.id!=="receptionForm")return;
  e.preventDefault();
  const form=e.target;
