@@ -2901,3 +2901,24 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
   padding:clamp(1.25rem,4vw,2rem);
  }
 }
+
+
+/* APEL Dr. Carlos André Apel — mobile hero: preserve full face and beard. */
+@media (max-width:680px){
+  /* The corrected mobile portrait needs room below the beard before the fade. */
+  body:has(.unit-header-d) main .atz-andre-hero.atz-doctor-hero.atz-hero--profile{
+    --atz-mobile-photo:clamp(500px,108vw,590px);
+    --atz-mobile-overlap:18px;
+  }
+  /* Start fading only beneath the face; the following title remains on white. */
+  body:has(.unit-header-d) main .atz-andre-hero.atz-doctor-hero.atz-hero--profile::after{
+    background:linear-gradient(180deg,
+      transparent 0,
+      transparent calc(var(--atz-mobile-photo) - 88px),
+      rgba(255,255,255,.18) calc(var(--atz-mobile-photo) - 63px),
+      rgba(255,255,255,.78) calc(var(--atz-mobile-photo) - 20px),
+      #fff var(--atz-mobile-photo),
+      #fff 100%
+    );
+  }
+}
