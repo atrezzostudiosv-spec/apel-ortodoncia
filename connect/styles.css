@@ -24,3 +24,27 @@
 .admin-grid.registration-mode{grid-template-columns:1fr}
 .admin-grid.registration-mode>section:last-child{display:none}
 .admin-grid.registration-mode .detail{max-width:760px;margin:auto}
+
+
+/* Configuración de disponibilidad: únicamente demostración con datos ficticios. */
+.availability-workspace{display:grid;gap:18px;padding:20px;max-width:960px;margin:0 auto}
+.availability-panel{border:1px solid var(--line);border-radius:8px;padding:20px;background:#fff;display:grid;gap:16px}
+.availability-panel h3{margin:0;font-size:19px}
+.availability-panel .form{max-width:620px}
+.schedule-summary{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.schedule-summary>div{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.schedule-summary>div:last-child{border-bottom:0}
+.schedule-summary strong{min-width:100px}
+.schedule-summary span{color:var(--muted);text-align:right}
+.block-list{display:grid;gap:7px}
+.block-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:7px}
+.block-item>div{display:grid;gap:3px}
+.block-item small{display:block}
+.calendar-block{background:#f4efe5;border-color:#e4d8c3;cursor:default}
+@media(max-width:560px){
+.availability-workspace{padding:12px}
+.availability-panel{padding:14px}
+.schedule-summary>div{align-items:flex-start;flex-direction:column;gap:2px}
+.schedule-summary span{text-align:left}
+.block-item{align-items:flex-start;flex-direction:column}
+}
