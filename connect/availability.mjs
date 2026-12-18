@@ -91,3 +91,25 @@ export function validateBlock(block,{bookings=[],staffOptions=[],today,maxDate})
  if(collision)return "Ya existen citas en ese período. Reprográmalas antes de bloquearlo.";
  return "";
 }
+
+
+/** Do not silently close a day or introduce a break over existing appointments. */
+export function validateRuleAgainstBookings(rule,day,unit,bookings=[]){
+ const error=validateDayRule(rule);
+ if(error)return error;
+ if(!Number.isInteger(day)||day<0||day>6)return "Día de la semana inválido.";
+ const affected=bookings.filter(b=>b.unit===unit&&ACTIVE_STATES.includes(b.status)
+    &&weekdayFromDate(b.date)===day);
+ const breaks=rule.pauseStart?[
+  parseTime(rule.pauseStart),parseTime(rule.pauseEnd)
+ ]:null;
+ for(const b of affected){
+  const start=parseTime(b.time),end=start+Number(b.duration);
+  if(!rule.enabled||start===null||!Number.isFinite(end)||
+    start<parseTime(rule.open)||end>parseTime(rule.close)||
+    (breaks&&overlap(start,end,breaks[0],breaks[1]))) {
+    return "Existen citas activas fuera del nuevo horario. Reprográmalas antes de modificarlo.";
+  }
+ }
+ return "";
+}
