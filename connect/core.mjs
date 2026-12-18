@@ -77,3 +77,26 @@ export function messageEligibility(booking, type, messages = []) {
   }
   return "";
 }
+
+/**
+ * Generate visible time options for a selected day. This is demo availability
+ * calculated from local sample bookings; production MUST use one authoritative
+ * server-side scheduler with atomic reservations.
+ */
+export function availableSlots({ bookings, date, staffOptions, duration = 30,
+  open = "08:00", close = "18:00", step = 30, excludeId = null }) {
+  if (!isISODate(date) || !Array.isArray(staffOptions) || !staffOptions.length ||
+      !Number.isInteger(step) || step < 15 || step > 120 || !Number.isInteger(duration) ||
+      duration < 15 || duration > 180) return [];
+  const first = parseTime(open), last = parseTime(close);
+  if (first === null || last === null || last <= first) return [];
+  const slots = [];
+  for (let minute = first; minute + duration <= last; minute += step) {
+    const time = String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
+    const staff = staffOptions.find(person => !hasConflict(bookings, {
+      date, time, duration, staff: person
+    }, excludeId));
+    if (staff) slots.push({time, staff});
+  }
+  return slots;
+}
