@@ -18,6 +18,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Prepare approved APEL Dental photograph for social sharing
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          source=Path('assets/media/apel-dental-social-share.webp')
+          destination=Path('assets/media/apel-dental-social-share-1200x630.jpg')
+          im=Image.open(source).convert('RGB')
+          w,h=im.size
+          target_ratio=1200/630
+          crop_w=round(h*target_ratio)
+          left=max(0,(w-crop_w)//2)
+          im=im.crop((left,0,left+crop_w,h))
+          im=im.resize((1200,630),Image.Resampling.LANCZOS)
+          im.save(destination,format='JPEG',quality=90,optimize=True,progressive=True)
+          print(f'APEL Dental social image: {destination}, 1200x630')
+          PY
       - name: Apply scoped SEO and social metadata
         run: python v2/apply_portal_social_metadata.py
       - name: Commit portal metadata updates
@@ -25,6 +43,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -u -- '*.html'
+          git add assets/media/apel-dental-social-share-1200x630.jpg
           if ! git diff --cached --quiet; then
             git commit -m "Apply approved APEL portal meta descriptions, social images and favicons"
             git pull --rebase -X ours origin main

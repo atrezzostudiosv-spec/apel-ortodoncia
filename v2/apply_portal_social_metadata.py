@@ -12,7 +12,7 @@ BASE="https://atrezzostudiosv-spec.github.io/apel-ortodoncia/"
 PORTALS={
  "dental": {
   "name":"APEL Dental",
-  "image":"assets/media/apel-dental-social-share.webp",
+  "image":"assets/media/apel-dental-social-share-1200x630.jpg",
   "favicon":"assets/favicon-apel.svg",
   "description":{
    "es":"APEL Dental en San Salvador: especialistas en odontología, estética dental, endodoncia, implantes y atención integral.",
@@ -81,6 +81,10 @@ def process(path):
   ('<meta property="og:description" content="'+attr(description)+'">'),
   ('<meta property="og:url" content="'+attr(page_url)+'">'),
   ('<meta property="og:image" content="'+attr(asset(info["image"]))+'">'),
+  *([('<meta property="og:image:type" content="image/jpeg">'),
+     ('<meta property="og:image:width" content="1200">'),
+     ('<meta property="og:image:height" content="630">')]
+    if portal=="dental" else []),
   ('<meta property="og:image:alt" content="'+attr(info["name"])+'">'),
   ('<meta name="twitter:card" content="summary_large_image">'),
   ('<meta name="twitter:title" content="'+attr(title)+'">'),
