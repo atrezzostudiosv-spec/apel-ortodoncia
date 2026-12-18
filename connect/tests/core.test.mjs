@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   parseTime, isISODate, canTransition, hasConflict,
-  validateSchedule, availableSlots, messageFingerprint, messageEligibility
+  validateSchedule, availableSlots, createReceptionDemoBooking, messageFingerprint, messageEligibility
 } from "../core.mjs";
 
 const date = "2026-12-21";
@@ -92,4 +92,19 @@ test("reprogramación excluye la propia cita y conserva control de colisiones", 
     open:"09:00",close:"10:00",step:30,excludeId:original.id});
   assert.deepEqual(slots.map(s=>s.time),["09:00","09:30"]);
   assert.equal(availableSlots({bookings:[original],date:"2026-02-29",staffOptions:["Equipo O-1"]}).length,0);
+});
+
+
+test("recepción crea citas ficticias por teléfono en la misma agenda",()=>{
+ const units={Ortodoncia:{staff:["Equipo O-1"],services:["Control de ortodoncia"]}};
+ const input={bookings:[original],unit:"Ortodoncia",units,name:"Paciente de prueba 04",service:"Control de ortodoncia",
+ date,time:"09:30",source:"Teléfono",staff:"Equipo O-1",id:"AP-004",today:"2026-12-18"};
+ const created=createReceptionDemoBooking(input);
+ assert.equal(created.error,undefined);
+ assert.equal(created.booking.source,"Teléfono");
+ assert.equal(created.booking.status,"scheduled");
+ assert.equal(created.booking.staff,"Equipo O-1");
+ assert.match(createReceptionDemoBooking({...input,time:"09:00"}).error,/coincide/);
+ assert.match(createReceptionDemoBooking({...input,source:"Desconocido"}).error,/origen/);
+ assert.match(createReceptionDemoBooking({...input,name:"Juan Pérez"}).error,/ficticio/);
 });
