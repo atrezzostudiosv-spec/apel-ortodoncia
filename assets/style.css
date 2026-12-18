@@ -2933,3 +2933,7 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
  body:has(.unit-header-o) .atz-home-hero .elabel{color:#25332b}
  body:has(.unit-header-o) .atz-home-hero .button.secondary{color:#25332b;border-color:rgba(37,51,43,.5)}
 }
+
+/* APEL Ortodoncia — home treatments only: match 1600x800 source images, no cropping or letterboxing. */
+body:has(.unit-header-o) .atz-home-treatments .atz-home-treatment-grid .atz-home-treatment-card figure{aspect-ratio:2/1}
+body:has(.unit-header-o) .atz-home-treatments .atz-home-treatment-grid .atz-home-treatment-card figure img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
