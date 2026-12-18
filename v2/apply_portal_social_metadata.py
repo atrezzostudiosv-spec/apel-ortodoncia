@@ -12,7 +12,7 @@ BASE="https://atrezzostudiosv-spec.github.io/apel-ortodoncia/"
 PORTALS={
  "dental": {
   "name":"APEL Dental",
-  "image":"assets/media/d-room.webp",
+  "image":"assets/media/apel-dental-social-share.webp",
   "favicon":"assets/favicon-apel.svg",
   "description":{
    "es":"APEL Dental en San Salvador: especialistas en odontología, estética dental, endodoncia, implantes y atención integral.",
