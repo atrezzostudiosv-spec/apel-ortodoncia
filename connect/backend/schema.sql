@@ -71,6 +71,7 @@ CREATE TABLE IF NOT EXISTS apel_private.appointments (
  service_id uuid NOT NULL,
  starts_at timestamptz NOT NULL,
  ends_at timestamptz NOT NULL,
+ source text NOT NULL DEFAULT 'web' CHECK(source IN ('web','phone','whatsapp','walk_in')),
  status text NOT NULL DEFAULT 'scheduled'
   CHECK(status IN ('scheduled','confirmed','cancelled','completed','noshow')),
  patient_name text NOT NULL CHECK(length(patient_name) BETWEEN 2 AND 120),
