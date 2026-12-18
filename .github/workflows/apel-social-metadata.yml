@@ -1,0 +1,31 @@
+name: APEL — portal social metadata and favicons
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'v2/apply_portal_social_metadata.py'
+      - '.github/workflows/apel-social-metadata.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply scoped SEO and social metadata
+        run: python v2/apply_portal_social_metadata.py
+      - name: Commit portal metadata updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- 'dental/**/*.html' 'ortodoncia/**/*.html' 'en/dental/**/*.html' 'en/orthodontics/**/*.html' 'de/dental/**/*.html' 'de/kieferorthopaedie/**/*.html'
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply approved APEL portal meta descriptions, social images and favicons"
+            git push
+          fi
