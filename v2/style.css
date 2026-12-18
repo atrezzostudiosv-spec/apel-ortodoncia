@@ -2666,3 +2666,18 @@ body:has(.unit-header-d) .apel-dental-footer h2,body:has(.unit-header-d) .apel-d
 
 /* Accessible page heading for the three split portal entry documents. */
 .apel-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+
+
+/* APEL doctor profiles: light photographic desktop heroes only. */
+@media (min-width:681px){
+ body:has(.unit-header) main .atz-doctor-hero{--doctor-hero-bg:#e9e9e9;background:var(--doctor-hero-bg);color:#242424}
+ body:has(.unit-header) main .atz-doctor-hero:has(img[src*="d-minerva"]){--doctor-hero-bg:#eef0ec}
+ body:has(.unit-header) main .atz-doctor-hero:has(img[src*="d-david"]){--doctor-hero-bg:#eef0ec}
+ body:has(.unit-header) main .atz-doctor-hero:has(img[src*="d-jaime"]){--doctor-hero-bg:#eef0ec}
+ body:has(.unit-header) main .atz-doctor-hero::after{background:linear-gradient(90deg,var(--doctor-hero-bg) 0%,var(--doctor-hero-bg) 36%,color-mix(in srgb,var(--doctor-hero-bg) 94%,transparent) 44%,color-mix(in srgb,var(--doctor-hero-bg) 45%,transparent) 57%,transparent 69%)}
+ body:has(.unit-header) main .atz-doctor-hero .atz-hero-copy h1{color:#222;text-shadow:none}
+ body:has(.unit-header) main .atz-doctor-hero .atz-andre-hero-role{color:#343434;text-shadow:none}
+ body:has(.unit-header) main .atz-doctor-hero .elabel{color:#49621c;font-weight:600}
+ body:has(.unit-header) main .atz-doctor-hero .button{background:#242424;color:#fff;border-color:#242424;--mi-cta-rest:#242424;--mi-cta-border:#242424;--mi-cta-hover:#3b4e20;--mi-fg:#fff}
+ body:has(.unit-header) main .atz-doctor-hero .button:hover{background:#3b4e20;color:#fff;border-color:#3b4e20}
+}
