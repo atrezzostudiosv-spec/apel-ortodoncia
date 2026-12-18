@@ -28,6 +28,23 @@ Las horas 08:00–18:00 y los equipos O-1/O-2/D-1/D-2 son **ficticios**, no hora
 
 No se ha utilizado ninguna instancia Supabase de otros proyectos ni se han solicitado gastos. Para dar el salto a citas reales faltan agenda autoritativa, hosting/backend aislado, acceso seguro de recepción, configuración y validación de la clínica. Para WhatsApp, además de un número autorizado, Meta requiere identificadores, cuenta, token y plantillas aprobadas.
 
+
+## Gestión de disponibilidad en recepción (18/12/2026)
+
+La pestaña **Disponibilidad** permite configurar para cada portal (Ortodoncia y Dental) el horario de cada día de la semana, su apertura/cierre y una pausa opcional. También permite bloquear un horario para toda la unidad o un equipo de prueba, y retirarlo. **Los valores precargados son ilustrativos, no son horarios de APEL.**
+
+Los pacientes y recepción comparten las mismas reglas en el navegador:
+
+- Un día cerrado no presenta horas disponibles.
+- Una pausa elimina las franjas afectadas, sin reservar sobre ella.
+- Un bloqueo manual elimina las horas afectadas del equipo correspondiente.
+- No se permite añadir un bloqueo sobre citas existentes, ni cambiar un horario semanal dejando fuera citas futuras programadas.
+- Las citas telefónicas registradas en recepción ocupan las mismas horas que las citas solicitadas por el paciente.
+- Para citas el mismo día, recepción no muestra horas ya transcurridas en El Salvador.
+- El formulario de reservas preselecciona el siguiente día habilitado, sin atribuir esos horarios a APEL.
+
+La configuración, bloqueos y citas **solo se guardan en localStorage**; no hay sincronización entre dispositivos ni una capa de seguridad apta para pacientes reales. Esta fase valida el comportamiento esperado de la futura agenda oficial, pero no sustituye todavía a la gestión clínica real.
+
 ## Datos de origen y pendientes de validación
 El prototipo utiliza los nombres y recursos gráficos de las páginas existentes del repositorio:
 - /ortodoncia/index.html y /ortodoncia/tratamientos/
