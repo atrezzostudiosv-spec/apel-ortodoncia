@@ -39,3 +39,16 @@ test("references to known local assets exist in the repository", () => {
     assert.ok(existsSync(resolve(base,"../assets/fonts",name)), name);
   }
 });
+
+
+test("reception exposes a local availability editor and shared rules",()=>{
+ assert.match(html,/data-tab="availability"/);
+ assert.match(js,/from "\.\/availability\.mjs"/);
+ assert.match(js,/getSelectableSlots\(/);
+ assert.match(js,/validateRuleAgainstBookings\(/);
+ assert.match(js,/validateBlock\(/);
+ assert.match(js,/id="weeklyRuleForm"/);
+ assert.match(js,/id="blockForm"/);
+ assert.match(js,/data-unblock/);
+ assert.match(js,/timeInSV/);
+});
