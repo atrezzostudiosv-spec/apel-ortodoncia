@@ -2749,3 +2749,13 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
 .atz-dc-ending{flex-direction:column;align-items:stretch;gap:1.4rem;padding-block:2.3rem;margin-bottom:2rem}
 .atz-dc-ending .button{width:100%}
 }
+
+
+/* APEL Dental clinic hero: soft white photographic fade (25% max opacity). */
+.atz-dental-clinic-page .atz-dc-hero{background:#f6f7f3;color:#252a25}
+.atz-dental-clinic-page .atz-dc-hero-photo{position:relative;isolation:isolate}
+.atz-dental-clinic-page .atz-dc-hero-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.25) 0%,rgba(255,255,255,.12) 36%,rgba(255,255,255,0) 78%)}
+.atz-dental-clinic-page .atz-dc-hero h1{color:#222720;text-shadow:none}
+.atz-dental-clinic-page .atz-dc-hero .atz-dc-lead{color:#4b544d;text-shadow:none}
+.atz-dental-clinic-page .atz-dc-hero .atz-six-kicker{color:#526a2f}
+@media(max-width:680px){.atz-dental-clinic-page .atz-dc-hero-photo::after{background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.08) 50%,rgba(255,255,255,0) 85%)}}
