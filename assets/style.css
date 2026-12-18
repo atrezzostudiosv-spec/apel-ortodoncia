@@ -2922,12 +2922,3 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
     );
   }
 }
-
-/* APEL Ortodoncia — home hero: slate gradient preview (desktop and mobile). */
-body:has(.unit-header-o) .atz-home-hero{background:#30383b}
-@media(min-width:681px){
- body:has(.unit-header-o) .atz-home-hero::after{background:linear-gradient(90deg,rgba(48,56,59,.95) 0%,rgba(48,56,59,.88) 25%,rgba(48,56,59,.55) 48%,rgba(48,56,59,.16) 69%,rgba(48,56,59,0) 88%)}
-}
-@media(max-width:680px){
- body:has(.unit-header-o) .atz-home-hero::after{background:linear-gradient(180deg,rgba(48,56,59,0) 0%,rgba(48,56,59,.12) 36%,rgba(48,56,59,.78) 68%,#30383b 88%,#30383b 100%)}
-}
