@@ -2569,3 +2569,79 @@ body:has(.unit-header-o) .apel-ortho-footer h3{font-size:.91rem;margin:1.35rem 0
 
 /* Keep the profile index visible when a short final section is reached. */
 @media(min-width:901px){.atz-andre-reading.is-enhanced .atz-andre-group:last-child{min-block-size:var(--andre-rail-height,0px)}}
+
+
+/* APEL Dental Home — distinct mobile treatment families, video review 18 Dec 2026. */
+@media(max-width:680px){
+  .atz-dental-home .atz-dental-families{
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(1.5rem,5vw,2rem);
+    align-items:stretch;
+  }
+  .atz-dental-home .atz-dental-family{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    background:#fff;
+    border:1px solid #dedede;
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .atz-dental-home .atz-dental-family-photo{
+    width:100%;
+    aspect-ratio:16/10;
+    border-radius:0;
+    background:#f3f3f3;
+  }
+  .atz-dental-home .atz-dental-family-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .atz-dental-home .atz-dental-family-copy{
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    min-width:0;
+    padding:clamp(1.1rem,5vw,1.35rem);
+  }
+  body:has(.unit-header-d) .atz-dental-home .atz-dental-family h3{
+    color:#222;
+    font-size:clamp(1.3rem,5.45vw,1.5rem);
+    font-weight:600;
+    line-height:1.26;
+    letter-spacing:-.025em;
+    margin:0 0 .85rem;
+  }
+  .atz-dental-home .atz-dental-family h3::after{
+    content:"";
+    display:block;
+    width:40px;
+    height:2px;
+    background:#c0d72b;
+    margin-top:.7rem;
+  }
+  .atz-dental-home .atz-dental-family p{
+    color:#555;
+    font-size:.96rem;
+    line-height:1.65;
+    margin:0 0 1.05rem;
+  }
+  .atz-dental-home .atz-dental-family ul{
+    width:100%;
+    border-top:1px solid #dedede;
+    padding-top:.35rem;
+    margin-top:auto;
+  }
+  .atz-dental-home .atz-dental-family li+li{
+    border-top:1px solid #ededed;
+  }
+  .atz-dental-home .atz-dental-family li a{
+    min-height:48px;
+    padding:.65rem 0;
+    color:#333;
+    font-size:.95rem;
+    line-height:1.45;
+    font-weight:600;
+  }
+}
