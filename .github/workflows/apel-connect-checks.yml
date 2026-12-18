@@ -1,0 +1,30 @@
+name: APEL Connect — tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - "connect/**"
+      - ".github/workflows/apel-connect-checks.yml"
+  pull_request:
+    paths:
+      - "connect/**"
+      - ".github/workflows/apel-connect-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Appointment and demo safety tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: |
+          node --check connect/core.mjs
+          node --check connect/tests/core.test.mjs
+          node --check connect/tests/structure.test.mjs
+          cp connect/app.js /tmp/apel-connect-app.mjs
+          node --check /tmp/apel-connect-app.mjs
+      - name: Run tests (no external services or dependencies)
+        run: node --test connect/tests/*.test.mjs
