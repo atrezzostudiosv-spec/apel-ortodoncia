@@ -44,7 +44,7 @@ export function hasConflict(bookings, candidate, excludeId = null) {
 }
 
 /** Returns empty string if valid, otherwise a visible Spanish error. */
-export function validateSchedule(candidate, { bookings, excludeId, staffOptions, today, maxDate }) {
+export function validateSchedule(candidate, { bookings, excludeId, staffOptions, today, maxDate, open = "08:00", close = "18:00" }) {
   const date = candidate.date, time = candidate.time, staff = candidate.staff;
   const duration = Number(candidate.duration);
   const start = parseTime(time);
@@ -53,8 +53,9 @@ export function validateSchedule(candidate, { bookings, excludeId, staffOptions,
       ![15, 30, 45, 60, 90].includes(duration)) {
     return "Completa una fecha, hora y equipo válidos (máximo 90 días).";
   }
-  if (start % 15 !== 0 || start < 8 * 60 || start + duration > 18 * 60) {
-    return "Horario de prueba: 08:00 a 18:00, en intervalos de 15 minutos.";
+  if (start % 15 !== 0 || parseTime(open) === null || parseTime(close) === null ||
+      start < parseTime(open) || start + duration > parseTime(close)) {
+    return "Horario de prueba: " + open + " a " + close + ", en intervalos de 15 minutos.";
   }
   if (hasConflict(bookings, { date, time, duration, staff }, excludeId)) {
     return "El equipo ya tiene una cita que coincide con ese horario.";
@@ -115,7 +116,8 @@ export function createReceptionDemoBooking({bookings, unit, units, name, service
  const appointment={id,name,unit,service,preferred:date,period:parseTime(time)<720?"Mañana":"Tarde",date,time,staff,
   duration:30,source,status:"scheduled",consent:consent===true};
  const error=validateSchedule(appointment,{
-  bookings,staffOptions:options,excludeId:null,today,maxDate:date // date is already checked by the UI as within 90 days
+  bookings,staffOptions:options,excludeId:null,today,maxDate:date,
+  open:"00:00",close:"23:59" // La interfaz valida horarios reales configurados antes de este paso
  });
  return error?{error}:{booking:appointment};
 }
