@@ -46,7 +46,7 @@ export function blockIntersects(block,candidate){
 
 export function getSelectableSlots({
  bookings=[],blocks=[],unit,date,staffOptions=[],duration=30,weekly,
- step=30,excludeId=null
+ step=30,excludeId=null,nowDate="",nowTime=""
 }){
  const day=weekdayFromDate(date);
  if(day===null||!weekly||!Array.isArray(weekly)||weekly.length!==7||
@@ -60,6 +60,7 @@ export function getSelectableSlots({
  const pauseEnd=rule.pauseEnd?parseTime(rule.pauseEnd):null;
  const slots=[];
  for(let at=beginning;at+duration<=ending;at+=step){
+   if(date===nowDate&&parseTime(nowTime)!==null&&at<=parseTime(nowTime))continue;
    if(pauseStart!==null&&overlap(at,at+duration,pauseStart,pauseEnd))continue;
    const time=String(Math.floor(at/60)).padStart(2,"0")+":"+String(at%60).padStart(2,"0");
    const staff=staffOptions.find(staff=>{
@@ -94,11 +95,11 @@ export function validateBlock(block,{bookings=[],staffOptions=[],today,maxDate})
 
 
 /** Do not silently close a day or introduce a break over existing appointments. */
-export function validateRuleAgainstBookings(rule,day,unit,bookings=[]){
+export function validateRuleAgainstBookings(rule,day,unit,bookings=[],minDate=""){
  const error=validateDayRule(rule);
  if(error)return error;
  if(!Number.isInteger(day)||day<0||day>6)return "Día de la semana inválido.";
- const affected=bookings.filter(b=>b.unit===unit&&ACTIVE_STATES.includes(b.status)
+ const affected=bookings.filter(b=>b.unit===unit&&ACTIVE_STATES.includes(b.status)&&b.date>=minDate
     &&weekdayFromDate(b.date)===day);
  const breaks=rule.pauseStart?[
   parseTime(rule.pauseStart),parseTime(rule.pauseEnd)
