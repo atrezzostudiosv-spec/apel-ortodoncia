@@ -1,4 +1,4 @@
-/* APEL Design in Motion v5 — reveal within the viewing area, stable first screen.
+/* APEL Design in Motion v6 — viewport-triggered editorial cascade, stable first screen.
    Discover after layout enhancement and refresh after fonts/images settle.
    Only below-screen content is prepared; never move reading anchors. */
 function initApelMotion(){
@@ -12,6 +12,7 @@ function initApelMotion(){
  const textSelector='h2,h3,h4,p,figure,blockquote,.action-row,.atz-editorial-section>ul,.atz-editorial-section>ol,.atz-andre-entries>ul,.atz-andre-entries>ol,.reader>ul,.reader>ol';
  const heroSelector='.atz-clinic-hero,.carewell-hero,.cw-page-hero,.interior-title,.treatment-cover,.profile-cover,.patient-hero';
  const items=new Map(),pending=new Set(),active=new Map(),finished=new WeakSet();
+ const introUntil=new WeakMap();
  let observer,gate,stopped=false,started=false,frame=0;
  const height=()=>Math.min(window.innerHeight||Infinity,root.clientHeight||Infinity,window.visualViewport?.height||Infinity);
  // Require meaningful exposure, not just a sliver at the bottom of the screen.
@@ -32,29 +33,33 @@ function initApelMotion(){
  function discover(){
   const hero=firstHero();
   const found=new Map();
-  function add(el,kind,delay=0){
+  function add(el,kind){
    if(!el||!el.isConnected||found.has(el)||el.closest(protectedArea)||hero?.contains(el)||el.matches('h1'))return;
    if(el.closest('nav')&&!el.closest('.atz-home-patient-grid'))return;
    if(el.querySelector('form,iframe,dialog,canvas'))return;
    if(!el.getClientRects().length)return;
    const style=getComputedStyle(el);
    if(style.position==='sticky'||style.position==='fixed'||style.visibility==='hidden')return;
-   found.set(el,{kind,delay});
+   found.set(el,{kind});
   }
   if(portal){
    for(const node of main.querySelectorAll('.portal-entry .portal-photo,.portal-entry .portal-brand,.portal-entry .portal-description,.portal-entry .portal-action'))add(node,node.matches('.portal-photo')?'photo':'text');
   }else{
    for(const node of main.querySelectorAll(cardSelector)){
     if(node.parentElement?.closest(cardSelector))continue;
-    const siblings=[...node.parentElement.children].filter(e=>e.matches(cardSelector));
-    add(node,'card',Math.max(0,siblings.indexOf(node)%3)*70);
+    add(node,'card');
    }
    for(const node of main.querySelectorAll(textSelector)){
     if(node.closest(cardSelector)||node.parentElement?.closest('figure,blockquote,.action-row'))continue;
     if(node.matches('p')&&(!node.textContent.trim()||node.closest('li,dd,dt')))continue;
-    add(node,node.matches('figure')?'photo':'text');
+    // Recognize a section eyebrow, title and first descriptive paragraph.
+    const group=node.parentElement;
+    const title=group?.querySelector(':scope > h2');
+    const intro=title&&node.closest('section')&&
+     (node===title||node===title.previousElementSibling&&node.matches('p')||node===title.nextElementSibling&&node.matches('p'));
+    add(node,node.matches('figure')?'photo':intro?'intro':'text');
    }
-   document.querySelectorAll('footer .apel-ortho-footer-grid>*,footer .foot-grid>*').forEach((node,i)=>add(node,'card',(i%4)*70));
+   document.querySelectorAll('footer .apel-ortho-footer-grid>*,footer .foot-grid>*').forEach(node=>add(node,'card'));
   }
   // Profile continuity and treatment anchors use the unmodified layout
   // rectangles. Fade in there, without any translate on the reading body.
@@ -86,7 +91,7 @@ function initApelMotion(){
   delete el.dataset.apelMotionPending;delete el.dataset.apelMotion;
   el.style.removeProperty('--apel-motion-delay');
  }
- function show(el){
+ function show(el,delay=0){
   if(stopped||finished.has(el)||!pending.has(el))return;
   const r=el.getBoundingClientRect(),item=items.get(el);
   if(!item||!inRevealZone(r,item.kind))return;
@@ -94,19 +99,62 @@ function initApelMotion(){
   const wasPrepared=Number(getComputedStyle(el).opacity)<.95;
   clear(el);
   if(!wasPrepared||!item||reduced.matches||el.contains(document.activeElement)||r.bottom<=0)return;
-  el.style.setProperty('--apel-motion-delay',(innerWidth<=680?0:Math.min(item.delay,120))+'ms');
+  el.style.setProperty('--apel-motion-delay',delay+'ms');
   const finish=e=>{if(e.target===el&&e.animationName.startsWith('apelMotion'))clear(el);};
   el.addEventListener('animationend',finish);el.addEventListener('animationcancel',finish);
-  active.set(el,{finish,timer:setTimeout(()=>clear(el),1700)});
+  active.set(el,{finish,timer:setTimeout(()=>clear(el),delay+1400)});
   el.dataset.apelMotion=item.kind;
  }
  function checkVisible(){
   frame=0;if(stopped)return;
+  // Batch all eligible elements in one frame; observer callback order must
+  // not decide which card comes first. Use actual responsive row geometry.
+  const ready=[];
   for(const el of pending){
    if(!el.isConnected){clear(el);continue;}
-   const r=el.getBoundingClientRect();
+   const r=el.getBoundingClientRect(),kind=items.get(el)?.kind;
    if(r.bottom<=0){finished.add(el);clear(el);}
-   else show(el);
+   else if(kind&&inRevealZone(r,kind))ready.push({el,r,kind});
+  }
+  for(const el of active.keys()){
+   if(!el.isConnected||el.getBoundingClientRect().bottom<=0)clear(el);
+  }
+  const now=performance.now(),narrow=innerWidth<=680;
+  const introGroups=new Map(),cardGroups=new Map();
+  for(const entry of ready){
+   const {el,kind}=entry;
+   const groups=kind==='intro'?introGroups:kind==='card'?cardGroups:null;
+   if(!groups){show(el);continue;}
+   const group=el.parentElement;
+   if(!groups.has(group))groups.set(group,[]);
+   groups.get(group).push(entry);
+  }
+  for(const group of introGroups.values()){
+   group.sort((a,b)=>a.r.top-b.r.top);
+   group.forEach(({el},i)=>{
+    const delay=Math.min(i*95,190);
+    show(el,delay);
+    const section=el.closest('section');
+    if(section)introUntil.set(section,now+delay+180);
+   });
+  }
+  for(const group of cardGroups.values()){
+   const rows=[];
+   group.sort((a,b)=>a.r.top-b.r.top||a.r.left-b.r.left);
+   for(const entry of group){
+    const row=rows.find(row=>Math.abs(row[0].r.top-entry.r.top)<=24);
+    if(row)row.push(entry);else rows.push([entry]);
+   }
+   for(const row of rows){
+    row.sort((a,b)=>a.r.left-b.r.left);
+    row.forEach(({el},i)=>{
+     const section=el.closest('section');
+     // A short handoff from a just-entered heading, never a long queue.
+     const lead=Math.min(narrow?90:180,Math.max(0,(introUntil.get(section)||0)-now));
+     const delay=Math.round(lead+Math.min(i*(narrow?100:145),narrow?100:435));
+     show(el,delay);
+    });
+   }
   }
  }
  function onScroll(){if(!frame)frame=requestAnimationFrame(checkVisible);}
@@ -114,14 +162,9 @@ function initApelMotion(){
  function start(){
   if(stopped||started||reduced.matches)return;
   started=true;gate?.disconnect();
-  observer=new IntersectionObserver(entries=>{
-   for(const entry of entries){
-    if(entry.isIntersecting)show(entry.target);
-    else if(entry.boundingClientRect.bottom<=0){finished.add(entry.target);clear(entry.target);}
-   }
-  },{threshold:[0,.15,.25,.36,.5,.68,.85,1],rootMargin:'0px'});
+  observer=new IntersectionObserver(onScroll,{threshold:[0,.15,.25,.36,.5,.68,.85,1],rootMargin:'0px'});
   discover();
-  root.dataset.apelMotionReady='true';root.dataset.apelMotionVersion='5';
+  root.dataset.apelMotionReady='true';root.dataset.apelMotionVersion='6';
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',refresh,{passive:true});
   window.visualViewport?.addEventListener('resize',onScroll,{passive:true});

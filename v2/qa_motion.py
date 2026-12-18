@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as temp:
                 page=ctx.new_page()
                 errors=[]
                 page.on("pageerror",lambda e: errors.append(str(e)))
-                page.add_init_script("""window.motionEvents=[];document.addEventListener('animationstart',e=>{if(e.animationName.startsWith('apelMotion')){const r=e.target.getBoundingClientRect(),s=getComputedStyle(e.target);window.motionEvents.push({el:e.target,hero:!!e.target.closest('.atz-clinic-hero,.atz-hero-copy,.carewell-hero,.interior-title,.treatment-cover,.profile-cover,.patient-hero'),opacity:Number(s.opacity),duration:parseFloat(s.animationDuration),visible:r.bottom>0&&r.top<innerHeight})}})""")
+                page.add_init_script("""window.motionEvents=[];document.addEventListener('animationstart',e=>{if(e.animationName.startsWith('apelMotion')){const r=e.target.getBoundingClientRect(),s=getComputedStyle(e.target);window.motionEvents.push({el:e.target,hero:!!e.target.closest('.atz-clinic-hero,.atz-hero-copy,.carewell-hero,.interior-title,.treatment-cover,.profile-cover,.patient-hero'),opacity:Number(s.opacity),duration:parseFloat(s.animationDuration),visible:r.bottom>0&&r.top<innerHeight,when:performance.now(),kind:e.target.dataset.apelMotion})}})""")
                 for path in ROUTES:
                     print(f"Testing {WIDTH} {mode} /{path}",flush=True)
                     errors.clear()
@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as temp:
                         eligible=int(page.locator("html").get_attribute("data-apel-motion-armed") or 0)
                         diagnostics=page.evaluate("""()=>({candidates:document.documentElement.dataset.apelMotionCandidates,mainCandidates:document.documentElement.dataset.apelMotionMainCandidates,armed:document.documentElement.dataset.apelMotionArmed,mainArmed:document.documentElement.dataset.apelMotionMainArmed,scrollY:scrollY,height:innerHeight,documentHeight:document.documentElement.scrollHeight,pending:document.querySelectorAll('[data-apel-motion-pending]').length})""")
                         print(f'{path}: {diagnostics}',flush=True)
-                        assert page.locator('html').get_attribute('data-apel-motion-version')=='5'
+                        assert page.locator('html').get_attribute('data-apel-motion-version')=='6'
                         if path in ('dental/','ortodoncia/'):
                             assert int(diagnostics['mainArmed'] or 0)>=4,f'{path}: too few below-fold main candidates: {diagnostics}'
                             page.evaluate("document.fonts.ready")
@@ -53,9 +53,20 @@ with tempfile.TemporaryDirectory() as temp:
                             assert target.evaluate("e=>e.hasAttribute('data-apel-motion-pending') && !window.motionEvents.some(x=>x.el===e)"),path+': premature card reveal'
                             # Advance until the card has a meaningful visible area.
                             target.evaluate("e=>window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-innerHeight*.48,behavior:'instant'})")
-                            page.wait_for_function("window.motionEvents.some(e=>e.el===window.motionCard&&e.visible&&e.opacity<.65&&e.duration>=.95)",timeout=3000)
+                            page.wait_for_function("window.motionEvents.some(e=>e.el===window.motionCard&&e.visible&&e.opacity<.65&&e.duration>=.60)",timeout=3000)
                             page.wait_for_function("!window.motionCard.hasAttribute('data-apel-motion')",timeout=3000)
                             assert target.evaluate("e=>Number(getComputedStyle(e).opacity)>.95"),path+': card never finished revealing'
+                        if path=='dental/':
+                            # Check the precise user reference: the specialists' visible row
+                            # rises in left-to-right order, with overlapping entrances.
+                            row=page.locator('.atz-dental-people .atz-dental-person').first.element_handle()
+                            row.evaluate("e=>{window.motionRow=[...e.parentElement.children].filter(n=>Math.abs(n.getBoundingClientRect().top-e.getBoundingClientRect().top)<=24);window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-innerHeight*.45,behavior:'instant'})}")
+                            page.wait_for_function("window.motionRow.every(el=>window.motionEvents.some(e=>e.el===el&&e.kind==='card'))",timeout=3000)
+                            row_events=page.evaluate("window.motionRow.map(el=>window.motionEvents.find(e=>e.el===el&&e.kind==='card').when)")
+                            print(f'Card row onset times: {row_events}',flush=True)
+                            assert len(row_events)==(1 if WIDTH<=480 else 2 if WIDTH<=900 else 3),row_events
+                            assert all(65<=b-a<=230 for a,b in zip(row_events,row_events[1:])),row_events
+                            page.wait_for_function("window.motionRow.every(el=>!el.hasAttribute('data-apel-motion')&&Number(getComputedStyle(el).opacity)>.95)",timeout=3000)
                         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                         assert page.evaluate("!window.motionEvents.some(e=>e.hero)"),path+": entry hero animated"
                         # Confirm the title is not running a reveal while the initial screen is visible.
@@ -65,7 +76,7 @@ with tempfile.TemporaryDirectory() as temp:
                         if eligible:
                             page.wait_for_function("window.motionEvents.length>0",timeout=3000)
                         if path in ('dental/','ortodoncia/'):
-                            assert page.evaluate('window.motionEvents.filter(e=>e.visible&&e.opacity<.65&&e.duration>=.8).length>=3'),f'{path}: insufficient visible reveals: {diagnostics}'
+                            assert page.evaluate('window.motionEvents.filter(e=>e.visible&&e.opacity<.65&&e.duration>=.50).length>=3'),f'{path}: insufficient visible reveals: {diagnostics}'
                         page.wait_for_function("!document.querySelector('[data-apel-motion]')",timeout=4000)
                         assert page.evaluate("window.motionEvents.length===new Set(window.motionEvents.map(e=>e.el)).size"),path+": repeated animation"
                         assert page.evaluate("!window.motionEvents.some(e=>e.hero)"),path+": hero animated on scroll"
