@@ -11,6 +11,7 @@ const active=[...ACTIVE_STATES];
 const receptionOrigins=["Teléfono","WhatsApp","Presencial"];
 const fmtDate=d=>new Intl.DateTimeFormat("es-SV",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"));
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/El_Salvador",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const timeInSV=()=>new Intl.DateTimeFormat("en-GB",{timeZone:"America/El_Salvador",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
 function addDays(d,n){let t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
 function weekStart(d){let day=new Date(d+"T12:00:00Z").getUTCDay();return addDays(d,-((day+6)%7))}
 const shortDate=d=>new Intl.DateTimeFormat("es-SV",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"));
@@ -126,7 +127,7 @@ function receptionSlots(form){
  if(!units[area]||!isISODate(date)||date<today()||date>addDays(today(),90))return [];
  return getSelectableSlots({bookings:state.bookings,blocks:state.blocks,
   unit:area,date,staffOptions:units[area].staff,weekly:state.availability[area],
-  duration:30,step:30});
+  duration:30,step:30,nowDate:today(),nowTime:timeInSV()});
 }
 function paintReceptionSlots(form){
  const valid=receptionSlots(form);
@@ -228,7 +229,7 @@ function schedule(values){
  if(error)return error;
  const validSlots=getSelectableSlots({bookings:state.bookings,blocks:state.blocks,unit:b.unit,date:values.date,
   staffOptions:[values.staff],duration:Number(values.duration),step:15,
-  weekly:state.availability[b.unit],excludeId:b.id});
+  weekly:state.availability[b.unit],excludeId:b.id,nowDate:today(),nowTime:timeInSV()});
  if(!validSlots.some(slot=>slot.time===values.time))return "Horario cerrado, bloqueado o no disponible. Revisa la agenda.";
  if(!canTransition(b.status,"scheduled"))return "No se puede programar desde este estado.";
  const {date,time,staff}=values,duration=Number(values.duration);
@@ -325,7 +326,7 @@ $("#adminContent").addEventListener("submit",e=>{
   const values=Object.fromEntries(new FormData(e.target));
   const rule={enabled:values.enabled==="on",open:values.open,close:values.close,
    pauseStart:values.pauseStart||"",pauseEnd:values.pauseEnd||""};
-  const err=validateRuleAgainstBookings(rule,availabilityDay,availabilityUnit,state.bookings);
+  const err=validateRuleAgainstBookings(rule,availabilityDay,availabilityUnit,state.bookings,today());
   if(err){const n=$("#weeklyRuleError");n.textContent=err;n.classList.remove("hidden");return}
   state.availability[availabilityUnit][availabilityDay]=rule;persist();renderAdmin();
   toast("Horario de prueba actualizado.");return;
