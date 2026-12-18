@@ -1,5 +1,5 @@
 import {ACTIVE_STATES,TERMINAL_STATES,canTransition,isISODate,validateSchedule,availableSlots,createReceptionDemoBooking,messageFingerprint,messageEligibility} from "./core.mjs";
-import {WEEKDAYS,defaultAvailability,validateDayRule,getSelectableSlots,validateBlock} from "./availability.mjs";
+import {WEEKDAYS,defaultAvailability,validateDayRule,validateRuleAgainstBookings,getSelectableSlots,validateBlock} from "./availability.mjs";
 
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -15,7 +15,16 @@ function addDays(d,n){let t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()
 function weekStart(d){let day=new Date(d+"T12:00:00Z").getUTCDay();return addDays(d,-((day+6)%7))}
 const shortDate=d=>new Intl.DateTimeFormat("es-SV",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"));
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function seed(){const d=addDays(today(),1);return {next:4,bookings:[
+function nextOpenDemoDate(rules){
+ const first=addDays(today(),1);
+ for(let i=0;i<90;i++){
+  const d=addDays(first,i);
+  const weekday=new Date(d+"T12:00:00Z").getUTCDay();
+  if(rules[weekday]?.enabled&&!validateDayRule(rules[weekday]))return d;
+ }
+ return first;
+}
+function seed(){const d=nextOpenDemoDate(defaultAvailability().Ortodoncia);return {next:4,bookings:[
 {id:"AP-001",name:names[0],unit:"Ortodoncia",service:"Control de ortodoncia",preferred:d,period:"Mañana",date:d,time:"09:00",duration:30,staff:"Equipo O-1",status:"confirmed",consent:true},
 {id:"AP-002",name:names[1],unit:"Dental",service:"Primera valoración",preferred:d,period:"Tarde",date:"",time:"",duration:30,staff:"",status:"pending",consent:true},
 {id:"AP-003",name:names[2],unit:"Dental",service:"Limpieza dental",preferred:d,period:"Mañana",date:d,time:"10:00",duration:45,staff:"Equipo D-1",status:"scheduled",consent:false}],messages:[],availability:defaultAvailability(),blocks:[],nextBlock:1}}
@@ -46,12 +55,13 @@ if(v==="book"||v==="reschedule"){
  const current=isChange?state.bookings.find(b=>b.id===rescheduleId&&b.unit===unit&&b.name===selectedDemoPatient):null;
  if(isChange&&!current){renderChat("my");return}
  const firstDay=addDays(today(),1);
+ const initialDay=nextOpenDemoDate(state.availability[unit]);
  out='<div class="bubble">'+(isChange?'Selecciona una nueva fecha y hora para '+esc(current.id)+'. Tu cita anterior se mantiene hasta guardar el cambio.':'Elige el día y la hora exactos que mejor te funcionen.')+'</div>'+
  '<form class="form" id="'+(isChange?'rescheduleForm':'requestForm')+'">'+
  (isChange?'<div class="subtle">Cita de prueba actual: '+esc(fmtDate(current.date)+" · "+current.time)+'</div>':
  '<label>Paciente de prueba<select name="name">'+names.map(n=>'<option '+(n===selectedDemoPatient?'selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label>'+
  '<label>Motivo de consulta<select name="service">'+units[unit].services.map(s=>'<option>'+esc(s)+'</option>').join("")+'</select></label>')+
- '<label>Fecha que deseas<input name="preferred" type="date" min="'+firstDay+'" max="'+addDays(today(),90)+'" value="'+(isChange&&current.date>=firstDay?current.date:firstDay)+'" required></label>'+
+ '<label>Fecha que deseas<input name="preferred" type="date" min="'+firstDay+'" max="'+addDays(today(),90)+'" value="'+(isChange&&current.date>=firstDay?current.date:initialDay)+'" required></label>'+
  '<div class="slot-section"><strong>Selecciona la hora disponible</strong><small>Agenda ficticia de 08:00 a 18:00. Los horarios reales se configurarán con la clínica.</small><div class="slot-grid" id="slotPicker" role="group" aria-label="Horas disponibles"></div></div>'+
  '<input name="time" type="hidden" value="">'+
  (isChange?'':'<label class="check"><input type="checkbox" name="consent">Simular autorización para confirmaciones y recordatorios por WhatsApp.</label>')+
@@ -156,7 +166,7 @@ function renderAvailabilityAdmin(){
   'Cerrado')+'</span></div>').join("")+'</div></section>'+
  '<section class="availability-panel"><h3>2. Bloquear horas o un equipo</h3>'+
  '<form class="form" id="blockForm">'+
- '<div class="pair"><label>Fecha<input type="date" name="date" min="'+today()+'" max="'+addDays(today(),90)+'" value="'+addDays(today(),1)+'" required></label>'+
+ '<div class="pair"><label>Fecha<input type="date" name="date" min="'+today()+'" max="'+addDays(today(),90)+'" value="'+nextOpenDemoDate(state.availability.Ortodoncia)+'" required></label>'+
  '<label>Equipo<select name="staff"><option value="">Toda la unidad</option>'+
  units[u].staff.map(x=>'<option>'+esc(x)+'</option>').join("")+'</select></label></div>'+
  '<div class="pair"><label>Desde<input type="time" name="start" step="900" value="12:00" required></label>'+
@@ -315,7 +325,7 @@ $("#adminContent").addEventListener("submit",e=>{
   const values=Object.fromEntries(new FormData(e.target));
   const rule={enabled:values.enabled==="on",open:values.open,close:values.close,
    pauseStart:values.pauseStart||"",pauseEnd:values.pauseEnd||""};
-  const err=validateDayRule(rule);
+  const err=validateRuleAgainstBookings(rule,availabilityDay,availabilityUnit,state.bookings);
   if(err){const n=$("#weeklyRuleError");n.textContent=err;n.classList.remove("hidden");return}
   state.availability[availabilityUnit][availabilityDay]=rule;persist();renderAdmin();
   toast("Horario de prueba actualizado.");return;
