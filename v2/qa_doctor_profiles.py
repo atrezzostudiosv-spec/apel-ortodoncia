@@ -69,9 +69,19 @@ def main():
                         page.wait_for_function("""()=>{const n=document.querySelector('.atz-andre-nav');const h=document.querySelector('.unit-header');const r=n.getBoundingClientRect();return r.top>=h.getBoundingClientRect().bottom-3 && r.bottom<=innerHeight+3}""",timeout=5000)
                         stage="active section"
                         page.wait_for_function("(id)=>document.querySelector('.atz-andre-nav-links a[aria-current=location]')?.hash==='#'+id",arg=last,timeout=5000)
+                        stage="responsive section controls"
+                        if WIDTH<=900:
+                            assert not page.locator(".atz-andre-chapter-links").first.is_visible(),"duplicate mobile navigation visible"
+                            assert groups.nth(1).evaluate("(g)=>getComputedStyle(g).borderTopWidth")=="1px","missing section divider"
+                            assert groups.nth(1).locator("h2").evaluate("(h)=>getComputedStyle(h,'::before').backgroundColor")=="rgb(192, 215, 43)","missing APEL green section accent"
+                        else:
+                            assert groups.last.locator(".atz-andre-previous").is_visible(),"desktop navigation unexpectedly hidden"
                         stage="previous section"
-                        groups.last.locator(".atz-andre-previous").click()
                         previous=groups.nth(count-2).get_attribute("id")
+                        if WIDTH<=900:
+                            page.locator("#andre-chapter-select").select_option(previous)
+                        else:
+                            groups.last.locator(".atz-andre-previous").click()
                         page.wait_for_function("(id)=>location.hash==='#'+id",arg=previous)
                         if path in ("ortodoncia/doctores/andre-apel/index.html","dental/especialistas/veronica-de-apel/index.html","dental/especialistas/minerva-quevedo/index.html"):
                             page.screenshot(path=str(output/(path.replace("/","_")+".png")),animations="disabled")
