@@ -2777,3 +2777,11 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
 .atz-dental-clinic-page .atz-dc-hero-copy{max-width:100%;padding:clamp(2rem,7vw,3rem) 0}
 .atz-dental-clinic-page .atz-dc-hero h1{max-width:14ch}
 }
+
+
+/* Desktop specialists: harmonize light canvas with each approved wide portrait. */
+@media(min-width:681px){
+body:has(.unit-header-d) main .atz-doctor-hero:has(img[src*="apel-hero-dra-minerva-quevedo-desktop.webp"]){--doctor-hero-bg:#eeedf5}
+body:has(.unit-header-d) main .atz-doctor-hero:has(img[src*="apel-hero-dr-jaime-fuentes-desktop.webp"]){--doctor-hero-bg:#f0f1f5}
+body:has(.unit-header-d) main .atz-doctor-hero:has(img[src*="apel-hero-dr-david-arguello-desktop.png"]){--doctor-hero-bg:#cccad0}
+}
