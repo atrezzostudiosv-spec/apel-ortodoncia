@@ -224,7 +224,7 @@ function schedule(values){
  if(!b||TERMINAL_STATES.includes(b.status))return "No se puede modificar esta cita.";
  const error=validateSchedule(values,{
    bookings:state.bookings,excludeId:b.id,staffOptions:units[b.unit].staff,
-   today:today(),maxDate:addDays(today(),90)
+   today:today(),maxDate:addDays(today(),90),open:"00:00",close:"23:59"
  });
  if(error)return error;
  const validSlots=getSelectableSlots({bookings:state.bookings,blocks:state.blocks,unit:b.unit,date:values.date,
