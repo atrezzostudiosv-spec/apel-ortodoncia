@@ -2922,3 +2922,14 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
     );
   }
 }
+
+/* APEL Ortodoncia / HOME only — light sage desktop gradient trial. Mobile untouched. */
+@media (min-width:1024px){
+ body:has(.unit-header-o) .atz-home-hero{background:#dce3dd}
+ body:has(.unit-header-o) .atz-home-hero::after{background:linear-gradient(90deg,#dce3dd 0%,rgba(220,227,221,.98) 24%,rgba(220,227,221,.88) 39%,rgba(220,227,221,.52) 57%,rgba(220,227,221,.12) 76%,transparent 90%)}
+ body:has(.unit-header-o) .atz-home-hero .atz-home-title{color:#25332b}
+ body:has(.unit-header-o) .atz-home-hero .atz-home-title>span{color:#526a2f}
+ body:has(.unit-header-o) .atz-home-hero .atz-home-lead,
+ body:has(.unit-header-o) .atz-home-hero .elabel{color:#25332b}
+ body:has(.unit-header-o) .atz-home-hero .button.secondary{color:#25332b;border-color:rgba(37,51,43,.5)}
+}
