@@ -33,33 +33,33 @@ with tempfile.TemporaryDirectory() as temp:
                     print(f"Testing {WIDTH} {mode} /{path}",flush=True)
                     errors.clear()
                     page.goto(origin+path,wait_until="load")
-                        if path in ('dental/','en/dental/','de/dental/') and WIDTH<=680:
-                            card_metrics=page.evaluate("""()=>{
-                              const cards=[...document.querySelectorAll('.atz-dental-families>.atz-dental-family')];
-                              if(cards.length!==4)return {count:cards.length};
-                              const first=cards[0],second=cards[1];
-                              const a=first.getBoundingClientRect(),b=second.getBoundingClientRect();
-                              const st=getComputedStyle(first);
-                              const pad=getComputedStyle(first.querySelector('.atz-dental-family-copy'));
-                              const title=getComputedStyle(first.querySelector('h3'));
-                              const list=getComputedStyle(first.querySelector('ul'));
-                              return {
-                                count:cards.length,
-                                gap:b.top-a.bottom,
-                                border:parseFloat(st.borderTopWidth),
-                                radius:parseFloat(st.borderTopLeftRadius),
-                                padding:parseFloat(pad.paddingLeft),
-                                headingWeight:Number(title.fontWeight),
-                                headingSize:parseFloat(title.fontSize),
-                                listRule:parseFloat(list.borderTopWidth)
-                              };
-                            }""")
-                            assert card_metrics['count']==4,card_metrics
-                            assert card_metrics['gap']>=22,card_metrics
-                            assert card_metrics['border']>=1 and card_metrics['radius']>=12,card_metrics
-                            assert card_metrics['padding']>=17,card_metrics
-                            assert card_metrics['headingWeight']>=600 and card_metrics['headingSize']>=20,card_metrics
-                            assert card_metrics['listRule']>=1,card_metrics
+                    if path in ('dental/','en/dental/','de/dental/') and WIDTH<=680:
+                        card_metrics=page.evaluate("""()=>{
+                          const cards=[...document.querySelectorAll('.atz-dental-families>.atz-dental-family')];
+                          if(cards.length!==4)return {count:cards.length};
+                          const first=cards[0],second=cards[1];
+                          const a=first.getBoundingClientRect(),b=second.getBoundingClientRect();
+                          const st=getComputedStyle(first);
+                          const pad=getComputedStyle(first.querySelector('.atz-dental-family-copy'));
+                          const title=getComputedStyle(first.querySelector('h3'));
+                          const list=getComputedStyle(first.querySelector('ul'));
+                          return {
+                            count:cards.length,
+                            gap:b.top-a.bottom,
+                            border:parseFloat(st.borderTopWidth),
+                            radius:parseFloat(st.borderTopLeftRadius),
+                            padding:parseFloat(pad.paddingLeft),
+                            headingWeight:Number(title.fontWeight),
+                            headingSize:parseFloat(title.fontSize),
+                            listRule:parseFloat(list.borderTopWidth)
+                          };
+                        }""")
+                        assert card_metrics['count']==4,card_metrics
+                        assert card_metrics['gap']>=22,card_metrics
+                        assert card_metrics['border']>=1 and card_metrics['radius']>=12,card_metrics
+                        assert card_metrics['padding']>=17,card_metrics
+                        assert card_metrics['headingWeight']>=600 and card_metrics['headingSize']>=20,card_metrics
+                        assert card_metrics['listRule']>=1,card_metrics
                     if mode=="no-preference":
                         try:
                             page.wait_for_function("document.documentElement.dataset.apelMotionReady==='true'",timeout=6000)
