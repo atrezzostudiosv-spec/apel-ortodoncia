@@ -226,3 +226,155 @@ ALTER TABLE apel_private.webhook_events ENABLE ROW LEVEL SECURITY;
 -- authenticate and authorize users before using privileged DB operations.
 -- The REST Data API must not expose apel_private.
 COMMIT;
+),
+ whatsapp_opt_in boolean NOT NULL DEFAULT false,
+ whatsapp_opt_in_at timestamptz,
+ revision integer NOT NULL DEFAULT 1 CHECK(revision>0),
+ idempotency_key uuid UNIQUE,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ updated_at timestamptz NOT NULL DEFAULT now(),
+ CHECK(starts_at<ends_at),
+ CHECK(whatsapp_opt_in=false OR (whatsapp_opt_in_at IS NOT NULL AND phone_e164 IS NOT NULL)),
+ FOREIGN KEY(resource_id,unit_id) REFERENCES apel_private.resources(id,unit_id),
+ FOREIGN KEY(service_id,unit_id) REFERENCES apel_private.services(id,unit_id),
+ CONSTRAINT apel_appointment_no_overlap EXCLUDE USING gist(
+  resource_id WITH =,
+  tstzrange(starts_at,ends_at,'[)') WITH &&
+ ) WHERE(status IN ('scheduled','confirmed'))
+);
+
+CREATE INDEX IF NOT EXISTS apel_appointments_unit_starts_idx ON apel_private.appointments(unit_id,starts_at);
+CREATE INDEX IF NOT EXISTS apel_appointments_resource_starts_idx ON apel_private.appointments(resource_id,starts_at);
+
+CREATE TABLE IF NOT EXISTS apel_private.staff_accounts (
+ user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+ unit_id uuid NOT NULL REFERENCES apel_private.units(id),
+ role text NOT NULL CHECK(role IN ('reception','manager')),
+ active boolean NOT NULL DEFAULT true,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(user_id,unit_id)
+);
+
+CREATE TABLE IF NOT EXISTS apel_private.message_jobs (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ appointment_id uuid NOT NULL REFERENCES apel_private.appointments(id) ON DELETE CASCADE,
+ appointment_revision integer NOT NULL,
+ kind text NOT NULL CHECK(kind IN ('confirmation','reminder')),
+ due_at timestamptz NOT NULL,
+ status text NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','sending','sent','failed','cancelled')),
+ attempts integer NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 20),
+ provider_message_id text,
+ last_error_code text,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ sent_at timestamptz,
+ UNIQUE(appointment_id,appointment_revision,kind)
+);
+CREATE INDEX IF NOT EXISTS apel_jobs_due_idx ON apel_private.message_jobs(due_at) WHERE status IN ('queued','failed');
+
+-- Keep audit entries free of patient details, full payloads or tokens.
+CREATE TABLE IF NOT EXISTS apel_private.audit_events (
+ id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ actor_id uuid,
+ event_type text NOT NULL CHECK(length(event_type) BETWEEN 3 AND 80),
+ appointment_id uuid,
+ occurred_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS apel_private.webhook_events (
+ provider_event_id text PRIMARY KEY,
+ event_type text NOT NULL,
+ received_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE apel_private.units ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.resources ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.services ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.resource_services ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.opening_rules ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.time_off ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.appointments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.staff_accounts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.message_jobs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.audit_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.webhook_events ENABLE ROW LEVEL SECURITY;
+
+-- NO public/anon/authenticated access: server endpoints must explicitly
+-- authenticate and authorize users before using privileged DB operations.
+-- The REST Data API must not expose apel_private.
+COMMIT;
+),
+ whatsapp_opt_in boolean NOT NULL DEFAULT false,
+ whatsapp_opt_in_at timestamptz,
+ revision integer NOT NULL DEFAULT 1 CHECK(revision>0),
+ idempotency_key uuid UNIQUE,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ updated_at timestamptz NOT NULL DEFAULT now(),
+ CHECK(starts_at<ends_at),
+ CHECK(whatsapp_opt_in=false OR (whatsapp_opt_in_at IS NOT NULL AND phone_e164 IS NOT NULL)),
+ FOREIGN KEY(resource_id,unit_id) REFERENCES apel_private.resources(id,unit_id),
+ FOREIGN KEY(service_id,unit_id) REFERENCES apel_private.services(id,unit_id),
+ CONSTRAINT apel_appointment_no_overlap EXCLUDE USING gist(
+  resource_id WITH =,
+  tstzrange(starts_at,ends_at,'[)') WITH &&
+ ) WHERE(status IN ('scheduled','confirmed'))
+);
+
+CREATE INDEX IF NOT EXISTS apel_appointments_unit_starts_idx ON apel_private.appointments(unit_id,starts_at);
+CREATE INDEX IF NOT EXISTS apel_appointments_resource_starts_idx ON apel_private.appointments(resource_id,starts_at);
+
+CREATE TABLE IF NOT EXISTS apel_private.staff_accounts (
+ user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+ unit_id uuid NOT NULL REFERENCES apel_private.units(id),
+ role text NOT NULL CHECK(role IN ('reception','manager')),
+ active boolean NOT NULL DEFAULT true,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(user_id,unit_id)
+);
+
+CREATE TABLE IF NOT EXISTS apel_private.message_jobs (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ appointment_id uuid NOT NULL REFERENCES apel_private.appointments(id) ON DELETE CASCADE,
+ appointment_revision integer NOT NULL,
+ kind text NOT NULL CHECK(kind IN ('confirmation','reminder')),
+ due_at timestamptz NOT NULL,
+ status text NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','sending','sent','failed','cancelled')),
+ attempts integer NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 20),
+ provider_message_id text,
+ last_error_code text,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ sent_at timestamptz,
+ UNIQUE(appointment_id,appointment_revision,kind)
+);
+CREATE INDEX IF NOT EXISTS apel_jobs_due_idx ON apel_private.message_jobs(due_at) WHERE status IN ('queued','failed');
+
+-- Keep audit entries free of patient details, full payloads or tokens.
+CREATE TABLE IF NOT EXISTS apel_private.audit_events (
+ id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ actor_id uuid,
+ event_type text NOT NULL CHECK(length(event_type) BETWEEN 3 AND 80),
+ appointment_id uuid,
+ occurred_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS apel_private.webhook_events (
+ provider_event_id text PRIMARY KEY,
+ event_type text NOT NULL,
+ received_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE apel_private.units ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.resources ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.services ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.resource_services ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.opening_rules ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.time_off ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.appointments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.staff_accounts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.message_jobs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.audit_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE apel_private.webhook_events ENABLE ROW LEVEL SECURITY;
+
+-- NO public/anon/authenticated access: server endpoints must explicitly
+-- authenticate and authorize users before using privileged DB operations.
+-- The REST Data API must not expose apel_private.
+COMMIT;
