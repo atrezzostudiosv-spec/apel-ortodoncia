@@ -33,5 +33,23 @@ Adaptador WhatsApp oficial solo tras autorización: secretos en servidor, consen
 
 En producción, respuestas administrativas de contenido oficial, escalado a recepción y medidas de privacidad. Antes de activar con pacientes reales: prueba con cuentas autorizadas, validación jurídica y de seguridad, pruebas de aceptación, recuperación de respaldo, validación de proveedor y costes.
 
+## Estructura técnica (refactor 18/12/2026)
+
+- `index.html`: estructura y señalización explícita de entorno de pruebas.
+- `styles.css`: estilos extraídos; no se ha modificado el website principal.
+- `app.js`: controlador de interfaz con importación de reglas de negocio.
+- `core.mjs`: funciones puras para horarios, colisiones, estados de cita, consentimiento y deduplicación de mensajes.
+- `tests/core.test.mjs`: 6 pruebas unitarias de reglas de cita y mensajería simulada.
+- `tests/structure.test.mjs`: 3 pruebas de estructura, seguridad de demostración y recursos.
+- `.github/workflows/apel-connect-checks.yml`: comprobación automática de sintaxis y pruebas en cambios de /connect/.
+
+Para ejecutar los tests desde la raíz del repositorio (Node.js 20+):
+
+```bash
+node --test connect/tests/*.test.mjs
+```
+
+La vista de paciente ahora filtra las citas ficticias por identidad de demostración elegida. **Esto no es autenticación**, ni autoriza a reutilizar el panel con datos reales: todo el entorno sigue siendo público y local. El flujo administrativo opera únicamente sobre `localStorage` y los recordatorios se simulan manualmente. Antes de recibir datos reales es obligatoria una revisión de permisos, arquitectura y protección de datos.
+
 ## Preview
 Abrir /connect/ en el GitHub Pages de APEL. Puede cambiar entre vistas sin otra cuenta. El botón restablecer demo borra exclusivamente las citas ficticias de este navegador.
