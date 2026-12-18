@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {defaultAvailability,validateDayRule,weekdayFromDate,getSelectableSlots,
- validateBlock,blockIntersects} from "../availability.mjs";
+ validateBlock,blockIntersects,validateRuleAgainstBookings} from "../availability.mjs";
 
 const date="2026-12-21"; // Monday
 const config=defaultAvailability();
@@ -62,4 +62,16 @@ test("el sistema impide bloquear citas existentes y conserva franjas contiguas",
  assert.equal(validateBlock({...block,staff:"Equipo O-2"},cfg),"");
  assert.match(validateBlock({...block,reason:"Inventado"},cfg),/motivo/);
  assert.match(validateBlock({...block,start:"12:05"},cfg),/hora/);
+});
+
+
+test("no deja cerrar o introducir pausas sobre citas existentes",()=>{
+ const active=[{id:"AP-101",unit:"Ortodoncia",date:"2026-12-21",
+  time:"09:00",duration:30,status:"confirmed"}];
+ const all=defaultAvailability();
+ assert.match(validateRuleAgainstBookings({...all.Ortodoncia[1],enabled:false},1,"Ortodoncia",active),/citas activas/);
+ assert.match(validateRuleAgainstBookings({enabled:true,open:"10:00",close:"18:00",
+  pauseStart:"12:00",pauseEnd:"13:00"},1,"Ortodoncia",active),/citas activas/);
+ assert.equal(validateRuleAgainstBookings(all.Ortodoncia[1],1,"Ortodoncia",active),"");
+ assert.equal(validateRuleAgainstBookings({...all.Ortodoncia[1],enabled:false},1,"Dental",active),"");
 });
