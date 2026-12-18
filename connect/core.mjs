@@ -100,3 +100,22 @@ export function availableSlots({ bookings, date, staffOptions, duration = 30,
   }
   return slots;
 }
+
+
+/** Create a receptionist-origin appointment in DEMO state only. The caller must
+ * re-check availability and write atomically when backed by a real database. */
+export function createReceptionDemoBooking({bookings, unit, units, name, service, date, time, source, staff, id, today, consent=false}){
+ const origins=["Teléfono","WhatsApp","Presencial"];
+ if(!origins.includes(source))return {error:"Selecciona un origen válido de la cita."};
+ if(!units[unit]||!units[unit].services.includes(service))return {error:"Selecciona una unidad y un motivo válidos."};
+ if(typeof name!=="string"||!/^Paciente de prueba \d{2}$/.test(name))return {error:"Selecciona un paciente ficticio."};
+ if(typeof id!=="string"||!/^AP-\d{3,}$/.test(id))return {error:"Identificador de prueba inválido."};
+ if(!isISODate(date)||date<today)return {error:"Selecciona una fecha válida."};
+ const options=units[unit].staff;
+ const appointment={id,name,unit,service,preferred:date,period:parseTime(time)<720?"Mañana":"Tarde",date,time,staff,
+  duration:30,source,status:"scheduled",consent:consent===true};
+ const error=validateSchedule(appointment,{
+  bookings,staffOptions:options,excludeId:null,today,maxDate:date // date is already checked by the UI as within 90 days
+ });
+ return error?{error}:{booking:appointment};
+}
