@@ -19,3 +19,8 @@
 .slot-grid .muted{grid-column:1/-1}
 @media(max-width:420px){.slot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.slot-option{transition:none}}
+
+/* La entrada manual ocupa todo el ancho para evitar un panel de detalle antiguo a la derecha. */
+.admin-grid.registration-mode{grid-template-columns:1fr}
+.admin-grid.registration-mode>section:last-child{display:none}
+.admin-grid.registration-mode .detail{max-width:760px;margin:auto}
