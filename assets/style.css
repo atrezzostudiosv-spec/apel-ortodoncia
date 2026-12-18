@@ -2810,5 +2810,29 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
 .atz-dental-clinic-page .atz-dc-hero h1{max-width:14ch}
 }
 
-
-
+/* APEL doctor profile responsive reading: one navigation system, clear sections. */
+@media (max-width:900px){
+ /* The existing sticky selector replaces repeated previous/next cards. */
+ body:has(.unit-header) .atz-andre-reading .atz-andre-chapter-links{
+  display:none;
+ }
+ /* Keep a single editorial reading column instead of card-like sections. */
+ body:has(.unit-header) .atz-andre-reading .atz-andre-group{
+  border-bottom:0;
+  padding-bottom:0;
+  margin-bottom:0;
+ }
+ body:has(.unit-header) .atz-andre-reading .atz-andre-group + .atz-andre-group{
+  border-top:1px solid #d5dad3;
+  margin-top:clamp(2.5rem,5vw,3.75rem);
+  padding-top:clamp(2rem,4vw,2.8rem);
+ }
+ body:has(.unit-header) .atz-andre-reading .atz-andre-group + .atz-andre-group > h2::before{
+  content:"";
+  display:block;
+  width:40px;
+  height:3px;
+  margin:0 0 1.15rem;
+  background:var(--apel-green-primary);
+ }
+}
