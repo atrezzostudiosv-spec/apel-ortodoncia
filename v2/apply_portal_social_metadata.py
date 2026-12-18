@@ -13,7 +13,7 @@ PORTALS={
  "dental": {
   "name":"APEL Dental",
   "image":"assets/media/d-room.webp",
-  "favicon":"assets/media/d-logo.png",
+  "favicon":"assets/favicon-apel.svg",
   "description":{
    "es":"APEL Dental en San Salvador: especialistas en odontología, estética dental, endodoncia, implantes y atención integral.",
    "en":"APEL Dental in San Salvador: dental specialists, cosmetic dentistry, endodontics, implants and comprehensive dental care.",
@@ -23,7 +23,7 @@ PORTALS={
  "ortodoncia":{
   "name":"APEL Ortodoncia",
   "image":"assets/media/apel-007-hero-proporcion-corregida.webp",
-  "favicon":"assets/media/o-logo.png",
+  "favicon":"assets/favicon-apel.svg",
   "description":{
    "es":"APEL Ortodoncia en San Salvador: diagnóstico personalizado, brackets, alineadores y tratamientos de ortodoncia.",
    "en":"APEL Orthodontics in San Salvador: personalized assessments, braces, aligners and orthodontic treatment.",
@@ -71,8 +71,8 @@ def process(path):
  for pattern in REMOVE: head=pattern.sub("",head)
  asset=lambda p: BASE+p
  tags=[
-  ('<link rel="icon" type="image/png" href="'+attr(asset(info["favicon"]))+'">'),
-  ('<link rel="apple-touch-icon" href="'+attr(asset(info["favicon"]))+'">'),
+  ('<link rel="icon" type="image/svg+xml" href="'+attr(asset(info["favicon"]))+'">'),
+  ('<link rel="apple-touch-icon" href="'+attr(asset("assets/favicon-apel-32.png"))+'">'),
   ('<meta property="og:type" content="website">'),
   ('<meta property="og:site_name" content="'+attr(info["name"])+'">'),
   ('<meta property="og:locale" content="'+{"es":"es_SV","en":"en_US","de":"de_DE"}[lang]+'">'),
