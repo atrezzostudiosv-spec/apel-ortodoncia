@@ -4,10 +4,27 @@ Vista independiente de revisión alojada en /connect/, sin modificar las página
 
 ## Alcance funcional implementado
 - Dos unidades de atención, con navegación y enlaces al contenido del portal existente.
-- Asistente guiado, sin IA ni texto libre; solicitud de cita con fecha preferida, tipo de consulta y consentimiento simulado.
+- Asistente guiado, sin IA ni texto libre; selección de fecha y hora concretas en una agenda ficticia, con asignación automática a un equipo libre y consentimiento simulado.
 - Recepción: lista, filtros, agenda semanal, detalle, duración, asignación a equipo de prueba, detección de solapamiento, confirmación, cancelación, cambio, atendida y no asistencia.
+- Reprogramación directa del paciente entre horas libres de la demo, sin intercambios con recepción; el cambio anterior solo se sustituye al seleccionar una nueva hora.
 - Mensajería simulada con validación de consentimiento, deduplicación por cita, tipo y fecha/hora, sin API real ni conexión a un teléfono.
 - Persistencia local, restablecimiento de datos de prueba, modo responsive y fuentes/imágenes existentes.
+
+## Actualización del flujo de horas exactas (18/12/2026)
+
+La selección `Mañana / Tarde` resultaba insuficiente para reducir llamadas. La demo ahora muestra **horas concretas** de un calendario de ejemplo y evita reservar un recurso ocupado. El paciente puede cambiar por sí mismo a otro horario de prueba. Recepción también puede introducir citas manuales mediante `Nueva cita de prueba`.
+
+Las horas 08:00–18:00 y los equipos O-1/O-2/D-1/D-2 son **ficticios**, no horarios confirmados de APEL. Tampoco hay sincronización entre navegadores: `localStorage` es un simulador, no una base de datos clínica. Si la clínica continúa recibiendo citas por teléfono y WhatsApp, esas reservas deberán registrarse en la misma agenda compartida; de lo contrario, ofrecer franjas supuestamente libres produciría duplicaciones.
+
+## Preparación de producción independiente
+
+- `backend/schema.sql`: diseño de base de datos privada con recursos, servicios, calendarios, restricciones transaccionales anti-solapamiento, usuarios autorizados y cola de mensajes. **No desplegado.**
+- `backend/README.md`: contrato de API seguro y requisitos para preparar una agenda de producción.
+- `integrations/whatsapp.mjs`: adaptador de servidor para Cloud API con validación de plantillas, endpoint y webhooks firmados.
+- `integrations/README.md`: onboarding de Meta, secretos requeridos y controles antes de enviar.
+- `tests/whatsapp.test.mjs`: pruebas con HTTP simulado (sin enviar mensajes). Todas las pruebas siguen la regla de no activar comunicaciones reales.
+
+No se ha utilizado ninguna instancia Supabase de otros proyectos ni se han solicitado gastos. Para dar el salto a citas reales faltan agenda autoritativa, hosting/backend aislado, acceso seguro de recepción, configuración y validación de la clínica. Para WhatsApp, además de un número autorizado, Meta requiere identificadores, cuenta, token y plantillas aprobadas.
 
 ## Datos de origen y pendientes de validación
 El prototipo utiliza los nombres y recursos gráficos de las páginas existentes del repositorio:
