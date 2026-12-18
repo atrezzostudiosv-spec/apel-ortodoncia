@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- 'dental/**/*.html' 'ortodoncia/**/*.html' 'en/dental/**/*.html' 'en/orthodontics/**/*.html' 'de/dental/**/*.html' 'de/kieferorthopaedie/**/*.html'
+          git add -u -- '*.html'
           if ! git diff --cached --quiet; then
             git commit -m "Apply approved APEL portal meta descriptions, social images and favicons"
             git pull --rebase -X ours origin main
