@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   parseTime, isISODate, canTransition, hasConflict,
-  validateSchedule, messageFingerprint, messageEligibility
+  validateSchedule, availableSlots, messageFingerprint, messageEligibility
 } from "../core.mjs";
 
 const date = "2026-12-21";
@@ -67,4 +67,29 @@ test("autorización explícita, cita activa e idempotencia para mensajes simulad
   assert.match(messageEligibility(b,"reminder",[{fingerprint}]), /ya fue simulado/);
   assert.equal(messageEligibility({...b, time:"09:30"},"reminder",[{fingerprint}]), "");
   assert.equal(messageEligibility(b,"confirmation",[{fingerprint}]), "");
+});
+
+
+test("horarios seleccionables se asignan solo a equipos libres", () => {
+  const slots = availableSlots({
+    bookings:[original],date,staffOptions:["Equipo O-1","Equipo O-2"],
+    duration:30,open:"08:00",close:"10:00",step:30
+  });
+  assert.equal(slots.find(s=>s.time==="09:00").staff,"Equipo O-2");
+  assert.equal(slots.find(s=>s.time==="09:30").staff,"Equipo O-1");
+  assert.deepEqual(slots.map(s=>s.time),["08:00","08:30","09:00","09:30"]);
+});
+
+test("hora desaparece cuando ambos equipos están ocupados", () => {
+  const second={...original,id:"AP-009",staff:"Equipo O-2"};
+  const slots = availableSlots({bookings:[original,second],date,
+    staffOptions:["Equipo O-1","Equipo O-2"],duration:30,open:"09:00",close:"10:00",step:30});
+  assert.deepEqual(slots.map(s=>s.time),["09:30"]);
+});
+
+test("reprogramación excluye la propia cita y conserva control de colisiones", () => {
+  const slots=availableSlots({bookings:[original],date,staffOptions:["Equipo O-1"],duration:30,
+    open:"09:00",close:"10:00",step:30,excludeId:original.id});
+  assert.deepEqual(slots.map(s=>s.time),["09:00","09:30"]);
+  assert.equal(availableSlots({bookings:[original],date:"2026-02-29",staffOptions:["Equipo O-1"]}).length,0);
 });
