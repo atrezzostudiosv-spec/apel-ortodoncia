@@ -1,4 +1,4 @@
-import {ACTIVE_STATES,TERMINAL_STATES,canTransition,isISODate,validateSchedule,messageFingerprint,messageEligibility} from "./core.mjs";
+import {ACTIVE_STATES,TERMINAL_STATES,canTransition,isISODate,validateSchedule,availableSlots,messageFingerprint,messageEligibility} from "./core.mjs";
 
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -21,6 +21,8 @@ let state;
 try{state=JSON.parse(localStorage.getItem(key));if(!state||!Array.isArray(state.bookings)||!Array.isArray(state.messages)||!Number.isInteger(state.next))state=seed()}catch{state=seed()}
 let unit="Ortodoncia", mode="patient", view="home", tab="list",selected=null,week=weekStart(today()),timer;
 let selectedDemoPatient=names[0];
+let rescheduleId=null;
+const demoDuration=30;
 function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(timer);timer=setTimeout(()=>t.classList.add("hidden"),4200)}
 const pill=s=>'<span class="pill '+esc(s)+'">'+esc(statusLabels[s]||s)+'</span>';
@@ -31,12 +33,50 @@ const back='<button class="back" data-chat="home">Volver a las opciones</button>
 function renderChat(v){
 view=v;let out="";
 if(v==="home")out='<div class="bubble">¡Hola! Bienvenido a APEL '+unit+'. ¿En qué podemos ayudarte?</div><div class="options">'+option("Solicitar una cita","book")+option("Consultar, confirmar o cambiar mi cita","my")+option("Conocer tratamientos","treatments")+option("Horarios y ubicación","contact")+option("Hablar con recepción","reception")+'</div><small>Selecciona una opción. No necesitas escribir datos personales.</small>';
-if(v==="book")out='<div class="bubble">Vamos a preparar tu solicitud. Recepción te propondrá una fecha disponible.</div><form id="requestForm" class="form"><label>Paciente de prueba<select name="name">'+names.map(n=>'<option>'+n+'</option>').join("")+'</select></label><label>Motivo de consulta<select name="service">'+units[unit].services.map(s=>'<option>'+s+'</option>').join("")+'</select></label><div class="pair"><label>Día preferido<input name="preferred" type="date" min="'+today()+'" max="'+addDays(today(),90)+'" value="'+addDays(today(),1)+'" required></label><label>Horario preferido<select name="period"><option>Mañana</option><option>Tarde</option><option>Indiferente</option></select></label></div><label class="check"><input type="checkbox" name="consent">Simular autorización para confirmaciones y recordatorios por WhatsApp.</label><div class="subtle">No es una reserva confirmada. La prueba no recoge teléfonos ni datos reales.</div><button class="btn full" type="submit">Enviar solicitud de prueba</button></form>'+back;
+if(v==="book"||v==="reschedule"){
+ const isChange=v==="reschedule";
+ const current=isChange?state.bookings.find(b=>b.id===rescheduleId&&b.unit===unit&&b.name===selectedDemoPatient):null;
+ if(isChange&&!current){renderChat("my");return}
+ const firstDay=addDays(today(),1);
+ out='<div class="bubble">'+(isChange?'Selecciona una nueva fecha y hora para '+esc(current.id)+'. Tu cita anterior se mantiene hasta guardar el cambio.':'Elige el día y la hora exactos que mejor te funcionen.')+'</div>'+
+ '<form class="form" id="'+(isChange?'rescheduleForm':'requestForm')+'">'+
+ (isChange?'<div class="subtle">Cita de prueba actual: '+esc(fmtDate(current.date)+" · "+current.time)+'</div>':
+ '<label>Paciente de prueba<select name="name">'+names.map(n=>'<option '+(n===selectedDemoPatient?'selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label>'+
+ '<label>Motivo de consulta<select name="service">'+units[unit].services.map(s=>'<option>'+esc(s)+'</option>').join("")+'</select></label>')+
+ '<label>Fecha que deseas<input name="preferred" type="date" min="'+firstDay+'" max="'+addDays(today(),90)+'" value="'+(isChange&&current.date>=firstDay?current.date:firstDay)+'" required></label>'+
+ '<div class="slot-section"><strong>Selecciona la hora disponible</strong><small>Agenda ficticia de 08:00 a 18:00. Los horarios reales se configurarán con la clínica.</small><div class="slot-grid" id="slotPicker" role="group" aria-label="Horas disponibles"></div></div>'+
+ '<input name="time" type="hidden" value="">'+
+ (isChange?'':'<label class="check"><input type="checkbox" name="consent">Simular autorización para confirmaciones y recordatorios por WhatsApp.</label>')+
+ '<div class="notice hidden" id="requestError" role="alert"></div>'+
+ '<div class="subtle">Esta es una simulación local. Ninguna selección reserva una cita real en APEL.</div>'+
+ '<button class="btn full" type="submit">'+(isChange?'Guardar nuevo horario de prueba':'Seleccionar este horario')+'</button></form>'+back;
+}
 if(v==="my"){const mine=state.bookings.filter(b=>b.unit===unit&&b.name===selectedDemoPatient);out='<div class="bubble">Consulta las citas ficticias de una identidad de prueba. En producción, cada paciente accederá solo a las suyas con verificación.</div><label>Identidad de prueba<select id="demoPatientFilter" aria-label="Seleccionar paciente ficticio">'+names.map(n=>'<option '+(n===selectedDemoPatient?'selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label>'+mine.map(b=>'<div class="booking"><div class="booking-top"><strong>'+esc(b.id)+' · '+esc(b.name)+'</strong>'+pill(b.status)+'</div><p>'+esc(b.service)+' · '+(b.date?esc(fmtDate(b.date)+" · "+b.time):"Sin fecha asignada")+'</p><div class="actions">'+(b.status==="scheduled"?'<button class="btn" data-patient="confirm" data-id="'+b.id+'">Confirmar asistencia</button>':"")+(["scheduled","confirmed"].includes(b.status)?'<button class="btn secondary" data-patient="reschedule" data-id="'+b.id+'">Solicitar cambio</button>':"")+(["pending","scheduled","confirmed"].includes(b.status)?'<button class="btn secondary" data-patient="cancel" data-id="'+b.id+'">Cancelar</button>':"")+'</div></div>').join("")+(mine.length?"":'<p class="muted">No hay citas de prueba en esta unidad.</p>')+back;}
 if(v==="treatments")out='<div class="bubble">Estas son las áreas que puedes explorar en el portal de APEL '+unit+'. No podemos recomendarte un tratamiento sin una valoración profesional.</div><div class="options">'+units[unit].services.map(s=>'<div class="booking">'+esc(s)+'</div>').join("")+'</div><a class="btn secondary full" href="'+units[unit].treatments+'" target="_blank" rel="noopener">Ver tratamientos en el portal</a>'+(units[unit].faq?'<a class="btn secondary full" href="'+units[unit].faq+'" target="_blank" rel="noopener">Preguntas frecuentes</a>':"")+option("Solicitar valoración","book")+back;
 if(v==="contact")out='<div class="bubble">Consulta los datos de contacto publicados en el portal de APEL '+unit+'. Los horarios y direcciones están pendientes de confirmación por la clínica.</div><a class="btn secondary full" href="'+units[unit].contact+'" target="_blank" rel="noopener">Ver contacto y ubicación</a>'+back;
 if(v==="reception")out='<div class="bubble">El equipo de recepción puede ayudarte con citas, costes y cuestiones administrativas. La conexión real con WhatsApp todavía no está activada.</div><div class="subtle">En el sistema final, este paso trasladará la conversación al número autorizado de APEL. En esta versión no se realizan llamadas ni se envían mensajes.</div><a class="btn secondary full" href="'+units[unit].contact+'" target="_blank" rel="noopener">Ver datos de contacto publicados</a>'+option("Solicitar cita de prueba","book")+back;
 $("#chatBody").innerHTML=out;
+if(v==="book"||v==="reschedule")paintSlots($("#chatBody").querySelector("form"));
+}
+
+function slotsFor(form, exceptId=null) {
+ const date=form.elements.preferred.value;
+ if(!isISODate(date)||date<addDays(today(),1)||date>addDays(today(),90))return [];
+ return availableSlots({bookings:state.bookings,date,staffOptions:units[unit].staff,
+   duration:demoDuration,open:"08:00",close:"18:00",step:30,excludeId:exceptId});
+}
+function paintSlots(form){
+ const picker=form.querySelector("#slotPicker"), selected=form.elements.time.value;
+ const exceptId=form.id==="rescheduleForm"?rescheduleId:null;
+ const slots=slotsFor(form,exceptId);
+ if(!slots.some(x=>x.time===selected))form.elements.time.value="";
+ picker.innerHTML=slots.length
+   ?slots.map(slot=>'<button type="button" data-slot="'+slot.time+'" class="slot-option" aria-pressed="'+(slot.time===form.elements.time.value)+'">'+slot.time+'</button>').join("")
+   :'<p class="muted">No hay horarios de prueba disponibles para esta fecha. Selecciona otro día.</p>';
+}
+function showRequestError(form,message) {
+ const field=form.querySelector("#requestError");field.textContent=message;
+ field.classList.toggle("hidden",!message);
 }
 function makeMessage(b,type){
 const error=messageEligibility(b,type,state.messages);if(error){toast(error);return false}
@@ -47,11 +87,14 @@ state.messages.unshift({fingerprint,id:b.id,type,text,at:new Date().toISOString(
 function patientAction(id,action){
  const b=state.bookings.find(x=>x.id===id&&x.unit===unit&&x.name===selectedDemoPatient);
  if(!b)return;
- const target={confirm:"confirmed",reschedule:"reschedule",cancel:"cancelled"}[action];
+ if(action==="reschedule"&&["scheduled","confirmed"].includes(b.status)){
+   rescheduleId=id;renderChat("reschedule");return;
+ }
+ const target={confirm:"confirmed",cancel:"cancelled"}[action];
  if(!target||!canTransition(b.status,target)){toast("Ese cambio de estado no está permitido.");return}
  if(target==="cancelled"&&!confirm("¿Cancelar esta cita de prueba?"))return;
  b.status=target;persist();renderChat("my");
- toast({confirmed:"Asistencia confirmada en la demo.",reschedule:"Solicitud de cambio registrada.",cancelled:"Cita de prueba cancelada."}[target]);
+ toast({confirmed:"Asistencia confirmada en la demo.",cancelled:"Cita de prueba cancelada."}[target]);
 }
 function filtered(){return state.bookings.filter(b=>(!$("#unitFilter").value||b.unit===$("#unitFilter").value)&&(!$("#statusFilter").value||b.status===$("#statusFilter").value))}
 function renderAdmin(){
@@ -86,8 +129,54 @@ function schedule(values){
 }
 $("#chatUnitPicker").onchange=e=>setUnit(e.target.value);$("#patientMode").onclick=()=>setMode("patient");$("#staffMode").onclick=()=>setMode("staff");$("#selectO").onclick=()=>setUnit("Ortodoncia");$("#selectD").onclick=()=>setUnit("Dental");$("#chatHome").onclick=()=>renderChat("home");$("#heroBook").onclick=()=>{$("#chatBody").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"nearest"});renderChat("book")};
 $("#chatBody").addEventListener("click",e=>{const c=e.target.closest("[data-chat]"),p=e.target.closest("[data-patient]");if(c)renderChat(c.dataset.chat);if(p)patientAction(p.dataset.id,p.dataset.patient)});
-$("#chatBody").addEventListener("change",e=>{if(e.target.id==="demoPatientFilter"&&names.includes(e.target.value)){selectedDemoPatient=e.target.value;renderChat("my")}});
-$("#chatBody").addEventListener("submit",e=>{if(e.target.id!=="requestForm")return;e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!names.includes(f.name)||!units[unit].services.includes(f.service)||!isISODate(f.preferred)||f.preferred<today()||f.preferred>addDays(today(),90)||!["Mañana","Tarde","Indiferente"].includes(f.period))return;let b={id:"AP-"+String(state.next++).padStart(3,"0"),name:f.name,unit,service:f.service,preferred:f.preferred,period:f.period,date:"",time:"",duration:30,staff:"",status:"pending",consent:f.consent==="on"};state.bookings.unshift(b);selectedDemoPatient=f.name;persist();selected=b.id;$("#chatBody").innerHTML='<div class="success"><strong>Solicitud registrada</strong><p>'+esc(b.id)+' · '+esc(b.service)+'</p><p>Recepción revisará tu preferencia de fecha. Tu cita aún no está confirmada.</p></div><button class="btn full" id="reviewStaff">Ver solicitud en recepción</button>'+option("Consultar mis citas","my")+back;$("#reviewStaff").onclick=()=>setMode("staff")});
+$("#chatBody").addEventListener("change",e=>{
+ if(e.target.id==="demoPatientFilter"&&names.includes(e.target.value)){
+   selectedDemoPatient=e.target.value;renderChat("my");return;
+ }
+ const f=e.target.closest("#requestForm,#rescheduleForm");
+ if(f&&e.target.name==="preferred"){f.elements.time.value="";paintSlots(f);showRequestError(f,"")}
+});
+$("#chatBody").addEventListener("click",e=>{
+ const slot=e.target.closest("[data-slot]");if(!slot)return;
+ const f=slot.closest("form");if(!f)return;
+ f.elements.time.value=slot.dataset.slot;paintSlots(f);showRequestError(f,"");
+});
+$("#chatBody").addEventListener("submit",e=>{
+ const form=e.target;if(!["requestForm","rescheduleForm"].includes(form.id))return;
+ e.preventDefault();
+ const f=Object.fromEntries(new FormData(form));
+ const isChange=form.id==="rescheduleForm";
+ const old=isChange?state.bookings.find(b=>b.id===rescheduleId&&b.unit===unit&&b.name===selectedDemoPatient):null;
+ if(isChange&&(!old||!active.includes(old.status))){showRequestError(form,"La cita ya no se puede modificar.");return}
+ if(!isISODate(f.preferred)||f.preferred<addDays(today(),1)||f.preferred>addDays(today(),90)){
+   showRequestError(form,"Elige una fecha válida de los próximos 90 días.");return;
+ }
+ if(!isChange&&(!names.includes(f.name)||!units[unit].services.includes(f.service))){
+   showRequestError(form,"Selecciona un paciente y motivo de prueba.");return;
+ }
+ const slot=slotsFor(form,isChange?old.id:null).find(item=>item.time===f.time);
+ if(!slot){showRequestError(form,"Ese horario ya no está disponible. Selecciona otro.");paintSlots(form);return}
+ const period=Number(f.time.slice(0,2))<12?"Mañana":"Tarde";
+ let b;
+ if(isChange){
+   const error=validateSchedule({date:f.preferred,time:f.time,staff:slot.staff,duration:demoDuration},{
+     bookings:state.bookings,excludeId:old.id,staffOptions:units[unit].staff,
+     today:addDays(today(),1),maxDate:addDays(today(),90)
+   });
+   if(error){showRequestError(form,error);return}
+   Object.assign(old,{date:f.preferred,preferred:f.preferred,time:f.time,period,staff:slot.staff,duration:demoDuration,status:"scheduled"});
+   b=old;rescheduleId=null;
+ } else {
+   b={id:"AP-"+String(state.next++).padStart(3,"0"),name:f.name,
+     unit,service:f.service,preferred:f.preferred,period,
+     date:f.preferred,time:f.time,duration:demoDuration,staff:slot.staff,
+     status:"scheduled",consent:f.consent==="on"};
+   state.bookings.unshift(b);selectedDemoPatient=f.name;
+ }
+ persist();selected=b.id;
+ $("#chatBody").innerHTML='<div class="success"><strong>'+(isChange?"Horario actualizado":"Horario seleccionado")+'</strong><p>'+esc(b.id)+' · '+esc(b.service)+'</p><p>'+esc(fmtDate(b.date)+" · "+b.time)+'</p><p>Registrado únicamente en esta demostración. APEL todavía no ha confirmado ninguna cita real.</p></div><button class="btn full" id="reviewStaff">Ver en recepción</button>'+option("Consultar mis citas","my")+back;
+ $("#reviewStaff").onclick=()=>setMode("staff");
+});
 $("#unitFilter").onchange=renderAdmin;$("#statusFilter").onchange=renderAdmin;
 $$("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderAdmin()});
 $("#adminContent").addEventListener("click",e=>{const o=e.target.closest("[data-open]"),w=e.target.closest("[data-week]");if(o){selected=o.dataset.open;renderDetail();if(innerWidth<1050)$("#detail").scrollIntoView({block:"start",behavior:"auto"})}if(w){week=w.dataset.week==="today"?weekStart(today()):addDays(week,Number(w.dataset.week));renderAdmin()}});
