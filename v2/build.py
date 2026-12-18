@@ -551,6 +551,8 @@ class Site:
             return doctor_profiles[page_id]["templates"][lang].replace("/apel-ortodoncia/", self.prefix + "/")
         if page_id == "o-andre":
             return read_json(CODE / "andre-editorial.json")["templates"][lang].replace("/apel-ortodoncia/", self.prefix + "/")
+        if page_id == "d-clinica":
+            return read_json(CODE / "dental-clinic-editorial.json")[lang].replace("__APEL_BASE__", self.prefix)
         if page_id == "o-staff":
             return read_json(CODE / "staff-editorial.json")["templates"][lang].replace("/apel-ortodoncia/", self.prefix)
         if page_id in {"o-faq", "o-pacientes"} and self.public_review:
