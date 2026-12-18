@@ -71,8 +71,9 @@ def process(path):
  for pattern in REMOVE: head=pattern.sub("",head)
  asset=lambda p: BASE+p
  tags=[
-  ('<link rel="icon" type="image/svg+xml" href="'+attr(asset(info["favicon"]))+'">'),
-  ('<link rel="apple-touch-icon" href="'+attr(asset("assets/favicon-apel-32.png"))+'">'),
+  ('<link rel="icon" type="image/png" sizes="32x32" href="'+attr(asset("assets/favicon-apel-32.png")+"?v=3")+'">'),
+  ('<link rel="icon" type="image/svg+xml" href="'+attr(asset(info["favicon"])+"?v=3")+'">'),
+  ('<link rel="apple-touch-icon" href="'+attr(asset("assets/favicon-apel-32.png")+"?v=3")+'">'),
   ('<meta property="og:type" content="website">'),
   ('<meta property="og:site_name" content="'+attr(info["name"])+'">'),
   ('<meta property="og:locale" content="'+{"es":"es_SV","en":"en_US","de":"de_DE"}[lang]+'">'),
