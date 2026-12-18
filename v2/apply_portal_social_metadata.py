@@ -107,7 +107,7 @@ def main():
  for path in changed:
   text=(ROOT/path).read_text(encoding="utf-8")
   assert text.count('property="og:image"')==1,path
-  assert text.count('rel="icon"')==1,path
+  assert text.count('rel="icon"')==2,path  # PNG fallback plus SVG favicon
  print(f"APEL social metadata updated: {len(changed)} HTML pages")
  for portal in PORTALS:
   print(portal, sum(portal_of(ROOT/p)==portal for p in changed))
