@@ -108,3 +108,10 @@ test("recepción crea citas ficticias por teléfono en la misma agenda",()=>{
  assert.match(createReceptionDemoBooking({...input,source:"Desconocido"}).error,/origen/);
  assert.match(createReceptionDemoBooking({...input,name:"Juan Pérez"}).error,/ficticio/);
 });
+
+
+test("control administrativo respeta horas ampliadas configuradas, sin alterar límite por defecto",()=>{
+ const appointment={date,time:"07:30",duration:"30",staff:"Equipo O-2"};
+ assert.match(validateSchedule(appointment,config),/Horario/);
+ assert.equal(validateSchedule(appointment,{...config,open:"06:00",close:"20:00"}),"");
+});
