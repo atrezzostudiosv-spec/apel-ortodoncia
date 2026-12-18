@@ -27,5 +27,6 @@ jobs:
           git add -- 'dental/**/*.html' 'ortodoncia/**/*.html' 'en/dental/**/*.html' 'en/orthodontics/**/*.html' 'de/dental/**/*.html' 'de/kieferorthopaedie/**/*.html'
           if ! git diff --cached --quiet; then
             git commit -m "Apply approved APEL portal meta descriptions, social images and favicons"
+            git pull --rebase -X ours origin main
             git push
           fi
