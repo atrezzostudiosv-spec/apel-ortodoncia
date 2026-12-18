@@ -2836,3 +2836,68 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
   background:var(--apel-green-primary);
  }
 }
+
+
+/* APEL Dental supplementary treatments — restore the intended image/copy flow.
+   Historic in-page anchors are kept, but cannot occupy CSS grid tracks.
+   Two aesthetic cards share one photographic editorial pattern; the single
+   sleep-treatment card uses an intentional wide composition on desktop. */
+.atz-dental-complementary .atz-complementary-card{
+ position:relative;
+ min-width:0;
+ background:#f7f8f6;
+}
+.atz-dental-complementary .atz-complementary-card > .atz-legacy-detail-anchor{
+ position:absolute;
+ inset-block-start:0;
+ inset-inline-start:0;
+ width:1px;
+ height:1px;
+ pointer-events:none;
+}
+.atz-dental-complementary .atz-complementary-grid:not(.is-wide) .atz-complementary-card.has-photo{
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ height:100%;
+}
+.atz-dental-complementary .atz-complementary-grid:not(.is-wide) .atz-complementary-photo{
+ width:100%;
+ min-height:0;
+ aspect-ratio:16/9;
+ border-radius:14px 14px 0 0;
+}
+.atz-dental-complementary .atz-complementary-grid:not(.is-wide) .atz-complementary-copy{
+ flex:1;
+ padding:clamp(1.25rem,2.4vw,2rem);
+}
+.atz-dental-complementary .atz-complementary-grid.is-wide .atz-complementary-card.has-photo{
+ display:grid;
+ grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+ align-items:stretch;
+}
+.atz-dental-complementary .atz-complementary-grid.is-wide .atz-complementary-photo{
+ width:100%;
+ height:100%;
+ min-height:280px;
+ border-radius:14px 0 0 14px;
+}
+.atz-dental-complementary .atz-complementary-grid.is-wide .atz-complementary-copy{
+ justify-content:center;
+ padding:clamp(1.5rem,3vw,2.75rem);
+}
+@media(max-width:900px){
+ .atz-dental-complementary .atz-complementary-grid.is-wide .atz-complementary-card.has-photo{
+  display:flex;
+  flex-direction:column;
+ }
+ .atz-dental-complementary .atz-complementary-grid.is-wide .atz-complementary-photo{
+  height:auto;
+  min-height:0;
+  aspect-ratio:16/9;
+  border-radius:14px 14px 0 0;
+ }
+ .atz-dental-complementary .atz-complementary-grid.is-wide .atz-complementary-copy{
+  padding:clamp(1.25rem,4vw,2rem);
+ }
+}
