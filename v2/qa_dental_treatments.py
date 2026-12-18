@@ -136,6 +136,31 @@ def browser(width):
                                 assert page.locator(".atz-treatment-card>a").count()==7
                                 assert page.locator(".atz-complementary-card").count()==3
                                 assert page.locator(".atz-treatment-card-visual img,.atz-complementary-photo img").count()==10
+                                # Legacy anchors must not consume the first grid track:
+                                # all photo panels must precede their copy and occupy
+                                # the intended width across all supported breakpoints.
+                                cards=page.locator(".atz-dental-complementary .atz-complementary-card")
+                                assert cards.count()==3,"Missing Dental supplementary cards"
+                                for idx in range(3):
+                                    item=cards.nth(idx)
+                                    geometry=item.evaluate("""e=>{
+                                        const box=n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
+                                        const a=e.querySelector('.atz-legacy-detail-anchor');
+                                        return {anchor:getComputedStyle(a).position,card:box(e),
+                                                photo:box(e.querySelector('.atz-complementary-photo')),
+                                                copy:box(e.querySelector('.atz-complementary-copy'))};
+                                    }""")
+                                    c,f,t=geometry["card"],geometry["photo"],geometry["copy"]
+                                    near=lambda a,b:abs(a-b)<=3
+                                    assert geometry["anchor"]=="absolute",f"Card {idx}: legacy anchor alters layout"
+                                    assert near(f["x"],c["x"]),f"Card {idx}: photograph not left-aligned"
+                                    if width<=900 or idx<2:
+                                        assert near(f["w"],c["w"]) and t["y"]>=f["bottom"]-3,f"Card {idx}: stacked photograph/text broken"
+                                    else:
+                                        assert f["right"]<=t["x"]+3 and t["w"]>0,f"Card {idx}: wide photo/text misaligned"
+                                if width>900:
+                                    first,second=(cards.nth(i).bounding_box() for i in (0,1))
+                                    assert abs(first["y"]-second["y"])<=3 and abs(first["height"]-second["height"])<=3,"Uneven aesthetic cards"
                             elif key in SHARED[lang]:
                                 assert page.locator(".unit-header-d").count()==1
                                 assert page.locator(".atz-dental-treatment-sidebar a[href]").count()==10
