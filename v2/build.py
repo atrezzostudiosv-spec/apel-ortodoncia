@@ -200,7 +200,7 @@ class Site:
         return (
             '<div class="apel-brand-reveal" aria-hidden="true"><div class="apel-reveal-panel apel-reveal-panel-a"></div><div class="apel-reveal-panel apel-reveal-panel-b"></div><div class="apel-reveal-identity"><span class="apel-reveal-apple">'
             f'<img src="{self.asset("media/d-logo.png")}" alt="" width="316" height="77" fetchpriority="high"></span></div></div>'
-            f'<header class="portal-top portal-editorial-top"><nav class="portal-social" aria-label="{copy["social"]}">{social}</nav>'
+            f'<header class="portal-top portal-editorial-top"><h1 class="apel-visually-hidden">{self.title("portal", lang)}</h1><nav class="portal-social" aria-label="{copy["social"]}">{social}</nav>'
             f'<span class="portal-location">San Salvador</span>{self.locales("portal", lang)}</header>'
             f'<main id="content" class="portal-grid portal-editorial" aria-label="{self.title("portal", lang)}">{"".join(items)}</main>'
         )

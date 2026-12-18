@@ -2662,3 +2662,7 @@ body:has(.unit-header-d) .apel-dental-footer h2,body:has(.unit-header-d) .apel-d
 .apel-dental-footer .aof-bottom{background:#222;color:#fff}
 .apel-dental-footer .aof-bottom a{color:#fff}
 @media(max-width:600px){.apel-dental-footer .aof-contact .aof-book{width:100%}}
+
+
+/* Accessible page heading for the three split portal entry documents. */
+.apel-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
