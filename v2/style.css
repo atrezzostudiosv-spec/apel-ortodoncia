@@ -2759,3 +2759,21 @@ body:has(.unit-header-d) .atz-dental-treatment-reading .cw-help-card a[href^="te
 .atz-dental-clinic-page .atz-dc-hero .atz-dc-lead{color:#4b544d;text-shadow:none}
 .atz-dental-clinic-page .atz-dc-hero .atz-six-kicker{color:#526a2f}
 @media(max-width:680px){.atz-dental-clinic-page .atz-dc-hero-photo::after{background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.08) 50%,rgba(255,255,255,0) 85%)}}
+
+
+/* Clinic hero: full-bleed photograph behind copy; white fade capped at 25%. */
+.atz-dental-clinic-page .atz-dc-hero{position:relative;isolation:isolate;min-height:clamp(460px,45vw,650px);display:flex;align-items:center;background:#f6f7f3}
+.atz-dental-clinic-page .atz-dc-hero-grid{position:static;display:block;width:100%;min-height:0}
+.atz-dental-clinic-page .atz-dc-hero-photo{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;z-index:-1;overflow:hidden}
+.atz-dental-clinic-page .atz-dc-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center center}
+.atz-dental-clinic-page .atz-dc-hero-photo::after{background:linear-gradient(90deg,rgba(255,255,255,.25) 0%,rgba(255,255,255,.2) 32%,rgba(255,255,255,.06) 62%,rgba(255,255,255,0) 100%)}
+.atz-dental-clinic-page .atz-dc-hero-copy{position:relative;z-index:1;max-width:min(590px,52%);padding:clamp(3.5rem,7vw,6.5rem) 0}
+.atz-dental-clinic-page .atz-dc-hero-copy h1,.atz-dental-clinic-page .atz-dc-hero-copy .atz-dc-lead,.atz-dental-clinic-page .atz-dc-hero-copy .atz-six-kicker{text-shadow:0 1px 5px rgba(255,255,255,.5)}
+@media(max-width:680px){
+.atz-dental-clinic-page .atz-dc-hero{min-height:clamp(470px,130vw,670px);align-items:flex-end}
+.atz-dental-clinic-page .atz-dc-hero-photo{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0}
+.atz-dental-clinic-page .atz-dc-hero-photo img{object-position:center top}
+.atz-dental-clinic-page .atz-dc-hero-photo::after{background:linear-gradient(0deg,rgba(255,255,255,.25) 0%,rgba(255,255,255,.19) 38%,rgba(255,255,255,0) 83%)}
+.atz-dental-clinic-page .atz-dc-hero-copy{max-width:100%;padding:clamp(2rem,7vw,3rem) 0}
+.atz-dental-clinic-page .atz-dc-hero h1{max-width:14ch}
+}
