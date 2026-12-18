@@ -75,3 +75,12 @@ test("no deja cerrar o introducir pausas sobre citas existentes",()=>{
  assert.equal(validateRuleAgainstBookings(all.Ortodoncia[1],1,"Ortodoncia",active),"");
  assert.equal(validateRuleAgainstBookings({...all.Ortodoncia[1],enabled:false},1,"Dental",active),"");
 });
+
+
+test("recepción no publica horas anteriores cuando la fecha es hoy",()=>{
+ const slots=getSelectableSlots({...base,nowDate:date,nowTime:"10:15"});
+ assert.ok(slots.length>0);
+ assert.ok(slots.every(s=>s.time>"10:15"));
+ assert.ok(!slots.some(s=>s.time==="10:00"));
+ assert.ok(getSelectableSlots({...base,nowDate:"2026-12-22",nowTime:"10:15"}).some(s=>s.time==="08:00"));
+});
