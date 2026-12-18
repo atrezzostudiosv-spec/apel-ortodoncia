@@ -2645,3 +2645,20 @@ body:has(.unit-header-o) .apel-ortho-footer h3{font-size:.91rem;margin:1.35rem 0
     font-weight:600;
   }
 }
+
+
+/* APEL Dental institutional footer — shared proportions with Orthodontics.
+   Neutral green, white, gray and black. Exact address pending confirmation. */
+body:has(.unit-header-d) .apel-dental-footer{background:#f5f5f5;color:#222;border:0;border-top:3px solid #c0d72b;padding:0}
+body:has(.unit-header-d) .apel-dental-footer h2,body:has(.unit-header-d) .apel-dental-footer h3{color:#222;font-size:1.05rem;font-weight:600;line-height:1.35;letter-spacing:normal;margin:0 0 1.1rem}
+.apel-dental-footer .aof-logo img{display:block;width:min(100%,255px);height:auto;background:transparent;padding:0}
+.apel-dental-footer .aof-brand p,.apel-dental-footer address,.apel-dental-footer dl{color:#333}
+.apel-dental-footer .aof-explore a,.apel-dental-footer .aof-contact a{color:#222}
+.apel-dental-footer .aof-contact dt{color:#555}
+.apel-dental-footer .aof-social a{color:#222}
+.apel-dental-footer .aof-social a:hover{background:#e5e5e5}
+.apel-dental-footer .aof-book{background:#c0d72b;border-color:#c0d72b;color:#222}
+.apel-dental-footer .aof-book:hover{background:#222;border-color:#222;color:#fff}
+.apel-dental-footer .aof-bottom{background:#222;color:#fff}
+.apel-dental-footer .aof-bottom a{color:#fff}
+@media(max-width:600px){.apel-dental-footer .aof-contact .aof-book{width:100%}}
