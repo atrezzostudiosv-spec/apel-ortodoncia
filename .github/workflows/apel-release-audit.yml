@@ -1,0 +1,29 @@
+name: APEL — full release audit (staging)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'robots.txt'
+      - 'assets/**'
+      - 'v2/qa_release_audit.py'
+      - '.github/workflows/apel-release-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python v2/qa_release_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apel-release-audit-report
+          path: apel-release-audit-report.json
+          retention-days: 30
